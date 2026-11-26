@@ -16,6 +16,8 @@ import { LineReveal } from "@/components/ui/text/line-reveal";
 import { CompareSerp } from "@/components/visuals/compare-serp";
 import { CompareAi } from "@/components/visuals/compare-ai";
 import { CompareDashboard } from "@/components/visuals/compare-dashboard";
+import { Scramble } from "@/components/motion/scramble";
+import { ClipReveal } from "@/components/motion/scroll-fx";
 
 /**
  * 06 Comparison (v2). Light editorial section: a numbered tab index on the
@@ -109,7 +111,7 @@ export function Comparison() {
               viewport={{ once: true, margin: inViewMargin }}
               transition={{ duration: dur.md, ease: ease.out }}
             >
-              06
+              <Scramble text="06" trigger="view" duration={700} />
             </motion.span>
             <LineReveal
               className="mt-5 text-[clamp(2.25rem,min(4.6vw,8svh),5rem)] leading-[1.02] tracking-[-0.04em]"
@@ -172,6 +174,7 @@ export function Comparison() {
               </span>
               <span>Illustrative example</span>
             </div>
+            <ClipReveal radius={28} inset={6} zoom={1.04}>
             <div className="rounded-[clamp(1.25rem,2.4vw,2rem)] border border-line bg-white/60 p-2 sm:p-3">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
@@ -179,15 +182,17 @@ export function Comparison() {
                   role="tabpanel"
                   id={`panel-${TABS[active].key}`}
                   aria-labelledby={`tab-${TABS[active].key}`}
-                  initial={reduce ? false : { opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reduce ? undefined : { opacity: 0, y: -16 }}
-                  transition={{ duration: 0.55, ease: ease.out }}
+                  // next demo wipes up into place, the last one lifts away
+                  initial={reduce ? false : { y: 30, clipPath: "inset(100% 0% 0% 0%)" }}
+                  animate={{ y: 0, clipPath: "inset(0% 0% 0% 0%)" }}
+                  exit={reduce ? undefined : { y: -20, clipPath: "inset(0% 0% 100% 0%)", transition: { duration: 0.35, ease: ease.inOut } }}
+                  transition={{ duration: 0.7, ease: ease.out }}
                 >
                   <Panel />
                 </motion.div>
               </AnimatePresence>
             </div>
+            </ClipReveal>
           </div>
         </div>
 

@@ -11,6 +11,8 @@ import { Button } from "@/components/ui/button";
 import { LineReveal } from "@/components/ui/text/line-reveal";
 import { WordReveal } from "@/components/ui/text/word-reveal";
 import { AiVisibilityReport } from "@/components/visuals/ai-visibility-report";
+import { Scramble } from "@/components/motion/scramble";
+import { useDarkZone } from "@/lib/page-theme";
 
 const ADVANCE_MS = 3200;
 
@@ -43,9 +45,13 @@ export function AiSearch() {
     transition: { duration: dur.md, ease: ease.out, delay },
   });
 
+  // while this section owns the screen the whole page turns navy around the frame
+  useDarkZone(ref);
+
   return (
     <section ref={ref} id="ai" className="relative px-[clamp(0.5rem,1vw,1rem)] py-[clamp(0.5rem,1vw,1rem)]">
       <div
+        data-surface="dark"
         className="relative rounded-[clamp(1.25rem,2.4vw,2rem)] bg-navy text-white"
         style={{
           // static light, no filters: blue bloom top right, teal pool bottom left
@@ -58,7 +64,7 @@ export function AiSearch() {
             {/* ---------------- argument + pillars ---------------- */}
             <div>
               <motion.span aria-hidden className="numeral numeral-light block text-[clamp(1.75rem,3vw,3rem)] leading-none" {...fadeUp()}>
-                03
+                <Scramble text="03" trigger="view" duration={700} />
               </motion.span>
               <LineReveal
                 lines={["AI search is changing", "how people find", "businesses."]}

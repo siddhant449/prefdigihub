@@ -5,6 +5,7 @@ import { SmoothScroll } from "@/components/providers/smooth-scroll";
 import { AuditModalProvider } from "@/components/providers/audit-modal";
 import { IntroProvider } from "@/components/providers/intro";
 import { Preloader } from "@/components/preloader";
+import { Cursor } from "@/components/motion/cursor";
 import "./globals.css";
 
 // General Sans (Indian Type Foundry, Fontshare): the display face.
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <AuditModalProvider>
               <Preloader />
               {children}
+              <Cursor />
             </AuditModalProvider>
           </IntroProvider>
         </SmoothScroll>

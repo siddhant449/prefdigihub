@@ -1,14 +1,29 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "motion/react";
-import { isValidElement, useRef, type ElementType, type ReactNode } from "react";
+import { motion, useInView, useReducedMotion, type MotionStyle } from "motion/react";
+import {
+  Children,
+  cloneElement,
+  isValidElement,
+  useRef,
+  type CSSProperties,
+  type ElementType,
+  type ReactElement,
+  type ReactNode,
+} from "react";
 import { dur, ease, inViewMargin, stagger } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 /**
- * Masked line reveal (Exo Ape / Locomotive style): each line rises out of a
- * clipping mask. Pass `lines` explicitly so breaks are art-directed and never
- * depend on measuring. Screen readers read the whole string once.
+ * Masked heading reveal (Exo Ape / Locomotive style). Lines are passed
+ * explicitly so breaks are art-directed.
+ *
+ * split="chars" (default): every letter rises and un-rotates out of its line's
+ *   mask with a stagger. Pure CSS transitions toggled by data-shown, so a long
+ *   heading costs no per-letter JS animation.
+ * split="lines": each line rises as one block.
+ *
+ * Screen readers get one aria-label with the full text.
  */
 export function LineReveal({
   lines,
@@ -19,6 +34,8 @@ export function LineReveal({
   play,
   once = true,
   label: labelProp,
+  split = "chars",
+  lineStyles,
 }: {
   lines: ReactNode[];
   as?: ElementType;
@@ -30,12 +47,40 @@ export function LineReveal({
   once?: boolean;
   /** accessible name; defaults to the text content of every line */
   label?: string;
+  split?: "chars" | "lines";
+  /** per-line motion styles on the masked line (e.g. scroll-linked x) */
+  lineStyles?: (MotionStyle | undefined)[];
 }) {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once, margin: inViewMargin });
   const reduce = useReducedMotion();
   const show = play ?? inView;
   const label = labelProp ?? lines.map(textOf).join(" ").replace(/\s+/g, " ").trim();
+
+  if (split === "chars") {
+    return (
+      <Tag ref={ref} className={className} aria-label={label || undefined} data-shown={show ? "true" : "false"}>
+        {lines.map((line, li) => {
+          const counter = { i: 0 };
+          return (
+            <motion.span
+              key={li}
+              aria-hidden
+              className="block overflow-hidden pb-[0.12em] -mb-[0.12em]"
+              style={lineStyles?.[li]}
+            >
+              <span
+                className={cn("block", lineClassName)}
+                style={{ "--d": `${Math.round(delay * 1000 + li * 90)}ms` } as CSSProperties}
+              >
+                {splitNode(line, counter)}
+              </span>
+            </motion.span>
+          );
+        })}
+      </Tag>
+    );
+  }
 
   return (
     <Tag ref={ref} className={className} aria-label={label || undefined}>
@@ -53,6 +98,32 @@ export function LineReveal({
       ))}
     </Tag>
   );
+}
+
+/** Wrap every letter of a node tree in .split-char spans (words never break). */
+function splitNode(node: ReactNode, counter: { i: number }): ReactNode {
+  if (typeof node === "string" || typeof node === "number") {
+    return String(node)
+      .split(/(\s+)/)
+      .map((word, w) => {
+        if (!word) return null;
+        if (/^\s+$/.test(word)) return " ";
+        return (
+          <span key={w} className="inline-block whitespace-nowrap">
+            {[...word].map((ch, c) => (
+              <span key={c} className="split-char" style={{ "--i": Math.min(counter.i++, 36) } as CSSProperties}>
+                {ch}
+              </span>
+            ))}
+          </span>
+        );
+      });
+  }
+  if (Array.isArray(node)) return Children.map(node, (n) => splitNode(n, counter));
+  if (isValidElement<{ children?: ReactNode }>(node)) {
+    return cloneElement(node as ReactElement<{ children?: ReactNode }>, undefined, splitNode(node.props.children, counter));
+  }
+  return node;
 }
 
 /** Plain text of a node tree (strings, numbers and element children). */

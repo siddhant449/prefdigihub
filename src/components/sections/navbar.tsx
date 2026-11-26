@@ -21,6 +21,8 @@ import { caseStudies, contact, navLinks, services, type ServiceKey } from "@/lib
 import { cn, easeOutExpo } from "@/lib/utils";
 import { useAudit } from "@/components/providers/audit-modal";
 import { BrandLogo } from "@/components/ui/brand-logo";
+import { Scramble } from "@/components/motion/scramble";
+import { usePageTheme } from "@/lib/page-theme";
 
 export const serviceIcons: Record<ServiceKey, LucideIcon> = {
   seo: Search,
@@ -32,14 +34,27 @@ export const serviceIcons: Record<ServiceKey, LucideIcon> = {
   leads: Filter,
 };
 
-export function Logo({ className }: { className?: string; tone?: "light" | "dark" }) {
+export function Logo({ className, dark = false }: { className?: string; dark?: boolean }) {
   return (
     <a
       href="#top"
       aria-label="Pref Digi Hub, back to top"
-      className={cn("flex items-center transition-opacity hover:opacity-85 focus-visible:opacity-85", className)}
+      className={cn("relative flex items-center transition-opacity hover:opacity-85 focus-visible:opacity-85", className)}
     >
-      <BrandLogo tone="color" height={32} className="max-sm:!h-[28px] max-sm:!w-[159px]" />
+      {/* colour and white versions crossfade with the page theme */}
+      <BrandLogo
+        tone="color"
+        height={32}
+        className={cn("transition-opacity duration-700 max-sm:!h-[28px] max-sm:!w-[159px]", dark && "opacity-0")}
+      />
+      <BrandLogo
+        tone="white"
+        height={32}
+        className={cn(
+          "absolute inset-0 transition-opacity duration-700 max-sm:!h-[28px] max-sm:!w-[159px]",
+          !dark && "opacity-0",
+        )}
+      />
     </a>
   );
 }
@@ -48,6 +63,9 @@ export function Navbar() {
   const { scrollY } = useScroll();
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const theme = usePageTheme();
+  // the bar turns navy over dark sections, unless the light mega menu is open
+  const dark = theme === "dark";
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { open } = useAudit();
@@ -100,11 +118,17 @@ export function Navbar() {
         <div
           className={cn(
             "border-b transition-colors duration-500",
-            scrolled || megaOpen ? "border-line bg-mist" : "border-transparent bg-transparent",
+            megaOpen
+              ? "border-line bg-mist"
+              : dark
+                ? "border-white/10 bg-navy"
+                : scrolled
+                  ? "border-line bg-mist"
+                  : "border-transparent bg-transparent",
           )}
         >
           <nav className="container-x flex h-[76px] items-center justify-between gap-6" aria-label="Main">
-            <Logo />
+            <Logo dark={dark} />
 
             {/* floating pill of links (Unanim / Markage style) */}
             <ul className="relative hidden items-center gap-0.5 rounded-full border border-line bg-white p-1.5 shadow-[var(--shadow-card)] lg:flex">
@@ -129,7 +153,7 @@ export function Navbar() {
                     href={l.href}
                     className="block rounded-full px-4 py-2 text-[15px] font-medium text-ink transition-colors hover:bg-mist focus-visible:bg-mist"
                   >
-                    {l.label}
+                    <Scramble text={l.label} />
                   </a>
                 </li>
               ))}
@@ -138,7 +162,10 @@ export function Navbar() {
             <div className="flex items-center gap-3">
               <a
                 href={contact.phoneHref}
-                className="hidden items-center gap-2 text-[15px] font-medium text-ink transition-colors hover:text-brand focus-visible:text-brand xl:flex"
+                className={cn(
+                  "hidden items-center gap-2 text-[15px] font-medium transition-colors duration-500 xl:flex",
+                  dark ? "text-white hover:text-ice focus-visible:text-ice" : "text-ink hover:text-brand focus-visible:text-brand",
+                )}
               >
                 <Phone size={16} />
                 {contact.phone}

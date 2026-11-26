@@ -9,6 +9,8 @@ import { Button } from "@/components/ui/button";
 import { LineReveal } from "@/components/ui/text/line-reveal";
 import { contact } from "@/lib/content";
 import { dur, ease, inViewMargin } from "@/lib/motion";
+import { Scramble } from "@/components/motion/scramble";
+import { useDarkZone } from "@/lib/page-theme";
 
 const CLOCKS = [
   { city: "Ahmedabad", country: "India", tz: "Asia/Kolkata" },
@@ -53,14 +55,16 @@ export function FinalCta() {
   // the frame settles into place as it arrives (mirror of the hero frame)
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start start"] });
   const frameScale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
+  useDarkZone(ref);
 
   return (
     <section
       id="contact"
       ref={ref}
-      className="relative bg-mist p-[clamp(0.5rem,1vw,1rem)] lg:h-[100svh] lg:min-h-[620px]"
+      className="relative p-[clamp(0.5rem,1vw,1rem)] lg:h-[100svh] lg:min-h-[620px]"
     >
       <motion.div
+        data-surface="dark"
         style={reduce ? undefined : { scale: frameScale }}
         className="relative isolate h-full overflow-hidden rounded-[clamp(1.25rem,2.4vw,2rem)] bg-navy text-white"
       >
@@ -78,7 +82,7 @@ export function FinalCta() {
           {/* message */}
           <div className="relative z-10 flex h-full flex-col justify-between gap-10">
             <motion.span {...rise(0)} className="numeral numeral-light text-[clamp(1.75rem,3vw,3rem)] leading-none">
-              07
+              <Scramble text="07" trigger="view" duration={700} />
             </motion.span>
 
             <div>

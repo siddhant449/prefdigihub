@@ -12,7 +12,7 @@ import { ease } from "@/lib/motion";
  * v2 intro (first visit per session). Light and typographic:
  * - real progress (fonts, window load) drives a rolling counter (Lusion style)
  * - the seven services cycle as loading advances
- * - exits with a navy curtain that wipes up into the hero frame
+ * - exits by lifting away while the hero frame opens underneath
  * Server-rendered so it covers the first paint; hidden before paint on repeat
  * visits by the inline script in layout.tsx.
  */
@@ -26,6 +26,7 @@ export function Preloader() {
   const [visible, setVisible] = useState(true);
   const [phase, setPhase] = useState<"load" | "done" | "exit">("load");
   const [pct, setPct] = useState(0);
+  const [wordIdx, setWordIdx] = useState(0);
   const progress = useMotionValue(0);
   const finished = useRef(false);
 
@@ -56,7 +57,7 @@ export function Preloader() {
     Promise.race([Promise.all([fonts, load, minWait]), cap]).then(() => {
       if (finished.current) return;
       bump(100);
-      setTimeout(() => setPhase("done"), 700);
+      setTimeout(() => setPhase("done"), 280);
     });
     const unsub = progress.on("change", (v) => setPct(Math.round(v)));
     return () => unsub();
@@ -64,7 +65,7 @@ export function Preloader() {
 
   useEffect(() => {
     if (phase === "done") {
-      const t = setTimeout(() => setPhase("exit"), reduce ? 80 : 350);
+      const t = setTimeout(() => setPhase("exit"), reduce ? 80 : 160);
       return () => clearTimeout(t);
     }
     if (phase === "exit") {
@@ -72,8 +73,9 @@ export function Preloader() {
       try {
         sessionStorage.setItem(INTRO_KEY, "1");
       } catch {}
-      const t1 = setTimeout(finish, reduce ? 0 : 700);
-      const t2 = setTimeout(() => setVisible(false), reduce ? 250 : 1500);
+      // the hero frame starts opening as the panel lifts
+      const t1 = setTimeout(finish, reduce ? 0 : 120);
+      const t2 = setTimeout(() => setVisible(false), reduce ? 250 : 1100);
       return () => {
         clearTimeout(t1);
         clearTimeout(t2);
@@ -81,26 +83,27 @@ export function Preloader() {
     }
   }, [phase, finish, reduce]);
 
+  // service names step one at a time (never skip ahead in a pile-up)
+  useEffect(() => {
+    const target = Math.min(services.length - 1, Math.floor((pct / 101) * services.length));
+    if (wordIdx >= target) return;
+    const t = setTimeout(() => setWordIdx((i) => i + 1), 300);
+    return () => clearTimeout(t);
+  }, [pct, wordIdx]);
+
   const skip = () => {
     finished.current = true;
     animate(progress, 100, { duration: 0.25 });
     setPhase("exit");
   };
 
-  const digits = String(pct).padStart(3, "0").split("");
-  const word = services[Math.min(services.length - 1, Math.floor((pct / 101) * services.length))].title;
+  const digits = String(pct).padStart(3, "0").split("").map(Number);
+  const word = services[wordIdx].title;
 
   return (
     <AnimatePresence>
       {visible && (
         <motion.div className="preloader fixed inset-0 z-[100] overflow-hidden" role="status" aria-label="Loading Pref Digi Hub">
-          {/* navy curtain that follows the mist panel up */}
-          <motion.div
-            className="absolute inset-0 bg-navy"
-            initial={false}
-            animate={phase === "exit" ? { clipPath: "inset(0 0 100% 0)" } : { clipPath: "inset(0 0 0% 0)" }}
-            transition={{ duration: reduce ? 0.2 : 1, ease: ease.inOut, delay: reduce ? 0 : 0.25 }}
-          />
           <motion.div
             className="absolute inset-0 flex flex-col bg-mist text-ink"
             initial={false}
@@ -127,7 +130,7 @@ export function Preloader() {
                     initial={{ y: "100%" }}
                     animate={{ y: "0%" }}
                     exit={{ y: "-100%" }}
-                    transition={{ duration: 0.55, ease: ease.out }}
+                    transition={{ duration: 0.45, ease: ease.out }}
                   >
                     {word}
                   </motion.p>
@@ -142,20 +145,7 @@ export function Preloader() {
                 className="flex overflow-hidden font-display text-[clamp(4rem,min(14vw,24svh),14rem)] leading-[0.92] font-medium tracking-[-0.05em] tabular-nums"
               >
                 {digits.map((d, i) => (
-                  <span key={i} className="relative inline-block h-[0.92em] w-[0.66em] overflow-hidden">
-                    <AnimatePresence initial={false} mode="popLayout">
-                      <motion.span
-                        key={d}
-                        className="absolute inset-x-0 top-0 text-center"
-                        initial={{ y: "100%" }}
-                        animate={{ y: "0%" }}
-                        exit={{ y: "-100%" }}
-                        transition={{ duration: 0.4, ease: ease.out }}
-                      >
-                        {d}
-                      </motion.span>
-                    </AnimatePresence>
-                  </span>
+                  <Digit key={i} value={d} />
                 ))}
               </div>
               <div className="hidden w-[min(22rem,30vw)] pb-4 sm:block">
@@ -169,5 +159,25 @@ export function Preloader() {
         </motion.div>
       )}
     </AnimatePresence>
+  );
+}
+
+/** Odometer digit: a 0-9 column that springs to the value (no overlapping copies). */
+function Digit({ value }: { value: number }) {
+  return (
+    <span className="relative inline-block h-[0.92em] w-[0.66em] overflow-hidden">
+      <motion.span
+        className="absolute inset-x-0 top-0 flex flex-col text-center"
+        initial={false}
+        animate={{ y: `${-value * 10}%` }}
+        transition={{ type: "spring", stiffness: 140, damping: 22, mass: 0.6 }}
+      >
+        {Array.from({ length: 10 }, (_, n) => (
+          <span key={n} className="block h-[0.92em]">
+            {n}
+          </span>
+        ))}
+      </motion.span>
+    </span>
   );
 }

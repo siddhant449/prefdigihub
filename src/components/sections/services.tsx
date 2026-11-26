@@ -9,6 +9,7 @@ import { dur, ease, inViewMargin, stagger } from "@/lib/motion";
 import { Button } from "@/components/ui/button";
 import { LineReveal } from "@/components/ui/text/line-reveal";
 import { ServiceVisual } from "@/components/visuals/service-visuals";
+import { Scramble } from "@/components/motion/scramble";
 
 /**
  * v2 services (Markage360 / Locomotive pattern): a numbered editorial index
@@ -59,7 +60,7 @@ export function Services() {
               viewport={{ once: true, margin: inViewMargin }}
               transition={{ duration: dur.md, ease: ease.out }}
             >
-              02
+              <Scramble text="02" trigger="view" duration={700} />
             </motion.span>
             <LineReveal
               className="mt-5 text-[clamp(2.25rem,min(4.6vw,8svh),5rem)] leading-[1.02] tracking-[-0.04em]"
@@ -97,15 +98,24 @@ export function Services() {
                       tabs.current[i] = el;
                     }}
                     type="button"
+                    data-cursor={on ? undefined : "Open"}
                     onClick={() => select(s.key)}
                     onKeyDown={(e) => onKey(e, i)}
                     aria-expanded={open}
                     aria-controls={`${panelId} ${uid}-inline-${s.key}`}
                     className={cn(
-                      "relative grid w-full grid-cols-[2.75rem_1fr_auto] items-center gap-3 py-[clamp(0.9rem,2.2svh,1.35rem)] text-left transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand sm:grid-cols-[3.5rem_1fr_auto]",
+                      "relative isolate grid w-full grid-cols-[2.75rem_1fr_auto] items-center gap-3 px-2 py-[clamp(0.9rem,2.2svh,1.35rem)] text-left transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand sm:grid-cols-[3.5rem_1fr_auto]",
+                      // hover: a white fill wipes in, the title slides over and the arrow turns
+                      "[&:hover>.row-fill]:scale-x-100 [&:focus-visible>.row-fill]:scale-x-100",
+                      "[&:hover>.row-title]:translate-x-3 [&:focus-visible>.row-title]:translate-x-3",
+                      "[&:hover>.row-arrow]:-rotate-45",
                       on ? "text-ink" : "text-slate hover:text-ink focus-visible:text-ink",
                     )}
                   >
+                    <span
+                      aria-hidden
+                      className="row-fill absolute inset-0 -z-10 origin-left scale-x-0 rounded-xl bg-white transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                    />
                     {/* active marker */}
                     <span
                       aria-hidden
@@ -118,13 +128,13 @@ export function Services() {
                     <span className="font-display text-[15px] font-medium tabular-nums">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="font-display text-[clamp(1.375rem,2.3vw,2.25rem)] leading-[1.1] font-medium tracking-[-0.03em]">
+                    <span className="row-title font-display text-[clamp(1.375rem,2.3vw,2.25rem)] leading-[1.1] font-medium tracking-[-0.03em] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]">
                       {s.title}
                     </span>
                     <span
                       aria-hidden
                       className={cn(
-                        "grid size-10 place-items-center rounded-full border transition-[background-color,border-color,color,transform] duration-500",
+                        "row-arrow grid size-10 place-items-center rounded-full border transition-[background-color,border-color,color,transform] duration-500",
                         on ? "border-brand bg-brand text-white" : "border-line bg-white text-ink",
                       )}
                     >
@@ -170,10 +180,15 @@ export function Services() {
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={current.key}
-                  initial={reduce ? { opacity: 0 } : { opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reduce ? { opacity: 0 } : { opacity: 0, y: -12, transition: { duration: 0.2, ease: ease.inOut } }}
-                  transition={{ duration: 0.45, ease: ease.out }}
+                  // the next service wipes up into place, the last one lifts away
+                  initial={reduce ? { opacity: 0 } : { opacity: 1, y: 36, clipPath: "inset(100% 0% 0% 0%)" }}
+                  animate={{ opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0%)" }}
+                  exit={
+                    reduce
+                      ? { opacity: 0 }
+                      : { y: -24, clipPath: "inset(0% 0% 100% 0%)", transition: { duration: 0.35, ease: ease.inOut } }
+                  }
+                  transition={{ duration: 0.7, ease: ease.out }}
                 >
                   <Detail service={current} wide />
                 </motion.div>

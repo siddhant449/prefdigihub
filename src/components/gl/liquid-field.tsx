@@ -39,7 +39,7 @@ void main(){
   // the pointer gently bends the flow
   vec2 m=(uMouse-.5)*vec2(uRes.x/uRes.y,1.);
   vec2 d=p-m;
-  p+=normalize(d+1e-4)*exp(-length(d)*2.6)*.08;
+  p+=normalize(d+1e-4)*exp(-length(d)*2.2)*.13;
 
   vec2 q=vec2(fbm(p*1.2+vec2(0.,t)),fbm(p*1.2+vec2(4.1,-t*.8)));
   vec2 r=vec2(fbm(p*1.6+q*1.8+vec2(1.7,9.2)+t),fbm(p*1.6+q*1.8+vec2(8.3,2.8)-t*.7));

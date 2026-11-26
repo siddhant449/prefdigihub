@@ -3,6 +3,7 @@
 import { ReactLenis, useLenis } from "lenis/react";
 import { useReducedMotion } from "motion/react";
 import { useEffect, type ReactNode } from "react";
+import { scrollVelocity } from "@/lib/scroll-velocity";
 
 /**
  * Keeps Lenis' scroll limit in sync with the real page height. Sections load in
@@ -31,6 +32,12 @@ function KeepInSync() {
   return null;
 }
 
+/** Publishes Lenis' velocity for scroll-reactive motion (marquees, skew). */
+function VelocityTracker() {
+  useLenis((l) => scrollVelocity.set(l.velocity));
+  return null;
+}
+
 export function SmoothScroll({ children }: { children: ReactNode }) {
   const reduce = useReducedMotion();
   if (reduce) return <>{children}</>;
@@ -45,6 +52,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       }}
     >
       <KeepInSync />
+      <VelocityTracker />
       {children}
     </ReactLenis>
   );

@@ -1,9 +1,9 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useLenis } from "lenis/react";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { RollLink } from "@/components/ui/text/roll-link";
 import { FooterNewsletter } from "@/components/visuals/footer-newsletter";
@@ -34,6 +34,24 @@ function Column({ title, children, i = 0 }: { title: string; children: ReactNode
       <h4 className="font-sans text-[14px] font-medium tracking-normal text-slate">{title}</h4>
       <div className="mt-5 flex flex-col items-start gap-3">{children}</div>
     </motion.div>
+  );
+}
+
+/** The wordmark rises out of the page edge as you arrive at the bottom. */
+function WordmarkRise() {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["55%", "0%"]);
+  return (
+    <div
+      ref={ref}
+      className="mt-[clamp(2.5rem,7svh,4.5rem)] overflow-hidden px-[clamp(0.75rem,1.6vw,1.5rem)] pb-[max(clamp(0.75rem,1.6vw,1.5rem),env(safe-area-inset-bottom))]"
+    >
+      <motion.div style={reduce ? undefined : { y }}>
+        <FooterWordmark />
+      </motion.div>
+    </div>
   );
 }
 
@@ -176,9 +194,7 @@ export function Footer() {
       </div>
 
       {/* the memorable part: an edge-to-edge wordmark sitting on the page edge */}
-      <div className="mt-[clamp(2.5rem,7svh,4.5rem)] px-[clamp(0.75rem,1.6vw,1.5rem)] pb-[max(clamp(0.75rem,1.6vw,1.5rem),env(safe-area-inset-bottom))]">
-        <FooterWordmark />
-      </div>
+      <WordmarkRise />
     </footer>
   );
 }

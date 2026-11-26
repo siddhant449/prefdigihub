@@ -1,6 +1,13 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
+import {
+  motion,
+  useMotionTemplate,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { caseStudies } from "@/lib/content";
@@ -12,6 +19,7 @@ import { Counter } from "@/components/ui/counter";
 import { LineReveal } from "@/components/ui/text/line-reveal";
 import { CaseFlightPath } from "@/components/visuals/case-flight-path";
 import { CaseRings } from "@/components/visuals/case-rings";
+import { Scramble } from "@/components/motion/scramble";
 
 /**
  * 05 Case studies (v2). Editorial case panels (Exo Ape / Mandelo feel):
@@ -60,7 +68,7 @@ export function Results() {
               viewport={{ once: true, margin: inViewMargin }}
               transition={{ duration: dur.md, ease: ease.out }}
             >
-              05
+              <Scramble text="05" trigger="view" duration={700} />
             </motion.span>
             <LineReveal
               className="mt-5 text-[clamp(2.25rem,min(4.6vw,8svh),5rem)] leading-[1.02] tracking-[-0.04em]"
@@ -135,6 +143,9 @@ function CaseSlot({
   const reduce = useReducedMotion();
   const { scrollYProgress: enter } = useScroll({ target: marker, offset: ["start end", "start start"] });
   const enterScale = useTransform(enter, [0, 0.88], [0.9, 1]);
+  // signature reveal: the panel opens out of a circle growing from its bottom edge
+  const radius = useTransform(enter, [0, 0.85], [18, 140]);
+  const circle = useMotionTemplate`circle(${radius}% at 50% 100%)`;
 
   // Settles back as the panels after it slide over.
   const start = index / total;
@@ -147,7 +158,7 @@ function CaseSlot({
       <div ref={marker} id={`case-${study.key}`} aria-hidden className="h-0 scroll-mt-[88px]" />
       <div className={cn("mb-5 lg:mb-6", pinned && "sticky top-[88px] mb-0 pb-6 lg:mb-0")}>
         <motion.div
-          style={stacking ? { scale: enterScale } : undefined}
+          style={stacking ? { scale: enterScale, clipPath: circle } : undefined}
           className="origin-bottom"
           // the fade runs in both modes: `stacking` only becomes true after mount
           initial={reduce ? false : { opacity: 0, y: 40 }}

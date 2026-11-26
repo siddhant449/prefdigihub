@@ -42,40 +42,68 @@ export function Hero() {
   const ready = useIntroReady();
   const reduce = useReducedMotion();
 
-  // gentle scroll response: the frame settles back and the copy drifts up
+  // scroll out: the frame settles back, the headline lines slide apart and the
+  // card rises faster than the page
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const frameScale = useTransform(scrollYProgress, [0, 1], [1, 0.94]);
-  const copyY = useTransform(scrollYProgress, [0, 1], ["0%", "-12%"]);
+  const frameScale = useTransform(scrollYProgress, [0, 1], [1, 0.92]);
+  const copyY = useTransform(scrollYProgress, [0, 1], ["0%", "-10%"]);
+  const l1 = useTransform(scrollYProgress, [0, 1], ["0vw", "-16vw"]);
+  const l2 = useTransform(scrollYProgress, [0, 1], ["0vw", "11vw"]);
+  const l3 = useTransform(scrollYProgress, [0, 1], ["0vw", "-7vw"]);
+  const cardY = useTransform(scrollYProgress, [0, 1], ["0%", "-38%"]);
+  const cardRotate = useTransform(scrollYProgress, [0, 1], [0, -3]);
+  const fade = useTransform(scrollYProgress, [0.35, 0.9], [1, 0]);
 
   return (
     <section id="top" ref={ref} className="relative flex h-[100svh] min-h-[600px] flex-col pt-[76px]">
+      {/* the whole frame (backdrop and copy) opens out of a small window as the intro lifts */}
       <motion.div
         style={reduce ? undefined : { scale: frameScale }}
-        className="relative mx-[clamp(0.5rem,1vw,1rem)] mb-[clamp(0.5rem,1vw,1rem)] flex-1 origin-top overflow-hidden rounded-[clamp(1.25rem,2.4vw,2rem)] bg-navy"
+        className="hero-frame relative mx-[clamp(0.5rem,1vw,1rem)] mb-[clamp(0.5rem,1vw,1rem)] flex-1 origin-top overflow-hidden rounded-[clamp(1.25rem,2.4vw,2rem)]"
+        initial={false}
+        animate={{
+          clipPath: ready || reduce ? "inset(0% 0% 0% 0% round 0px)" : "inset(30% 34% 30% 34% round 48px)",
+        }}
+        transition={{ duration: reduce ? 0 : 1.5, ease: ease.inOut }}
       >
-        <motion.div
-          className="absolute inset-0"
-          initial={{ opacity: 0 }}
-          animate={ready ? { opacity: 1 } : undefined}
-          transition={{ duration: 1.6, ease: "easeOut" }}
-        >
-          <LiquidField />
+        <motion.div data-surface="dark" className="absolute inset-0 overflow-hidden bg-navy">
+          <motion.div
+            className="absolute inset-0"
+            initial={false}
+            animate={{ scale: ready || reduce ? 1 : 1.25 }}
+            transition={{ duration: reduce ? 0 : 2.2, ease: ease.out }}
+          >
+            <LiquidField />
+          </motion.div>
         </motion.div>
 
         <motion.div
+          data-surface="dark"
           style={reduce ? undefined : { y: copyY }}
           className="container-x relative z-10 flex h-full flex-col justify-between py-[clamp(1.25rem,4svh,3rem)]"
         >
-          {/* top row: section numeral */}
+          {/* top row: section numeral + scroll cue */}
           <div className="flex items-start justify-between">
             <motion.span
               className="numeral numeral-light text-[clamp(1.75rem,3vw,3rem)] leading-none"
               initial={{ opacity: 0, y: 12 }}
               animate={ready ? { opacity: 1, y: 0 } : undefined}
-              transition={{ duration: dur.md, ease: ease.out, delay: 0.2 }}
+              transition={{ duration: dur.md, ease: ease.out, delay: 0.9 }}
             >
               01
             </motion.span>
+            <motion.div
+              aria-hidden
+              className="hidden items-center gap-3 text-[13px] font-medium tracking-[0.14em] text-white/70 uppercase sm:flex"
+              initial={{ opacity: 0 }}
+              animate={ready ? { opacity: 1 } : undefined}
+              transition={{ duration: dur.md, delay: 1.4 }}
+            >
+              Scroll to explore
+              <span className="relative h-10 w-px overflow-hidden bg-white/20">
+                <span className="absolute inset-x-0 top-0 h-1/2 animate-[scroll-cue_1.8s_cubic-bezier(0.65,0,0.35,1)_infinite] bg-ice" />
+              </span>
+            </motion.div>
           </div>
 
           {/* bottom: message + product card */}
@@ -84,47 +112,55 @@ export function Hero() {
               <LineReveal
                 as="h1"
                 play={ready}
-                delay={0.15}
+                delay={0.55}
                 className="text-[clamp(2.6rem,min(7vw,11svh),8rem)] leading-[0.96] tracking-[-0.045em] text-white"
                 lines={["Get found.", "Get chosen.", <span key="3" className="text-ice">Get more customers.</span>]}
+                lineStyles={reduce ? undefined : [{ x: l1 }, { x: l2 }, { x: l3 }]}
               />
-              <motion.p
-                className="mt-[clamp(1rem,3svh,1.75rem)] max-w-[40rem] text-[clamp(1rem,min(1.3vw,2.1svh),1.2rem)] leading-relaxed text-white/85"
-                // visible from the first frame (LCP); only slides
-                initial={{ y: 16 }}
-                animate={ready ? { y: 0 } : undefined}
-                transition={{ duration: dur.md, ease: ease.out, delay: 0.45 }}
-              >
-                Your customers are searching on Google, asking ChatGPT, scrolling Instagram and checking Maps. We make
-                sure they find you there, choose you, and get in touch.
-              </motion.p>
-              <motion.div
-                className="mt-[clamp(1.25rem,3.5svh,2.25rem)] flex flex-wrap items-center gap-3"
-                initial={{ opacity: 0, y: 16 }}
-                animate={ready ? { opacity: 1, y: 0 } : undefined}
-                transition={{ duration: dur.md, ease: ease.out, delay: 0.6 }}
-              >
-                <Button variant="light" onClick={() => open()} icon={<ArrowUpRight size={18} />}>
-                  Get a free growth audit
-                </Button>
-                <span className="hidden sm:contents">
-                  <Button variant="outline-light" href="#services">
-                    Explore our services
-                  </Button>
-                </span>
-                <a
-                  href={whatsapp.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full px-3 py-3 text-[15px] font-medium text-white/90 underline decoration-white/35 underline-offset-[6px] transition-colors hover:text-ice hover:decoration-ice focus-visible:text-ice"
+              <motion.div style={reduce ? undefined : { opacity: fade }}>
+                <motion.p
+                  className="mt-[clamp(1rem,3svh,1.75rem)] max-w-[40rem] text-[clamp(1rem,min(1.3vw,2.1svh),1.2rem)] leading-relaxed text-white/85"
+                  // visible from the first frame (LCP); only slides
+                  initial={{ y: 16 }}
+                  animate={ready ? { y: 0 } : undefined}
+                  transition={{ duration: dur.md, ease: ease.out, delay: 1 }}
                 >
-                  <MessageCircle size={18} className="text-[#4ADE80]" />
-                  Chat on WhatsApp
-                </a>
+                  Your customers are searching on Google, asking ChatGPT, scrolling Instagram and checking Maps. We make
+                  sure they find you there, choose you, and get in touch.
+                </motion.p>
+                <motion.div
+                  className="mt-[clamp(1.25rem,3.5svh,2.25rem)] flex flex-wrap items-center gap-3"
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={ready ? { opacity: 1, y: 0 } : undefined}
+                  transition={{ duration: dur.md, ease: ease.out, delay: 1.15 }}
+                >
+                  <Button variant="light" onClick={() => open()} icon={<ArrowUpRight size={18} />}>
+                    Get a free growth audit
+                  </Button>
+                  <span className="hidden sm:contents">
+                    <Button variant="outline-light" href="#services">
+                      Explore our services
+                    </Button>
+                  </span>
+                  <a
+                    href={whatsapp.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full px-3 py-3 text-[15px] font-medium text-white/90 underline decoration-white/35 underline-offset-[6px] transition-colors hover:text-ice hover:decoration-ice focus-visible:text-ice"
+                  >
+                    <MessageCircle size={18} className="text-[#4ADE80]" />
+                    Chat on WhatsApp
+                  </a>
+                </motion.div>
               </motion.div>
             </div>
 
-            <BusinessCard ready={ready} />
+            <motion.div
+              className="hidden lg:block"
+              style={reduce ? undefined : { y: cardY, rotate: cardRotate }}
+            >
+              <BusinessCard ready={ready} />
+            </motion.div>
           </div>
         </motion.div>
       </motion.div>
@@ -166,10 +202,10 @@ function BusinessCard({ ready }: { ready: boolean }) {
   return (
     <motion.div
       ref={ref}
-      className="relative hidden w-full max-w-[440px] justify-self-end rounded-[24px] bg-white p-5 text-ink shadow-[0_40px_80px_-30px_rgba(0,0,0,0.55)] lg:block [@media(max-height:780px)]:p-4"
-      initial={{ opacity: 0, y: 40 }}
-      animate={ready ? { opacity: 1, y: 0 } : undefined}
-      transition={{ duration: dur.lg, ease: ease.out, delay: 0.5 }}
+      className="relative ml-auto w-full max-w-[440px] rounded-[24px] bg-white p-5 text-ink shadow-[0_40px_80px_-30px_rgba(0,0,0,0.55)] [@media(max-height:780px)]:p-4"
+      initial={{ opacity: 0, y: 60, rotate: 2 }}
+      animate={ready ? { opacity: 1, y: 0, rotate: 0 } : undefined}
+      transition={{ duration: dur.lg, ease: ease.out, delay: 1.05 }}
     >
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">

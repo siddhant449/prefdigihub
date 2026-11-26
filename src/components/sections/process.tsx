@@ -7,6 +7,8 @@ import { dur, ease, inViewMargin } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { LineReveal } from "@/components/ui/text/line-reveal";
 import { processGlyphs } from "@/components/visuals/process-glyphs";
+import { Scramble } from "@/components/motion/scramble";
+import { useVelocitySkew } from "@/lib/scroll-velocity";
 
 const HEADING = ["From digital challenges", "to measurable growth."];
 const INTRO =
@@ -31,7 +33,7 @@ export function Process() {
 function Numeral({ className }: { className?: string }) {
   return (
     <span aria-hidden className={cn("numeral block text-[clamp(1.75rem,3vw,3rem)] leading-none", className)}>
-      04
+      <Scramble text="04" trigger="view" duration={700} />
     </span>
   );
 }
@@ -66,6 +68,8 @@ function PinnedProcess() {
   const { scrollYProgress } = useScroll({ target: wrap, offset: ["start start", "end end"] });
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 28, mass: 0.35 });
   const x = useTransform(progress, (v) => -v * dims.distance);
+  // the track leans a little into the direction of travel
+  const skewX = useVelocitySkew(2.5);
   const headX = useMotionValue(24);
   const headY = useMotionValue(WAVE_H / 2);
 
@@ -125,7 +129,7 @@ function PinnedProcess() {
         <div className="relative flex min-h-0 flex-1 items-center">
           <motion.div
             ref={track}
-            style={{ x, paddingTop: WAVE_H + 16 }}
+            style={{ x, skewX, paddingTop: WAVE_H + 16 }}
             className="relative flex w-max items-stretch gap-6 pr-[18vw] pb-[clamp(1rem,3svh,2.5rem)] pl-[max(var(--container-pad),calc((100vw-var(--container-max))/2+var(--container-pad)))] will-change-transform"
           >
             {/* the path the progress travels along */}
