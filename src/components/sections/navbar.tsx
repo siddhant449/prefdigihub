@@ -19,11 +19,10 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { caseStudies, contact, navLinks, services, type ServiceKey } from "@/lib/content";
+import { caseStudies, contact, navLinks, services, type CaseStat, type ServiceKey } from "@/lib/content";
 import { cn, easeOutExpo } from "@/lib/utils";
 import { useAudit } from "@/components/providers/audit-modal";
 import { BrandLogo } from "@/components/ui/brand-logo";
-import { Scramble } from "@/components/motion/scramble";
 import { usePageTheme } from "@/lib/page-theme";
 import { toggleNight, useNight } from "@/lib/night";
 
@@ -36,6 +35,12 @@ export const serviceIcons: Record<ServiceKey, LucideIcon> = {
   webdev: Code2,
   leads: Filter,
 };
+
+/** Case stat as text, e.g. 26M+, 153,241+ (same rules as the case studies). */
+function formatStat(st: CaseStat) {
+  const n = (st.value ?? 0).toLocaleString("en-US", { maximumFractionDigits: st.decimals ?? 0 });
+  return `${st.prefix ?? ""}${n}${st.suffix ?? ""}`;
+}
 
 export function Logo({ className, dark = false }: { className?: string; dark?: boolean }) {
   return (
@@ -94,6 +99,10 @@ export function Navbar() {
   }, [megaOpen]);
 
   const featured = caseStudies[0];
+  // the card shows two real metrics from the case data (Impressions + Conversions when present)
+  const featuredStats = featured.stats
+    .filter((st) => st.value !== null && (st.label === "Impressions" || st.label === "Conversions"))
+    .slice(0, 2);
 
   return (
     <>
@@ -101,7 +110,7 @@ export function Navbar() {
       <AnimatePresence>
         {megaOpen && (
           <motion.div
-            className="fixed inset-0 z-[58] hidden bg-ink/35 lg:block"
+            className="fixed inset-0 z-[58] hidden bg-ink/35 xl:block"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -135,11 +144,11 @@ export function Navbar() {
             <Logo dark={dark || night} />
 
             {/* floating pill of links (Unanim / Markage style) */}
-            <ul className="relative hidden items-center gap-0.5 rounded-full border border-line bg-surface p-1.5 shadow-[var(--shadow-card)] lg:flex">
+            <ul className="relative hidden items-center gap-0.5 rounded-full border border-line bg-surface p-1.5 shadow-[var(--shadow-card)] xl:flex">
               <li>
                 <button
                   className={cn(
-                    "relative flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-medium transition-colors",
+                    "relative flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-medium whitespace-nowrap transition-colors",
                     megaOpen ? "bg-ink text-on-ink" : "text-ink hover:bg-mist focus-visible:bg-mist",
                   )}
                   aria-expanded={megaOpen}
@@ -155,9 +164,9 @@ export function Navbar() {
                 <li key={l.label} onMouseEnter={() => setMegaOpen(false)}>
                   <a
                     href={l.href}
-                    className="block rounded-full px-4 py-2 text-[15px] font-medium text-ink transition-colors hover:bg-mist focus-visible:bg-mist"
+                    className="block rounded-full px-4 py-2 text-[15px] font-medium whitespace-nowrap text-ink transition-colors hover:bg-mist focus-visible:bg-mist"
                   >
-                    <Scramble text={l.label} />
+                    {l.label}
                   </a>
                 </li>
               ))}
@@ -177,12 +186,12 @@ export function Navbar() {
               </a>
               <button
                 onClick={() => open()}
-                className="hidden rounded-full bg-brand px-5 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-ink focus-visible:bg-ink sm:block"
+                className="hidden rounded-full bg-brand px-5 py-3 text-[15px] font-semibold whitespace-nowrap text-white transition-colors hover:bg-ink hover:text-on-ink focus-visible:bg-ink focus-visible:text-on-ink sm:block"
               >
                 Free growth audit
               </button>
               <button
-                className="relative grid size-12 place-items-center rounded-full border border-ink/15 bg-surface lg:hidden"
+                className="relative grid size-12 place-items-center rounded-full border border-ink/15 bg-surface xl:hidden"
                 aria-label={mobileOpen ? "Close menu" : "Open menu"}
                 aria-expanded={mobileOpen}
                 onClick={() => setMobileOpen((v) => !v)}
@@ -194,47 +203,50 @@ export function Navbar() {
           </nav>
         </div>
 
-        {/* Mega menu: solid paper panel for full contrast */}
+        {/* Mega menu (xl+): a ruled ledger of the seven services and the featured case */}
         <AnimatePresence>
           {megaOpen && (
             <motion.div
               id="mega-services"
-              className="absolute inset-x-0 top-full hidden origin-top border-b border-line bg-surface text-ink shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)] lg:block"
-              initial={{ opacity: 0, y: -12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.4, ease: easeOutExpo }}
+              className="absolute inset-x-0 top-full hidden origin-top border-b border-line bg-surface text-ink shadow-[0_40px_80px_-30px_rgba(6,22,63,0.45)] xl:block"
+              initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
+              animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
+              exit={{ opacity: 0, clipPath: "inset(0 0 100% 0)", transition: { duration: 0.25 } }}
+              transition={{ duration: 0.55, ease: easeOutExpo }}
             >
-              <div className="container-x grid grid-cols-[1fr_380px] gap-10 py-10">
+              <div className="container-x grid grid-cols-[1fr_400px] gap-12 py-10">
                 <div>
-                  <p className="text-[15px] font-semibold text-ink/60">Our services</p>
-                  <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2 xl:grid-cols-3">
+                  <div className="mono-label flex items-baseline justify-between border-b border-line pb-3 text-slate">
+                    <span>
+                      <span className="text-ink">(02)</span> Services
+                    </span>
+                    <span>Seven disciplines, one system</span>
+                  </div>
+                  <ul className="grid grid-cols-2 gap-x-10">
                     {services.map((s, i) => {
                       const Icon = serviceIcons[s.key];
                       return (
                         <motion.li
                           key={s.key}
+                          className="border-b border-line"
                           initial={{ opacity: 0, y: 10 }}
                           animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: 0.04 + i * 0.03, duration: 0.45, ease: easeOutExpo }}
+                          transition={{ delay: 0.06 + i * 0.035, duration: 0.5, ease: easeOutExpo }}
                         >
                           <a
                             href="#services"
                             onClick={() => setMegaOpen(false)}
-                            className="group flex items-start gap-4 rounded-2xl p-4 transition-colors hover:bg-mist"
+                            className="group grid grid-cols-[2.25rem_1fr_auto] items-center gap-3 rounded-xl px-2 py-3.5 transition-colors hover:bg-mist focus-visible:bg-mist"
                           >
-                            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-mist text-brand transition-colors duration-300 group-hover:bg-brand group-hover:text-white">
-                              <Icon size={20} />
-                            </span>
+                            <span className="mono-label text-slate">{String(i + 1).padStart(2, "0")}</span>
                             <span className="min-w-0">
-                              <span className="flex items-center gap-2 text-[17px] font-semibold">
+                              <span className="block font-display text-[19px] leading-tight font-medium tracking-[-0.02em] whitespace-nowrap transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-x-1.5">
                                 {s.title}
-                                <ArrowRight
-                                  size={16}
-                                  className="-translate-x-1 opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100"
-                                />
                               </span>
-                              <span className="mt-1 block text-[15px] leading-snug text-ink/70">{s.short}</span>
+                              <span className="mt-0.5 line-clamp-2 block text-[14px] leading-snug text-slate">{s.short}</span>
+                            </span>
+                            <span className="grid size-9 place-items-center rounded-full border border-line text-brand transition-colors duration-300 group-hover:border-brand group-hover:bg-brand group-hover:text-white">
+                              <Icon size={16} />
                             </span>
                           </a>
                         </motion.li>
@@ -245,27 +257,29 @@ export function Navbar() {
 
                 <motion.a
                   href="#results"
+                  data-surface="dark"
                   onClick={() => setMegaOpen(false)}
-                  className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-navy p-7 text-white"
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-[28px] bg-navy p-7 text-white"
                   initial={{ opacity: 0, x: 16 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.12, duration: 0.5, ease: easeOutExpo }}
+                  transition={{ delay: 0.12, duration: 0.55, ease: easeOutExpo }}
                 >
                   <div className="pointer-events-none absolute -right-16 -bottom-16 size-72 rounded-full bg-[radial-gradient(closest-side,rgba(59,156,187,0.45),transparent)] transition-transform duration-700 group-hover:scale-125" />
                   <div className="relative">
-                    <p className="text-[15px] text-ice">Case study</p>
-                    <p className="mt-2 font-display text-xl leading-tight font-semibold">{featured.client}</p>
+                    <p className="mono-label text-ice">(Case 01)</p>
+                    <p className="mt-3 font-display text-2xl leading-tight font-medium tracking-[-0.02em]">{featured.client}</p>
+                    <p className="em-serif mt-1 text-[17px] text-white/75">{featured.sector}</p>
                   </div>
-                  <div className="relative mt-8 grid grid-cols-2 gap-4">
-                    <div>
-                      <p className="font-display text-3xl font-bold">26M+</p>
-                      <p className="text-[15px] text-white/80">Impressions</p>
-                    </div>
-                    <div>
-                      <p className="font-display text-3xl font-bold">3,065+</p>
-                      <p className="text-[15px] text-white/80">Phone calls</p>
-                    </div>
-                  </div>
+                  <dl className="relative mt-8 grid grid-cols-2 gap-4 border-t border-white/15 pt-5">
+                    {featuredStats.map((st) => (
+                      <div key={st.label}>
+                        <dt className="mono-label text-ice">{st.label}</dt>
+                        <dd className="mt-1 font-display text-3xl font-medium tracking-[-0.03em] whitespace-nowrap">
+                          {formatStat(st)}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
                   <span className="relative mt-8 inline-flex items-center gap-2 text-[15px] font-semibold">
                     Read the case study
                     <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -273,13 +287,13 @@ export function Navbar() {
                 </motion.a>
               </div>
 
-              <div className="border-t border-ink/10">
+              <div className="border-t border-line">
                 <div className="container-x flex items-center justify-between py-4 text-[15px]">
-                  <div className="flex items-center gap-6 text-ink/75">
-                    <a href={contact.phoneHref} className="flex items-center gap-2 hover:text-ink">
+                  <div className="flex items-center gap-6 text-slate">
+                    <a href={contact.phoneHref} className="flex items-center gap-2 transition-colors hover:text-ink focus-visible:text-ink">
                       <Phone size={16} /> {contact.phone}
                     </a>
-                    <a href={contact.emailHref} className="flex items-center gap-2 hover:text-ink">
+                    <a href={contact.emailHref} className="flex items-center gap-2 transition-colors hover:text-ink focus-visible:text-ink">
                       <MessagesSquare size={16} /> {contact.email}
                     </a>
                   </div>
@@ -288,9 +302,9 @@ export function Navbar() {
                       setMegaOpen(false);
                       open();
                     }}
-                    className="inline-flex items-center gap-2 font-semibold text-brand hover:text-ink"
+                    className="inline-flex items-center gap-2 font-semibold text-brand transition-colors hover:text-ink focus-visible:text-ink"
                   >
-                    Not sure where to start? Get a free growth audit
+                    Not sure where to start? <span className="em-serif text-[18px]">Get a free growth audit</span>
                     <ArrowRight size={16} />
                   </button>
                 </div>
@@ -304,7 +318,7 @@ export function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            className="fixed inset-0 z-[55] flex flex-col bg-surface px-6 pt-24 pb-8 text-ink lg:hidden"
+            className="fixed inset-0 z-[55] flex flex-col bg-surface px-6 pt-24 pb-8 text-ink xl:hidden"
             initial={{ clipPath: "circle(0% at calc(100% - 48px) 38px)" }}
             animate={{ clipPath: "circle(150% at calc(100% - 48px) 38px)" }}
             exit={{ clipPath: "circle(0% at calc(100% - 48px) 38px)" }}

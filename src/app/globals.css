@@ -158,11 +158,7 @@ html.lenis, html.lenis body { height: auto; }
 body { transition: background-color 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
 html[data-theme="dark"] body { background-color: var(--color-navy); }
 
-/* Custom cursor: hide the native one on fine pointers, keep it for text entry */
-@media (pointer: fine) {
-  html.has-cursor, html.has-cursor * { cursor: none !important; }
-  html.has-cursor :is(input, textarea, select, [contenteditable]) { cursor: auto !important; }
-}
+
 
 /* ------------------------------------------------------------------
    Night mode (html.night, set before paint by the head script).
