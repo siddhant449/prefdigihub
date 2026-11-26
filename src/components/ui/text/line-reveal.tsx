@@ -24,7 +24,7 @@ import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
  *   heading costs no per-letter JS animation.
  * split="lines": each line rises as one block.
  *
- * Screen readers get one aria-label with the full text.
+ * Screen readers get the full text once (sr-only); the animated letters are hidden from them.
  */
 export function LineReveal({
   lines,
@@ -60,7 +60,8 @@ export function LineReveal({
 
   if (split === "chars") {
     return (
-      <Tag ref={ref} className={className} aria-label={label || undefined} data-shown={show ? "true" : "false"}>
+      <Tag ref={ref} className={className} data-shown={show ? "true" : "false"}>
+        {label && <span className="sr-only">{label}</span>}
         {lines.map((line, li) => {
           const counter = { i: 0 };
           return (
@@ -84,7 +85,8 @@ export function LineReveal({
   }
 
   return (
-    <Tag ref={ref} className={className} aria-label={label || undefined}>
+    <Tag ref={ref} className={className}>
+      {label && <span className="sr-only">{label}</span>}
       {lines.map((line, i) => (
         <span key={i} aria-hidden={label ? true : undefined} className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
           <motion.span

@@ -177,7 +177,7 @@ export function Navbar() {
               </a>
               <button
                 onClick={() => open()}
-                className="hidden rounded-full bg-brand px-5 py-3 text-[15px] font-semibold text-on-ink transition-colors hover:bg-ink focus-visible:bg-ink sm:block"
+                className="hidden rounded-full bg-brand px-5 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-ink focus-visible:bg-ink sm:block"
               >
                 Free growth audit
               </button>

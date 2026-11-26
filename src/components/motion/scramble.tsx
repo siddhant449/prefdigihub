@@ -8,7 +8,7 @@ const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=?";
  * Text that decodes itself: letters cycle through glyphs and resolve left to
  * right. Triggers on hover/focus of the closest link or button, or once when it
  * scrolls into view. Writes textContent directly (no re-renders); screen
- * readers read the stable aria-label.
+ * readers read a stable sr-only copy.
  */
 export function Scramble({
   text,
@@ -80,8 +80,11 @@ export function Scramble({
   }, [text, trigger, duration]);
 
   return (
-    <span ref={ref} aria-label={text} className={className}>
-      {text}
+    <span className={className}>
+      <span className="sr-only">{text}</span>
+      <span ref={ref} aria-hidden>
+        {text}
+      </span>
     </span>
   );
 }

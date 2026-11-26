@@ -186,7 +186,7 @@ function PanelRow() {
 
   return (
     <motion.div
-      role="tablist"
+      role="group"
       aria-label="Services"
       className="mt-[clamp(2.5rem,7svh,5rem)] hidden h-[clamp(30rem,72svh,40rem)] gap-2 lg:flex xl:gap-3"
       onPointerLeave={cancel}
@@ -222,8 +222,7 @@ function PanelRow() {
               }}
               id={tabId}
               type="button"
-              role="tab"
-              aria-selected={on}
+              aria-expanded={on}
               aria-controls={panelId}
               tabIndex={on ? 0 : -1}
               aria-label={`${num(i)} ${s.title}`}
@@ -262,7 +261,7 @@ function PanelRow() {
             {/* open content */}
             <div
               id={panelId}
-              role="tabpanel"
+              role="region"
               aria-labelledby={tabId}
               hidden={!on}
               className="pointer-events-none absolute inset-0 z-10"

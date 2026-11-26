@@ -259,7 +259,7 @@ function BusinessCard({ ready }: { ready: boolean }) {
             </AnimatePresence>
           </div>
           <p className="mt-1 text-[14px] text-slate">
-            enquiries this month <span className="font-semibold text-mint">+38%</span>
+            enquiries this month <span className="font-semibold text-[#15835E]">+38%</span>
           </p>
         </div>
       </div>

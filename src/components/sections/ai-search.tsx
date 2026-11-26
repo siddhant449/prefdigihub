@@ -311,7 +311,8 @@ function Statement({ className }: { className?: string }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.5"] });
   const n = STATEMENT.length;
   return (
-    <p ref={ref} className={className} aria-label={STATEMENT_TEXT}>
+    <p ref={ref} className={className}>
+      <span className="sr-only">{STATEMENT_TEXT}</span>
       {STATEMENT.map((s, i) => (
         <Word
           key={i}

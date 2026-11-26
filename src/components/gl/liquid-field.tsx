@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
+import { isSoftwareGL, whenIdle } from "@/lib/gpu";
 
 /**
  * v2 "Liquid field": a slow, calm liquid gradient in the logo palette
@@ -151,6 +152,7 @@ export function LiquidField({ className, orbs = false }: { className?: string; o
     const scale = Math.min(window.devicePixelRatio, 1.5) * (lowPower ? 0.35 : 0.5);
     const minFrame = lowPower ? 1000 / 30 : 0;
     let last = 0;
+    let still = false;
     const resize = () => {
       const w = Math.max(1, Math.floor(canvas.clientWidth * scale));
       const h = Math.max(1, Math.floor(canvas.clientHeight * scale));
@@ -160,6 +162,7 @@ export function LiquidField({ className, orbs = false }: { className?: string; o
         gl.viewport(0, 0, w, h);
       }
       gl.uniform2f(uRes, w, h);
+      if (still) draw(18);
     };
     resize();
     const ro = new ResizeObserver(resize);
@@ -194,10 +197,14 @@ export function LiquidField({ className, orbs = false }: { className?: string; o
       mouse.y += (target.y - mouse.y) * 0.03;
       draw((now - start) / 1000);
     };
-    if (reduce) draw(18);
-    else raf = requestAnimationFrame(frame);
+    // no GPU (software GL) or reduced motion: one still frame, no loop
+    let cancelIdle = () => {};
+    still = reduce || isSoftwareGL(gl);
+    if (still) draw(18);
+    else cancelIdle = whenIdle(() => (raf = requestAnimationFrame(frame)));
 
     return () => {
+      cancelIdle();
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();

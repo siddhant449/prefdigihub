@@ -225,7 +225,7 @@ function VisibilityCheck() {
         <button
           type="submit"
           aria-label="Check visibility"
-          className="absolute top-1/2 right-2 grid size-[clamp(2.75rem,6.5svh,3.5rem)] -translate-y-1/2 place-items-center rounded-full bg-brand text-on-ink transition-colors hover:bg-ink focus-visible:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ice"
+          className="absolute top-1/2 right-2 grid size-[clamp(2.75rem,6.5svh,3.5rem)] -translate-y-1/2 place-items-center rounded-full bg-brand text-white transition-colors hover:bg-ink focus-visible:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ice"
         >
           <ArrowRight size={22} />
         </button>

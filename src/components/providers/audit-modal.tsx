@@ -151,7 +151,7 @@ function AuditDialog({ service, onClose }: { service?: string; onClose: () => vo
               </div>
               <button
                 type="submit"
-                className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-brand px-6 py-4 text-[16px] font-medium text-on-ink transition-colors hover:bg-ink focus-visible:bg-ink"
+                className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-brand px-6 py-4 text-[16px] font-medium text-white transition-colors hover:bg-ink focus-visible:bg-ink"
               >
                 Get my free growth audit
                 <ArrowUpRight size={18} aria-hidden />

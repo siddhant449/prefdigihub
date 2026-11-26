@@ -376,7 +376,7 @@ function Extra({ pillar }: { pillar: number }) {
           <ul className="space-y-1 text-[13px] text-slate">
             {["Trade journal links to your shipping guide", "Industry association lists you as a member"].map((t) => (
               <li key={t} className="flex items-center gap-2">
-                <Check size={14} className="shrink-0 text-mint" />
+                <Check size={14} className="shrink-0 text-[#15835E]" />
                 {t}
               </li>
             ))}
@@ -415,7 +415,7 @@ function Extra({ pillar }: { pillar: number }) {
           {["Google Business", "LinkedIn", "Instagram", "Website"].map((p) => (
             <li key={p} className="flex items-center justify-between gap-2 rounded-lg bg-surface px-3 py-2 text-[13px]">
               <span className="font-medium text-ink">{p}</span>
-              <span className="flex items-center gap-1 text-mint">
+              <span className="flex items-center gap-1 text-[#15835E]">
                 <Check size={14} /> match
               </span>
             </li>

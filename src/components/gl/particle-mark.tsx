@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import type { MotionValue } from "motion/react";
 import { MARK, MARK_VIEWBOX as VB } from "@/components/visuals/logo-mark";
 import { cn } from "@/lib/utils";
+import { isSoftwareGL, whenIdle } from "@/lib/gpu";
 
 /**
  * The logo mark as a field of dots (the mark itself is made of dots), drawn
@@ -121,7 +122,8 @@ export function ParticleMark({
 
     const small = window.matchMedia("(max-width: 1023px)").matches;
     const lowPower = small || (navigator.hardwareConcurrency ?? 8) <= 4;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // no GPU (software GL): treat like reduced motion, a still assembled mark
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches || isSoftwareGL(gl);
     const home = sampleMark(lowPower ? 9 : 6.5);
     const n = home.length / 2;
     const seeds = new Float32Array(n * 3);
@@ -144,6 +146,7 @@ export function ParticleMark({
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     let W = 1, H = 1;
+    let redrawStill: (() => void) | null = null;
     const layout = () => {
       W = canvas.clientWidth;
       H = canvas.clientHeight;
@@ -159,6 +162,7 @@ export function ParticleMark({
       gl.uniform2f(uCenter, cx * dpr, cy * dpr);
       gl.uniform1f(uSize, size * dpr);
       gl.uniform1f(uPt, (wide ? 3.4 : 3) * dpr * (size / 380 + 0.45));
+      redrawStill?.();
     };
     layout();
     const ro = new ResizeObserver(layout);
@@ -206,9 +210,18 @@ export function ParticleMark({
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.drawArrays(gl.POINTS, 0, n);
     };
-    raf = requestAnimationFrame(draw);
+    // still mark: draw once; otherwise start the loop when the main thread is idle
+    let cancelIdle = () => {};
+    if (reduce) {
+      redrawStill = () => {
+        draw(performance.now());
+        cancelAnimationFrame(raf);
+      };
+      redrawStill();
+    } else cancelIdle = whenIdle(() => (raf = requestAnimationFrame(draw)));
 
     return () => {
+      cancelIdle();
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();

@@ -26,7 +26,8 @@ export function WordReveal({
   const words = text.split(" ");
 
   return (
-    <Tag ref={ref} className={cn("relative", className)} aria-label={text}>
+    <Tag ref={ref} className={cn("relative", className)}>
+      <span className="sr-only">{text}</span>
       {words.map((w, i) => (
         <Word key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} dim={reduce ? 1 : dim}>
           {w}
