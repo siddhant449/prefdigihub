@@ -1,0 +1,52 @@
+"use client";
+
+import { animate, useInView, useReducedMotion } from "motion/react";
+import { useEffect, useRef } from "react";
+
+/** Counts from 0 to `value` once it scrolls into view. Writes straight to the DOM (no re-renders). */
+export function Counter({
+  value,
+  decimals = 0,
+  prefix = "",
+  suffix = "",
+  duration = 2.2,
+  className,
+}: {
+  value: number;
+  decimals?: number;
+  prefix?: string;
+  suffix?: string;
+  duration?: number;
+  className?: string;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
+  const reduce = useReducedMotion();
+  const fmt = (n: number) =>
+    prefix +
+    n.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) +
+    suffix;
+
+  useEffect(() => {
+    if (!inView || !ref.current) return;
+    if (reduce) {
+      ref.current.textContent = fmt(value);
+      return;
+    }
+    const c = animate(0, value, {
+      duration,
+      ease: [0.16, 1, 0.3, 1],
+      onUpdate: (v) => {
+        if (ref.current) ref.current.textContent = fmt(v);
+      },
+    });
+    return () => c.stop();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inView, value]);
+
+  return (
+    <span ref={ref} className={className}>
+      {fmt(0)}
+    </span>
+  );
+}
