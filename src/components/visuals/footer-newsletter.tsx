@@ -11,9 +11,9 @@ export function FooterNewsletter() {
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-end">
-      <h3 className="max-w-[20ch] text-[clamp(1.75rem,3vw,2.75rem)] leading-[1.05] tracking-[-0.035em] text-ink">
+      <h3 className="max-w-[20ch] text-[clamp(1.75rem,3vw,2.75rem)] leading-[1.05] tracking-[-0.035em] text-white">
         Get growth insights
-        <span className="block text-slate">and the occasional audit offer, straight to your inbox.</span>
+        <span className="block text-white/60">and the occasional audit offer, straight to your inbox.</span>
       </h3>
 
       <div className="relative h-[64px]">
@@ -27,7 +27,7 @@ export function FooterNewsletter() {
                 e.preventDefault();
                 setSent(true);
               }}
-              className="absolute inset-0 flex items-center rounded-full border border-line bg-white p-1.5 pl-6 shadow-[0_20px_40px_-30px_rgba(6,22,63,0.3)] transition-colors focus-within:border-brand hover:border-ink/25"
+              className="absolute inset-0 flex items-center rounded-full border border-white/15 bg-white/[0.06] p-1.5 pl-6 transition-colors focus-within:border-ice hover:border-white/35"
             >
               <label htmlFor={`${id}-email`} className="sr-only">
                 Email address
@@ -38,11 +38,11 @@ export function FooterNewsletter() {
                 required
                 autoComplete="email"
                 placeholder="you@company.com"
-                className="min-w-0 flex-1 bg-transparent text-[16px] text-ink outline-none placeholder:text-slate"
+                className="min-w-0 flex-1 bg-transparent text-[16px] text-white outline-none placeholder:text-white/60"
               />
               <button
                 type="submit"
-                className="flex h-full items-center gap-2 rounded-full bg-brand px-5 text-[15px] font-medium text-white transition-colors hover:bg-ink focus-visible:bg-ink sm:px-6 [&:hover>svg]:translate-x-0.5"
+                className="flex h-full items-center gap-2 rounded-full bg-ice px-5 text-[15px] font-medium text-navy transition-colors hover:bg-white focus-visible:bg-white sm:px-6 [&:hover>svg]:translate-x-0.5"
               >
                 Subscribe
                 <ArrowRight size={16} aria-hidden className="transition-transform" />
@@ -55,13 +55,13 @@ export function FooterNewsletter() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: ease.out }}
-              className="absolute inset-0 flex items-center gap-3 text-[16px] text-ink"
+              className="absolute inset-0 flex items-center gap-3 text-[16px] text-white"
             >
               <motion.span
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ type: "spring", stiffness: 300, damping: 18, delay: 0.1 }}
-                className="grid size-9 shrink-0 place-items-center rounded-full bg-brand text-white"
+                className="grid size-9 shrink-0 place-items-center rounded-full bg-ice text-navy"
               >
                 <Check size={18} strokeWidth={2.5} />
               </motion.span>

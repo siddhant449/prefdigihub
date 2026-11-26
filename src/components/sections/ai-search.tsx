@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { aiPillars, askAi } from "@/lib/content";
 import { dur, ease, inViewMargin } from "@/lib/motion";
 import { cn } from "@/lib/utils";
@@ -10,33 +10,40 @@ import { useAudit } from "@/components/providers/audit-modal";
 import { Button } from "@/components/ui/button";
 import { LineReveal } from "@/components/ui/text/line-reveal";
 import { WordReveal } from "@/components/ui/text/word-reveal";
-import { AiVisibilityReport } from "@/components/visuals/ai-visibility-report";
+import { AiChatDemo } from "@/components/visuals/ai-chat-demo";
 import { Scramble } from "@/components/motion/scramble";
 import { useDarkZone } from "@/lib/page-theme";
 
-const ADVANCE_MS = 3200;
+const DWELL_MS = 2600;
 
 /**
- * 03 AI search. A rounded navy frame on the mist page (same treatment as the
- * hero). Left: the argument and six pillars that auto-advance until someone
- * takes over with pointer or keyboard. Right: a sticky product card that
- * reacts to the active pillar.
+ * 03 AI search. A navy frame (the page turns navy around it). Left: the
+ * argument, the ask-an-AI links and six pillar chips. Right: a sticky AI
+ * assistant that re-asks and re-answers for the active pillar and then shows
+ * that pillar at work. Pillars advance on their own after each answer while
+ * on screen, and hand over to the visitor on hover, focus or click.
  */
 export function AiSearch() {
   const { open } = useAudit();
   const [active, setActive] = useState(0);
   const [held, setHeld] = useState(false);
+  const [doneFor, setDoneFor] = useState(-1);
   const reduce = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { margin: "-20% 0px -20% 0px" });
   const auto = !held && !reduce && inView;
+  const dwell = auto && doneFor === active;
 
-  // walk through the pillars on its own while on screen and not held
+  useDarkZone(ref);
+
+  // after an answer finishes, wait a beat and move to the next pillar
   useEffect(() => {
-    if (!auto) return;
-    const id = setInterval(() => setActive((a) => (a + 1) % aiPillars.length), ADVANCE_MS);
-    return () => clearInterval(id);
-  }, [auto]);
+    if (!dwell) return;
+    const t = setTimeout(() => setActive((a) => (a + 1) % aiPillars.length), DWELL_MS);
+    return () => clearTimeout(t);
+  }, [dwell]);
+
+  const onDone = useCallback(() => setDoneFor(active), [active]);
 
   const fadeUp = (delay = 0) => ({
     initial: reduce ? false : ({ opacity: 0, y: 24 } as const),
@@ -44,9 +51,6 @@ export function AiSearch() {
     viewport: { once: true, margin: inViewMargin },
     transition: { duration: dur.md, ease: ease.out, delay },
   });
-
-  // while this section owns the screen the whole page turns navy around the frame
-  useDarkZone(ref);
 
   return (
     <section ref={ref} id="ai" className="relative px-[clamp(0.5rem,1vw,1rem)] py-[clamp(0.5rem,1vw,1rem)]">
@@ -60,15 +64,19 @@ export function AiSearch() {
         }}
       >
         <div className="container-x py-[clamp(4rem,12svh,9rem)]">
-          <div className="grid items-start gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12 xl:gap-20">
+          <div className="grid items-start gap-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12 xl:gap-20">
             {/* ---------------- argument + pillars ---------------- */}
             <div>
-              <motion.span aria-hidden className="numeral numeral-light block text-[clamp(1.75rem,3vw,3rem)] leading-none" {...fadeUp()}>
+              <motion.span
+                aria-hidden
+                className="numeral numeral-light block text-[clamp(1.75rem,3vw,3rem)] leading-none"
+                {...fadeUp()}
+              >
                 <Scramble text="03" trigger="view" duration={700} />
               </motion.span>
               <LineReveal
-                lines={["AI search is changing", "how people find", "businesses."]}
-                className="mt-[clamp(1.5rem,4svh,2.5rem)] text-[clamp(2.25rem,min(4.6vw,8svh),5rem)] leading-[1] tracking-[-0.04em] text-white [&>span:last-child>span]:text-ice"
+                lines={["AI search is changing", "how people find", <span key="3" className="text-ice">businesses.</span>]}
+                className="mt-[clamp(1.5rem,4svh,2.5rem)] text-[clamp(2.25rem,min(4.6vw,8svh),5rem)] leading-[1] tracking-[-0.04em] text-white"
               />
               <motion.p className="mt-7 max-w-[44ch] text-[17px] leading-relaxed text-white/80 sm:text-lg" {...fadeUp(0.15)}>
                 People discover brands through search engines, AI platforms, real content, social media and review
@@ -103,18 +111,25 @@ export function AiSearch() {
                 </div>
               </motion.div>
 
-              {/* the six pillars: readable, focusable, and they drive the report */}
-              <ol
-                className="mt-14 border-t border-white/15"
-                onPointerEnter={() => setHeld(true)}
-                onPointerLeave={() => setHeld(false)}
-              >
-                {aiPillars.map((p, i) => {
-                  const on = i === active;
-                  return (
-                    <li key={p.title} className="relative border-b border-white/15">
+              {/* six pillars as chips: each one changes what the assistant shows */}
+              <motion.div className="mt-12" {...fadeUp(0.3)}>
+                <p className="text-[13px] font-medium tracking-[0.12em] text-ice uppercase">Six pillars of AI visibility</p>
+                <div
+                  role="tablist"
+                  aria-label="Pillars of AI visibility"
+                  className="mt-4 grid grid-cols-2 gap-2"
+                  onPointerEnter={() => setHeld(true)}
+                  onPointerLeave={() => setHeld(false)}
+                >
+                  {aiPillars.map((p, i) => {
+                    const on = i === active;
+                    return (
                       <button
+                        key={p.title}
                         type="button"
+                        role="tab"
+                        aria-selected={on}
+                        aria-controls="ai-chat"
                         onPointerEnter={() => setActive(i)}
                         onClick={() => setActive(i)}
                         onFocus={() => {
@@ -122,82 +137,69 @@ export function AiSearch() {
                           setHeld(true);
                         }}
                         onBlur={() => setHeld(false)}
-                        aria-expanded={on}
                         className={cn(
-                          "flex w-full items-baseline gap-5 py-4 text-left transition-colors duration-300 hover:text-white focus-visible:text-white",
-                          on ? "text-white" : "text-white/70",
+                          "relative flex items-center gap-3 overflow-hidden rounded-2xl border px-3.5 py-3 text-left transition-colors duration-300",
+                          on
+                            ? "border-white bg-white text-ink"
+                            : "border-white/20 bg-white/[0.04] text-white hover:border-white/60 hover:bg-white/10 focus-visible:border-white focus-visible:bg-white/10",
                         )}
                       >
                         <span
                           aria-hidden
-                          className={cn(
-                            "w-7 shrink-0 font-display text-[14px] font-medium tabular-nums transition-colors duration-300",
-                            on ? "text-ice" : "text-white/55",
-                          )}
+                          className={cn("font-display text-[13px] font-semibold tabular-nums", on ? "text-brand" : "text-ice")}
                         >
                           {String(i + 1).padStart(2, "0")}
                         </span>
-                        <span className="flex-1">
-                          <span className="block font-display text-[clamp(1.125rem,1.5vw,1.375rem)] font-medium tracking-[-0.02em]">
-                            {p.title}
-                          </span>
-                          <AnimatePresence initial={false}>
-                            {on && (
-                              <motion.span
-                                key="t"
-                                className="block overflow-hidden text-[15px] leading-relaxed text-white/75"
-                                initial={reduce ? false : { height: 0, opacity: 0 }}
-                                animate={{ height: "auto", opacity: 1 }}
-                                exit={reduce ? undefined : { height: 0, opacity: 0 }}
-                                transition={{ duration: 0.5, ease: ease.out }}
-                              >
-                                <span className="block pt-1.5">{p.text}</span>
-                              </motion.span>
-                            )}
-                          </AnimatePresence>
-                        </span>
-                        <ArrowUpRight
-                          size={18}
-                          aria-hidden
-                          className={cn(
-                            "shrink-0 self-center transition-[opacity,transform] duration-300",
-                            on ? "rotate-45 text-ice opacity-100" : "opacity-0",
-                          )}
-                        />
+                        <span className="font-display text-[15px] leading-tight font-medium sm:text-[16px]">{p.title}</span>
+                        {/* countdown to the next pillar while it plays on its own */}
+                        {on && dwell && (
+                          <motion.span
+                            key={`bar-${active}`}
+                            aria-hidden
+                            className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-brand"
+                            initial={{ scaleX: 0 }}
+                            animate={{ scaleX: 1 }}
+                            transition={{ duration: DWELL_MS / 1000, ease: "linear" }}
+                          />
+                        )}
                       </button>
-                      {/* timer line while the list advances on its own */}
-                      {on && auto && (
-                        <motion.span
-                          key={`bar-${active}`}
-                          aria-hidden
-                          className="absolute inset-x-0 -bottom-px h-px origin-left bg-ice"
-                          initial={{ scaleX: 0 }}
-                          animate={{ scaleX: 1 }}
-                          transition={{ duration: ADVANCE_MS / 1000, ease: "linear" }}
-                        />
-                      )}
-                    </li>
-                  );
-                })}
-              </ol>
+                    );
+                  })}
+                </div>
+                <div className="mt-4 min-h-[3.25rem]" aria-live="polite">
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.p
+                      key={active}
+                      className="max-w-[44ch] text-[16px] leading-relaxed text-white/80"
+                      initial={reduce ? false : { opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={reduce ? undefined : { opacity: 0, y: -6 }}
+                      transition={{ duration: 0.3 }}
+                    >
+                      <span className="font-semibold text-white">{aiPillars[active].title}:</span> {aiPillars[active].text}
+                    </motion.p>
+                  </AnimatePresence>
+                </div>
+              </motion.div>
             </div>
 
-            {/* ---------------- sticky report ---------------- */}
+            {/* ---------------- sticky assistant ---------------- */}
             <motion.div
+              id="ai-chat"
               className="relative lg:sticky lg:top-[calc(76px+clamp(0.75rem,3svh,2rem))]"
               onPointerEnter={() => setHeld(true)}
               onPointerLeave={() => setHeld(false)}
-              initial={reduce ? false : { opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={reduce ? false : { opacity: 0, y: 60, rotate: 1.5 }}
+              whileInView={{ opacity: 1, y: 0, rotate: 0 }}
               viewport={{ once: true, margin: inViewMargin }}
               transition={{ duration: dur.lg, ease: ease.out, delay: 0.1 }}
             >
-              <AiVisibilityReport step={active} className="mx-auto max-w-[760px]" />
+              <AiChatDemo pillar={active} play={inView} onDone={onDone} className="mx-auto max-w-[760px]" />
             </motion.div>
           </div>
 
           {/* closing statement, scrubbed word by word */}
-          <div className="mt-[clamp(5rem,16svh,10rem)] grid gap-6 border-t border-white/15 pt-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12 xl:gap-20">
+          <div className="mt-[clamp(5rem,16svh,10rem)] grid gap-6 border-t border-white/15 pt-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12 xl:gap-20">
             <p className="text-[15px] font-medium text-ice">Our approach</p>
             <WordReveal
               text="The goal isn't to create content for AI. The goal is to create better information for people that AI and search engines can understand."

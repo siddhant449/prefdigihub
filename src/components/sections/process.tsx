@@ -1,25 +1,41 @@
 "use client";
 
-import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
-import { useLayoutEffect, useRef, useState } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useMotionTemplate,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
+import { useLenis } from "lenis/react";
+import { RotateCw } from "lucide-react";
+import { useRef, useState } from "react";
 import { processSteps } from "@/lib/content";
 import { dur, ease, inViewMargin } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { LineReveal } from "@/components/ui/text/line-reveal";
 import { processGlyphs } from "@/components/visuals/process-glyphs";
 import { Scramble } from "@/components/motion/scramble";
-import { useVelocitySkew } from "@/lib/scroll-velocity";
 
 const HEADING = ["From digital challenges", "to measurable growth."];
 const INTRO =
   "Five steps, run in order and then on repeat. Every engagement moves through the same loop, so nothing ships on a hunch.";
-const WAVE_H = 56;
+const N = processSteps.length;
+const STEP_DEG = 360 / N;
+/** scroll progress at which the last step is reached; the rest closes the loop */
+const LOOP_AT = 0.86;
 const pad2 = (n: number) => String(n).padStart(2, "0");
 
 /**
- * 04 Process. Light section. On large screens vertical scroll drives a pinned
- * horizontal track of five white step cards, with a brand path that draws
- * itself above them. Mobile and reduced motion get a vertical list.
+ * 04 Process as a dial. The process is a loop, so it is drawn as one: five
+ * steps sit on a ring that turns as you scroll, bringing each step up to a
+ * fixed pointer while a brand arc fills the distance travelled. After the
+ * fifth step the arc closes the circle and step one comes round again.
+ * Mobile and reduced motion get a vertical list with a small static dial.
  */
 export function Process() {
   return (
@@ -42,196 +58,314 @@ function Numeral({ className }: { className?: string }) {
 
 function PinnedProcess() {
   const wrap = useRef<HTMLDivElement>(null);
-  const track = useRef<HTMLDivElement>(null);
-  const path = useRef<SVGPathElement>(null);
-  const [dims, setDims] = useState({ distance: 0, width: 0 });
-  const [active, setActive] = useState(0);
-
-  useLayoutEffect(() => {
-    const measure = () => {
-      const el = track.current;
-      if (!el) return;
-      // offsetWidth ignores the absolutely positioned path, so this is stable
-      const width = el.offsetWidth;
-      setDims({ width, distance: Math.max(0, width - window.innerWidth) });
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    if (track.current) ro.observe(track.current);
-    window.addEventListener("resize", measure);
-    return () => {
-      ro.disconnect();
-      window.removeEventListener("resize", measure);
-    };
-  }, []);
-
+  const lenis = useLenis();
   const { scrollYProgress } = useScroll({ target: wrap, offset: ["start start", "end end"] });
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 28, mass: 0.35 });
-  const x = useTransform(progress, (v) => -v * dims.distance);
-  // the track leans a little into the direction of travel
-  const skewX = useVelocitySkew(2.5);
-  const headX = useMotionValue(24);
-  const headY = useMotionValue(WAVE_H / 2);
+  const p = useSpring(scrollYProgress, { stiffness: 110, damping: 26, mass: 0.4 });
+  // continuous step position: 0..N-1 through the steps, then N-1..N closes the loop
+  const pos = useTransform(p, [0, LOOP_AT, 1], [0, N - 1, N]);
+  const [active, setActive] = useState(0);
+  const [looping, setLooping] = useState(false);
 
-  useMotionValueEvent(progress, "change", (v) => {
-    const p = path.current;
-    if (p) {
-      const pt = p.getPointAtLength(Math.max(0, Math.min(1, v)) * p.getTotalLength());
-      headX.set(pt.x);
-      headY.set(pt.y);
-    }
-    const next = Math.min(processSteps.length - 1, Math.max(0, Math.round(v * (processSteps.length - 1))));
-    setActive((a) => (a === next ? a : next));
+  useMotionValueEvent(pos, "change", (v) => {
+    const l = v > N - 0.5;
+    const a = l ? 0 : Math.min(N - 1, Math.max(0, Math.round(v)));
+    setActive((prev) => (prev === a ? prev : a));
+    setLooping((prev) => (prev === l ? prev : l));
   });
 
-  // a calm wave across the track, one crest every ~280px, starting just inside the edge
-  const seg = 280;
-  const mid = WAVE_H / 2;
-  const n = Math.max(2, Math.ceil(dims.width / seg));
-  let d = `M24 ${mid} Q ${24 + seg / 2} 4 ${24 + seg} ${mid}`;
-  for (let i = 2; i <= n; i++) d += ` T ${24 + i * seg} ${mid}`;
+  const goTo = (i: number) => {
+    const el = wrap.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const range = el.offsetHeight - window.innerHeight;
+    const y = top + (i / (N - 1)) * LOOP_AT * range;
+    if (lenis) lenis.scrollTo(y, { duration: 1.4 });
+    else window.scrollTo({ top: y, behavior: "smooth" });
+  };
 
   return (
-    <div ref={wrap} className="relative hidden h-[420vh] lg:motion-safe:block">
-      {/* Stage is exactly one screen: 76px navbar + header + track (flex-1, min-h-0). */}
+    <div ref={wrap} className="relative hidden h-[400vh] lg:motion-safe:block">
+      {/* one screen: 76px navbar + the stage */}
       <div className="sticky top-0 flex h-svh flex-col overflow-hidden pt-[76px]">
-        <div className="container-x flex shrink-0 items-end justify-between gap-10 pt-[clamp(1rem,4svh,3rem)]">
-          <div>
+        <div className="container-x grid min-h-0 flex-1 grid-cols-12 items-center gap-8 py-[clamp(0.75rem,3svh,2.5rem)] xl:gap-12">
+          <div className="col-span-5 flex min-h-0 flex-col justify-center">
+            <Numeral />
             <LineReveal
               lines={HEADING}
-              className="text-[clamp(2rem,min(4vw,6.5svh),4.25rem)] leading-[1] tracking-[-0.04em] text-ink [&>span:last-child>span]:text-brand"
+              className="mt-[clamp(0.75rem,2.4svh,1.5rem)] text-[clamp(2rem,min(3.6vw,6.4svh),4.25rem)] leading-[1] tracking-[-0.04em] text-ink [&>span:last-child>span]:text-brand"
             />
-            <p className="mt-[clamp(0.5rem,1.6svh,1.25rem)] max-w-[56ch] text-[clamp(0.95rem,2.2svh,1.0625rem)] leading-relaxed text-slate">
+            <p className="mt-[clamp(0.5rem,1.8svh,1.25rem)] max-w-[48ch] text-[clamp(0.95rem,2.2svh,1.0625rem)] leading-relaxed text-slate">
               {INTRO}
             </p>
-          </div>
-          <div className="flex shrink-0 flex-col items-end gap-[clamp(0.75rem,3svh,2rem)]">
-            <Numeral />
-            <div className="flex items-center gap-4" aria-hidden>
-              <span className="font-display text-[15px] font-medium text-slate tabular-nums">
-                Step {pad2(active + 1)} / {pad2(processSteps.length)}
-              </span>
-              <div className="flex gap-1.5">
-                {processSteps.map((s, i) => (
-                  <span
-                    key={s.title}
-                    className={cn(
-                      "h-1.5 rounded-full transition-all duration-500",
-                      i === active ? "w-8 bg-brand" : i < active ? "w-4 bg-brand/40" : "w-4 bg-line",
-                    )}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
 
-        <div className="relative flex min-h-0 flex-1 items-center">
-          <motion.div
-            ref={track}
-            style={{ x, skewX, paddingTop: WAVE_H + 16 }}
-            className="relative flex w-max items-stretch gap-6 pr-[18vw] pb-[clamp(1rem,3svh,2.5rem)] pl-[max(var(--container-pad),calc((100vw-var(--container-max))/2+var(--container-pad)))] will-change-transform"
-          >
-            {/* the path the progress travels along */}
-            <svg
-              aria-hidden
-              className="pointer-events-none absolute top-0 left-0 overflow-visible"
-              width={Math.max(1, dims.width)}
-              height={WAVE_H}
-              viewBox={`0 0 ${Math.max(1, dims.width)} ${WAVE_H}`}
-            >
-              <defs>
-                <linearGradient id="process-path" gradientUnits="userSpaceOnUse" x1={0} y1={0} x2={Math.max(1, dims.width)} y2={0}>
-                  <stop offset="0" stopColor="#3B9CBB" />
-                  <stop offset="1" stopColor="#1F5FA6" />
-                </linearGradient>
-              </defs>
-              <path d={d} fill="none" stroke="#C5CFDC" strokeWidth={1.5} strokeDasharray="3 7" strokeLinecap="round" />
-              <motion.path
-                ref={path}
-                d={d}
-                fill="none"
-                stroke="url(#process-path)"
-                strokeWidth={2.5}
-                strokeLinecap="round"
-                style={{ pathLength: progress }}
-              />
-              <motion.circle cx={headX} cy={headY} r={14} fill="#1F5FA6" fillOpacity={0.14} />
-              <motion.circle cx={headX} cy={headY} r={6} fill="#1F5FA6" stroke="#FFFFFF" strokeWidth={2} />
-            </svg>
+            <ol className="mt-[clamp(1rem,3.2svh,2.25rem)] border-b border-line">
+              {processSteps.map((step, i) => {
+                const on = i === active && !looping;
+                return (
+                  <li key={step.title} className="relative border-t border-line">
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "absolute -top-px left-0 h-[2px] w-full origin-left bg-brand transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                        on ? "scale-x-100" : "scale-x-0",
+                      )}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => goTo(i)}
+                      aria-current={on ? "step" : undefined}
+                      className={cn(
+                        "grid w-full grid-cols-[2.75rem_1fr] items-baseline py-[clamp(0.4rem,1.3svh,0.85rem)] text-left transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+                        on ? "text-ink" : "text-slate hover:text-ink focus-visible:text-ink",
+                      )}
+                    >
+                      <span className="font-display text-[14px] font-medium tabular-nums">{pad2(i + 1)}</span>
+                      <span className="font-display text-[clamp(1.0625rem,2.6svh,1.5rem)] leading-tight font-medium tracking-[-0.02em]">
+                        {step.title}
+                      </span>
+                    </button>
+                    {/* screen readers always get every step's description */}
+                    {!on && <span className="sr-only">{step.text}</span>}
+                    <AnimatePresence initial={false}>
+                      {on && (
+                        <motion.p
+                          className="overflow-hidden pl-[2.75rem] text-[clamp(14px,2svh,16px)] leading-relaxed text-slate"
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.5, ease: ease.out }}
+                        >
+                          <span className="block pb-[clamp(0.5rem,1.4svh,0.9rem)]">{step.text}</span>
+                        </motion.p>
+                      )}
+                    </AnimatePresence>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
 
-            {processSteps.map((step, i) => (
-              <StepCard key={step.title} index={i} active={i === active} done={i < active} />
-            ))}
-          </motion.div>
+          <div className="col-span-7 flex min-h-0 items-center justify-center">
+            <Dial pos={pos} active={active} looping={looping} />
+          </div>
         </div>
       </div>
     </div>
   );
 }
 
-function StepCard({ index, active, done }: { index: number; active: boolean; done: boolean }) {
-  const step = processSteps[index];
-  const Glyph = processGlyphs[index];
+/* ---------------------------------------------------------------------------
+ * The dial
+ * ------------------------------------------------------------------------- */
+
+const R = 150; // ring radius in the 400 viewBox
+const RING = 2 * Math.PI * R;
+
+function Dial({ pos, active, looping }: { pos: MotionValue<number>; active: number; looping: boolean }) {
+  const rotate = useTransform(pos, (v) => -v * STEP_DEG);
+  const upright = useTransform(rotate, (r) => -r);
+  const arcLen = useTransform(pos, (v) => (v / N) * RING);
+  const dash = useMotionTemplate`${arcLen} ${RING}`;
+  // the centre numeral fills while a step is lined up with the pointer
+  const empty = useTransform(pos, (v) => Math.min(1, Math.abs(v - Math.round(v)) * 2.4) * 100);
+  const fillClip = useMotionTemplate`inset(${empty}% 0% 0% 0%)`;
+  const step = processSteps[active];
+
   return (
-    <article
-      className={cn(
-        "relative flex h-[clamp(14rem,42svh,30rem)] w-[min(34vw,480px)] shrink-0 flex-col justify-between overflow-hidden rounded-[24px] border bg-white p-[clamp(1.25rem,3.4svh,2.25rem)] transition-[border-color,box-shadow] duration-700",
-        active ? "border-brand/30 shadow-[var(--shadow-soft)]" : "border-line",
-      )}
-    >
-      {/* active marker along the top edge */}
-      <span
-        aria-hidden
-        className={cn(
-          "absolute inset-x-0 top-0 h-1 origin-left bg-[linear-gradient(90deg,#3B9CBB,#1F5FA6)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
-          active ? "scale-x-100" : "scale-x-0",
-        )}
-      />
-      <div className="flex items-start justify-between gap-4">
-        <span
-          aria-hidden
-          className={cn(
-            "font-display text-[clamp(3.5rem,min(7.5vw,13svh),7.5rem)] leading-[0.8] font-medium tracking-[-0.04em] transition-colors duration-700",
-            active ? "text-brand" : "text-transparent",
-          )}
-          style={{
-            WebkitTextStroke: active
-              ? "1px transparent"
-              : done
-                ? "1px rgba(31,95,166,0.55)"
-                : "1px color-mix(in oklab, #4A5568 45%, transparent)",
-          }}
-        >
-          {pad2(index + 1)}
-        </span>
-        <Glyph active={active} className="size-[clamp(3.5rem,9svh,5.5rem)] shrink-0" />
+    <div className="relative aspect-square w-[min(64svh,580px,40vw)]" aria-hidden>
+      {/* fixed instrument ticks */}
+      <svg viewBox="0 0 400 400" className="absolute inset-0 size-full">
+        {Array.from({ length: 60 }, (_, i) => {
+          const a = (i / 60) * Math.PI * 2;
+          const long = i % 12 === 0;
+          const r1 = long ? 182 : 186;
+          return (
+            <line
+              key={i}
+              x1={200 + Math.cos(a) * r1}
+              y1={200 + Math.sin(a) * r1}
+              x2={200 + Math.cos(a) * 194}
+              y2={200 + Math.sin(a) * 194}
+              stroke={long ? "#9AA8BC" : "#D5DCE6"}
+              strokeWidth={long ? 1.5 : 1}
+            />
+          );
+        })}
+      </svg>
+
+      {/* fixed pointer at 12 o'clock */}
+      <svg viewBox="0 0 24 24" className="absolute top-[-1.5%] left-1/2 z-20 size-[5.5%] -translate-x-1/2">
+        <path d="M4 4h16L12 18z" fill="#1F5FA6" />
+      </svg>
+
+      {/* the turning ring */}
+      <motion.div className="absolute inset-0" style={{ rotate }}>
+        <svg viewBox="0 0 400 400" className="absolute inset-0 size-full overflow-visible">
+          <defs>
+            <linearGradient id="dial-arc" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#3B9CBB" />
+              <stop offset="1" stopColor="#1F5FA6" />
+            </linearGradient>
+          </defs>
+          <circle cx={200} cy={200} r={R} fill="none" stroke="#DCE2EA" strokeWidth={2} strokeDasharray="2 8" strokeLinecap="round" />
+          <motion.circle
+            cx={200}
+            cy={200}
+            r={R}
+            fill="none"
+            stroke="url(#dial-arc)"
+            strokeWidth={5}
+            strokeLinecap="round"
+            transform="rotate(-90 200 200)"
+            style={{ strokeDasharray: dash }}
+          />
+        </svg>
+
+        {processSteps.map((s, i) => {
+          const a = ((-90 + i * STEP_DEG) * Math.PI) / 180;
+          const on = i === active;
+          const done = !looping && i < active;
+          const Glyph = processGlyphs[i];
+          return (
+            <div
+              key={s.title}
+              className="absolute size-[18%] -translate-x-1/2 -translate-y-1/2"
+              style={{ left: `${50 + (R / 4) * Math.cos(a)}%`, top: `${50 + (R / 4) * Math.sin(a)}%` }}
+            >
+              <motion.div className="relative size-full" style={{ rotate: upright }}>
+                {/* soft halo behind the active node (a plain translucent disc, no blur) */}
+                <span
+                  className={cn(
+                    "absolute -inset-[22%] rounded-full bg-brand/10 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                    on ? "scale-100" : "scale-0",
+                  )}
+                />
+                <div
+                  className={cn(
+                    "relative grid size-full place-items-center rounded-full border bg-white transition-[transform,border-color,box-shadow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                    on
+                      ? "scale-[1.22] border-2 border-brand shadow-[0_18px_40px_-18px_rgba(31,95,166,0.6)]"
+                      : done
+                        ? "border-brand/40"
+                        : "border-line",
+                  )}
+                >
+                  <Glyph active={on} className="size-[62%]" />
+                  <span
+                    className={cn(
+                      "absolute -top-[6%] -right-[6%] grid size-[38%] place-items-center rounded-full font-display text-[13px] font-semibold tabular-nums transition-colors duration-500",
+                      on ? "bg-brand text-white" : done ? "bg-ice text-ink" : "bg-mist text-slate",
+                    )}
+                  >
+                    {pad2(i + 1)}
+                  </span>
+                </div>
+              </motion.div>
+            </div>
+          );
+        })}
+      </motion.div>
+
+      {/* centre readout */}
+      <div className="absolute inset-[25%] z-10 grid place-items-center rounded-full text-center">
+        <div className="flex flex-col items-center">
+          <div className="relative font-display text-[clamp(3.25rem,min(10svh,6.5vw),7.5rem)] leading-[0.9] font-medium tracking-[-0.04em] tabular-nums">
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.span
+                key={looping ? "loop" : active}
+                className="relative block"
+                initial={{ y: "60%", opacity: 0 }}
+                animate={{ y: "0%", opacity: 1 }}
+                exit={{ y: "-60%", opacity: 0 }}
+                transition={{ duration: 0.55, ease: ease.out }}
+              >
+                {looping ? (
+                  <RotateCw className="mx-auto size-[0.8em] text-brand" strokeWidth={1.5} />
+                ) : (
+                  <>
+                    <span className="numeral block [-webkit-text-stroke-color:rgba(31,95,166,0.55)]">{pad2(active + 1)}</span>
+                    <motion.span className="absolute inset-0 block text-brand" style={{ clipPath: fillClip }}>
+                      {pad2(active + 1)}
+                    </motion.span>
+                  </>
+                )}
+              </motion.span>
+            </AnimatePresence>
+          </div>
+          <div className="mt-[clamp(0.5rem,1.6svh,1rem)] h-[clamp(1.6rem,4svh,2.4rem)] overflow-hidden">
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.p
+                key={looping ? "loop" : active}
+                className="font-display text-[clamp(1.25rem,3svh,1.875rem)] leading-tight font-medium tracking-[-0.02em] text-ink"
+                initial={{ y: "100%", clipPath: "inset(0% 0% 100% 0%)" }}
+                animate={{ y: "0%", clipPath: "inset(0% 0% 0% 0%)" }}
+                exit={{ y: "-100%", clipPath: "inset(100% 0% 0% 0%)" }}
+                transition={{ duration: 0.6, ease: ease.out }}
+              >
+                {looping ? "On repeat" : step.title}
+              </motion.p>
+            </AnimatePresence>
+          </div>
+          <p className="mt-1 text-[13px] font-medium tracking-[0.08em] text-slate uppercase">
+            {looping ? "Back to Discover" : `Step ${pad2(active + 1)} of ${pad2(N)}`}
+          </p>
+        </div>
       </div>
-      <div>
-        <h3 className="font-display text-[clamp(1.375rem,2vw,2rem)] leading-tight font-medium tracking-[-0.02em] text-ink">
-          <span className="sr-only">Step {index + 1}: </span>
-          {step.title}
-        </h3>
-        <p className="mt-[clamp(0.375rem,1.2svh,0.75rem)] max-w-[36ch] text-[clamp(0.95rem,2.1svh,1.0625rem)] leading-relaxed text-slate">
-          {step.text}
-        </p>
-      </div>
-    </article>
+    </div>
   );
 }
 
 /* ---------------------------------------------------------------------------
- * Mobile / reduced motion: a vertical list with a line that draws itself.
+ * Mobile / reduced motion: a small static dial and a vertical list.
  * ------------------------------------------------------------------------- */
+function StaticDial({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 200 200" className={className} aria-hidden>
+      <circle cx={100} cy={100} r={72} fill="none" stroke="#DCE2EA" strokeWidth={2} strokeDasharray="2 6" />
+      <circle
+        cx={100}
+        cy={100}
+        r={72}
+        fill="none"
+        stroke="#1F5FA6"
+        strokeWidth={4}
+        strokeLinecap="round"
+        strokeDasharray={`${2 * Math.PI * 72 * 0.8} ${2 * Math.PI * 72}`}
+        transform="rotate(-90 100 100)"
+      />
+      {processSteps.map((s, i) => {
+        const a = ((-90 + i * STEP_DEG) * Math.PI) / 180;
+        const x = 100 + 72 * Math.cos(a);
+        const y = 100 + 72 * Math.sin(a);
+        return (
+          <g key={s.title}>
+            <circle cx={x} cy={y} r={15} fill="#FFFFFF" stroke="#1F5FA6" strokeWidth={1.5} />
+            <text x={x} y={y + 4.5} textAnchor="middle" fontSize={13} fontWeight={600} fill="#0B1220">
+              {pad2(i + 1)}
+            </text>
+          </g>
+        );
+      })}
+      <path d="M100 86 a14 14 0 1 1 -12 7" fill="none" stroke="#1F5FA6" strokeWidth={2} strokeLinecap="round" />
+      <path d="M84 88 l4 6 l6 -4" fill="none" stroke="#1F5FA6" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 function StackedProcess() {
   const reduce = useReducedMotion();
   return (
     <div className="container-x py-[clamp(5rem,14svh,10rem)] lg:motion-safe:hidden">
-      <Numeral />
-      <LineReveal
-        lines={HEADING}
-        className="mt-6 text-[clamp(2.25rem,min(4.6vw,8svh),5rem)] leading-[1] tracking-[-0.04em] text-ink [&>span:last-child>span]:text-brand"
-      />
+      <div className="flex items-start justify-between gap-6">
+        <div>
+          <Numeral />
+          <LineReveal
+            lines={HEADING}
+            className="mt-6 text-[clamp(2.25rem,min(4.6vw,8svh),5rem)] leading-[1] tracking-[-0.04em] text-ink [&>span:last-child>span]:text-brand"
+          />
+        </div>
+        <StaticDial className="size-28 shrink-0 sm:size-40" />
+      </div>
       <p className="mt-5 max-w-[52ch] text-[17px] leading-relaxed text-slate">{INTRO}</p>
 
       <ol className="relative mt-12 space-y-4 pl-9 sm:pl-12">

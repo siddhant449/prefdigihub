@@ -4,8 +4,9 @@ import { motion, useInView, useReducedMotion } from "motion/react";
 import { useId, useRef } from "react";
 
 /**
- * Visibility dashboard (v2). Shows trend shapes only: the real numbers come
- * from each client's live data, so values read "Your data" until connected.
+ * Multi-platform analytics strip under the comparison split. Shows trend
+ * shapes only: real numbers come from each client's live data, so values read
+ * "Your data" until connected. Charts draw once when the strip comes into view.
  */
 type Tile = {
   label: string;
@@ -47,48 +48,50 @@ function smoothPath(pts: number[][]) {
 export function CompareDashboard() {
   const ref = useRef<HTMLDivElement>(null);
   const live = useInView(ref, { margin: "100px" });
+  const seen = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
   const reduce = useReducedMotion();
   return (
-    <div ref={ref} className="rounded-[20px] border border-line bg-white p-4 shadow-[var(--shadow-card)] sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
+    <div ref={ref} className="rounded-[24px] border border-line bg-white p-4 shadow-[var(--shadow-card)] sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <span className="relative flex size-2.5">
             {live && !reduce && <span className="absolute inline-flex size-full animate-ping rounded-full bg-mint opacity-75" />}
             <span className="relative inline-flex size-2.5 rounded-full bg-mint" />
           </span>
-          <span className="font-display text-[15px] font-semibold text-ink">Search and AI visibility overview</span>
+          <span className="font-display text-[15px] font-semibold text-ink">Multi-platform analytics</span>
+          <span className="hidden text-[14px] text-slate md:inline">Rankings, mentions and performance in one view</span>
         </div>
         <span className="rounded-full bg-mist px-3 py-1 text-[13px] text-slate">Connects to your live data</span>
       </div>
-      <div className="mt-4 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-6">
         {TILES.map((t, i) => (
-          <TileCard key={t.label} tile={t} index={i} />
+          <TileCard key={t.label} tile={t} index={i} play={seen || !!reduce} />
         ))}
       </div>
     </div>
   );
 }
 
-function TileCard({ tile, index }: { tile: Tile; index: number }) {
+function TileCard({ tile, index, play }: { tile: Tile; index: number; play: boolean }) {
   const reduce = useReducedMotion();
   const id = useId();
-  const delay = 0.15 + index * 0.12;
+  const delay = 0.15 + index * 0.1;
   const pts = tile.kind === "ring" ? [] : toPoints(tile.data);
   const line = smoothPath(pts);
-  const draw = reduce ? { pathLength: 1 } : { pathLength: [0, 1] };
+  const draw = reduce ? { pathLength: 1 } : play ? { pathLength: 1 } : { pathLength: 0 };
 
   return (
     <motion.div
       initial={reduce ? false : { opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
+      animate={play ? { opacity: 1, y: 0 } : undefined}
       transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
-      className="rounded-2xl border border-line bg-mist/70 p-3.5"
+      className="rounded-2xl border border-line bg-mist/70 p-3"
     >
-      <div className="flex items-baseline justify-between gap-2">
-        <span className="text-[14px] font-medium text-ink">{tile.label}</span>
-        <span className="shrink-0 text-[13px] text-slate">Your data</span>
+      <div className="flex flex-col gap-0.5">
+        <span className="truncate text-[14px] font-medium text-ink">{tile.label}</span>
+        <span className="text-[13px] text-slate">Your data</span>
       </div>
-      <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 h-16 w-full overflow-visible" aria-hidden preserveAspectRatio={tile.kind === "ring" ? "xMidYMid meet" : "none"}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 h-12 w-full overflow-visible" aria-hidden preserveAspectRatio={tile.kind === "ring" ? "xMidYMid meet" : "none"}>
         {tile.kind === "area" && (
           <>
             <defs>
@@ -101,7 +104,7 @@ function TileCard({ tile, index }: { tile: Tile; index: number }) {
               d={`${line} L${W} ${H} L0 ${H} Z`}
               fill={`url(#${id}-g)`}
               initial={reduce ? false : { opacity: 0 }}
-              animate={{ opacity: 1 }}
+              animate={play ? { opacity: 1 } : undefined}
               transition={{ duration: 1, delay: delay + 0.6 }}
             />
             <motion.path
@@ -110,6 +113,7 @@ function TileCard({ tile, index }: { tile: Tile; index: number }) {
               stroke={tile.color}
               strokeWidth="2.25"
               strokeLinecap="round"
+              initial={reduce ? false : { pathLength: 0 }}
               animate={draw}
               transition={{ duration: 1.4, delay, ease: [0.16, 1, 0.3, 1] }}
             />
@@ -126,6 +130,7 @@ function TileCard({ tile, index }: { tile: Tile; index: number }) {
               stroke={tile.color}
               strokeWidth="2.25"
               strokeLinecap="round"
+              initial={reduce ? false : { pathLength: 0 }}
               animate={draw}
               transition={{ duration: 1.4, delay, ease: [0.16, 1, 0.3, 1] }}
             />
@@ -145,7 +150,7 @@ function TileCard({ tile, index }: { tile: Tile; index: number }) {
                 fill={tile.color}
                 fillOpacity={0.35 + (i / tile.data.length) * 0.65}
                 initial={reduce ? false : { y: H, height: 0 }}
-                animate={{ y: H - h, height: h }}
+                animate={play ? { y: H - h, height: h } : undefined}
                 transition={{ duration: 0.8, delay: delay + i * 0.05, ease: [0.16, 1, 0.3, 1] }}
               />
             );
@@ -161,14 +166,14 @@ function TileCard({ tile, index }: { tile: Tile; index: number }) {
               strokeLinecap="round"
               transform="rotate(-90)"
               initial={reduce ? false : { pathLength: 0 }}
-              animate={{ pathLength: tile.data[0] / 100 }}
+              animate={play ? { pathLength: tile.data[0] / 100 } : undefined}
               transition={{ duration: 1.6, delay, ease: [0.16, 1, 0.3, 1] }}
             />
             <motion.circle
               r="18"
               fill="#A7E3F2"
               initial={reduce ? false : { scale: 0 }}
-              animate={{ scale: [0, 1.1, 1] }}
+              animate={play ? { scale: [0, 1.1, 1] } : undefined}
               transition={{ duration: 0.6, delay: delay + 1.2 }}
             />
           </g>

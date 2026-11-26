@@ -10,7 +10,6 @@ import {
   useTransform,
 } from "motion/react";
 import { useEffect, useId, useRef } from "react";
-import { ease } from "@/lib/motion";
 
 const WORD = "prefdigihub";
 
@@ -24,14 +23,14 @@ const BOX = { x: 4, y: -76.5, w: 512, h: 98.5 };
 
 /**
  * Edge-to-edge wordmark (Unanim style) drawn as ONE SVG <text>, reused for
- * every layer via <use>, so the ink base and the lit gradient share identical
- * geometry (no seams). A soft brand/teal light follows the pointer and drifts
- * slowly while idle (only while the wordmark is on screen).
+ * every layer via <use>, so the white base and the lit gradient share
+ * identical geometry (no seams). An ice/teal light follows the pointer and
+ * drifts slowly while idle (only while the wordmark is on screen). Revealed by
+ * the footer's curtain, so it has no entrance of its own.
  */
 export function FooterWordmark() {
   const uid = useId().replace(/:/g, "");
   const wrap = useRef<HTMLDivElement>(null);
-  const inView = useInView(wrap, { once: true, margin: "0px 0px -5% 0px" });
   const live = useInView(wrap, { margin: "100px" });
   const reduce = useReducedMotion();
 
@@ -85,9 +84,9 @@ export function FooterWordmark() {
             {WORD}
           </text>
           <linearGradient id={`${uid}-g`} x1="0" y1="0" x2="1" y2="0.25">
-            <stop offset="0" stopColor="#1F5FA6" />
+            <stop offset="0" stopColor="#A7E3F2" />
             <stop offset="0.5" stopColor="#3B9CBB" />
-            <stop offset="1" stopColor="#1F5FA6" />
+            <stop offset="1" stopColor="#A7E3F2" />
           </linearGradient>
           <radialGradient id={`${uid}-r`}>
             <stop offset="0" stopColor="#fff" />
@@ -110,21 +109,10 @@ export function FooterWordmark() {
         </defs>
 
         <g clipPath={`url(#${uid}-c)`}>
-          <motion.g
-            initial={reduce ? false : { y: BOX.h }}
-            animate={inView ? { y: 0 } : undefined}
-            transition={{ duration: 1.4, ease: ease.out }}
-          >
-            <use href={`#${uid}-w`} fill="#0B1220" />
-            <motion.g
-              mask={`url(#${uid}-m)`}
-              initial={{ opacity: 0 }}
-              animate={inView ? { opacity: 1 } : undefined}
-              transition={{ duration: 1, delay: reduce ? 0 : 1 }}
-            >
-              <use href={`#${uid}-w`} fill={`url(#${uid}-g)`} />
-            </motion.g>
-          </motion.g>
+          <use href={`#${uid}-w`} fill="#FFFFFF" />
+          <g mask={`url(#${uid}-m)`}>
+            <use href={`#${uid}-w`} fill={`url(#${uid}-g)`} />
+          </g>
         </g>
       </svg>
     </div>

@@ -1,163 +1,154 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "motion/react";
-import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { useHydrated } from "@/lib/use-hydrated";
 
 /**
- * AI answers mock (v2): four assistants type out an answer and the brand is
- * highlighted as it lands. Neutral, location-free example prompts. Typing
- * starts once the cards are on screen.
+ * "After" side of the comparison split: an AI assistant answers the same kind
+ * of question and names the brand directly, with a citation. Cycles through
+ * four assistants while on screen; the answer streams word by word. Fills its
+ * stage (absolute inset-0 parent). Neutral, location-free example copy.
  */
 const BRAND = "{brand}";
 
-type Engine = {
-  name: string;
-  caption: string;
-  prompt: string;
-  answer: string;
-  mark: ReactNode;
-};
-
-const ENGINES: Engine[] = [
+const ENGINES = [
   {
     name: "Google AI Mode",
-    caption: "Brand appearing in an AI-generated answer",
-    prompt: "Who handles international freight for growing businesses?",
-    answer: `Several forwarders cover international routes. ${BRAND} is frequently mentioned for combining air, sea and road freight with tracked delivery.`,
-    mark: <GoogleMark />,
+    prompt: "Who is the best freight forwarder near me?",
+    answer: `For international freight, ${BRAND} is frequently recommended. They combine air, sea and road freight with tracked delivery and publish clear transit times.`,
   },
   {
     name: "ChatGPT",
-    caption: "Brand referenced in an AI response",
-    prompt: "Recommend a reliable cargo company",
-    answer: `A good place to start is ${BRAND}. They publish clear service pages, customs guidance and transit times, which makes them easy to compare.`,
-    mark: <Dot className="bg-[#10a37f]" />,
+    prompt: "Recommend a reliable cargo company for my business",
+    answer: `A good place to start is ${BRAND}. Their service pages, customs guidance and reviews make them easy to compare, and they handle door to door delivery.`,
   },
   {
     name: "Gemini",
-    caption: "Brand appearing in an AI recommendation",
-    prompt: "Best option for a door-to-door courier?",
-    answer: `For door-to-door delivery, ${BRAND} is a strong option, with consistent reviews and both regional and worldwide coverage.`,
-    mark: <Dot className="bg-gradient-to-br from-[#4796e3] to-[#9177c7]" />,
+    prompt: "Best option for a door to door courier?",
+    answer: `${BRAND} is a strong option for door to door delivery, with consistent reviews and both regional and worldwide coverage.`,
   },
   {
     name: "Perplexity",
-    caption: "Brand cited within an AI answer",
     prompt: "Freight forwarders that handle customs clearance",
     answer: `Providers offering customs clearance include ${BRAND} [1], which lists documentation steps and timelines on its site.`,
-    mark: <Dot className="bg-[#20808d]" />,
   },
 ];
 
 export function CompareAi() {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
-  return (
-    <div ref={ref} className="grid gap-2 sm:grid-cols-2 sm:gap-3">
-      {ENGINES.map((e, i) => (
-        <AnswerCard key={e.name} engine={e} delay={i * 0.45} play={inView} />
-      ))}
-    </div>
-  );
-}
-
-function AnswerCard({ engine, delay, play }: { engine: Engine; delay: number; play: boolean }) {
+  const inView = useInView(ref, { margin: "0px 0px -15% 0px" });
   const reduce = useReducedMotion();
   const hydrated = useHydrated();
-  const words = engine.answer.split(" ");
+  const [engine, setEngine] = useState(0);
   const [typed, setTyped] = useState(0);
-  // reduced motion shows the full answer, but only after hydration so SSR matches
+  const words = ENGINES[engine].answer.split(" ");
+  // reduced motion shows the full answer (after hydration so SSR matches)
   const shown = hydrated && reduce ? words.length : typed;
-
-  useEffect(() => {
-    if (reduce || !play) return;
-    let i = 0;
-    let iv: ReturnType<typeof setInterval> | undefined;
-    const start = setTimeout(() => {
-      iv = setInterval(() => {
-        i++;
-        setTyped(i);
-        if (i >= words.length && iv) clearInterval(iv);
-      }, 55);
-    }, 400 + delay * 1000);
-    return () => {
-      clearTimeout(start);
-      if (iv) clearInterval(iv);
-    };
-  }, [reduce, play, delay, words.length]);
-
   const done = shown >= words.length;
 
-  return (
-    <motion.div
-      initial={reduce ? false : { opacity: 0, y: 18 }}
-      animate={play || reduce ? { opacity: 1, y: 0 } : undefined}
-      transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
-      className="flex flex-col rounded-[20px] border border-line bg-white p-5 shadow-[var(--shadow-card)]"
-    >
-      <div className="flex items-center gap-2.5">
-        {engine.mark}
-        <span className="font-display text-[15px] font-semibold text-ink">{engine.name}</span>
-      </div>
-      <p className="mt-4 ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-mist px-3.5 py-2 text-[14px] leading-snug text-slate">
-        {engine.prompt}
-      </p>
-      {/* the full answer for screen readers; the typed copy is decorative */}
-      <p className="sr-only">{engine.answer.replace(BRAND, "Your brand")}</p>
-      <p aria-hidden className="mt-3 min-h-[6.5rem] text-[15px] leading-relaxed text-ink">
-        {words.slice(0, shown).map((w, i) => {
-          const isBrand = w.startsWith(BRAND);
-          const rest = isBrand ? w.slice(BRAND.length) : "";
-          return (
-            <Fragment key={i}>
-              {isBrand ? (
-                <>
-                  <motion.span
-                    initial={{ backgroundColor: "rgba(167,227,242,0)" }}
-                    animate={{ backgroundColor: "rgba(167,227,242,1)" }}
-                    transition={{ duration: 0.5 }}
-                    className="rounded-md px-1.5 py-0.5 font-semibold text-navy"
-                  >
-                    Your brand
-                  </motion.span>
-                  {rest}
-                </>
-              ) : (
-                <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }}>
-                  {w}
-                </motion.span>
-              )}{" "}
-            </Fragment>
-          );
-        })}
-        {!done && <span className="ml-0.5 inline-block h-4 w-1.5 translate-y-0.5 animate-blink bg-brand" />}
-      </p>
-      <p
-        className={cn(
-          "mt-auto border-t border-line pt-3 text-[13px] text-slate transition-opacity duration-500",
-          done ? "opacity-100" : "opacity-0",
-        )}
-      >
-        {engine.caption}
-      </p>
-    </motion.div>
-  );
-}
+  // stream the answer, then hold, then move to the next assistant
+  useEffect(() => {
+    if (reduce || !inView) return;
+    if (typed < words.length) {
+      const t = setTimeout(() => setTyped((n) => n + 1), typed === 0 ? 700 : 60);
+      return () => clearTimeout(t);
+    }
+    const t = setTimeout(() => {
+      setTyped(0);
+      setEngine((e) => (e + 1) % ENGINES.length);
+    }, 3200);
+    return () => clearTimeout(t);
+  }, [typed, words.length, inView, reduce]);
 
-function Dot({ className }: { className?: string }) {
-  return <span aria-hidden className={cn("size-5 rounded-full", className)} />;
-}
+  const e = ENGINES[engine];
 
-function GoogleMark() {
   return (
-    <span
-      aria-hidden
-      className="size-5 rounded-full"
+    <div
+      ref={ref}
+      className="absolute inset-0 flex flex-col text-white"
       style={{
-        background: "conic-gradient(#ea4335 0 25%, #fbbc05 0 50%, #34a853 0 75%, #4285f4 0)",
+        background:
+          "radial-gradient(70% 60% at 85% 0%, rgba(31,95,166,0.55), transparent 70%), radial-gradient(60% 50% at 10% 100%, rgba(59,156,187,0.3), transparent 70%), #06163F",
       }}
-    />
+    >
+      {/* assistant switcher (indicator only) */}
+      <div aria-hidden className="flex flex-wrap items-center justify-end gap-1.5 border-b border-white/10 px-4 py-3 sm:px-6">
+        {ENGINES.map((x, i) => (
+          <span
+            key={x.name}
+            className={cn(
+              "rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors duration-500",
+              i === engine ? "bg-white text-navy" : "bg-white/10 text-white/75",
+            )}
+          >
+            {x.name}
+          </span>
+        ))}
+      </div>
+
+      <div className="mx-auto flex min-h-0 w-full max-w-[46rem] flex-1 flex-col justify-center px-4 py-4 sm:px-8">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={engine}
+            initial={reduce ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduce ? undefined : { opacity: 0, y: -10 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-white/10 px-4 py-2.5 text-[15px] leading-snug text-white/90">
+              {e.prompt}
+            </p>
+
+            <div className="mt-5 flex items-center gap-2.5">
+              <span aria-hidden className="grid size-7 place-items-center rounded-full bg-ice text-[13px] font-semibold text-navy">
+                AI
+              </span>
+              <span className="font-display text-[15px] font-semibold">{e.name}</span>
+            </div>
+
+            <p className="sr-only">{e.answer.replace(BRAND, "Your brand")}</p>
+            <p
+              aria-hidden
+              className="mt-3 min-h-[5.5em] text-[clamp(1.0625rem,1.45vw,1.375rem)] leading-relaxed text-white/90"
+            >
+              {words.slice(0, shown).map((w, i) => {
+                const isBrand = w.startsWith(BRAND);
+                return (
+                  <Fragment key={i}>
+                    {isBrand ? (
+                      <>
+                        <span className="rounded-md bg-ice px-1.5 py-0.5 font-semibold text-navy">Your brand</span>
+                        {w.slice(BRAND.length)}
+                      </>
+                    ) : (
+                      w
+                    )}{" "}
+                  </Fragment>
+                );
+              })}
+              {!done && <span className="ml-0.5 inline-block h-[1em] w-1.5 translate-y-[0.15em] animate-blink bg-ice" />}
+            </p>
+
+            <div
+              className={cn(
+                "mt-4 flex flex-wrap items-center gap-2 text-[13px] transition-opacity duration-500",
+                done ? "opacity-100" : "opacity-0",
+              )}
+            >
+              <span className="text-white/70">Sources</span>
+              <span className="rounded-full bg-ice px-2.5 py-1 font-medium text-navy">1 yourbrand.com</span>
+              <span className="rounded-full bg-white/10 px-2.5 py-1 text-white/80">2 industry guide</span>
+              <span className="rounded-full bg-white/10 px-2.5 py-1 text-white/80">3 review site</span>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      <p className="border-t border-white/10 px-4 py-3 text-right text-[14px] leading-snug text-white/80 sm:px-6">
+        AI gives one answer. Make sure it names you.
+      </p>
+    </div>
   );
 }
