@@ -150,7 +150,7 @@ export function AiChatDemo({
             );
           })}
         </div>
-        <span className="hidden shrink-0 text-[13px] text-slate sm:block">Illustrative example</span>
+        <span className="mono-label hidden shrink-0 text-slate sm:block">Illustrative example</span>
       </div>
 
       {/* conversation (remounts on every pillar or engine change, so it re-asks and re-streams) */}

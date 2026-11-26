@@ -32,7 +32,7 @@ function Column({ title, children, i = 0 }: { title: string; children: ReactNode
       viewport={{ once: true, margin: inViewMargin }}
       transition={{ duration: dur.md, ease: ease.out, delay: i * stagger.items }}
     >
-      <h4 className="font-sans text-[14px] font-medium tracking-normal text-white/60">{title}</h4>
+      <h4 className="mono-label text-white/60">{title}</h4>
       <div className="mt-5 flex flex-col items-start gap-3">{children}</div>
     </motion.div>
   );
@@ -148,8 +148,8 @@ export function Footer() {
         {/* ask AI about us */}
         <div className="mt-14 flex flex-col gap-4 border-t border-white/15 pt-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[15px] text-white/70">
-            <span className="font-medium text-white">Ask AI about us.</span> See what the assistants say about Pref Digi
-            Hub.
+            <span className="mono-label mr-2 text-white">Ask AI about us</span> See what the assistants say about Pref
+            Digi Hub.
           </p>
           <ul className="flex flex-wrap gap-2">
             {askAi.engines.map((e) => (
@@ -170,7 +170,7 @@ export function Footer() {
 
         {/* bottom bar */}
         <div className="mt-8 flex flex-col gap-6 border-t border-white/15 pt-8 text-[15px] text-white/70 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Pref Digi Hub. All rights reserved.</p>
+          <p className="mono-label">© 2026 Pref Digi Hub</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {legal.map((l) => (
               <RollLink

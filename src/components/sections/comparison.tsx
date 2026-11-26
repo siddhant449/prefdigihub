@@ -18,7 +18,7 @@ import { LineReveal } from "@/components/ui/text/line-reveal";
 import { CompareSerp } from "@/components/visuals/compare-serp";
 import { CompareAi } from "@/components/visuals/compare-ai";
 import { CompareDashboard } from "@/components/visuals/compare-dashboard";
-import { Scramble } from "@/components/motion/scramble";
+import { SectionHead } from "@/components/ui/section-head";
 import { ClipReveal } from "@/components/motion/scroll-fx";
 
 /**
@@ -36,25 +36,17 @@ export function Comparison() {
   return (
     <section id="comparison" className="relative scroll-mt-24 bg-mist py-[clamp(5rem,14svh,10rem)] text-ink">
       <div className="container-x">
+        <SectionHead index="06" label="The difference" note="Illustrative example" />
+
         {/* header */}
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+        <div className="mt-[clamp(2rem,5svh,3.5rem)] grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <motion.span
-              aria-hidden
-              className="numeral block text-[clamp(1.75rem,3vw,3rem)] leading-none"
-              initial={reduce ? false : { opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: inViewMargin }}
-              transition={{ duration: dur.md, ease: ease.out }}
-            >
-              <Scramble text="06" trigger="view" duration={700} />
-            </motion.span>
             <LineReveal
-              className="mt-5 text-[clamp(2.25rem,min(4.6vw,8svh),5rem)] leading-[1.02] tracking-[-0.04em]"
+              className="text-[clamp(2.25rem,min(4.6vw,8svh),5rem)] leading-[1.02] tracking-[-0.04em]"
               lines={[
                 "See the difference:",
                 "traditional search vs.",
-                <span key="3" className="text-brand">
+                <span key="3" className="em-serif text-brand">
                   AI search visibility
                 </span>,
               ]}
@@ -65,7 +57,7 @@ export function Comparison() {
             initial={reduce ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: inViewMargin }}
-            transition={{ duration: dur.md, ease: ease.out, delay: 0.2 }}
+            transition={{ duration: dur.md, ease: ease.out, delay: 0.1 }}
           >
             Real examples across Google Search, Google AI Mode, ChatGPT, Gemini and Perplexity, showing where your
             brand appears, how it is discovered, and the data behind that visibility.
@@ -83,7 +75,7 @@ export function Comparison() {
           className="mt-[clamp(3rem,9svh,6rem)] font-display text-[clamp(1.375rem,2vw,2rem)] leading-tight font-medium tracking-[-0.02em]"
           lines={[
             <>
-              Real search experiences. Real visibility. <span className="text-brand">Measurable results.</span>
+              Real search experiences. Real visibility. <span className="em-serif text-brand">Measurable results.</span>
             </>,
           ]}
         />
@@ -178,17 +170,15 @@ function Split() {
       {/* side labels: pinned to each side, fading as the handle covers them */}
       <div className="mb-3 flex items-end justify-between gap-4">
         <motion.p style={reduce ? undefined : { opacity: leftLabel }} className="flex items-baseline gap-2.5">
-          <span className="font-display text-[14px] font-medium text-slate tabular-nums">01</span>
+          <span className="mono-label text-slate">(01)</span>
           <span className="font-display text-[clamp(1.125rem,1.6vw,1.5rem)] leading-tight font-medium tracking-[-0.02em] text-ink">
             Traditional search
           </span>
         </motion.p>
-        <span className="hidden text-[13px] text-slate md:inline">Illustrative example. Drag to compare</span>
+        <span className="mono-label hidden text-slate md:inline">Drag to compare</span>
         <motion.p style={reduce ? undefined : { opacity: rightLabel }} className="flex items-baseline gap-2.5 text-right">
-          <span className="font-display text-[clamp(1.125rem,1.6vw,1.5rem)] leading-tight font-medium tracking-[-0.02em] text-brand">
-            AI search visibility
-          </span>
-          <span className="font-display text-[14px] font-medium text-slate tabular-nums">02</span>
+          <span className="em-serif text-[clamp(1.25rem,1.8vw,1.75rem)] leading-tight text-brand">AI search visibility</span>
+          <span className="mono-label text-slate">(02)</span>
         </motion.p>
       </div>
 

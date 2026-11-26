@@ -19,9 +19,14 @@ import { dur, ease, inViewMargin } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { LineReveal } from "@/components/ui/text/line-reveal";
 import { processGlyphs } from "@/components/visuals/process-glyphs";
-import { Scramble } from "@/components/motion/scramble";
+import { SectionHead } from "@/components/ui/section-head";
 
-const HEADING = ["From digital challenges", "to measurable growth."];
+const HEADING = [
+  "From digital challenges",
+  <>
+    to <span className="em-serif text-brand">measurable growth.</span>
+  </>,
+];
 const INTRO =
   "Five steps, run in order and then on repeat. Every engagement moves through the same loop, so nothing ships on a hunch.";
 const N = processSteps.length;
@@ -29,6 +34,17 @@ const STEP_DEG = 360 / N;
 /** scroll progress at which the last step is reached; the rest closes the loop */
 const LOOP_AT = 0.86;
 const pad2 = (n: number) => String(n).padStart(2, "0");
+/** the ledger's third column: each step in a few words (from the step copy) */
+const SHORT = ["Business and market", "Gaps and barriers", "A practical roadmap", "Every relevant channel", "Measure and improve"];
+
+/** "We discover." with the verb as the serif-italic emphasis */
+function StepTitle({ title }: { title: string }) {
+  return (
+    <>
+      We <span className="em-serif">{title.toLowerCase()}.</span>
+    </>
+  );
+}
 
 /**
  * 04 Process as a dial. The process is a loop, so it is drawn as one: five
@@ -43,14 +59,6 @@ export function Process() {
       <PinnedProcess />
       <StackedProcess />
     </section>
-  );
-}
-
-function Numeral({ className }: { className?: string }) {
-  return (
-    <span aria-hidden className={cn("numeral block text-[clamp(1.75rem,3vw,3rem)] leading-none", className)}>
-      <Scramble text="04" trigger="view" duration={700} />
-    </span>
   );
 }
 
@@ -87,12 +95,14 @@ function PinnedProcess() {
     <div ref={wrap} className="relative hidden h-[400vh] lg:motion-safe:block">
       {/* one screen: 76px navbar + the stage */}
       <div className="sticky top-0 flex h-svh flex-col overflow-hidden pt-[76px]">
-        <div className="container-x grid min-h-0 flex-1 grid-cols-12 items-center gap-8 py-[clamp(0.75rem,3svh,2.5rem)] xl:gap-12">
+        <div className="container-x pt-[clamp(0.75rem,2.4svh,1.75rem)]">
+          <SectionHead index="04" label="Process" note="Five steps, on repeat" />
+        </div>
+        <div className="container-x grid min-h-0 flex-1 grid-cols-12 items-center gap-8 py-[clamp(0.5rem,2.4svh,2rem)] xl:gap-12">
           <div className="col-span-5 flex min-h-0 flex-col justify-center">
-            <Numeral />
             <LineReveal
               lines={HEADING}
-              className="mt-[clamp(0.75rem,2.4svh,1.5rem)] text-[clamp(2rem,min(3.6vw,6.4svh),4.25rem)] leading-[1] tracking-[-0.04em] text-ink [&>span:last-child>span]:text-brand"
+              className="text-[clamp(2rem,min(3.6vw,6.4svh),4.25rem)] leading-[1] tracking-[-0.04em] text-ink"
             />
             <p className="mt-[clamp(0.5rem,1.8svh,1.25rem)] max-w-[48ch] text-[clamp(0.95rem,2.2svh,1.0625rem)] leading-relaxed text-slate">
               {INTRO}
@@ -115,21 +125,22 @@ function PinnedProcess() {
                       onClick={() => goTo(i)}
                       aria-current={on ? "step" : undefined}
                       className={cn(
-                        "grid w-full grid-cols-[2.75rem_1fr] items-baseline py-[clamp(0.4rem,1.3svh,0.85rem)] text-left transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+                        "grid w-full grid-cols-[3.25rem_minmax(0,1fr)_auto] items-baseline gap-3 py-[clamp(0.4rem,1.3svh,0.85rem)] text-left transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
                         on ? "text-ink" : "text-slate hover:text-ink focus-visible:text-ink",
                       )}
                     >
-                      <span className="font-display text-[14px] font-medium tabular-nums">{pad2(i + 1)}</span>
+                      <span className="mono-label tabular-nums">({pad2(i + 1)})</span>
                       <span className="font-display text-[clamp(1.0625rem,2.6svh,1.5rem)] leading-tight font-medium tracking-[-0.02em]">
                         {step.title}
                       </span>
+                      <span className="mono-label hidden text-right xl:block">{SHORT[i]}</span>
                     </button>
                     {/* screen readers always get every step's description */}
                     {!on && <span className="sr-only">{step.text}</span>}
                     <AnimatePresence initial={false}>
                       {on && (
                         <motion.p
-                          className="overflow-hidden pl-[2.75rem] text-[clamp(14px,2svh,16px)] leading-relaxed text-slate"
+                          className="overflow-hidden pl-[calc(3.25rem+0.75rem)] text-[clamp(14px,2svh,16px)] leading-relaxed text-slate"
                           initial={{ height: 0, opacity: 0 }}
                           animate={{ height: "auto", opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
@@ -178,7 +189,7 @@ function Dial({ pos, active, looping }: { pos: MotionValue<number>; active: numb
         {Array.from({ length: 60 }, (_, i) => {
           const a = (i / 60) * Math.PI * 2;
           const long = i % 12 === 0;
-          const r1 = long ? 182 : 186;
+          const r1 = long ? 178 : 188;
           return (
             <line
               key={i}
@@ -187,7 +198,8 @@ function Dial({ pos, active, looping }: { pos: MotionValue<number>; active: numb
               x2={200 + Math.cos(a) * 194}
               y2={200 + Math.sin(a) * 194}
               stroke={long ? "#9AA8BC" : "#D5DCE6"}
-              strokeWidth={long ? 1.5 : 1}
+              strokeWidth={1}
+              vectorEffect="non-scaling-stroke"
             />
           );
         })}
@@ -251,15 +263,17 @@ function Dial({ pos, active, looping }: { pos: MotionValue<number>; active: numb
                   )}
                 >
                   <Glyph active={on} className="size-[62%]" />
-                  <span
-                    className={cn(
-                      "absolute -top-[6%] -right-[6%] grid size-[38%] place-items-center rounded-full font-display text-[13px] font-semibold tabular-nums transition-colors duration-500",
-                      on ? "bg-brand text-white" : done ? "bg-ice text-ink" : "bg-mist text-slate",
-                    )}
-                  >
-                    {pad2(i + 1)}
-                  </span>
+<span className="sr-only">{pad2(i + 1)}</span>
                 </div>
+                {/* mono label under the node, kept upright with it */}
+                <span
+                  className={cn(
+                    "mono-label absolute top-[calc(100%+0.7rem)] left-1/2 -translate-x-1/2 rounded-full bg-mist/90 px-2 py-0.5 whitespace-nowrap transition-colors duration-500",
+                    on ? "text-brand" : done ? "text-ink" : "text-slate",
+                  )}
+                >
+                  {pad2(i + 1)} {s.title}
+                </span>
               </motion.div>
             </div>
           );
@@ -267,7 +281,7 @@ function Dial({ pos, active, looping }: { pos: MotionValue<number>; active: numb
       </motion.div>
 
       {/* centre readout */}
-      <div className="absolute inset-[25%] z-10 grid place-items-center rounded-full text-center">
+      <div className="absolute inset-[29%] z-10 grid place-items-center rounded-full text-center">
         <div className="flex flex-col items-center">
           <div className="relative font-display text-[clamp(3.25rem,min(10svh,6.5vw),7.5rem)] leading-[0.9] font-medium tracking-[-0.04em] tabular-nums">
             <AnimatePresence mode="popLayout" initial={false}>
@@ -302,11 +316,17 @@ function Dial({ pos, active, looping }: { pos: MotionValue<number>; active: numb
                 exit={{ y: "-100%", clipPath: "inset(100% 0% 0% 0%)" }}
                 transition={{ duration: 0.6, ease: ease.out }}
               >
-                {looping ? "On repeat" : step.title}
+                {looping ? (
+                  <>
+                    And <span className="em-serif">repeat.</span>
+                  </>
+                ) : (
+                  <StepTitle title={step.title} />
+                )}
               </motion.p>
             </AnimatePresence>
           </div>
-          <p className="mt-1 text-[13px] font-medium tracking-[0.08em] text-slate uppercase">
+          <p className="mono-label mt-1 text-slate">
             {looping ? "Back to Discover" : `Step ${pad2(active + 1)} of ${pad2(N)}`}
           </p>
         </div>
@@ -356,12 +376,12 @@ function StackedProcess() {
   const reduce = useReducedMotion();
   return (
     <div className="container-x py-[clamp(5rem,14svh,10rem)] lg:motion-safe:hidden">
-      <div className="flex items-start justify-between gap-6">
+      <SectionHead index="04" label="Process" note="Five steps, on repeat" />
+      <div className="mt-8 flex items-start justify-between gap-6">
         <div>
-          <Numeral />
           <LineReveal
             lines={HEADING}
-            className="mt-6 text-[clamp(2.25rem,min(4.6vw,8svh),5rem)] leading-[1] tracking-[-0.04em] text-ink [&>span:last-child>span]:text-brand"
+            className="text-[clamp(2.25rem,min(4.6vw,8svh),5rem)] leading-[1] tracking-[-0.04em] text-ink"
           />
         </div>
         <StaticDial className="size-28 shrink-0 sm:size-40" />
@@ -393,14 +413,16 @@ function StackedProcess() {
                 className="absolute top-9 -left-[33px] size-3 rounded-full border-2 border-mist bg-brand sm:-left-[45px] sm:size-4"
               />
               <div className="flex items-start justify-between gap-4">
-                <span aria-hidden className="font-display text-[3.5rem] leading-[0.85] font-medium tracking-[-0.04em] text-brand">
-                  {pad2(i + 1)}
+                <span aria-hidden className="mono-label text-brand">
+                  ({pad2(i + 1)}) {SHORT[i]}
                 </span>
                 <Glyph active className="size-14 shrink-0" />
               </div>
               <h3 className="mt-6 font-display text-[clamp(1.375rem,2vw,2rem)] leading-tight font-medium tracking-[-0.02em] text-ink">
-                <span className="sr-only">Step {i + 1}: </span>
-                {step.title}
+                <span className="sr-only">Step {i + 1}: {step.title}. </span>
+                <span aria-hidden>
+                  <StepTitle title={step.title} />
+                </span>
               </h3>
               <p className="mt-2 text-[17px] leading-relaxed text-slate">{step.text}</p>
             </motion.li>

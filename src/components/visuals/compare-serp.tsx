@@ -113,8 +113,12 @@ export function CompareSerp() {
         </div>
       </div>
 
-      <p className="border-t border-line px-4 py-3 text-[14px] leading-snug text-slate sm:px-6">
-        You are one link among many. The customer still has to compare and choose.
+      <p className="flex items-baseline gap-3 border-t border-line px-4 py-3 text-[15px] leading-snug text-slate sm:px-6">
+        <span className="mono-label shrink-0 text-ink">Before</span>
+        <span>
+          You are <span className="em-serif text-[1.15em] text-ink">one link among many.</span> The customer still has to
+          compare and choose.
+        </span>
       </p>
     </div>
   );

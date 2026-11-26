@@ -51,19 +51,21 @@ export function CompareDashboard() {
   const seen = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
   const reduce = useReducedMotion();
   return (
-    <div ref={ref} className="rounded-[24px] border border-line bg-white p-4 shadow-[var(--shadow-card)] sm:p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div ref={ref} className="overflow-hidden rounded-[24px] border border-line bg-white shadow-[var(--shadow-card)]">
+      {/* ledger header */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3.5 sm:px-5">
         <div className="flex items-center gap-2.5">
           <span className="relative flex size-2.5">
             {live && !reduce && <span className="absolute inline-flex size-full animate-ping rounded-full bg-mint opacity-75" />}
             <span className="relative inline-flex size-2.5 rounded-full bg-mint" />
           </span>
-          <span className="font-display text-[15px] font-semibold text-ink">Multi-platform analytics</span>
+          <span className="mono-label text-ink">Multi-platform analytics</span>
           <span className="hidden text-[14px] text-slate md:inline">Rankings, mentions and performance in one view</span>
         </div>
-        <span className="rounded-full bg-mist px-3 py-1 text-[13px] text-slate">Connects to your live data</span>
+        <span className="mono-label text-slate">Connects to your live data</span>
       </div>
-      <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-6">
+      {/* hairline columns: the 1px gaps show the line colour behind the cells */}
+      <div className="grid grid-cols-2 gap-px bg-line sm:grid-cols-3 xl:grid-cols-6">
         {TILES.map((t, i) => (
           <TileCard key={t.label} tile={t} index={i} play={seen || !!reduce} />
         ))}
@@ -85,11 +87,13 @@ function TileCard({ tile, index, play }: { tile: Tile; index: number; play: bool
       initial={reduce ? false : { opacity: 0, y: 14 }}
       animate={play ? { opacity: 1, y: 0 } : undefined}
       transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
-      className="rounded-2xl border border-line bg-mist/70 p-3"
+      className="bg-white px-4 py-3.5 sm:px-5"
     >
-      <div className="flex flex-col gap-0.5">
-        <span className="truncate text-[14px] font-medium text-ink">{tile.label}</span>
-        <span className="text-[13px] text-slate">Your data</span>
+      <div className="flex flex-col gap-1">
+        <span className="mono-label truncate text-slate">
+          ({String(index + 1).padStart(2, "0")}) {tile.label}
+        </span>
+        <span className="font-display text-[15px] font-medium text-ink">Your data</span>
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 h-12 w-full overflow-visible" aria-hidden preserveAspectRatio={tile.kind === "ring" ? "xMidYMid meet" : "none"}>
         {tile.kind === "area" && (

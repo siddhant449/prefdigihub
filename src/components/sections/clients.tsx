@@ -2,88 +2,161 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
-import { clients, serviceHref, services } from "@/lib/content";
-import { Marquee } from "@/components/ui/marquee";
-import { RollLink } from "@/components/ui/text/roll-link";
+import { ArrowUpRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { clients } from "@/lib/content";
+import { SectionHead } from "@/components/ui/section-head";
 import { dur, ease, inViewMargin } from "@/lib/motion";
+import { cn } from "@/lib/utils";
 
 /**
- * v2 trust strip, right under the hero frame: label + client logo marquee,
- * then a slim index of the seven services. Logos sit in an isolated mist box
- * with multiply (some files have white backgrounds). The mono version is a
- * baked grayscale file, so nothing here uses a CSS filter.
+ * v3 client list (Bulletproof "giant hover-reveal list", decoded in
+ * docs/v3-language.md): each client is a huge row in quiet slate; hovering or
+ * focusing a row brings it to ink, slides it over, and a white card with the
+ * client's colour logo follows the pointer, leaning with its speed.
+ * Touch: no floating card; the logo shows inline at the end of the row.
  */
+const SECTOR: Record<string, string> = {
+  "ABC Cargo & Courier": "Logistics",
+  Tesse: "Sanitaryware",
+  "Preferred Tax Consultancy": "Tax advisory",
+  "Papa John's": "Restaurants",
+  "Fame Dental": "Dental care",
+};
+
 export function Clients() {
   const reduce = useReducedMotion();
-  const rise = (delay = 0) => ({
-    initial: reduce ? false : ({ opacity: 0, y: 18 } as const),
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: inViewMargin },
-    transition: { duration: dur.md, ease: ease.out, delay },
-  });
+  const list = useRef<HTMLUListElement>(null);
+  const card = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState<number | null>(null);
+
+  // pointer-following card (lerped, leans with horizontal speed)
+  useEffect(() => {
+    const el = list.current;
+    if (!el || reduce || !window.matchMedia("(pointer: fine)").matches) return;
+    const target = { x: 0, y: 0 };
+    const pos = { x: 0, y: 0 };
+    let raf = 0;
+    let started = false;
+    const onMove = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      target.x = e.clientX - r.left;
+      target.y = e.clientY - r.top;
+      if (!started) {
+        pos.x = target.x;
+        pos.y = target.y;
+        started = true;
+      }
+    };
+    const tick = () => {
+      const dx = target.x - pos.x;
+      pos.x += dx * 0.12;
+      pos.y += (target.y - pos.y) * 0.12;
+      const lean = Math.max(-12, Math.min(12, dx * 0.08));
+      if (card.current) {
+        card.current.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-50%, -50%) rotate(${lean}deg)`;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    el.addEventListener("pointermove", onMove);
+    return () => {
+      cancelAnimationFrame(raf);
+      el.removeEventListener("pointermove", onMove);
+    };
+  }, [reduce]);
+
+  const shown = active !== null ? clients[active] : null;
 
   return (
-    <section aria-label="Clients and services" className="relative bg-mist pt-[clamp(2rem,6svh,4rem)] text-ink">
-      <motion.div {...rise()} className="container-x flex flex-col gap-5 lg:flex-row lg:items-center lg:gap-12">
-        <p className="flex shrink-0 items-center gap-3 text-[15px] font-medium text-slate">
-          <span aria-hidden className="h-px w-8 bg-brand" />
-          Trusted by growing businesses
-        </p>
-        <Marquee duration={36} className="min-w-0 flex-1">
-          {clients.map((c) => (
-            <div
-              key={c.name}
-              className="relative isolate mx-6 flex h-14 w-40 items-center justify-center bg-mist sm:mx-10 [&:hover>img:last-child]:opacity-100 [&:hover>img:first-child]:opacity-0"
-            >
-              <Image
-                src={c.src.replace("/clients/", "/clients/gray/")}
-                alt={`${c.name} logo`}
-                width={c.w}
-                height={c.h}
-                sizes="160px"
-                className="max-h-12 w-auto object-contain opacity-85 mix-blend-multiply transition-opacity duration-500"
-              />
-              {/* colour version fades in over the mono one on hover */}
-              <Image
-                src={c.src}
-                alt=""
-                aria-hidden
-                width={c.w}
-                height={c.h}
-                sizes="160px"
-                className="absolute inset-0 m-auto max-h-12 w-auto object-contain opacity-0 mix-blend-multiply transition-opacity duration-500"
-              />
-            </div>
-          ))}
-        </Marquee>
-      </motion.div>
+    <section aria-label="Clients" className="relative bg-mist pt-[clamp(3rem,9svh,6rem)] pb-[clamp(2rem,6svh,4rem)] text-ink">
+      <div className="container-x">
+        <SectionHead label="Trusted by growing businesses" note={`${clients.length} brands, many sectors`} />
 
-      {/* slim service index: static links on large screens, a ticker below */}
-      <motion.div {...rise(0.1)} className="container-x mt-[clamp(1.75rem,4svh,2.75rem)]">
-        <div className="border-y border-line py-4">
-          <ul className="hidden items-center justify-between gap-4 xl:flex">
-            {services.map((s, i) => (
-              <li key={s.key} className="flex items-center gap-4">
-                {i > 0 && <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-teal" />}
-                <RollLink
-                  href={serviceHref[s.key]}
-                  className="text-[15px] font-medium whitespace-nowrap text-ink transition-colors hover:text-brand focus-visible:text-brand"
+        <ul ref={list} className="relative" onPointerLeave={() => setActive(null)}>
+          {clients.map((c, i) => {
+            const on = active === i;
+            return (
+              <motion.li
+                key={c.name}
+                className="border-b border-line"
+                initial={reduce ? false : { opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: inViewMargin }}
+                transition={{ duration: dur.lg, ease: ease.out, delay: i * 0.08 }}
+              >
+                <div
+                  tabIndex={0}
+                  onPointerEnter={() => setActive(i)}
+                  onFocus={() => setActive(i)}
+                  onBlur={() => setActive(null)}
+                  className={cn(
+                    "grid grid-cols-[2.5rem_1fr_auto] items-center gap-4 py-[clamp(0.75rem,2svh,1.4rem)] outline-none sm:grid-cols-[3.5rem_1fr_12rem_auto]",
+                    "focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-4 focus-visible:ring-offset-mist",
+                  )}
                 >
-                  {s.title}
-                </RollLink>
-              </li>
-            ))}
-          </ul>
-          <Marquee duration={30} className="xl:hidden" pauseOnHover={false}>
-            {services.map((s) => (
-              <span key={s.key} className="flex items-center gap-4 pr-4 text-[15px] font-medium whitespace-nowrap">
-                <span aria-hidden className="size-1.5 rounded-full bg-teal" />
-                {s.title}
-              </span>
-            ))}
-          </Marquee>
-        </div>
-      </motion.div>
+                  <span className="mono-label text-slate">{String(i + 1).padStart(2, "0")}</span>
+                  <span
+                    className={cn(
+                      "font-display text-[clamp(1.9rem,4.6vw,5.5rem)] leading-[1] font-medium tracking-[-0.045em] transition-[color,transform] duration-[800ms] ease-[cubic-bezier(0.19,1,0.22,1)]",
+                      on ? "translate-x-4 text-ink" : active === null ? "text-ink" : "text-slate/70",
+                    )}
+                  >
+                    {c.name}
+                  </span>
+                  <span className="mono-label hidden text-slate sm:block">{SECTOR[c.name] ?? "Client"}</span>
+                  <span className="flex items-center gap-3">
+                    {/* touch devices: inline logo instead of the floating card */}
+                    <span className="relative isolate hidden h-8 w-16 items-center justify-center bg-mist max-lg:flex [@media(pointer:coarse)]:flex">
+                      <Image src={c.src} alt="" width={c.w} height={c.h} sizes="64px" className="max-h-8 w-auto object-contain mix-blend-multiply" />
+                    </span>
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "grid size-10 place-items-center rounded-full border transition-[background-color,border-color,color,transform] duration-500",
+                        on ? "rotate-45 border-ink bg-ink text-white" : "border-line text-slate",
+                      )}
+                    >
+                      <ArrowUpRight size={17} />
+                    </span>
+                  </span>
+                </div>
+              </motion.li>
+            );
+          })}
+
+          {/* floating logo card (fine pointers) */}
+          {!reduce && (
+            <div
+              ref={card}
+              aria-hidden
+              className="pointer-events-none absolute top-0 left-0 z-10 hidden [@media(pointer:fine)]:lg:block"
+            >
+              <div
+                className={cn(
+                  "grid h-[clamp(9rem,13vw,12rem)] w-[clamp(13rem,19vw,17rem)] place-items-center rounded-[22px] bg-white p-6 shadow-[0_30px_60px_-25px_rgba(11,18,32,0.35)] transition-[opacity,scale] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)]",
+                  shown ? "scale-100 opacity-100" : "scale-75 opacity-0",
+                )}
+              >
+                {clients.map((c, i) => (
+                  <Image
+                    key={c.name}
+                    src={c.src}
+                    alt=""
+                    width={c.w}
+                    height={c.h}
+                    sizes="240px"
+                    className={cn(
+                      "col-start-1 row-start-1 max-h-[70%] w-auto max-w-[85%] object-contain transition-opacity duration-300",
+                      active === i ? "opacity-100" : "opacity-0",
+                    )}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+        </ul>
+      </div>
     </section>
   );
 }

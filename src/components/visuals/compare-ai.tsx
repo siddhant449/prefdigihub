@@ -146,8 +146,11 @@ export function CompareAi() {
         </AnimatePresence>
       </div>
 
-      <p className="border-t border-white/10 px-4 py-3 text-right text-[14px] leading-snug text-white/80 sm:px-6">
-        AI gives one answer. Make sure it names you.
+      <p className="flex items-baseline justify-end gap-3 border-t border-white/10 px-4 py-3 text-right text-[15px] leading-snug text-white/80 sm:px-6">
+        <span>
+          AI gives one answer. <span className="em-serif text-[1.15em] text-ice">Make sure it names you.</span>
+        </span>
+        <span className="mono-label shrink-0 text-white">After</span>
       </p>
     </div>
   );

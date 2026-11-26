@@ -1,6 +1,14 @@
 "use client";
 
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import {
+  AnimatePresence,
+  motion,
+  useInView,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { aiPillars, askAi } from "@/lib/content";
@@ -9,19 +17,24 @@ import { cn } from "@/lib/utils";
 import { useAudit } from "@/components/providers/audit-modal";
 import { Button } from "@/components/ui/button";
 import { LineReveal } from "@/components/ui/text/line-reveal";
-import { WordReveal } from "@/components/ui/text/word-reveal";
+import { SectionHead } from "@/components/ui/section-head";
 import { AiChatDemo } from "@/components/visuals/ai-chat-demo";
-import { Scramble } from "@/components/motion/scramble";
 import { useDarkZone } from "@/lib/page-theme";
 
 const DWELL_MS = 2600;
+const num = (i: number) => String(i + 1).padStart(2, "0");
 
 /**
- * 03 AI search. A navy frame (the page turns navy around it). Left: the
- * argument, the ask-an-AI links and six pillar chips. Right: a sticky AI
- * assistant that re-asks and re-answers for the active pillar and then shows
- * that pillar at work. Pillars advance on their own after each answer while
- * on screen, and hand over to the visitor on hover, focus or click.
+ * 03 AI search, in the Polpharma "sticky list + central object" layout:
+ * - mono ledger head, then the argument split across two columns
+ * - left: a sticky list of the six pillars (mono index, title, active marker,
+ *   countdown bar, the active pillar's line)
+ * - right: the AI assistant as the central object, set inside a large framed
+ *   shape of hairlines (circle + rounded diamond) that turns a little with
+ *   each pillar. The assistant re-asks and re-answers per pillar and then
+ *   shows that pillar at work.
+ * Pillars advance on their own after each answer while on screen, and hand
+ * over to the visitor on hover, focus or click.
  */
 export function AiSearch() {
   const { open } = useAudit();
@@ -56,7 +69,9 @@ export function AiSearch() {
     <section ref={ref} id="ai" className="relative px-[clamp(0.5rem,1vw,1rem)] py-[clamp(0.5rem,1vw,1rem)]">
       <div
         data-surface="dark"
-        className="relative rounded-[clamp(1.25rem,2.4vw,2rem)] bg-navy text-white"
+        // overflow-clip (not hidden): trims the decorative frame without
+        // creating a scroll container, so the sticky columns keep working
+        className="relative overflow-clip rounded-[clamp(1.25rem,2.4vw,2rem)] bg-navy text-white"
         style={{
           // static light, no filters: blue bloom top right, teal pool bottom left
           backgroundImage:
@@ -64,33 +79,32 @@ export function AiSearch() {
         }}
       >
         <div className="container-x py-[clamp(4rem,12svh,9rem)]">
-          <div className="grid items-start gap-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12 xl:gap-20">
-            {/* ---------------- argument + pillars ---------------- */}
-            <div>
-              <motion.span
-                aria-hidden
-                className="numeral numeral-light block text-[clamp(1.75rem,3vw,3rem)] leading-none"
-                {...fadeUp()}
-              >
-                <Scramble text="03" trigger="view" duration={700} />
-              </motion.span>
-              <LineReveal
-                lines={["AI search is changing", "how people find", <span key="3" className="text-ice">businesses.</span>]}
-                className="mt-[clamp(1.5rem,4svh,2.5rem)] text-[clamp(2.25rem,min(4.6vw,8svh),5rem)] leading-[1] tracking-[-0.04em] text-white"
-              />
-              <motion.p className="mt-7 max-w-[44ch] text-[17px] leading-relaxed text-white/80 sm:text-lg" {...fadeUp(0.15)}>
+          <SectionHead tone="dark" index="03" label="AI search visibility" note="Six pillars, one answer" />
+
+          {/* ---------------- the argument ---------------- */}
+          <div className="mt-[clamp(2rem,6svh,4rem)] grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
+            <LineReveal
+              lines={[
+                "AI search is changing",
+                "how people find",
+                <span key="3" className="em-serif text-ice">
+                  businesses.
+                </span>,
+              ]}
+              className="text-[clamp(2.25rem,min(4.6vw,8svh),5rem)] leading-[1] tracking-[-0.04em] text-white lg:col-span-7"
+            />
+            <motion.div className="lg:col-span-5" {...fadeUp(0.15)}>
+              <p className="max-w-[44ch] text-[17px] leading-relaxed text-white/80 sm:text-lg">
                 People discover brands through search engines, AI platforms, real content, social media and review
                 websites. Your digital presence needs to make sense across every one of these experiences.
-              </motion.p>
-
-              <motion.div className="mt-9 flex flex-col items-start gap-7" {...fadeUp(0.25)}>
+              </p>
+              <div className="mt-7 flex flex-col items-start gap-6">
                 <Button variant="light" onClick={() => open("AI Search Visibility")} icon={<ArrowUpRight size={18} />}>
                   Build my search visibility
                 </Button>
-
                 {/* proof in one click: ask the assistants themselves */}
                 <div>
-                  <p className="text-[15px] text-white/75">Or ask an AI about us</p>
+                  <p className="mono-label text-ice">Or ask an AI about us</p>
                   <ul className="mt-3 flex flex-wrap gap-2">
                     {askAi.engines.map((e) => (
                       <li key={e.name}>
@@ -109,106 +123,225 @@ export function AiSearch() {
                     ))}
                   </ul>
                 </div>
-              </motion.div>
-
-              {/* six pillars as chips: each one changes what the assistant shows */}
-              <motion.div className="mt-12" {...fadeUp(0.3)}>
-                <p className="text-[13px] font-medium tracking-[0.12em] text-ice uppercase">Six pillars of AI visibility</p>
-                <div
-                  role="tablist"
-                  aria-label="Pillars of AI visibility"
-                  className="mt-4 grid grid-cols-2 gap-2"
-                  onPointerEnter={() => setHeld(true)}
-                  onPointerLeave={() => setHeld(false)}
-                >
-                  {aiPillars.map((p, i) => {
-                    const on = i === active;
-                    return (
-                      <button
-                        key={p.title}
-                        type="button"
-                        role="tab"
-                        aria-selected={on}
-                        aria-controls="ai-chat"
-                        onPointerEnter={() => setActive(i)}
-                        onClick={() => setActive(i)}
-                        onFocus={() => {
-                          setActive(i);
-                          setHeld(true);
-                        }}
-                        onBlur={() => setHeld(false)}
-                        className={cn(
-                          "relative flex items-center gap-3 overflow-hidden rounded-2xl border px-3.5 py-3 text-left transition-colors duration-300",
-                          on
-                            ? "border-white bg-white text-ink"
-                            : "border-white/20 bg-white/[0.04] text-white hover:border-white/60 hover:bg-white/10 focus-visible:border-white focus-visible:bg-white/10",
-                        )}
-                      >
-                        <span
-                          aria-hidden
-                          className={cn("font-display text-[13px] font-semibold tabular-nums", on ? "text-brand" : "text-ice")}
-                        >
-                          {String(i + 1).padStart(2, "0")}
-                        </span>
-                        <span className="font-display text-[15px] leading-tight font-medium sm:text-[16px]">{p.title}</span>
-                        {/* countdown to the next pillar while it plays on its own */}
-                        {on && dwell && (
-                          <motion.span
-                            key={`bar-${active}`}
-                            aria-hidden
-                            className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-brand"
-                            initial={{ scaleX: 0 }}
-                            animate={{ scaleX: 1 }}
-                            transition={{ duration: DWELL_MS / 1000, ease: "linear" }}
-                          />
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-                <div className="mt-4 min-h-[3.25rem]" aria-live="polite">
-                  <AnimatePresence mode="wait" initial={false}>
-                    <motion.p
-                      key={active}
-                      className="max-w-[44ch] text-[16px] leading-relaxed text-white/80"
-                      initial={reduce ? false : { opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={reduce ? undefined : { opacity: 0, y: -6 }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      <span className="font-semibold text-white">{aiPillars[active].title}:</span> {aiPillars[active].text}
-                    </motion.p>
-                  </AnimatePresence>
-                </div>
-              </motion.div>
-            </div>
-
-            {/* ---------------- sticky assistant ---------------- */}
-            <motion.div
-              id="ai-chat"
-              className="relative lg:sticky lg:top-[calc(76px+clamp(0.75rem,3svh,2rem))]"
-              onPointerEnter={() => setHeld(true)}
-              onPointerLeave={() => setHeld(false)}
-              initial={reduce ? false : { opacity: 0, y: 60, rotate: 1.5 }}
-              whileInView={{ opacity: 1, y: 0, rotate: 0 }}
-              viewport={{ once: true, margin: inViewMargin }}
-              transition={{ duration: dur.lg, ease: ease.out, delay: 0.1 }}
-            >
-              <AiChatDemo pillar={active} play={inView} onDone={onDone} className="mx-auto max-w-[760px]" />
+              </div>
             </motion.div>
           </div>
 
-          {/* closing statement, scrubbed word by word */}
-          <div className="mt-[clamp(5rem,16svh,10rem)] grid gap-6 border-t border-white/15 pt-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12 xl:gap-20">
-            <p className="text-[15px] font-medium text-ice">Our approach</p>
-            <WordReveal
-              text="The goal isn't to create content for AI. The goal is to create better information for people that AI and search engines can understand."
-              className="font-display text-[clamp(1.5rem,2.6vw,2.6rem)] leading-[1.15] font-medium tracking-[-0.03em] text-white"
-              dim={0.25}
-            />
+          {/* ---------------- sticky list + central object ---------------- */}
+          <div className="mt-[clamp(3.5rem,10svh,7rem)] grid items-start gap-12 lg:grid-cols-12 lg:gap-12 xl:gap-16">
+            {/* pillar list */}
+            <motion.div className="lg:sticky lg:top-[calc(76px+clamp(1rem,4svh,2.5rem))] lg:col-span-5" {...fadeUp(0.1)}>
+              <p className="mono-label flex justify-between border-b border-white/20 pb-3 text-ice">
+                <span>Six pillars of AI visibility</span>
+                <span aria-hidden className="text-white tabular-nums">
+                  {num(active)} / {num(aiPillars.length - 1)}
+                </span>
+              </p>
+              <div
+                role="tablist"
+                aria-label="Pillars of AI visibility"
+                aria-orientation="vertical"
+                onPointerEnter={() => setHeld(true)}
+                onPointerLeave={() => setHeld(false)}
+              >
+                {aiPillars.map((p, i) => {
+                  const on = i === active;
+                  return (
+                    <button
+                      key={p.title}
+                      type="button"
+                      role="tab"
+                      aria-selected={on}
+                      aria-controls="ai-chat"
+                      onPointerEnter={() => setActive(i)}
+                      onClick={() => setActive(i)}
+                      onFocus={() => {
+                        setActive(i);
+                        setHeld(true);
+                      }}
+                      onBlur={() => setHeld(false)}
+                      className={cn(
+                        "relative block w-full border-b border-white/15 py-[clamp(0.7rem,1.8svh,1.1rem)] pl-6 text-left transition-colors duration-300 outline-none focus-visible:bg-white/[0.06]",
+                        on ? "text-white" : "text-white/60 hover:text-white focus-visible:text-white",
+                      )}
+                    >
+                      {/* active marker */}
+                      <span
+                        aria-hidden
+                        className={cn(
+                          "absolute top-[clamp(1.05rem,2.5svh,1.5rem)] left-0 size-2 rounded-full bg-ice transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)]",
+                          on ? "scale-100" : "scale-0",
+                        )}
+                      />
+                      <span className="flex items-baseline gap-4">
+                        <span className={cn("mono-label shrink-0", on ? "text-ice" : "text-white/60")}>({num(i)})</span>
+                        <span
+                          className={cn(
+                            "font-display text-[clamp(1.25rem,1.9vw,1.75rem)] leading-tight font-medium tracking-[-0.025em] transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)]",
+                            on && "translate-x-1",
+                          )}
+                        >
+                          {p.title}
+                        </span>
+                      </span>
+                      {/* the active pillar's line opens under its title */}
+                      <AnimatePresence initial={false}>
+                        {on && (
+                          <motion.span
+                            className="block overflow-hidden"
+                            initial={reduce ? false : { height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={reduce ? undefined : { height: 0, opacity: 0 }}
+                            transition={{ duration: 0.5, ease: ease.out }}
+                          >
+                            <span className="block max-w-[44ch] pt-2 pl-[3.6rem] text-[15px] leading-relaxed text-white/80 [@media(max-height:720px)]:hidden">
+                              {p.text}
+                            </span>
+                          </motion.span>
+                        )}
+                      </AnimatePresence>
+                      {/* countdown to the next pillar while it plays on its own */}
+                      {on && dwell && (
+                        <motion.span
+                          key={`bar-${active}`}
+                          aria-hidden
+                          className="absolute inset-x-0 -bottom-px h-[2px] origin-left bg-ice"
+                          initial={{ scaleX: 0 }}
+                          animate={{ scaleX: 1 }}
+                          transition={{ duration: DWELL_MS / 1000, ease: "linear" }}
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+              {/* screen readers: the active pillar's line */}
+              <p className="sr-only" aria-live="polite">
+                {aiPillars[active].title}: {aiPillars[active].text}
+              </p>
+            </motion.div>
+
+            {/* central object: the assistant inside a framed shape */}
+            <motion.div
+              id="ai-chat"
+              className="relative lg:sticky lg:top-[calc(76px+clamp(0.75rem,3svh,2rem))] lg:col-span-7"
+              onPointerEnter={() => setHeld(true)}
+              onPointerLeave={() => setHeld(false)}
+              initial={reduce ? false : { opacity: 0, y: 60 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: inViewMargin }}
+              transition={{ duration: dur.lg, ease: ease.out, delay: 0.1 }}
+            >
+              <Frame step={active} reduce={!!reduce} />
+              <AiChatDemo pillar={active} play={inView} onDone={onDone} className="relative mx-auto max-w-[720px]" />
+            </motion.div>
+          </div>
+
+          {/* closing statement: words appear, then the key phrase settles into ice serif */}
+          <div className="mt-[clamp(5rem,16svh,10rem)]">
+            <SectionHead tone="dark" label="Our approach" />
+            <Statement className="mt-8 max-w-[62rem] font-display text-[clamp(1.75rem,3.2vw,3.25rem)] leading-[1.1] font-medium tracking-[-0.03em] text-white" />
           </div>
         </div>
       </div>
     </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+
+/**
+ * Hairline frame behind the assistant (Polpharma's framed objects): a large
+ * circle and a rounded diamond, each turning a little with every pillar. Pure
+ * SVG strokes; it sits outside the window and is trimmed by the navy frame.
+ */
+function Frame({ step, reduce }: { step: number; reduce: boolean }) {
+  const spring = { type: "spring" as const, stiffness: 60, damping: 18 };
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none absolute top-1/2 left-1/2 hidden aspect-square w-[118%] -translate-x-1/2 -translate-y-1/2 lg:block"
+    >
+      <motion.svg
+        viewBox="0 0 200 200"
+        className="absolute inset-0 size-full"
+        initial={false}
+        animate={{ rotate: reduce ? 0 : step * 12 }}
+        transition={spring}
+      >
+        <circle cx="100" cy="100" r="98" fill="none" stroke="rgba(167,227,242,0.22)" strokeWidth="0.35" />
+        <circle cx="100" cy="2" r="1.4" fill="#A7E3F2" />
+        <circle cx="100" cy="100" r="74" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="0.3" strokeDasharray="1 2.2" />
+      </motion.svg>
+      <motion.svg
+        viewBox="0 0 200 200"
+        className="absolute inset-[9%] size-[82%]"
+        initial={false}
+        animate={{ rotate: reduce ? 45 : 45 - step * 8 }}
+        transition={spring}
+      >
+        <rect x="22" y="22" width="156" height="156" rx="34" fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth="0.4" />
+      </motion.svg>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+
+const STATEMENT: { w: string; key?: boolean }[] = [
+  ..."The goal isn't to create content for AI. The goal is to create".split(" ").map((w) => ({ w })),
+  ..."better information for people".split(" ").map((w) => ({ w, key: true })),
+  ..."that AI and search engines can understand.".split(" ").map((w) => ({ w })),
+];
+const STATEMENT_TEXT = STATEMENT.map((s) => s.w).join(" ");
+
+/**
+ * Aren's opacity-then-colour reveal, scroll-scrubbed: every word rises from a
+ * faint state to white; the key phrase is set in serif italic and, a beat
+ * later, settles from white into ice.
+ */
+function Statement({ className }: { className?: string }) {
+  const ref = useRef<HTMLParagraphElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.5"] });
+  const n = STATEMENT.length;
+  return (
+    <p ref={ref} className={className} aria-label={STATEMENT_TEXT}>
+      {STATEMENT.map((s, i) => (
+        <Word
+          key={i}
+          word={s.w}
+          accent={!!s.key}
+          progress={scrollYProgress}
+          range={[i / n, Math.min(1, (i + 1.5) / n)]}
+          still={!!reduce}
+        />
+      ))}
+    </p>
+  );
+}
+
+function Word({
+  word,
+  accent,
+  progress,
+  range,
+  still,
+}: {
+  word: string;
+  accent: boolean;
+  progress: MotionValue<number>;
+  range: [number, number];
+  still: boolean;
+}) {
+  const opacity = useTransform(progress, range, [0.18, 1]);
+  // the colour step lands after the opacity step
+  const color = useTransform(progress, [range[1], Math.min(1, range[1] + 0.12)], ["#FFFFFF", "#A7E3F2"]);
+  return (
+    <span aria-hidden className={cn("inline-block whitespace-pre", accent && "em-serif")}>
+      <motion.span style={still ? { color: accent ? "#A7E3F2" : undefined } : { opacity, color: accent ? color : undefined }}>
+        {word}
+      </motion.span>{" "}
+    </span>
   );
 }

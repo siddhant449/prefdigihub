@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
+import { Instrument_Serif } from "next/font/google";
 import { SmoothScroll } from "@/components/providers/smooth-scroll";
 import { AuditModalProvider } from "@/components/providers/audit-modal";
 import { IntroProvider } from "@/components/providers/intro";
@@ -18,6 +20,16 @@ const general = localFont({
   ],
 });
 
+// Instrument Serif (OFL): editorial accent for emphasis words in headlines,
+// mixed into General Sans the way the reference studios pair grotesk + serif.
+const serif = Instrument_Serif({
+  variable: "--font-instrument",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "Pref Digi Hub | Digital Growth, Engineered",
   description:
@@ -30,7 +42,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${general.variable} ${GeistSans.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${general.variable} ${GeistSans.variable} ${GeistMono.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
         {/* Runs before first paint: skip the intro on repeat visits in this session. */}
         <script

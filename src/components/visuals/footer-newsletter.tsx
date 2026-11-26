@@ -11,10 +11,13 @@ export function FooterNewsletter() {
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-end">
-      <h3 className="max-w-[20ch] text-[clamp(1.75rem,3vw,2.75rem)] leading-[1.05] tracking-[-0.035em] text-white">
-        Get growth insights
-        <span className="block text-white/60">and the occasional audit offer, straight to your inbox.</span>
-      </h3>
+      <div>
+        <p className="mono-label text-white/60">(Newsletter) Monthly, no spam</p>
+        <h3 className="mt-4 max-w-[20ch] text-[clamp(1.75rem,3vw,2.75rem)] leading-[1.05] tracking-[-0.035em] text-white">
+          Get <span className="em-serif text-ice">growth insights</span>
+          <span className="block text-white/60">and the occasional audit offer, straight to your inbox.</span>
+        </h3>
+      </div>
 
       <div className="relative h-[64px]">
         <AnimatePresence mode="wait" initial={false}>

@@ -16,10 +16,11 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { serviceHref, services, type Service, type ServiceKey } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { dur, ease, inViewMargin } from "@/lib/motion";
+import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { LineReveal } from "@/components/ui/text/line-reveal";
 import { ServiceVisual } from "@/components/visuals/service-visuals";
-import { Scramble } from "@/components/motion/scramble";
+import { SectionHead } from "@/components/ui/section-head";
 
 /**
  * 02 Services as an expanding panel accordion (lg+): seven tall panels side
@@ -64,6 +65,48 @@ const TONE: Record<ServiceKey, Tone> = {
 };
 
 const INTENT_MS = 120;
+
+/** "Lead Generation" -> Lead <serif italic>Generation</serif>; single words stay sans. */
+function AccentTitle({ title, accent }: { title: string; accent: string }): ReactNode {
+  const i = title.lastIndexOf(" ");
+  if (i < 0) return title;
+  return (
+    <>
+      {title.slice(0, i)} <span className={cn("em-serif", accent)}>{title.slice(i + 1)}</span>
+    </>
+  );
+}
+
+/** Ledger rows inside a panel (Signal-A / Polpharma): mono label left, content right. */
+function Ledger({ service: s, tone, full }: { service: Service; tone: Tone; full: boolean }) {
+  const label = cn("mono-label pt-0.5", tone.dark ? "text-ice" : "text-slate");
+  return (
+    <dl className="grid grid-cols-[6.5rem_minmax(0,1fr)] text-[15px] leading-relaxed">
+      <dt className={cn(label, "border-t py-3", tone.dark ? "border-white/15" : "border-ink/10")}>What we do</dt>
+      <dd className={cn("border-t py-3", tone.dark ? "border-white/15 text-white/85" : "border-ink/10 text-slate")}>
+        {full ? (
+          <>
+            <span className="hidden xl:[@media(min-height:800px)]:inline">{s.summary}</span>
+            <span className="xl:[@media(min-height:800px)]:hidden">{s.short}</span>
+          </>
+        ) : (
+          s.short
+        )}
+      </dd>
+      <dt className={cn(label, "border-t border-b py-3", tone.dark ? "border-white/15" : "border-ink/10")}>Includes</dt>
+      <dd className={cn("border-t border-b py-3", tone.dark ? "border-white/15" : "border-ink/10")}>
+        <ul className="flex flex-wrap gap-x-4 gap-y-1" aria-label={`${s.title} includes`}>
+          {s.features.map((f) => (
+            <li key={f} className="flex items-center gap-2">
+              <span aria-hidden className={cn("size-1.5 rounded-full", tone.dark ? "bg-ice" : "bg-teal")} />
+              {f}
+            </li>
+          ))}
+        </ul>
+      </dd>
+    </dl>
+  );
+}
 const num = (i: number) => String(i + 1).padStart(2, "0");
 
 export function Services() {
@@ -72,22 +115,18 @@ export function Services() {
   return (
     <section id="services" className="relative scroll-mt-24 bg-mist py-[clamp(5rem,14svh,10rem)] text-ink">
       <div className="container-x">
-        {/* header */}
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+        {/* header: mono ledger line, then the statement with a serif accent */}
+        <SectionHead index="02" label="Services" note="Seven disciplines, one system" />
+        <div className="mt-[clamp(2rem,6svh,4rem)] grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <motion.span
-              aria-hidden
-              className="numeral block text-[clamp(1.75rem,3vw,3rem)] leading-none"
-              initial={reduce ? false : { opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: inViewMargin }}
-              transition={{ duration: dur.md, ease: ease.out }}
-            >
-              <Scramble text="02" trigger="view" duration={700} />
-            </motion.span>
             <LineReveal
-              className="mt-5 text-[clamp(2.25rem,min(4.6vw,8svh),5rem)] leading-[1.02] tracking-[-0.04em]"
-              lines={["Everything you need", <span key="2" className="text-brand">to build digital growth</span>]}
+              className="text-[clamp(2.25rem,min(4.6vw,8svh),5rem)] leading-[1.02] tracking-[-0.04em]"
+              lines={[
+                "Everything you need",
+                <span key="2">
+                  to build <span className="em-serif text-brand">digital growth</span>
+                </span>,
+              ]}
             />
           </div>
           <motion.p
@@ -205,7 +244,7 @@ function PanelRow() {
                 on ? "opacity-0 duration-200" : "opacity-100 delay-300 duration-500",
               )}
             >
-              <span className={cn("font-display text-[15px] font-medium tabular-nums", tone.muted)}>{num(i)}</span>
+              <span className={cn("mono-label", tone.muted)}>{num(i)}</span>
               <span className="rotate-180 font-display text-[clamp(1.125rem,1.5vw,1.375rem)] font-medium tracking-[-0.02em] whitespace-nowrap [writing-mode:vertical-rl]">
                 {s.title}
               </span>
@@ -253,15 +292,21 @@ function PanelBody({ service: s, index, tone, reduce }: { service: Service; inde
   return (
     // fixed min width: the content never reflows while the panel animates open
     <div className="grid h-full min-w-[28rem] grid-rows-[minmax(0,10.5rem)_minmax(0,1fr)] gap-5 p-[clamp(1.25rem,2vw,2rem)] xl:min-w-[36rem] xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] xl:grid-rows-1 xl:gap-[clamp(1.25rem,2vw,2rem)]">
+      {/* shape morph (Polpharma): the visual opens out of an oval that settles
+          into a rounded rectangle while it scales up */}
       <motion.div
-        className="h-full max-h-[26rem] min-h-0 self-center"
+        className={cn(
+          "relative h-full max-h-[26rem] min-h-0 self-center overflow-hidden",
+          tone.dark ? "bg-white/[0.06]" : "bg-ink/[0.03]",
+        )}
+        style={{ borderRadius: 20 }}
         {...(reduce
           ? {}
           : {
-              initial: { opacity: 0, scale: 1.06, clipPath: "inset(10% 10% 10% 10% round 20px)" },
-              animate: { opacity: 1, scale: 1, clipPath: "inset(0% 0% 0% 0% round 20px)" },
+              initial: { opacity: 0, scale: 0.62, borderRadius: "50%" },
+              animate: { opacity: 1, scale: 1, borderRadius: "20px" },
               exit: { opacity: 0, transition: { duration: 0.15 } },
-              transition: { duration: 0.9, ease: ease.out, delay: 0.2 },
+              transition: { duration: 1, ease: ease.out, delay: 0.18 },
             })}
       >
         <ServiceVisual service={s.key} />
@@ -269,43 +314,19 @@ function PanelBody({ service: s, index, tone, reduce }: { service: Service; inde
 
       <div className="pointer-events-auto flex min-h-0 min-w-0 flex-col">
         <motion.div className="flex items-center gap-3" {...item(0)}>
-          <span className={cn("font-display text-[15px] font-medium tabular-nums", tone.muted)}>{num(index)}</span>
+          <span className={cn("mono-label", tone.muted)}>({num(index)})</span>
           <span className={cn("h-px w-10", tone.rule)} />
-          <span
-            className={cn("truncate text-[13px] font-medium tracking-[0.08em] uppercase", tone.dark ? "text-ice" : "text-brand")}
-          >
-            {s.tag}
-          </span>
+          <span className={cn("mono-label truncate", tone.dark ? "text-ice" : "text-brand")}>{s.tag}</span>
         </motion.div>
         <motion.h3
           className="mt-[clamp(0.5rem,1.5svh,1.25rem)] font-display text-[clamp(1.75rem,min(3.4vw,6svh),3.75rem)] leading-[1] font-medium tracking-[-0.04em]"
           {...item(1)}
         >
-          {s.title}
+          <AccentTitle title={s.title} accent={tone.dark ? "text-ice" : "text-brand"} />
         </motion.h3>
-        {/* the full summary when there is room, the one-line version on shorter screens */}
-        <motion.p
-          className={cn(
-            "mt-[clamp(0.75rem,2svh,1.25rem)] hidden text-[16px] leading-relaxed xl:[@media(min-height:800px)]:block",
-            tone.muted,
-          )}
-          {...item(2)}
-        >
-          {s.summary}
-        </motion.p>
-        <motion.p
-          className={cn("mt-[clamp(0.75rem,2svh,1.25rem)] text-[16px] leading-relaxed xl:[@media(min-height:800px)]:hidden", tone.muted)}
-          {...item(2)}
-        >
-          {s.short}
-        </motion.p>
-        <motion.ul className="mt-5 flex flex-wrap gap-2" aria-label={`${s.title} includes`} {...item(3)}>
-          {s.features.map((f) => (
-            <li key={f} className={cn("rounded-full border px-3 py-1.5 text-[14px]", tone.chip)}>
-              {f}
-            </li>
-          ))}
-        </motion.ul>
+        <motion.div className="mt-[clamp(0.75rem,2.5svh,1.75rem)]" {...item(2)}>
+          <Ledger service={s} tone={tone} full />
+        </motion.div>
         <motion.div className="mt-auto pt-6" {...item(4)}>
           <Button variant={tone.dark ? "light" : "primary"} href={serviceHref[s.key]} icon={<ArrowUpRight size={18} />}>
             Learn more about {s.title}
@@ -347,7 +368,7 @@ function CardDeck() {
               transition={{ duration: dur.md, ease: ease.out }}
             >
               <div className="flex items-center justify-between gap-4">
-                <span className={cn("font-display text-[15px] font-medium tabular-nums", tone.muted)}>{num(i)}</span>
+                <span className={cn("mono-label", tone.muted)}>({num(i)})</span>
                 <span
                   aria-hidden
                   className={cn(
@@ -359,24 +380,15 @@ function CardDeck() {
                 </span>
               </div>
               <h3 className="mt-3 font-display text-[clamp(1.75rem,7vw,2.5rem)] leading-[1.02] font-medium tracking-[-0.03em]">
-                {s.title}
+                <AccentTitle title={s.title} accent={tone.dark ? "text-ice" : "text-brand"} />
               </h3>
-              <p
-                className={cn("mt-1 text-[13px] font-medium tracking-[0.08em] uppercase", tone.dark ? "text-ice" : "text-brand")}
-              >
-                {s.tag}
-              </p>
+              <p className={cn("mono-label mt-2", tone.dark ? "text-ice" : "text-brand")}>{s.tag}</p>
               <div className="mt-5 h-[clamp(11rem,44vw,15rem)]">
                 <ServiceVisual service={s.key} />
               </div>
-              <p className={cn("mt-5 text-[16px] leading-relaxed", tone.muted)}>{s.short}</p>
-              <ul className="mt-4 flex flex-wrap gap-2" aria-label={`${s.title} includes`}>
-                {s.features.map((f) => (
-                  <li key={f} className={cn("rounded-full border px-3 py-1.5 text-[14px]", tone.chip)}>
-                    {f}
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-5">
+                <Ledger service={s} tone={tone} full={false} />
+              </div>
               <div className="mt-6">
                 <Button variant={tone.dark ? "light" : "primary"} href={serviceHref[s.key]} icon={<ArrowUpRight size={18} />}>
                   Learn more about {s.title}

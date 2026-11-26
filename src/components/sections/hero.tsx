@@ -85,16 +85,16 @@ export function Hero() {
           {/* top row: section numeral + scroll cue */}
           <div className="flex items-start justify-between">
             <motion.span
-              className="numeral numeral-light text-[clamp(1.75rem,3vw,3rem)] leading-none"
+              className="mono-label flex items-baseline gap-3 text-ice"
               initial={{ opacity: 0, y: 12 }}
               animate={ready ? { opacity: 1, y: 0 } : undefined}
               transition={{ duration: dur.md, ease: ease.out, delay: 0.9 }}
             >
-              01
+              <span className="text-white">(01)</span> Digital growth agency
             </motion.span>
             <motion.div
               aria-hidden
-              className="hidden items-center gap-3 text-[13px] font-medium tracking-[0.14em] text-white/70 uppercase sm:flex"
+              className="mono-label hidden items-center gap-3 text-white/75 sm:flex"
               initial={{ opacity: 0 }}
               animate={ready ? { opacity: 1 } : undefined}
               transition={{ duration: dur.md, delay: 1.4 }}
@@ -114,7 +114,15 @@ export function Hero() {
                 play={ready}
                 delay={0.55}
                 className="text-[clamp(2.6rem,min(7vw,11svh),8rem)] leading-[0.96] tracking-[-0.045em] text-white"
-                lines={["Get found.", "Get chosen.", <span key="3" className="text-ice">Get more customers.</span>]}
+                lines={[
+                  "Get found.",
+                  <>
+                    Get <span className="em-serif pr-[0.06em]">chosen.</span>
+                  </>,
+                  <span key="3" className="text-ice">
+                    Get more customers.
+                  </span>,
+                ]}
                 lineStyles={reduce ? undefined : [{ x: l1 }, { x: l2 }, { x: l3 }]}
               />
               <motion.div style={reduce ? undefined : { opacity: fade }}>

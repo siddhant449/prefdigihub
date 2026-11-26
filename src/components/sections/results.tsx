@@ -21,7 +21,7 @@ import { useAudit } from "@/components/providers/audit-modal";
 import { Button } from "@/components/ui/button";
 import { Counter } from "@/components/ui/counter";
 import { LineReveal } from "@/components/ui/text/line-reveal";
-import { Scramble } from "@/components/motion/scramble";
+import { SectionHead } from "@/components/ui/section-head";
 import { VelocitySkew } from "@/components/motion/scroll-fx";
 import { useDarkZone } from "@/lib/page-theme";
 
@@ -83,49 +83,24 @@ export function Results() {
       className="relative scroll-mt-24 bg-mist pt-[clamp(5rem,14svh,10rem)] pb-[clamp(3rem,10svh,7rem)] text-ink"
     >
       <div className="container-x">
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
-            <motion.span
-              aria-hidden
-              className="numeral block text-[clamp(1.75rem,3vw,3rem)] leading-none"
-              initial={reduce ? false : { opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: inViewMargin }}
-              transition={{ duration: dur.md, ease: ease.out }}
-            >
-              <Scramble text="05" trigger="view" duration={700} />
-            </motion.span>
-            <LineReveal
-              className="mt-5 text-[clamp(2.25rem,min(4.6vw,8svh),5rem)] leading-[1.02] tracking-[-0.04em]"
-              lines={["We focus on what", "matters most:", <span key="3" className="text-brand">business outcomes</span>]}
-            />
-          </div>
-
-          {/* editorial index of the work below */}
-          <motion.div
-            className="lg:col-span-4 lg:justify-self-end"
+        <SectionHead index="05" label="Case studies" note="Real numbers only" />
+        <div className="mt-[clamp(2rem,6svh,4rem)] grid gap-6 lg:grid-cols-12 lg:items-end">
+          <LineReveal
+            className="text-[clamp(2.25rem,min(4.6vw,8svh),5rem)] leading-[1.02] tracking-[-0.04em] lg:col-span-8"
+            lines={["We focus on what", "matters most:", <span key="3" className="em-serif text-brand">business outcomes</span>]}
+          />
+          <motion.p
+            className="max-w-[24rem] text-[17px] leading-relaxed text-slate lg:col-span-4 lg:justify-self-end"
             initial={reduce ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: inViewMargin }}
             transition={{ duration: dur.md, ease: ease.out, delay: 0.2 }}
           >
-            <p className="text-[17px] leading-relaxed text-slate">Real strategies. Real results.</p>
-            <ol className="mt-4 w-full border-b border-line sm:w-[26rem]">
-              {caseStudies.map((c, i) => (
-                <li key={c.key} className="border-t border-line">
-                  <a
-                    href={`#case-${c.key}`}
-                    className="grid grid-cols-[2.5rem_1fr_auto] items-center gap-2 py-3 text-[15px] font-medium text-ink transition-colors duration-300 hover:text-brand focus-visible:text-brand"
-                  >
-                    <span className="font-display font-normal text-slate tabular-nums">0{i + 1}</span>
-                    <span>{c.client}</span>
-                    <ArrowDownRight size={16} aria-hidden />
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </motion.div>
+            Real strategies. Real results.
+          </motion.p>
         </div>
+
+        <CaseIndex />
       </div>
 
       <div className="mt-[clamp(2.5rem,7svh,5rem)] space-y-[clamp(1.25rem,4svh,3rem)]">
@@ -134,6 +109,154 @@ export function Results() {
         )}
       </div>
     </section>
+  );
+}
+
+/* ---------------------------------------------------------------------------
+ * Giant hover-reveal index (Bulletproof): huge client names as ledger rows,
+ * a card with the case's biggest real number follows the pointer.
+ * ------------------------------------------------------------------------- */
+
+const POWER3 = [0.215, 0.61, 0.355, 1] as const;
+const metaOf = (c: CaseStudy, keys: string[]) => c.meta.find((m) => keys.includes(m.k))?.v ?? "";
+/** the largest real figure in the case (never a null) */
+const biggest = (c: CaseStudy): Metric | null =>
+  metricsOf(c).reduce<Metric | null>((a, b) => (!a || b.value > a.value ? b : a), null);
+
+function CaseIndex() {
+  const reduce = useReducedMotion();
+  const area = useRef<HTMLDivElement>(null);
+  const card = useRef<HTMLDivElement>(null);
+  const [hover, setHover] = useState<number | null>(null);
+  const [fine, setFine] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(pointer: fine)");
+    const sync = () => setFine(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  // the card trails the pointer (lerp) and leans with horizontal speed; runs only while shown
+  const target = useRef({ x: 0, y: 0 });
+  useEffect(() => {
+    if (hover === null || !fine || reduce) return;
+    const pos = { ...target.current };
+    let raf = 0;
+    const tick = () => {
+      const dx = target.current.x - pos.x;
+      pos.x += dx * 0.12;
+      pos.y += (target.current.y - pos.y) * 0.12;
+      const tilt = Math.max(-6, Math.min(6, dx * 0.05));
+      if (card.current) card.current.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0) rotate(${tilt}deg)`;
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [hover, fine, reduce]);
+
+  const onMove = (e: React.PointerEvent) => {
+    const r = area.current?.getBoundingClientRect();
+    if (!r) return;
+    target.current = { x: e.clientX - r.left, y: e.clientY - r.top };
+  };
+
+  const shown = hover !== null ? caseStudies[hover] : null;
+  const big = shown ? biggest(shown) : null;
+
+  return (
+    <div
+      ref={area}
+      className="relative mt-[clamp(2.5rem,7svh,5rem)]"
+      onPointerMove={onMove}
+      onPointerLeave={() => setHover(null)}
+    >
+      <div className="mono-label grid grid-cols-[3.5rem_minmax(0,1fr)_auto] gap-4 pb-3 text-slate lg:grid-cols-[3.5rem_minmax(0,1fr)_repeat(3,11rem)_2rem]">
+        <span>No.</span>
+        <span>Client</span>
+        <span className="hidden lg:block">Sector</span>
+        <span className="hidden lg:block">Market</span>
+        <span className="hidden lg:block">Engagement</span>
+        <span aria-hidden className="hidden lg:block" />
+      </div>
+      <ol className="border-b border-line">
+        {caseStudies.map((c, i) => {
+          return (
+            <motion.li
+              key={c.key}
+              className="border-t border-line"
+              initial={reduce ? false : { opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+              transition={{ duration: 1.2, ease: POWER3, delay: i * 0.1 }}
+            >
+              <a
+                href={`#case-${c.key}`}
+                data-cursor="View"
+                onPointerEnter={() => setHover(i)}
+                onFocus={(e) => {
+                  // keyboard: park the card beside the focused row
+                  const r = area.current?.getBoundingClientRect();
+                  const row = e.currentTarget.getBoundingClientRect();
+                  if (r) target.current = { x: r.width * 0.55, y: row.top - r.top + row.height / 2 };
+                  setHover(i);
+                }}
+                onBlur={() => setHover(null)}
+                className={cn(
+                  "grid grid-cols-[3.5rem_minmax(0,1fr)_auto] items-center gap-4 py-[clamp(1rem,3svh,1.75rem)] text-slate transition-colors duration-500 hover:text-ink focus-visible:text-ink lg:grid-cols-[3.5rem_minmax(0,1fr)_repeat(3,11rem)_2rem]",
+                  hover === i && "text-ink",
+                )}
+              >
+                <span className="mono-label self-start pt-[0.9em] tabular-nums">({String(i + 1).padStart(2, "0")})</span>
+                <span className="font-display text-[clamp(2.25rem,4.6vw,5.5rem)] leading-[0.95] font-medium tracking-[-0.045em] text-balance transition-transform duration-[800ms] ease-[cubic-bezier(0.19,1,0.22,1)] [a:hover>&]:translate-x-3 [a:focus-visible>&]:translate-x-3">
+                  {c.client}
+                </span>
+                <span className="mono-label hidden lg:block">{metaOf(c, ["Industry"])}</span>
+                <span className="mono-label hidden lg:block">{metaOf(c, ["Headquarters", "Market"])}</span>
+                <span className="mono-label hidden lg:block">{metaOf(c, ["Engagement", "Duration"])}</span>
+                <ArrowDownRight
+                  size={22}
+                  aria-hidden
+                  className="justify-self-end transition-transform duration-[800ms] ease-[cubic-bezier(0.19,1,0.22,1)] [a:hover>&]:-rotate-45"
+                />
+              </a>
+            </motion.li>
+          );
+        })}
+      </ol>
+
+      {/* the trailing card (fine pointers only; decorative, the numbers are in each story) */}
+      {fine && !reduce && (
+        <div aria-hidden className="pointer-events-none absolute top-0 left-0 z-20">
+          <div ref={card} className="will-change-transform">
+            <AnimatePresence>
+              {shown && big && (
+                <motion.div
+                  key={shown.key}
+                  className={cn(
+                    "absolute -top-28 left-6 w-[19rem] overflow-hidden rounded-[22px] p-5 shadow-[0_30px_60px_-25px_rgba(6,22,63,0.45)]",
+                    isNavy(shown) ? "bg-navy text-white" : "border border-line bg-white text-ink",
+                  )}
+                  initial={{ opacity: 0, scale: 0.85, clipPath: "inset(40% 20% 40% 20% round 22px)" }}
+                  animate={{ opacity: 1, scale: 1, clipPath: "inset(0% 0% 0% 0% round 22px)" }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={{ duration: 0.5, ease: [0.19, 1, 0.22, 1] }}
+                >
+                  <p className={cn("mono-label", isNavy(shown) ? "text-ice" : "text-brand")}>{big.label}</p>
+                  <p className="mt-2 font-display text-[3rem] leading-none font-medium tracking-[-0.045em] whitespace-nowrap">
+                    {big.text}
+                  </p>
+                  <p className={cn("em-serif mt-4 text-[19px] leading-snug", isNavy(shown) ? "text-white/85" : "text-slate")}>
+                    {shown.sector}
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -270,10 +393,10 @@ function StoryHead({
   return (
     <div className="grid gap-[clamp(1rem,3svh,2rem)] lg:grid-cols-12 lg:gap-10">
       <div className="lg:col-span-7">
-        <div className={cn("flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px]", navy ? "text-ice" : "text-slate")}>
-          <span className="font-semibold">Case {String(index + 1).padStart(2, "0")}</span>
-          <span aria-hidden className={cn("h-px w-8", navy ? "bg-white/30" : "bg-line")} />
-          <span>{study.sector}</span>
+        <div className={cn("flex flex-wrap items-baseline gap-x-3 gap-y-1", navy ? "text-ice" : "text-slate")}>
+          <span className={cn("mono-label", navy ? "text-white" : "text-ink")}>(Case {String(index + 1).padStart(2, "0")})</span>
+          <span aria-hidden className={cn("h-px w-8 self-center", navy ? "bg-white/30" : "bg-line")} />
+          <span className="em-serif text-[clamp(1.05rem,2.4svh,1.4rem)] leading-tight">{study.sector}</span>
         </div>
         <h3 className="mt-[clamp(0.5rem,1.8svh,1.25rem)] text-[clamp(2rem,min(3.6vw,6.4svh),4.25rem)] leading-[0.98] tracking-[-0.04em]">
           {study.client}
@@ -296,23 +419,18 @@ function StoryHead({
           {study.text}
         </p>
       </div>
-      <dl
-        className={cn(
-          "grid grid-cols-2 self-start overflow-hidden rounded-2xl border lg:col-span-5",
-          navy ? "border-white/15 bg-white/[0.04]" : "border-line bg-mist/60",
-        )}
-      >
-        {study.meta.map((row, i) => (
+      {/* Signal-A ledger: mono headers, hairline rows */}
+      <dl className={cn("self-start border-b lg:col-span-5", navy ? "border-white/15" : "border-line")}>
+        {study.meta.map((row) => (
           <div
             key={row.k}
             className={cn(
-              "px-4 py-[clamp(0.6rem,1.6svh,0.9rem)]",
-              i % 2 === 0 && (navy ? "border-r border-white/15" : "border-r border-line"),
-              i < 2 && (navy ? "border-b border-white/15" : "border-b border-line"),
+              "grid grid-cols-[minmax(7rem,38%)_1fr] items-baseline gap-4 border-t py-[clamp(0.5rem,1.4svh,0.8rem)]",
+              navy ? "border-white/15" : "border-line",
             )}
           >
-            <dt className={cn("text-[13px]", navy ? "text-ice" : "text-slate")}>{row.k}</dt>
-            <dd className="mt-0.5 text-[15px] leading-snug font-medium">{row.v}</dd>
+            <dt className={cn("mono-label", navy ? "text-ice" : "text-slate")}>{row.k}</dt>
+            <dd className="text-[15px] leading-snug font-medium">{row.v}</dd>
           </div>
         ))}
       </dl>
@@ -337,7 +455,7 @@ function StoryActions({ study, navy }: { study: CaseStudy; navy: boolean }) {
 
 function MetricLabel({ label, navy }: { label: string; navy: boolean }) {
   return (
-    <div className="relative mb-[clamp(0.25rem,1svh,0.75rem)] h-[1.6em] overflow-hidden text-[clamp(15px,2.2svh,18px)] font-medium">
+    <div className="mono-label relative mb-[clamp(0.25rem,1svh,0.75rem)] h-[1.6em] overflow-hidden">
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.p
           key={label}
@@ -447,7 +565,7 @@ function RailItem({
         onClick={() => onPick(i)}
         aria-current={on ? "true" : undefined}
         className={cn(
-          "flex w-[7.25rem] flex-col gap-2 rounded-lg px-2 py-1.5 text-left text-[14px] font-medium transition-colors duration-300",
+          "mono-label flex w-[7.5rem] flex-col gap-2 rounded-lg px-2 py-1.5 text-left transition-colors duration-300",
           navy
             ? on
               ? "text-white"
@@ -497,7 +615,7 @@ function FlatStory({ study, index }: { study: CaseStudy; index: number }) {
           <ul className={cn("mt-8 grid border-t sm:grid-cols-2", navy ? "border-white/15" : "border-line")}>
             {metrics.map((x) => (
               <li key={x.label} className={cn("border-b py-5 sm:odd:pr-6", navy ? "border-white/15" : "border-line")}>
-                <p className={cn("text-[15px] font-medium", navy ? "text-ice" : "text-brand")}>{x.label}</p>
+                <p className={cn("mono-label", navy ? "text-ice" : "text-brand")}>{x.label}</p>
                 <p className="mt-1 font-display text-[clamp(2.75rem,11vw,5rem)] leading-none font-medium tracking-[-0.04em] whitespace-nowrap">
                   {x.text}
                 </p>

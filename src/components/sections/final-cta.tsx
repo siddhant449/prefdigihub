@@ -9,7 +9,7 @@ import { LineReveal } from "@/components/ui/text/line-reveal";
 import { contact } from "@/lib/content";
 import { dur, ease, inViewMargin } from "@/lib/motion";
 import { cn } from "@/lib/utils";
-import { Scramble } from "@/components/motion/scramble";
+import { SectionHead } from "@/components/ui/section-head";
 import { useDarkZone } from "@/lib/page-theme";
 
 /**
@@ -86,21 +86,24 @@ export function FinalCta() {
         />
 
         <div className="container-x flex h-full flex-col gap-[clamp(1.5rem,4svh,2.5rem)] py-[clamp(2.5rem,8svh,4rem)] lg:justify-between lg:py-[clamp(1.25rem,4svh,3rem)]">
-          <div className="flex items-start justify-between gap-6">
-            <motion.span {...rise(0)} className="numeral numeral-light text-[clamp(1.75rem,3vw,3rem)] leading-none">
-              <Scramble text="07" trigger="view" duration={700} />
-            </motion.span>
-            <motion.p {...rise(0.05)} className="flex items-center gap-2.5 text-[15px] font-medium text-ice">
-              <span aria-hidden className="size-1.5 rounded-full bg-ice" />
-              Free search visibility check
-            </motion.p>
-          </div>
+          <SectionHead tone="dark" index="07" label="Get started" note="Free search visibility check" />
 
+          {/* Signal-A style statement: every line justified edge to edge, grotesk mixed with serif italic */}
           <LineReveal
             as="h2"
             delay={0.1}
+            label="Is your brand showing up where your customers search?"
             className="text-[clamp(2.6rem,min(7.4vw,10.5svh),8.25rem)] leading-[0.94] tracking-[-0.05em] text-white"
-            lines={["Is your brand", "showing up where", <span key="3" className="text-ice">your customers search?</span>]}
+            lineClassName="sm:flex sm:items-baseline sm:justify-between"
+            lines={[
+              "Is your brand",
+              <>
+                <span className="em-serif text-ice">showing up</span> where
+              </>,
+              <>
+                your customers <span className="em-serif text-ice">search?</span>
+              </>,
+            ]}
           />
 
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
@@ -127,13 +130,13 @@ export function FinalCta() {
               >
                 {CLOCKS.map((c, i) => (
                   <div key={c.city} className={i === 0 ? "pt-3 pr-6" : "border-l border-white/15 pt-3 pl-6"}>
-                    <dt className="flex items-center gap-2 text-[14px] text-white/75">
+                    <dt className="mono-label flex items-center gap-2 text-white/75">
                       <span aria-hidden className="size-1.5 rounded-full bg-ice" />
                       {c.city}, {c.country}
                     </dt>
                     <dd
                       className={cn(
-                        "mt-1.5 font-display text-[clamp(1.375rem,2vw,1.75rem)] leading-none font-medium tracking-[-0.02em] tabular-nums transition-opacity duration-500",
+                        "mt-1.5 font-mono text-[clamp(1.375rem,2vw,1.75rem)] leading-none tracking-[-0.02em] tabular-nums transition-opacity duration-500",
                         now ? "opacity-100" : "opacity-0",
                       )}
                     >
@@ -238,15 +241,17 @@ function VisibilityCheck() {
             transition={{ duration: 0.5, ease: ease.out }}
             aria-live="polite"
           >
-            <p className="truncate text-[15px] text-white/80">
-              Quick look for <span className="font-semibold text-white">&ldquo;{query}&rdquo;</span>
+            <p className="flex min-w-0 items-baseline gap-3 text-[15px] text-white/80">
+              <span className="mono-label shrink-0 text-ice">Quick look</span>
+              <span className="truncate font-semibold text-white">&ldquo;{query}&rdquo;</span>
             </p>
-            <ul className="mt-2.5 grid grid-cols-2 gap-2 xl:grid-cols-4">
+            {/* mono ledger: platform left, status right, hairline rows */}
+            <ul className="mt-2 grid border-b border-white/15 sm:grid-cols-2 sm:gap-x-8">
               {PLATFORMS.map((p, i) => {
                 const ok = i < resolved;
                 return (
-                  <li key={p.name} className="rounded-2xl border border-white/10 bg-white/[0.06] px-3.5 py-2.5">
-                    <p className="flex items-center gap-2 text-[14px] font-medium text-white">
+                  <li key={p.name} className="flex items-center justify-between gap-4 border-t border-white/15 py-2">
+                    <span className="mono-label flex shrink-0 items-center gap-2 text-white">
                       {ok ? (
                         <span className="grid size-4 shrink-0 place-items-center rounded-full bg-ice text-navy">
                           <Check size={11} strokeWidth={3} aria-hidden />
@@ -258,8 +263,8 @@ function VisibilityCheck() {
                         />
                       )}
                       {p.name}
-                    </p>
-                    <p className="mt-1 text-[13px] leading-snug text-white/75">{ok ? p.ready : "Scanning"}</p>
+                    </span>
+                    <span className="truncate text-right text-[13px] text-white/75">{ok ? p.ready : "Scanning"}</span>
                   </li>
                 );
               })}
