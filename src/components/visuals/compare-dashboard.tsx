@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
 import { useId, useRef } from "react";
+import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 /**
  * Multi-platform analytics strip under the comparison split. Shows trend
@@ -49,7 +50,7 @@ export function CompareDashboard() {
   const ref = useRef<HTMLDivElement>(null);
   const live = useInView(ref, { margin: "100px" });
   const seen = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   return (
     <div ref={ref} className="overflow-hidden rounded-[24px] border border-line bg-surface shadow-[var(--shadow-card)]">
       {/* ledger header */}
@@ -75,7 +76,7 @@ export function CompareDashboard() {
 }
 
 function TileCard({ tile, index, play }: { tile: Tile; index: number; play: boolean }) {
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const id = useId();
   const delay = 0.15 + index * 0.1;
   const pts = tile.kind === "ring" ? [] : toPoints(tile.data);

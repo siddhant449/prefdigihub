@@ -1,12 +1,13 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { ArrowUp, Check, Star } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { aiPillars } from "@/lib/content";
 import { ease } from "@/lib/motion";
 import { useHydrated } from "@/lib/use-hydrated";
 import { cn } from "@/lib/utils";
+import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 /**
  * A faux AI assistant: the question types itself, the answer streams word by
@@ -134,7 +135,7 @@ export function AiChatDemo({
                 aria-selected={on}
                 onClick={() => setPicked({ pillar, engine: i })}
                 className={cn(
-                  "relative rounded-full px-3 py-1.5 text-[13px] font-medium whitespace-nowrap transition-colors duration-300",
+                  "relative rounded-full px-3 py-1.5 text-[13px] font-medium whitespace-nowrap transition-colors duration-300 max-lg:min-h-10",
                   on ? "text-ink" : "text-slate hover:text-ink focus-visible:text-ink",
                 )}
               >
@@ -184,7 +185,7 @@ function Conversation({
   play: boolean;
   onDone?: () => void;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const hydrated = useHydrated();
   const tokens = tokenize(script.a);
   const Q = script.q.length;

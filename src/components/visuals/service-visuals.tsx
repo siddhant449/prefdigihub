@@ -1,11 +1,13 @@
 "use client";
 
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
 import { BadgeCheck, Heart, Mail, MessageCircle, MousePointerClick, Search } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import type { ServiceKey } from "@/lib/content";
 import { ease } from "@/lib/motion";
 import { cn } from "@/lib/utils";
+import { useHydrated } from "@/lib/use-hydrated";
+import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 /**
  * v2 service mini animations: small, light product UI in the logo palette.
@@ -28,7 +30,8 @@ const C = {
 function useTick(interval: number, finalTick: number) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { margin: "0px 0px -5% 0px" });
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
+  const hydrated = useHydrated();
   const [t, setT] = useState(0);
 
   useEffect(() => {
@@ -37,7 +40,8 @@ function useTick(interval: number, finalTick: number) {
     return () => window.clearInterval(id);
   }, [inView, reduce, interval]);
 
-  return { ref, t: reduce ? finalTick : t, live: inView && !reduce };
+  // the finished frame only after hydration, so the first client render matches SSR
+  return { ref, t: hydrated && reduce ? finalTick : t, live: inView && !reduce };
 }
 
 function Frame({

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
 import { useLenis } from "lenis/react";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { useRef, type ReactNode } from "react";
@@ -12,6 +12,7 @@ import { askAi, contact, offices, serviceHref, services } from "@/lib/content";
 import { dur, ease, inViewMargin, stagger } from "@/lib/motion";
 import { useDarkZone } from "@/lib/page-theme";
 import { AmbientLiquid } from "@/components/gl/ambient-liquid";
+import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 const company = [
   { label: "About Us", href: "#process" },
@@ -22,8 +23,9 @@ const company = [
 
 const legal = ["Privacy Policy", "Terms & Conditions", "Cookie Policy"];
 
+// below lg the links get a 40px min height so they are comfortable tap targets
 const linkCls =
-  "text-[16px] leading-[1.4] text-white/85 transition-colors hover:text-ice focus-visible:text-ice";
+  "text-[16px] leading-[1.4] text-white/85 transition-colors hover:text-ice focus-visible:text-ice max-lg:min-h-10 max-lg:items-center";
 
 function Column({ title, children, i = 0 }: { title: string; children: ReactNode; i?: number }) {
   return (
@@ -46,7 +48,7 @@ function Column({ title, children, i = 0 }: { title: string; children: ReactNode
  */
 function WordmarkCurtain() {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
   const y = useTransform(scrollYProgress, [0, 1], ["-100%", "0%"]);
   return (
@@ -91,7 +93,7 @@ export function Footer() {
             <a
               href="#top"
               aria-label="Pref Digi Hub, back to top"
-              className="inline-flex rounded-md transition-opacity hover:opacity-80 focus-visible:opacity-80"
+              className="inline-flex rounded-md py-1.5 transition-opacity hover:opacity-80 focus-visible:opacity-80"
             >
               <BrandLogo tone="white" height={34} />
             </a>
@@ -178,7 +180,7 @@ export function Footer() {
               <RollLink
                 key={l}
                 href="#"
-                className="text-[15px] leading-[1.4] text-white/70 transition-colors hover:text-white focus-visible:text-white"
+                className="text-[15px] leading-[1.4] text-white/70 transition-colors hover:text-white focus-visible:text-white max-lg:min-h-10 max-lg:items-center"
               >
                 {l}
               </RollLink>

@@ -4,7 +4,6 @@ import {
   AnimatePresence,
   motion,
   useInView,
-  useReducedMotion,
   useScroll,
   useTransform,
   type MotionValue,
@@ -22,6 +21,7 @@ import { AiChatDemo } from "@/components/visuals/ai-chat-demo";
 import { useDarkZone } from "@/lib/page-theme";
 import { AmbientLiquid } from "@/components/gl/ambient-liquid";
 import { Tilt } from "@/components/motion/scroll-fx";
+import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 const DWELL_MS = 2600;
 const num = (i: number) => String(i + 1).padStart(2, "0");
@@ -43,7 +43,7 @@ export function AiSearch() {
   const [active, setActive] = useState(0);
   const [held, setHeld] = useState(false);
   const [doneFor, setDoneFor] = useState(-1);
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { margin: "-20% 0px -20% 0px" });
   const auto = !held && !reduce && inView;
@@ -116,7 +116,7 @@ export function AiSearch() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Ask ${e.name} about Pref Digi Hub (opens in a new tab)`}
-                          className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/[0.06] py-2 pr-3 pl-3.5 text-[15px] font-medium text-white transition-colors duration-300 hover:border-white hover:bg-surface hover:text-ink focus-visible:border-white focus-visible:bg-surface focus-visible:text-ink"
+                          className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/25 bg-white/[0.06] py-2 pr-3 pl-3.5 text-[15px] font-medium text-white transition-colors duration-300 hover:border-white hover:bg-surface hover:text-ink focus-visible:border-white focus-visible:bg-surface focus-visible:text-ink"
                         >
                           <span aria-hidden className="size-2 rounded-full" style={{ background: e.dot }} />
                           {e.name}
@@ -307,7 +307,7 @@ const STATEMENT_TEXT = STATEMENT.map((s) => s.w).join(" ");
  */
 function Statement({ className }: { className?: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.5"] });
   const n = STATEMENT.length;
   return (

@@ -1,12 +1,13 @@
 "use client";
 
-import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion } from "motion/react";
+import { AnimatePresence, animate, motion, useMotionValue } from "motion/react";
 import { useLenis } from "lenis/react";
 import { useEffect, useRef, useState } from "react";
 import { INTRO_KEY, useIntro } from "@/components/providers/intro";
 import { MARK, MARK_VIEWBOX as VB } from "@/components/visuals/logo-mark";
 import { ease } from "@/lib/motion";
 import { cn } from "@/lib/utils";
+import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 /**
  * v4 intro (first visit per session), built on the logo mark:
@@ -21,12 +22,10 @@ import { cn } from "@/lib/utils";
 const MIN_MS = 2000;
 const MAX_MS = 4500;
 const PLATFORMS = ["Google", "ChatGPT", "Maps", "Instagram", "Gemini", "Perplexity"];
-// a point inside the P's solid top bar (as % of the mark's own box): the zoom goes through here
-const ZOOM_ORIGIN = "42% 8%";
 
 export function Preloader() {
   const { finish } = useIntro();
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const lenis = useLenis();
   const [visible, setVisible] = useState(true);
   const [phase, setPhase] = useState<"load" | "exit">("load");
@@ -162,7 +161,8 @@ export function Preloader() {
               </defs>
 
               <motion.g
-                style={{ transformBox: "fill-box", transformOrigin: ZOOM_ORIGIN }}
+                // a point inside the P's top bar (motion renders SVG origins in its own fill box)
+                style={{ originX: 0.42, originY: 0.08 }}
                 initial={false}
                 animate={exit && !reduce ? { scale: 70 } : { scale: 1 }}
                 transition={{ duration: 1.05, ease: [0.7, 0, 0.2, 1] }}
@@ -250,7 +250,6 @@ function Shape({ d, delay, dot, reduce }: { d: string; delay: number; dot?: bool
   return (
     <motion.path
       d={d}
-      style={{ transformBox: "fill-box", transformOrigin: "50% 50%" }}
       initial={reduce ? false : dot ? { scale: 0, opacity: 0 } : { opacity: 0, y: 18, scale: 0.92 }}
       animate={{ scale: 1, opacity: 1, y: 0 }}
       transition={

@@ -1,9 +1,10 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { MessageCircle, Phone } from "lucide-react";
 import { useEffect, useState } from "react";
 import { contact } from "@/lib/content";
+import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 /**
  * Phone-first contact bar (below lg): WhatsApp + Call, the two ways people in
@@ -12,7 +13,7 @@ import { contact } from "@/lib/content";
  * comes into view.
  */
 export function MobileContactBar() {
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const [pastHero, setPastHero] = useState(false);
   const [atFooter, setAtFooter] = useState(false);
 

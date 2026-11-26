@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useLenis } from "lenis/react";
 import { X, Check, ChevronDown, ArrowUpRight } from "lucide-react";
 import {
@@ -14,6 +14,7 @@ import {
 } from "react";
 import { services } from "@/lib/content";
 import { ease } from "@/lib/motion";
+import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 type Ctx = { open: (service?: string) => void };
 const AuditCtx = createContext<Ctx>({ open: () => {} });
@@ -59,7 +60,7 @@ function Field({ label, children, wide }: { label: string; children: ReactNode; 
 function AuditDialog({ service, onClose }: { service?: string; onClose: () => void }) {
   const [sent, setSent] = useState(false);
   const id = useId();
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
 
   return (
     <motion.div

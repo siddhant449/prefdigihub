@@ -5,7 +5,6 @@ import {
   motion,
   useMotionTemplate,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useTransform,
   type MotionValue,
@@ -24,6 +23,7 @@ import { LineReveal } from "@/components/ui/text/line-reveal";
 import { SectionHead } from "@/components/ui/section-head";
 import { VelocitySkew } from "@/components/motion/scroll-fx";
 import { useDarkZone } from "@/lib/page-theme";
+import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 /**
  * 05 Case studies as "big number" stories. Each case pins for a while and its
@@ -74,7 +74,7 @@ const isNavy = (c: CaseStudy) => c.theme === "cobalt";
 
 export function Results() {
   const pinnable = usePinnable();
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const pinned = pinnable && !reduce;
 
   return (
@@ -124,7 +124,7 @@ const biggest = (c: CaseStudy): Metric | null =>
   metricsOf(c).reduce<Metric | null>((a, b) => (!a || b.value > a.value ? b : a), null);
 
 function CaseIndex() {
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const area = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<number | null>(null);
@@ -592,7 +592,7 @@ function RailItem({
  * ------------------------------------------------------------------------- */
 
 function FlatStory({ study, index }: { study: CaseStudy; index: number }) {
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const navy = isNavy(study);
   const metrics = metricsOf(study);
   return (

@@ -1,9 +1,11 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
 import { useRef, type ReactNode } from "react";
 import { Scramble } from "@/components/motion/scramble";
 import { cn } from "@/lib/utils";
+import { useHydrated } from "@/lib/use-hydrated";
+import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 /**
  * v3 section head (Signal-A / Polpharma ledger style):
@@ -27,7 +29,8 @@ export function SectionHead({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
+  const hydrated = useHydrated();
   const dark = tone === "dark";
 
   return (
@@ -46,9 +49,10 @@ export function SectionHead({
       <motion.div
         aria-hidden
         className={cn("h-px w-full", dark ? "bg-white/20" : "bg-line")}
-        initial={reduce ? false : { clipPath: "inset(0 100% 0 0)" }}
-        animate={inView || reduce ? { clipPath: "inset(0 0% 0 0)" } : undefined}
-        transition={{ duration: 1, ease: [0.215, 0.61, 0.355, 1] }}
+        // same initial frame as SSR; reduced motion just shows it drawn once hydrated
+        initial={{ clipPath: "inset(0 100% 0 0)" }}
+        animate={inView || (hydrated && reduce) ? { clipPath: "inset(0 0% 0 0)" } : undefined}
+        transition={{ duration: hydrated && reduce ? 0 : 1, ease: [0.215, 0.61, 0.355, 1] }}
       />
     </div>
   );

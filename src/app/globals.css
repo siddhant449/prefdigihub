@@ -11,7 +11,7 @@
   --color-mist: #f5f6f8;
   --color-white: #ffffff;
   --color-ink: #0b1220;
-  --color-slate: #4a5568;
+  --color-slate: #334155;
   --color-line: #e3e7ed;
   --color-navy: #06163f;
   --color-navy-2: #0b2557;
@@ -133,8 +133,9 @@ html.lenis, html.lenis body { height: auto; }
   /* Micro-labels: "(01) Services", data, captions */
   .mono-label {
     font-family: var(--font-mono);
-    font-size: 13px;
-    letter-spacing: 0.04em;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
   }
   .no-scrollbar { scrollbar-width: none; }
@@ -182,7 +183,7 @@ html.night {
 html.night :is([data-surface="dark"], .keep-light) {
   --color-mist: #f5f6f8;
   --color-ink: #0b1220;
-  --color-slate: #4a5568;
+  --color-slate: #334155;
   --color-line: #e3e7ed;
   --color-surface: #ffffff;
   --color-on-ink: #ffffff;

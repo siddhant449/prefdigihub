@@ -1,9 +1,10 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
 import { MapPin, Search } from "lucide-react";
 import { useRef } from "react";
 import { cn } from "@/lib/utils";
+import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 /**
  * "Before" side of the comparison split: a classic results page. The brand is
@@ -24,7 +25,7 @@ const ROWS = [
 export function CompareSerp() {
   const ref = useRef<HTMLDivElement>(null);
   const live = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
 
   return (
     <div ref={ref} className="keep-light absolute inset-0 flex flex-col bg-surface text-ink">

@@ -7,7 +7,6 @@ import {
   useMotionTemplate,
   useMotionValue,
   useMotionValueEvent,
-  useReducedMotion,
   useTransform,
   type AnimationPlaybackControls,
 } from "motion/react";
@@ -20,6 +19,7 @@ import { CompareAi } from "@/components/visuals/compare-ai";
 import { CompareDashboard } from "@/components/visuals/compare-dashboard";
 import { SectionHead } from "@/components/ui/section-head";
 import { ClipReveal } from "@/components/motion/scroll-fx";
+import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 /**
  * 06 Comparison (v2): a draggable before/after split. The traditional results
@@ -31,7 +31,7 @@ import { ClipReveal } from "@/components/motion/scroll-fx";
 const clamp = (v: number) => Math.min(100, Math.max(0, v));
 
 export function Comparison() {
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
 
   return (
     <section id="comparison" className="relative scroll-mt-24 bg-mist py-[clamp(5rem,14svh,10rem)] text-ink">
@@ -85,7 +85,7 @@ export function Comparison() {
 }
 
 function Split() {
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const stage = useRef<HTMLDivElement>(null);
   const seen = useInView(stage, { once: true, amount: 0.6 });
   const pos = useMotionValue(50);

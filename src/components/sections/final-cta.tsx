@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { AnimatePresence, motion, useInView, useScroll, useTransform } from "motion/react";
 import { ArrowRight, ArrowUpRight, Check, Phone, RotateCcw, Search } from "lucide-react";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { useAudit } from "@/components/providers/audit-modal";
@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { SectionHead } from "@/components/ui/section-head";
 import { useDarkZone } from "@/lib/page-theme";
 import { AmbientLiquid } from "@/components/gl/ambient-liquid";
+import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 /**
  * 07 Final CTA (v2): giant type and a real search bar. Type a business name and
@@ -60,7 +61,7 @@ const rise = (delay: number) => ({
 
 export function FinalCta() {
   const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const inView = useInView(ref);
   const now = useClock(inView);
 
@@ -162,7 +163,7 @@ type Phase = "idle" | "scanning" | "done";
 
 function VisibilityCheck() {
   const { open } = useAudit();
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const inputId = useId();
   const hintId = useId();
   const input = useRef<HTMLInputElement>(null);
@@ -267,7 +268,7 @@ function VisibilityCheck() {
                       )}
                       {p.name}
                     </span>
-                    <span className="truncate text-right text-[13px] text-white/75">{ok ? p.ready : "Scanning"}</span>
+                    <span className="truncate text-right text-[14px] text-white/75">{ok ? p.ready : "Scanning"}</span>
                   </li>
                 );
               })}

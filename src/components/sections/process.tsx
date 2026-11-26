@@ -5,7 +5,6 @@ import {
   motion,
   useMotionTemplate,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -20,6 +19,7 @@ import { cn } from "@/lib/utils";
 import { LineReveal } from "@/components/ui/text/line-reveal";
 import { processGlyphs } from "@/components/visuals/process-glyphs";
 import { SectionHead } from "@/components/ui/section-head";
+import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 const HEADING = [
   "From digital challenges",
@@ -193,10 +193,11 @@ function Dial({ pos, active, looping }: { pos: MotionValue<number>; active: numb
           return (
             <line
               key={i}
-              x1={200 + Math.cos(a) * r1}
-              y1={200 + Math.sin(a) * r1}
-              x2={200 + Math.cos(a) * 194}
-              y2={200 + Math.sin(a) * 194}
+              // rounded: server and browser trig can differ in the last digits (hydration)
+              x1={r2(200 + Math.cos(a) * r1)}
+              y1={r2(200 + Math.sin(a) * r1)}
+              x2={r2(200 + Math.cos(a) * 194)}
+              y2={r2(200 + Math.sin(a) * 194)}
               stroke={long ? "#9AA8BC" : "#D5DCE6"}
               strokeWidth={1}
               vectorEffect="non-scaling-stroke"
@@ -242,7 +243,7 @@ function Dial({ pos, active, looping }: { pos: MotionValue<number>; active: numb
             <div
               key={s.title}
               className="absolute size-[18%] -translate-x-1/2 -translate-y-1/2"
-              style={{ left: `${50 + (R / 4) * Math.cos(a)}%`, top: `${50 + (R / 4) * Math.sin(a)}%` }}
+              style={{ left: `${r2(50 + (R / 4) * Math.cos(a))}%`, top: `${r2(50 + (R / 4) * Math.sin(a))}%` }}
             >
               <motion.div className="relative size-full" style={{ rotate: upright }}>
                 {/* soft halo behind the active node (a plain translucent disc, no blur) */}
@@ -290,15 +291,25 @@ function Dial({ pos, active, looping }: { pos: MotionValue<number>; active: numb
                 className="relative block"
                 initial={{ y: "60%", opacity: 0 }}
                 animate={{ y: "0%", opacity: 1 }}
-                exit={{ y: "-60%", opacity: 0 }}
+                // the old number clears quickly so two numbers never sit on top of each other
+                exit={{ y: "-60%", opacity: 0, transition: { duration: 0.18, ease: ease.inOut } }}
                 transition={{ duration: 0.55, ease: ease.out }}
               >
                 {looping ? (
                   <RotateCw className="mx-auto size-[0.8em] text-brand" strokeWidth={1.5} />
                 ) : (
                   <>
-                    <span className="numeral block [-webkit-text-stroke-color:rgba(31,95,166,0.55)]">{pad2(active + 1)}</span>
-                    <motion.span className="absolute inset-0 block text-brand" style={{ clipPath: fillClip }}>
+                    {/* both layers share one letter-spacing, so the fill sits exactly on the outline */}
+                    <span
+                      className="numeral block [-webkit-text-stroke-color:rgba(31,95,166,0.55)]"
+                      style={{ letterSpacing: "-0.04em" }}
+                    >
+                      {pad2(active + 1)}
+                    </span>
+                    <motion.span
+                      className="absolute inset-0 block text-brand"
+                      style={{ clipPath: fillClip, letterSpacing: "-0.04em" }}
+                    >
                       {pad2(active + 1)}
                     </motion.span>
                   </>
@@ -355,8 +366,8 @@ function StaticDial({ className }: { className?: string }) {
       />
       {processSteps.map((s, i) => {
         const a = ((-90 + i * STEP_DEG) * Math.PI) / 180;
-        const x = 100 + 72 * Math.cos(a);
-        const y = 100 + 72 * Math.sin(a);
+        const x = r2(100 + 72 * Math.cos(a));
+        const y = r2(100 + 72 * Math.sin(a));
         return (
           <g key={s.title}>
             <circle cx={x} cy={y} r={15} fill="#FFFFFF" stroke="#1F5FA6" strokeWidth={1.5} />
@@ -373,7 +384,7 @@ function StaticDial({ className }: { className?: string }) {
 }
 
 function StackedProcess() {
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   return (
     <div className="container-x py-[clamp(5rem,14svh,10rem)] lg:motion-safe:hidden">
       <SectionHead index="04" label="Process" note="Five steps, on repeat" />
@@ -431,4 +442,9 @@ function StackedProcess() {
       </ol>
     </div>
   );
+}
+
+/** 2-decimal rounding for SSR-stable SVG/CSS coordinates. */
+function r2(n: number) {
+  return Math.round(n * 100) / 100;
 }

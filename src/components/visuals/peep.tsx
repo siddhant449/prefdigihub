@@ -3,13 +3,13 @@
 import {
   motion,
   useMotionValue,
-  useReducedMotion,
   useSpring,
   type MotionValue,
 } from "motion/react";
 import { useEffect, useRef } from "react";
 import { peeps, type PeepId } from "@/lib/characters";
 import { cn } from "@/lib/utils";
+import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 /**
  * A die-cut "sticker" person whose head turns to look at the pointer.
@@ -37,7 +37,7 @@ export function Peep({
 }) {
   const meta = peeps[id];
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const rot = useMotionValue(0);
   const headRotate = useSpring(rot, { stiffness: 90, damping: 14, mass: 0.6 });
   const y = useMotionValue(0);

@@ -1,9 +1,10 @@
 "use client";
 
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { useHydrated } from "@/lib/use-hydrated";
+import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 /**
  * "After" side of the comparison split: an AI assistant answers the same kind
@@ -39,7 +40,7 @@ const ENGINES = [
 export function CompareAi() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { margin: "0px 0px -15% 0px" });
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const hydrated = useHydrated();
   const [engine, setEngine] = useState(0);
   const [typed, setTyped] = useState(0);

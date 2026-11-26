@@ -5,7 +5,6 @@ import {
   useAnimationFrame,
   useInView,
   useMotionValue,
-  useReducedMotion,
   useSpring,
   useTransform,
   wrap,
@@ -13,6 +12,7 @@ import {
 import { useRef, type ReactNode } from "react";
 import { scrollVelocity, useVelocitySkew } from "@/lib/scroll-velocity";
 import { cn } from "@/lib/utils";
+import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 /**
  * Locomotive-style band: drifts on its own, speeds up with scroll velocity and
@@ -33,7 +33,7 @@ export function VelocityMarquee({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { margin: "120px 0px" });
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const base = useMotionValue(0);
   const smooth = useSpring(scrollVelocity, { stiffness: 300, damping: 50 });
   const boost = useTransform(smooth, [-80, 0, 80], [7, 0, 7], { clamp: false });

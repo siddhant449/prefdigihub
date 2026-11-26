@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { AnimatePresence, motion, useInView, useScroll, useTransform } from "motion/react";
 import { ArrowUpRight, ChevronDown, MessageCircle, Star } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
@@ -11,8 +11,12 @@ import { useIntroReady } from "@/components/providers/intro";
 import { industries, whatsapp, type IndustryKey } from "@/lib/hero-data";
 import { dur, ease } from "@/lib/motion";
 import { Tilt } from "@/components/motion/scroll-fx";
+import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 // WebGL is decoration: load it after the page is interactive.
+const ParticleMark = dynamic(() => import("@/components/gl/particle-mark").then((m) => m.ParticleMark), {
+  ssr: false,
+});
 const LiquidField = dynamic(() => import("@/components/gl/liquid-field").then((m) => m.LiquidField), {
   ssr: false,
 });
@@ -41,7 +45,7 @@ export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const { open } = useAudit();
   const ready = useIntroReady();
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
 
   // scroll out: the frame settles back, the headline lines slide apart and the
   // card rises faster than the page
@@ -76,6 +80,8 @@ export function Hero() {
           >
             <LiquidField />
           </motion.div>
+          {/* the mark, made of dots: assembles on arrival, parts around the pointer, bursts on scroll */}
+          <ParticleMark play={ready} scatter={scrollYProgress} />
         </motion.div>
 
         <motion.div
@@ -184,7 +190,7 @@ export function Hero() {
 function BusinessCard({ ready }: { ready: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref);
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const [industry, setIndustry] = useState<IndustryKey>("logistics");
   const [count, setCount] = useState(128);
   const [tick, setTick] = useState(0);
@@ -252,7 +258,7 @@ function BusinessCard({ ready }: { ready: boolean }) {
               </motion.span>
             </AnimatePresence>
           </div>
-          <p className="mt-1 text-[13px] text-slate">
+          <p className="mt-1 text-[14px] text-slate">
             enquiries this month <span className="font-semibold text-mint">+38%</span>
           </p>
         </div>
@@ -286,7 +292,7 @@ function BusinessCard({ ready }: { ready: boolean }) {
               transition={{ type: "spring", stiffness: 380, damping: 32 }}
               className="rounded-2xl border border-line bg-surface px-4 py-3"
             >
-              <div className="flex items-center justify-between gap-3 text-[13px] text-slate">
+              <div className="flex items-center justify-between gap-3 text-[14px] text-slate">
                 <span className="flex items-center gap-1.5">
                   <span className="size-2 rounded-full" style={{ background: SOURCE_DOT[f.source] }} />
                   <span className="font-semibold text-ink">{f.name}</span> on {f.source}
@@ -298,7 +304,7 @@ function BusinessCard({ ready }: { ready: boolean }) {
           ))}
         </AnimatePresence>
       </ul>
-      <p className="mt-3 text-[13px] text-slate">Illustrative example</p>
+      <p className="mt-3 text-[14px] text-slate">Illustrative example</p>
     </motion.div>
   );
 }

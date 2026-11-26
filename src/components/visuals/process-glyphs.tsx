@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
 import { useRef, type RefObject } from "react";
+import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 /**
  * Five small looping glyphs, one per process step. Each one acts out its step:
@@ -19,7 +20,7 @@ const ALERT = "#E5484D";
 /** Loops run only for the active glyph, while on screen, with motion allowed. */
 function useRun(active?: boolean) {
   const ref = useRef<SVGSVGElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const inView = useInView(ref, { margin: "100px" });
   return { ref, run: !!active && inView && !reduce, c: active ? BRAND : QUIET, t: active ? TEAL : QUIET };
 }

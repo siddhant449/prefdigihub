@@ -1,13 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { clients } from "@/lib/content";
 import { SectionHead } from "@/components/ui/section-head";
 import { dur, ease, inViewMargin } from "@/lib/motion";
 import { cn } from "@/lib/utils";
+import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 /**
  * v3 client list (Bulletproof "giant hover-reveal list", decoded in
@@ -25,7 +26,7 @@ const SECTOR: Record<string, string> = {
 };
 
 export function Clients() {
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const list = useRef<HTMLUListElement>(null);
   const card = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<number | null>(null);

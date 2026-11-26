@@ -1,9 +1,10 @@
 "use client";
 
-import { motion, useMotionTemplate, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useMotionTemplate, useScroll, useSpring, useTransform } from "motion/react";
 import { useRef, type ReactNode } from "react";
 import { useVelocitySkew } from "@/lib/scroll-velocity";
 import { cn } from "@/lib/utils";
+import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 /** Moves its content at a different speed from the page (depth). */
 export function Parallax({
@@ -17,7 +18,7 @@ export function Parallax({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [-speed * 180, speed * 180]);
   return (
@@ -30,7 +31,7 @@ export function Parallax({
 /** Leans with scroll velocity (big type). */
 export function VelocitySkew({ children, max = 3, className }: { children: ReactNode; max?: number; className?: string }) {
   const skewY = useVelocitySkew(max);
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   return (
     <motion.div className={cn("origin-left", className)} style={reduce ? undefined : { skewY }}>
       {children}
@@ -60,7 +61,7 @@ export function ClipReveal({
   zoom?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 0.35"] });
   const i = useTransform(scrollYProgress, [0, 1], [inset, 0]);
   const clip = useMotionTemplate`inset(${i}% ${i}% 0% ${i}% round ${radius}px)`;
@@ -80,7 +81,7 @@ export function ClipReveal({
  */
 export function Tilt({ children, max = 6, className }: { children: ReactNode; max?: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const rx = useSpring(0, { stiffness: 160, damping: 18, mass: 0.6 });
   const ry = useSpring(0, { stiffness: 160, damping: 18, mass: 0.6 });
   return (

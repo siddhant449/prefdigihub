@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowUpRight,
   Code2,
@@ -21,6 +21,7 @@ import { Button } from "@/components/ui/button";
 import { LineReveal } from "@/components/ui/text/line-reveal";
 import { ServiceVisual } from "@/components/visuals/service-visuals";
 import { SectionHead } from "@/components/ui/section-head";
+import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 /**
  * 02 Services as an expanding panel accordion (lg+): seven tall panels side
@@ -110,7 +111,7 @@ function Ledger({ service: s, tone, full }: { service: Service; tone: Tone; full
 const num = (i: number) => String(i + 1).padStart(2, "0");
 
 export function Services() {
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
 
   return (
     <section id="services" className="relative scroll-mt-24 bg-mist py-[clamp(5rem,14svh,10rem)] text-ink">
@@ -153,7 +154,7 @@ export function Services() {
 
 function PanelRow() {
   const uid = useId();
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const intent = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -279,15 +280,14 @@ function PanelRow() {
 
 function PanelBody({ service: s, index, tone, reduce }: { service: Service; index: number; tone: Tone; reduce: boolean }) {
   // each block rises out of a mask once the panel has mostly opened
-  const item = (k: number) =>
-    reduce
-      ? {}
-      : {
-          initial: { y: 28, opacity: 0, clipPath: "inset(0% 0% 100% 0%)" },
-          animate: { y: 0, opacity: 1, clipPath: "inset(0% 0% -20% 0%)" },
-          exit: { opacity: 0, transition: { duration: 0.15 } },
-          transition: { duration: 0.7, ease: ease.out, delay: 0.28 + k * 0.06 },
-        };
+  // initial/animate are always present so the hydration render matches SSR;
+  // reduced motion just makes the transition instant
+  const item = (k: number) => ({
+    initial: { y: 28, opacity: 0, clipPath: "inset(0% 0% 100% 0%)" },
+    animate: { y: 0, opacity: 1, clipPath: "inset(0% 0% -20% 0%)" },
+    exit: { opacity: 0, transition: { duration: 0.15 } },
+    transition: reduce ? { duration: 0 } : { duration: 0.7, ease: ease.out, delay: 0.28 + k * 0.06 },
+  });
 
   return (
     // fixed min width: the content never reflows while the panel animates open
@@ -301,14 +301,10 @@ function PanelBody({ service: s, index, tone, reduce }: { service: Service; inde
           tone.dark ? "bg-white/[0.06]" : "bg-ink/[0.03]",
         )}
         style={{ borderRadius: 20 }}
-        {...(reduce
-          ? {}
-          : {
-              initial: { opacity: 0, scale: 0.62, borderRadius: "50%" },
-              animate: { opacity: 1, scale: 1, borderRadius: "20px" },
-              exit: { opacity: 0, transition: { duration: 0.15 } },
-              transition: { duration: 1, ease: ease.out, delay: 0.18 },
-            })}
+        initial={{ opacity: 0, scale: 0.62, borderRadius: "50%" }}
+        animate={{ opacity: 1, scale: 1, borderRadius: "20px" }}
+        exit={{ opacity: 0, transition: { duration: 0.15 } }}
+        transition={reduce ? { duration: 0 } : { duration: 1, ease: ease.out, delay: 0.18 }}
       >
         <ServiceVisual service={s.key} />
       </motion.div>
@@ -343,7 +339,7 @@ function PanelBody({ service: s, index, tone, reduce }: { service: Service; inde
 /* ------------------------------------------------------------------ */
 
 function CardDeck() {
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   return (
     <ol className="mt-10 lg:hidden" aria-label="Services">
       {services.map((s, i) => {

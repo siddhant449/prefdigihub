@@ -1,7 +1,8 @@
 "use client";
 
-import { animate, useInView, useReducedMotion } from "motion/react";
+import { animate, useInView } from "motion/react";
 import { useEffect, useRef } from "react";
+import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 /** Counts from 0 to `value` once it scrolls into view. Writes straight to the DOM (no re-renders). */
 export function Counter({
@@ -21,7 +22,7 @@ export function Counter({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const fmt = (n: number) =>
     prefix +
     n.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) +

@@ -41,7 +41,7 @@ export function FooterNewsletter() {
                 required
                 autoComplete="email"
                 placeholder="you@company.com"
-                className="min-w-0 flex-1 bg-transparent text-[16px] text-white outline-none placeholder:text-white/60"
+                className="min-w-0 flex-1 self-stretch bg-transparent text-[16px] text-white outline-none placeholder:text-white/60"
               />
               <button
                 type="submit"

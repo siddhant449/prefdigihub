@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useInView, useReducedMotion, type MotionStyle } from "motion/react";
+import { motion, useInView, type MotionStyle } from "motion/react";
 import {
   Children,
   cloneElement,
@@ -13,6 +13,7 @@ import {
 } from "react";
 import { dur, ease, inViewMargin, stagger } from "@/lib/motion";
 import { cn } from "@/lib/utils";
+import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 /**
  * Masked heading reveal (Exo Ape / Locomotive style). Lines are passed
@@ -53,7 +54,7 @@ export function LineReveal({
 }) {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once, margin: inViewMargin });
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const show = play ?? inView;
   const label = labelProp ?? lines.map(textOf).join(" ").replace(/\s+/g, " ").trim();
 
