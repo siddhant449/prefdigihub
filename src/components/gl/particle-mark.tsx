@@ -155,9 +155,9 @@ export function ParticleMark({
       gl.viewport(0, 0, canvas.width, canvas.height);
       const wide = W >= 1024;
       // desktop: upper right, clear of the headline (bottom left) and above the card
-      const size = wide ? Math.min(H * 0.46, W * 0.28) : Math.min(W * 0.62, H * 0.3);
+      const size = wide ? Math.min(H * 0.46, W * 0.28) : Math.min(W * 0.52, H * 0.24);
       const cx = wide ? W * 0.7 : W * 0.5;
-      const cy = wide ? H * 0.3 : H * 0.27;
+      const cy = wide ? H * 0.3 : H * 0.22;
       gl.uniform2f(uRes, W * dpr, H * dpr);
       gl.uniform2f(uCenter, cx * dpr, cy * dpr);
       gl.uniform1f(uSize, size * dpr);

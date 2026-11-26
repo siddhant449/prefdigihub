@@ -311,7 +311,6 @@ function PanelBody({ service: s, index, tone, reduce }: { service: Service; inde
       <div className="pointer-events-auto flex min-h-0 min-w-0 flex-col">
         <motion.div className="flex items-center gap-3" {...item(0)}>
           <span className={cn("mono-label", tone.muted)}>({num(index)})</span>
-          <span className={cn("h-px w-10", tone.rule)} />
           <span className={cn("mono-label truncate", tone.dark ? "text-ice" : "text-brand")}>{s.tag}</span>
         </motion.div>
         <motion.h3

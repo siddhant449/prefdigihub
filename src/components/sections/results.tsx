@@ -395,7 +395,6 @@ function StoryHead({
       <div className="lg:col-span-7">
         <div className={cn("flex flex-wrap items-baseline gap-x-3 gap-y-1", navy ? "text-ice" : "text-slate")}>
           <span className={cn("mono-label", navy ? "text-white" : "text-ink")}>(Case {String(index + 1).padStart(2, "0")})</span>
-          <span aria-hidden className={cn("h-px w-8 self-center", navy ? "bg-white/30" : "bg-line")} />
           <span className="em-serif text-[clamp(1.05rem,2.4svh,1.4rem)] leading-tight">{study.sector}</span>
         </div>
         <h3 className="mt-[clamp(0.5rem,1.8svh,1.25rem)] text-[clamp(2rem,min(3.6vw,6.4svh),4.25rem)] leading-[0.98] tracking-[-0.04em]">
