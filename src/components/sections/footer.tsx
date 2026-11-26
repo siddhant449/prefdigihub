@@ -8,7 +8,7 @@ import { BrandLogo } from "@/components/ui/brand-logo";
 import { RollLink } from "@/components/ui/text/roll-link";
 import { FooterNewsletter } from "@/components/visuals/footer-newsletter";
 import { FooterWordmark } from "@/components/visuals/footer-wordmark";
-import { askAi, contact, offices, serviceHref, services } from "@/lib/content";
+import { askAi, contact, serviceHref, services } from "@/lib/content";
 import { dur, ease, inViewMargin, stagger } from "@/lib/motion";
 import { useDarkZone } from "@/lib/page-theme";
 import { AmbientLiquid } from "@/components/gl/ambient-liquid";
@@ -131,19 +131,8 @@ export function Footer() {
             </RollLink>
           </Column>
 
-          <Column title="Our offices" i={4}>
-            {offices.map((o) => (
-              <div key={o.country} className="flex items-start gap-3">
-                <span aria-hidden className="text-lg leading-none">
-                  {o.flag}
-                </span>
-                <span>
-                  <span className="block text-[16px] text-white">{o.country}</span>
-                  <span className="block text-[15px] text-white/70">{o.city}</span>
-                </span>
-              </div>
-            ))}
-            <p className="mt-1 max-w-[30ch] text-[15px] leading-relaxed text-white/70">
+          <Column title="Worldwide" i={4}>
+            <p className="max-w-[30ch] text-[15px] leading-relaxed text-white/70">
               Working with businesses globally: USA, UK, Europe, Middle East, Asia-Pacific and beyond.
             </p>
           </Column>

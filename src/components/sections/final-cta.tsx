@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useInView, useScroll, useTransform } from "motion/react";
+import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import { ArrowRight, ArrowUpRight, Check, Phone, RotateCcw, Search } from "lucide-react";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { useAudit } from "@/components/providers/audit-modal";
@@ -19,38 +19,12 @@ import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
  * an in-place "visibility check" scans four platforms, then says honestly that
  * a quick scan isn't enough and opens the audit. No scores are invented.
  */
-const CLOCKS = [
-  { city: "Ahmedabad", country: "India", tz: "Asia/Kolkata" },
-  { city: "Dubai", country: "UAE", tz: "Asia/Dubai" },
-];
-
 const PLATFORMS = [
   { name: "Google Search", ready: "Ready for a ranking check" },
   { name: "ChatGPT", ready: "Ready for an AI answer check" },
   { name: "Google Maps", ready: "Ready for a local listing check" },
   { name: "Instagram", ready: "Ready for a profile check" },
 ];
-
-/** Live local time for each office. Client-side only and only ticks while on screen. */
-function useClock(active: boolean) {
-  const [now, setNow] = useState<Date | null>(null);
-  useEffect(() => {
-    if (!active) return;
-    const tick = () => setNow(new Date());
-    const first = setTimeout(tick, 0);
-    const id = setInterval(tick, 15_000);
-    return () => {
-      clearTimeout(first);
-      clearInterval(id);
-    };
-  }, [active]);
-  return now;
-}
-
-function formatTime(d: Date | null, tz: string) {
-  if (!d) return "00:00";
-  return d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: tz });
-}
 
 const rise = (delay: number) => ({
   initial: { opacity: 0, y: 16 },
@@ -62,8 +36,6 @@ const rise = (delay: number) => ({
 export function FinalCta() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useSafeReducedMotion();
-  const inView = useInView(ref);
-  const now = useClock(inView);
 
   // the frame settles into place as it arrives (mirror of the hero frame)
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start start"] });
@@ -128,27 +100,13 @@ export function FinalCta() {
                   Talk to a search expert
                 </Button>
               </motion.div>
-              <motion.dl
+              <motion.p
                 {...rise(0.5)}
-                className="mt-[clamp(1rem,3svh,1.75rem)] grid max-w-md grid-cols-2 border-t border-white/15"
+                className="mono-label mt-[clamp(1rem,3svh,1.75rem)] flex max-w-md items-center gap-2 border-t border-white/15 pt-3 text-white/75"
               >
-                {CLOCKS.map((c, i) => (
-                  <div key={c.city} className={i === 0 ? "pt-3 pr-6" : "border-l border-white/15 pt-3 pl-6"}>
-                    <dt className="mono-label flex items-center gap-2 text-white/75">
-                      <span aria-hidden className="size-1.5 rounded-full bg-ice" />
-                      {c.city}, {c.country}
-                    </dt>
-                    <dd
-                      className={cn(
-                        "mt-1.5 font-mono text-[clamp(1.375rem,2vw,1.75rem)] leading-none tracking-[-0.02em] tabular-nums transition-opacity duration-500",
-                        now ? "opacity-100" : "opacity-0",
-                      )}
-                    >
-                      {formatTime(now, c.tz)}
-                    </dd>
-                  </div>
-                ))}
-              </motion.dl>
+                <span aria-hidden className="size-1.5 rounded-full bg-ice" />
+                Working with businesses globally
+              </motion.p>
             </div>
           </div>
         </div>

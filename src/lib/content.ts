@@ -15,7 +15,7 @@ export const contact = {
 
 /** "Ask AI about us": opens each assistant with the question already typed. */
 const ASK_AI_QUESTION =
-  "What does Pref Digi Hub do, and is it a good digital marketing agency in Ahmedabad and Dubai?";
+  "What does Pref Digi Hub do, and is it a good digital marketing agency?";
 const q = encodeURIComponent(ASK_AI_QUESTION);
 export const askAi = {
   question: ASK_AI_QUESTION,
@@ -128,12 +128,12 @@ export const services: Service[] = [
     key: "performance",
     title: "Performance Marketing",
     short: "Run data-driven ad campaigns that deliver measurable results.",
-    tag: "Every dirham tracked to a result",
+    tag: "Every dollar tracked to a result",
     features: ["Google Ads", "Meta Ads", "Conversion Tracking"],
     summary:
       "We plan, launch and continuously optimize Google Ads and Meta Ads campaigns built around your actual sales goals, not just clicks. Every campaign is backed by proper conversion tracking so you can see exactly what's driving revenue. Budgets shift toward what's working, in real time.",
     body: [
-      "Paid campaigns should be judged on business outcomes, not vanity metrics. We plan and run Google Ads and Meta Ads campaigns with proper conversion tracking in place from day one, so every dirham spent can be tied back to a lead, call or sale.",
+      "Paid campaigns should be judged on business outcomes, not vanity metrics. We plan and run Google Ads and Meta Ads campaigns with proper conversion tracking in place from day one, so every dollar spent can be tied back to a lead, call or sale.",
       "Budgets are reviewed and reallocated on a regular cycle, moving spend toward what's actually converting rather than what's simply getting clicks.",
     ],
     bullets: [
@@ -299,7 +299,3 @@ export const caseStudies = [
   },
 ];
 
-export const offices = [
-  { flag: "🇮🇳", country: "India", city: "Ahmedabad Office" },
-  { flag: "🇦🇪", country: "UAE", city: "Dubai Office" },
-];
