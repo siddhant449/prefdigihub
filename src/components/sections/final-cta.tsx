@@ -88,13 +88,13 @@ export function FinalCta() {
         <div className="container-x flex h-full flex-col gap-[clamp(1.5rem,4svh,2.5rem)] py-[clamp(2.5rem,8svh,4rem)] lg:justify-between lg:py-[clamp(1.25rem,4svh,3rem)]">
           <SectionHead tone="dark" index="07" label="Get started" note="Free search visibility check" />
 
-          {/* Signal-A style statement: every line justified edge to edge, grotesk mixed with serif italic */}
+          {/* editorial statement: staggered lines (left, right, indented), grotesk mixed with serif italic */}
           <LineReveal
             as="h2"
             delay={0.1}
             label="Is your brand showing up where your customers search?"
             className="text-[clamp(2.6rem,min(7.4vw,10.5svh),8.25rem)] leading-[0.94] tracking-[-0.05em] text-white"
-            lineClassName="sm:flex sm:items-baseline sm:justify-between"
+            lineStyles={[undefined, { textAlign: "right" }, { paddingLeft: "clamp(0rem, 9vw, 10rem)" }]}
             lines={[
               "Is your brand",
               <>
