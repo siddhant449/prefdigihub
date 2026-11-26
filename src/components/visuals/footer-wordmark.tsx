@@ -9,55 +9,45 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import { easeOutExpo } from "@/lib/utils";
+import { useEffect, useId, useRef } from "react";
+import { ease } from "@/lib/motion";
 
 const WORD = "prefdigihub";
 
+/*
+ * Ink bounds of "prefdigihub" in General Sans 600 at 100px with -4 letter
+ * spacing and kerning off, measured from the font file (src/fonts). A fixed,
+ * pre-measured viewBox means the footer has its final height from the first
+ * paint and never grows when the font arrives. Padded by ~2 units for antialiasing.
+ */
+const BOX = { x: 4, y: -76.5, w: 512, h: 98.5 };
+
 /**
- * Edge-to-edge wordmark drawn as ONE SVG <text>, reused for every layer via
- * <use>, so the base and the lit gradient share identical geometry (no seams,
- * no stroke artefacts from overlapping glyph contours). The viewBox is fitted
- * to the measured text bounds so it spans the full width at any size.
- * A soft radial mask follows the pointer (and drifts when idle).
+ * Edge-to-edge wordmark (Unanim style) drawn as ONE SVG <text>, reused for
+ * every layer via <use>, so the ink base and the lit gradient share identical
+ * geometry (no seams). A soft brand/teal light follows the pointer and drifts
+ * slowly while idle (only while the wordmark is on screen).
  */
 export function FooterWordmark() {
   const uid = useId().replace(/:/g, "");
   const wrap = useRef<HTMLDivElement>(null);
-  const textRef = useRef<SVGTextElement>(null);
-  // Start from the real measured bounds of "prefdigihub" in Panchang 800 at 100px,
-  // so the footer has its final height from the first paint (no late growth).
-  const [box, setBox] = useState({ x: 0, y: -96.8, w: 811.4, h: 122.8 });
   const inView = useInView(wrap, { once: true, margin: "0px 0px -5% 0px" });
-  // The idle drift (and the mask repaint it causes) only runs while the wordmark is near the screen.
   const live = useInView(wrap, { margin: "100px" });
   const reduce = useReducedMotion();
 
-  useLayoutEffect(() => {
-    const fit = () => {
-      const t = textRef.current;
-      if (!t) return;
-      const b = t.getBBox();
-      if (b.width > 0) setBox({ x: b.x, y: b.y, w: b.width, h: b.height });
-    };
-    fit();
-    document.fonts?.ready.then(fit);
-  }, []);
-
-  // Pointer-follow light, in 0..1 of the box
   const hovering = useRef(false);
-  const mx = useMotionValue(0.5);
+  const mx = useMotionValue(0.3);
   const my = useMotionValue(0.5);
   const sx = useSpring(mx, { stiffness: 110, damping: 20, mass: 0.6 });
   const sy = useSpring(my, { stiffness: 110, damping: 20, mass: 0.6 });
-  const cx = useTransform(sx, (v) => box.x + v * box.w);
-  const cy = useTransform(sy, (v) => box.y + v * box.h);
-  const r = box.w * 0.22;
+  const cx = useTransform(sx, (v) => BOX.x + v * BOX.w);
+  const cy = useTransform(sy, (v) => BOX.y + v * BOX.h);
+  const r = BOX.w * 0.24;
 
   useAnimationFrame((t) => {
     if (!live || hovering.current || reduce) return;
-    mx.set(0.5 + Math.sin(t / 2600) * 0.42);
-    my.set(0.5 + Math.cos(t / 1900) * 0.3);
+    mx.set(0.5 + Math.sin(t / 2800) * 0.42);
+    my.set(0.5 + Math.cos(t / 2000) * 0.35);
   });
   useEffect(() => {
     if (reduce) {
@@ -65,15 +55,6 @@ export function FooterWordmark() {
       my.set(0.5);
     }
   }, [reduce, mx, my]);
-
-  const textProps = {
-    x: 0,
-    y: 0,
-    fontSize: 100,
-    fontWeight: 800,
-    letterSpacing: "-2",
-    style: { fontFamily: "var(--font-display)" },
-  } as const;
 
   return (
     <div
@@ -90,53 +71,56 @@ export function FooterWordmark() {
       }}
       onPointerLeave={() => (hovering.current = false)}
     >
-      <svg
-        viewBox={`${box.x} ${box.y} ${box.w} ${box.h}`}
-        className="block h-auto w-full overflow-visible"
-        aria-hidden
-      >
+      <svg viewBox={`${BOX.x} ${BOX.y} ${BOX.w} ${BOX.h}`} className="block h-auto w-full" aria-hidden>
         <defs>
-          <text id={`${uid}-w`} {...textProps}>
+          <text
+            id={`${uid}-w`}
+            x={0}
+            y={0}
+            fontSize={100}
+            fontWeight={600}
+            letterSpacing={-4}
+            style={{ fontFamily: "var(--font-display)", fontKerning: "none" }}
+          >
             {WORD}
           </text>
-          <linearGradient id={`${uid}-g`} x1="0" y1="0" x2="1" y2="0.2">
-            <stop offset="0.05" stopColor="#2B2BFF" />
-            <stop offset="0.35" stopColor="#4D4DFF" />
-            <stop offset="0.62" stopColor="#B9B8FF" />
-            <stop offset="0.92" stopColor="#FFE94A" />
+          <linearGradient id={`${uid}-g`} x1="0" y1="0" x2="1" y2="0.25">
+            <stop offset="0" stopColor="#1F5FA6" />
+            <stop offset="0.5" stopColor="#3B9CBB" />
+            <stop offset="1" stopColor="#1F5FA6" />
           </linearGradient>
           <radialGradient id={`${uid}-r`}>
             <stop offset="0" stopColor="#fff" />
-            <stop offset="0.45" stopColor="#fff" stopOpacity="0.85" />
+            <stop offset="0.4" stopColor="#fff" stopOpacity="0.9" />
             <stop offset="1" stopColor="#fff" stopOpacity="0" />
           </radialGradient>
-          <mask id={`${uid}-m`} maskUnits="userSpaceOnUse" x={box.x - 50} y={box.y - 50} width={box.w + 100} height={box.h + 100}>
+          <mask
+            id={`${uid}-m`}
+            maskUnits="userSpaceOnUse"
+            x={BOX.x - 50}
+            y={BOX.y - 50}
+            width={BOX.w + 100}
+            height={BOX.h + 100}
+          >
             <motion.circle cx={cx} cy={cy} r={r} fill={`url(#${uid}-r)`} />
           </mask>
           <clipPath id={`${uid}-c`}>
-            <rect x={box.x - 20} y={box.y - 10} width={box.w + 40} height={box.h + 20} />
+            <rect x={BOX.x} y={BOX.y} width={BOX.w} height={BOX.h} />
           </clipPath>
         </defs>
 
-        {/* measurer: rendered but invisible so getBBox works (defs content has no box) */}
-        <text ref={textRef} {...textProps} opacity={0}>
-          {WORD}
-        </text>
-
         <g clipPath={`url(#${uid}-c)`}>
           <motion.g
-            initial={{ y: box.h * 1.1 }}
+            initial={reduce ? false : { y: BOX.h }}
             animate={inView ? { y: 0 } : undefined}
-            transition={{ duration: 1.4, ease: easeOutExpo }}
+            transition={{ duration: 1.4, ease: ease.out }}
           >
-            {/* base: quiet solid fill, no stroke */}
-            <use href={`#${uid}-w`} fill="#1a1a3d" />
-            {/* lit gradient, revealed by the moving light */}
+            <use href={`#${uid}-w`} fill="#0B1220" />
             <motion.g
               mask={`url(#${uid}-m)`}
               initial={{ opacity: 0 }}
               animate={inView ? { opacity: 1 } : undefined}
-              transition={{ duration: 1, delay: 1 }}
+              transition={{ duration: 1, delay: reduce ? 0 : 1 }}
             >
               <use href={`#${uid}-w`} fill={`url(#${uid}-g)`} />
             </motion.g>

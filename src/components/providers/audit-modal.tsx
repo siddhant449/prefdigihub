@@ -1,8 +1,8 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useLenis } from "lenis/react";
-import { X, Check } from "lucide-react";
+import { X, Check, ChevronDown, ArrowUpRight } from "lucide-react";
 import {
   createContext,
   useCallback,
@@ -13,7 +13,7 @@ import {
   type ReactNode,
 } from "react";
 import { services } from "@/lib/content";
-import { easeOutExpo } from "@/lib/utils";
+import { ease } from "@/lib/motion";
 
 type Ctx = { open: (service?: string) => void };
 const AuditCtx = createContext<Ctx>({ open: () => {} });
@@ -44,11 +44,22 @@ export function AuditModalProvider({ children }: { children: ReactNode }) {
   );
 }
 
+const field =
+  "w-full rounded-2xl border border-line bg-white px-4 py-3 text-[16px] text-ink placeholder:text-slate/80 outline-none transition-colors hover:border-ink/30 focus:border-brand focus:ring-4 focus:ring-brand/10";
+
+function Field({ label, children, wide }: { label: string; children: ReactNode; wide?: boolean }) {
+  return (
+    <label className={wide ? "block sm:col-span-2" : "block"}>
+      <span className="mb-1.5 block text-[14px] font-medium text-ink">{label}</span>
+      {children}
+    </label>
+  );
+}
+
 function AuditDialog({ service, onClose }: { service?: string; onClose: () => void }) {
   const [sent, setSent] = useState(false);
   const id = useId();
-  const field =
-    "w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-[15px] text-white placeholder:text-white/55 outline-none transition focus:border-signal/70 focus:bg-white/[0.07]";
+  const reduce = useReducedMotion();
 
   return (
     <motion.div
@@ -63,102 +74,112 @@ function AuditDialog({ service, onClose }: { service?: string; onClose: () => vo
       <motion.button
         aria-label="Close"
         onClick={onClose}
-        className="absolute inset-0 bg-ink/70 backdrop-blur-md"
+        className="absolute inset-0 cursor-default bg-ink/45"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
       />
       <motion.div
         data-lenis-prevent
-        className="relative max-h-[92svh] w-full max-w-xl overflow-y-auto rounded-[28px] border border-white/10 bg-ink-2 p-7 shadow-[0_40px_120px_-20px_rgba(43,43,255,0.45)] sm:p-10"
-        initial={{ y: 60, scale: 0.96, opacity: 0, filter: "blur(8px)" }}
-        animate={{ y: 0, scale: 1, opacity: 1, filter: "blur(0px)" }}
-        exit={{ y: 40, scale: 0.97, opacity: 0, filter: "blur(6px)" }}
-        transition={{ duration: 0.6, ease: easeOutExpo }}
+        className="relative max-h-[92svh] w-full max-w-xl overflow-y-auto rounded-[28px] bg-white p-6 text-ink shadow-[0_40px_100px_-30px_rgba(6,22,63,0.45)] sm:p-10"
+        initial={reduce ? { opacity: 0 } : { y: 48, scale: 0.97, opacity: 0 }}
+        animate={{ y: 0, scale: 1, opacity: 1 }}
+        exit={reduce ? { opacity: 0 } : { y: 32, scale: 0.98, opacity: 0 }}
+        transition={{ duration: 0.6, ease: ease.out }}
       >
-        <div className="pointer-events-none absolute -top-32 -right-24 size-72 rounded-full bg-cobalt/40 blur-[90px]" />
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 grid size-10 place-items-center rounded-full border border-white/10 text-white/70 transition hover:rotate-90 hover:border-white/30 hover:text-white"
+          className="absolute top-5 right-5 grid size-10 place-items-center rounded-full border border-line text-slate transition hover:rotate-90 hover:border-ink hover:bg-ink hover:text-white focus-visible:border-ink focus-visible:bg-ink focus-visible:text-white"
           aria-label="Close dialog"
         >
           <X size={18} />
         </button>
 
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           {!sent ? (
             <motion.form
               key="form"
               exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.3, ease: ease.out }}
               onSubmit={(e) => {
                 e.preventDefault();
                 setSent(true);
               }}
-              className="relative"
             >
-              <p className="text-sm text-signal">Free growth audit</p>
-              <h3 id={`${id}-title`} className="mt-3 text-2xl sm:text-3xl">
+              <p className="flex items-center gap-2 text-[14px] font-medium text-brand">
+                <span aria-hidden className="size-1.5 rounded-full bg-brand" />
+                Free growth audit
+              </p>
+              <h3 id={`${id}-title`} className="mt-3 pr-12 text-[clamp(1.75rem,3vw,2.25rem)] leading-[1.05] tracking-[-0.03em]">
                 Let&apos;s find your quickest wins
               </h3>
-              <p className="mt-3 max-w-md text-[15px] text-white/70">
-                Tell us a bit about your business and we&apos;ll send over a free, no-obligation growth audit.
+              <p className="mt-3 max-w-md text-[16px] leading-relaxed text-slate">
+                Tell us a bit about your business and we&apos;ll send over a free, no obligation growth audit.
               </p>
-              <div className="mt-8 grid gap-3 sm:grid-cols-2">
-                <input required name="name" placeholder="Full name" className={field} autoComplete="name" />
-                <input required type="email" name="email" placeholder="Email" className={field} autoComplete="email" />
-                <input name="phone" placeholder="Phone" className={field} autoComplete="tel" />
-                <input name="company" placeholder="Company / website" className={field} />
-                <select
-                  name="service"
-                  defaultValue={service ?? ""}
-                  className={`${field} sm:col-span-2 appearance-none`}
-                  required
-                >
-                  <option value="" disabled>
-                    What are you looking for?
-                  </option>
-                  {services.map((s) => (
-                    <option key={s.key} value={s.title} className="bg-ink-2">
-                      {s.title}
-                    </option>
-                  ))}
-                </select>
-                <textarea
-                  name="notes"
-                  rows={3}
-                  placeholder="Anything else we should know? (optional)"
-                  className={`${field} sm:col-span-2 resize-none`}
-                />
+              <div className="mt-7 grid gap-4 sm:grid-cols-2">
+                <Field label="Full name">
+                  <input required name="name" placeholder="Your name" className={field} autoComplete="name" />
+                </Field>
+                <Field label="Email">
+                  <input required type="email" name="email" placeholder="you@company.com" className={field} autoComplete="email" />
+                </Field>
+                <Field label="Phone">
+                  <input name="phone" type="tel" placeholder="+91 or +971" className={field} autoComplete="tel" />
+                </Field>
+                <Field label="Company or website">
+                  <input name="company" placeholder="yourbusiness.com" className={field} autoComplete="organization" />
+                </Field>
+                <Field label="What are you looking for?" wide>
+                  <span className="relative block">
+                    <select name="service" defaultValue={service ?? ""} className={`${field} appearance-none pr-11`} required>
+                      <option value="" disabled>
+                        Choose a service
+                      </option>
+                      {services.map((s) => (
+                        <option key={s.key} value={s.title}>
+                          {s.title}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown size={18} aria-hidden className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-slate" />
+                  </span>
+                </Field>
+                <Field label="Anything else we should know? (optional)" wide>
+                  <textarea name="notes" rows={3} className={`${field} resize-none`} />
+                </Field>
               </div>
               <button
                 type="submit"
-                className="mt-6 w-full rounded-full bg-signal px-6 py-4 font-display text-sm font-semibold text-ink transition hover:bg-white"
+                className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-brand px-6 py-4 text-[16px] font-medium text-white transition-colors hover:bg-ink focus-visible:bg-ink"
               >
                 Get my free growth audit
+                <ArrowUpRight size={18} aria-hidden />
               </button>
             </motion.form>
           ) : (
             <motion.div
               key="done"
+              role="status"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              className="relative py-10 text-center"
+              transition={{ duration: 0.6, ease: ease.out }}
+              className="py-10 text-center"
             >
               <motion.div
-                initial={{ scale: 0, rotate: -90 }}
-                animate={{ scale: 1, rotate: 0 }}
-                transition={{ type: "spring", stiffness: 260, damping: 16 }}
-                className="mx-auto grid size-20 place-items-center rounded-full bg-signal text-ink"
+                initial={reduce ? false : { scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ type: "spring", stiffness: 260, damping: 18 }}
+                className="mx-auto grid size-20 place-items-center rounded-full bg-brand text-white"
               >
                 <Check size={36} strokeWidth={2.5} />
               </motion.div>
-              <h3 className="mt-8 text-2xl">You&apos;re all set</h3>
-              <p className="mx-auto mt-3 max-w-sm text-white/70">
+              <h3 className="mt-8 text-[clamp(1.75rem,3vw,2.25rem)] tracking-[-0.03em]">You&apos;re all set</h3>
+              <p className="mx-auto mt-3 max-w-sm text-[16px] leading-relaxed text-slate">
                 We&apos;ve received your details and will send your free growth audit shortly.
               </p>
               <button
                 onClick={onClose}
-                className="mt-8 rounded-full border border-white/15 px-6 py-3 text-sm transition hover:border-white/40"
+                className="mt-8 rounded-full border border-ink/20 px-6 py-3 text-[15px] font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white focus-visible:border-ink focus-visible:bg-ink focus-visible:text-white"
               >
                 Back to the site
               </button>

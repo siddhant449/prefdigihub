@@ -1,24 +1,25 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowUpRight, Phone } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Globe } from "@/components/gl/globe";
 import { useAudit } from "@/components/providers/audit-modal";
 import { Button } from "@/components/ui/button";
-import { SplitReveal } from "@/components/ui/split-reveal";
+import { LineReveal } from "@/components/ui/text/line-reveal";
 import { contact } from "@/lib/content";
-import { easeOutExpo } from "@/lib/utils";
+import { dur, ease, inViewMargin } from "@/lib/motion";
 
 const CLOCKS = [
   { city: "Ahmedabad", country: "India", tz: "Asia/Kolkata" },
   { city: "Dubai", country: "UAE", tz: "Asia/Dubai" },
 ];
 
-/** Live local time for each office — rendered client-side only to avoid hydration drift. */
-function useClock() {
+/** Live local time for each office. Client-side only (no hydration drift) and only ticks while on screen. */
+function useClock(active: boolean) {
   const [now, setNow] = useState<Date | null>(null);
   useEffect(() => {
+    if (!active) return;
     const tick = () => setNow(new Date());
     const first = setTimeout(tick, 0);
     const id = setInterval(tick, 15_000);
@@ -26,7 +27,7 @@ function useClock() {
       clearTimeout(first);
       clearInterval(id);
     };
-  }, []);
+  }, [active]);
   return now;
 }
 
@@ -35,104 +36,119 @@ function formatTime(d: Date | null, tz: string) {
   return d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: tz });
 }
 
+const rise = (delay: number) => ({
+  initial: { opacity: 0, y: 16 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: inViewMargin },
+  transition: { duration: dur.md, ease: ease.out, delay },
+});
+
 export function FinalCta() {
+  const ref = useRef<HTMLElement>(null);
   const { open } = useAudit();
-  const now = useClock();
+  const reduce = useReducedMotion();
+  const inView = useInView(ref);
+  const now = useClock(inView);
+
+  // the frame settles into place as it arrives (mirror of the hero frame)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start start"] });
+  const frameScale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
 
   return (
-    <section id="contact" className="relative isolate overflow-hidden bg-ink py-28 sm:py-36 lg:flex lg:h-[100svh] lg:min-h-[640px] lg:items-center lg:py-[clamp(2.5rem,8svh,7rem)]">
-      {/* atmosphere */}
-      <div aria-hidden className="absolute inset-0 -z-10 dot-grid opacity-40 mask-fade-y" />
-      <div
-        aria-hidden
-        className="absolute -bottom-1/3 left-1/2 -z-10 h-[70vh] w-[120vw] -translate-x-1/2 rounded-[50%] bg-cobalt/25 blur-[120px]"
-      />
+    <section
+      id="contact"
+      ref={ref}
+      className="relative bg-mist p-[clamp(0.5rem,1vw,1rem)] lg:h-[100svh] lg:min-h-[620px]"
+    >
+      <motion.div
+        style={reduce ? undefined : { scale: frameScale }}
+        className="relative isolate h-full overflow-hidden rounded-[clamp(1.25rem,2.4vw,2rem)] bg-navy text-white"
+      >
+        {/* atmosphere: plain gradients only (no blur next to the animating globe) */}
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10"
+          style={{
+            background:
+              "radial-gradient(55% 65% at 82% 38%, rgba(59,156,187,0.28), transparent 70%), radial-gradient(60% 55% at 70% 100%, rgba(31,95,166,0.45), transparent 72%), radial-gradient(45% 50% at 0% 0%, rgba(11,37,87,0.9), transparent 70%)",
+          }}
+        />
 
-      <div className="container-x grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-8">
-        <div className="relative z-10">
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: easeOutExpo }}
-            className="flex items-center gap-3 text-[15px] text-haze"
-          >
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-signal opacity-70" />
-              <span className="relative inline-flex size-2 rounded-full bg-signal" />
-            </span>
-            Free search visibility check
-          </motion.p>
+        <div className="container-x grid h-full items-center gap-10 py-[clamp(3rem,10svh,5rem)] lg:grid-cols-[1.1fr_1fr] lg:gap-6 lg:py-[clamp(1.25rem,4svh,3rem)]">
+          {/* message */}
+          <div className="relative z-10 flex h-full flex-col justify-between gap-10">
+            <motion.span {...rise(0)} className="numeral numeral-light text-[clamp(1.75rem,3vw,3rem)] leading-none">
+              07
+            </motion.span>
 
-          <SplitReveal
-            as="h2"
-            text="Is your brand showing up where your customers search?"
-            className="mt-[clamp(1rem,2.5svh,1.5rem)] max-w-[14ch] text-[clamp(2.1rem,min(4.6vw,7svh),4.4rem)] font-bold leading-[1.02]"
-            stagger={0.05}
-          />
+            <div>
+              <motion.p {...rise(0.05)} className="flex items-center gap-2.5 text-[15px] font-medium text-ice">
+                <span aria-hidden className="size-1.5 rounded-full bg-ice" />
+                Free search visibility check
+              </motion.p>
 
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1, ease: easeOutExpo, delay: 0.35 }}
-            className="mt-[clamp(1rem,2.8svh,1.75rem)] max-w-[46ch] text-lg text-white/65"
-          >
-            Find out how visible your business really is across Google, AI search, and the platforms
-            influencing your next customer.
-          </motion.p>
+              <LineReveal
+                as="h2"
+                delay={0.1}
+                className="mt-[clamp(0.75rem,2.2svh,1.25rem)] text-[clamp(2.25rem,min(4.6vw,8svh),5rem)] leading-[0.98] tracking-[-0.04em] text-white"
+                lines={["Is your brand", "showing up where", <span key="3" className="text-ice">your customers search?</span>]}
+              />
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1, ease: easeOutExpo, delay: 0.5 }}
-            className="mt-[clamp(1.25rem,4svh,2.5rem)] flex flex-wrap items-center gap-3"
-          >
-            <Button variant="signal" onClick={() => open()} icon={<ArrowUpRight size={18} />}>
-              Check my search visibility
-            </Button>
-            <Button variant="ghost" href={contact.phoneHref} icon={<Phone size={16} />}>
-              Talk to a search expert
-            </Button>
-          </motion.div>
-
-          {/* Office clocks — the two signal-yellow markers on the globe */}
-          <motion.dl
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1, delay: 0.7 }}
-            className="mt-[clamp(1.5rem,5svh,3.5rem)] grid max-w-md grid-cols-2 border-t border-white/10"
-          >
-            {CLOCKS.map((c, i) => (
-              <div
-                key={c.city}
-                className={
-                  i === 0
-                    ? "pt-5 pr-6 [@media(max-height:820px)]:pt-3"
-                    : "border-l border-white/10 pt-5 pl-6 [@media(max-height:820px)]:pt-3"
-                }
+              <motion.p
+                {...rise(0.3)}
+                className="mt-[clamp(1rem,2.6svh,1.5rem)] max-w-[44ch] text-[clamp(1rem,min(1.3vw,2.1svh),1.15rem)] leading-relaxed text-white/80"
               >
-                <dt className="flex items-center gap-2 text-[15px] text-white/75">
-                  <span className="size-1.5 rounded-full bg-signal" />
-                  {c.city}, {c.country}
-                </dt>
-                <dd className="mt-2 font-display text-2xl font-semibold tabular-nums [@media(max-height:820px)]:mt-1 [@media(max-height:820px)]:text-xl">
-                  {formatTime(now, c.tz)}
-                </dd>
-              </div>
-            ))}
-          </motion.dl>
-        </div>
+                Find out how visible your business really is across Google, AI search, and the platforms influencing
+                your next customer.
+              </motion.p>
 
-        <div className="relative mx-auto aspect-square w-full max-w-[640px] lg:-mr-10 lg:w-[min(46vw,70svh)] lg:max-w-none">
-          <Globe className="absolute inset-0" />
-          <p className="pointer-events-none absolute right-2 bottom-4 max-w-[22ch] text-right text-[14px] leading-relaxed text-white/70 sm:right-6">
-            Working with businesses across the USA, UK, Europe, Middle East and Asia-Pacific
-          </p>
+              <motion.div {...rise(0.4)} className="mt-[clamp(1.25rem,3.5svh,2.25rem)] flex flex-wrap items-center gap-3">
+                <Button variant="light" onClick={() => open()} icon={<ArrowUpRight size={18} />}>
+                  Check my search visibility
+                </Button>
+                <Button variant="outline-light" href={contact.phoneHref} icon={<Phone size={16} />}>
+                  Talk to a search expert
+                </Button>
+              </motion.div>
+
+              {/* office clocks: the two ice markers on the globe */}
+              <motion.dl
+                {...rise(0.5)}
+                className="mt-[clamp(1.5rem,5svh,3rem)] grid max-w-md grid-cols-2 border-t border-white/15"
+              >
+                {CLOCKS.map((c, i) => (
+                  <div
+                    key={c.city}
+                    className={
+                      i === 0
+                        ? "pt-4 pr-6 [@media(max-height:760px)]:pt-3"
+                        : "border-l border-white/15 pt-4 pl-6 [@media(max-height:760px)]:pt-3"
+                    }
+                  >
+                    <dt className="flex items-center gap-2 text-[14px] text-white/75">
+                      <span aria-hidden className="size-1.5 rounded-full bg-ice" />
+                      {c.city}, {c.country}
+                    </dt>
+                    <dd
+                      className={`mt-1.5 font-display text-[clamp(1.375rem,2vw,1.75rem)] leading-none font-medium tracking-[-0.02em] tabular-nums transition-opacity duration-500 ${now ? "opacity-100" : "opacity-0"}`}
+                    >
+                      {formatTime(now, c.tz)}
+                    </dd>
+                  </div>
+                ))}
+              </motion.dl>
+            </div>
+          </div>
+
+          {/* globe */}
+          <div className="relative mx-auto aspect-square w-full max-w-[560px] lg:mr-[-2vw] lg:w-[min(44vw,74svh)] lg:max-w-none">
+            <Globe className="absolute inset-0" />
+            <p className="pointer-events-none absolute right-2 bottom-2 max-w-[24ch] text-right text-[14px] leading-relaxed text-white/75 sm:right-4 sm:bottom-4">
+              Working with businesses across the USA, UK, Europe, Middle East and Asia-Pacific
+            </p>
+          </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

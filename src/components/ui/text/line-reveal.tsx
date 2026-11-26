@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useInView, useReducedMotion } from "motion/react";
-import { useRef, type ElementType, type ReactNode } from "react";
+import { isValidElement, useRef, type ElementType, type ReactNode } from "react";
 import { dur, ease, inViewMargin, stagger } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -18,6 +18,7 @@ export function LineReveal({
   delay = 0,
   play,
   once = true,
+  label: labelProp,
 }: {
   lines: ReactNode[];
   as?: ElementType;
@@ -27,12 +28,14 @@ export function LineReveal({
   /** control externally (e.g. hero waits for the intro); defaults to in-view */
   play?: boolean;
   once?: boolean;
+  /** accessible name; defaults to the text content of every line */
+  label?: string;
 }) {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once, margin: inViewMargin });
   const reduce = useReducedMotion();
   const show = play ?? inView;
-  const label = lines.map((l) => (typeof l === "string" ? l : "")).join(" ").trim();
+  const label = labelProp ?? lines.map(textOf).join(" ").replace(/\s+/g, " ").trim();
 
   return (
     <Tag ref={ref} className={className} aria-label={label || undefined}>
@@ -50,4 +53,12 @@ export function LineReveal({
       ))}
     </Tag>
   );
+}
+
+/** Plain text of a node tree (strings, numbers and element children). */
+function textOf(node: ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(textOf).join("");
+  if (isValidElement<{ children?: ReactNode }>(node)) return textOf(node.props.children);
+  return "";
 }

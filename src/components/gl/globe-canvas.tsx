@@ -34,12 +34,12 @@ const DESTINATIONS = [
 ];
 
 const ROUTES: [number, number][] = [
-  [0, 1], // Ahmedabad → London
-  [0, 3], // Ahmedabad → Singapore
-  [0, 4], // Ahmedabad → Sydney
-  [1, 0], // Dubai → New York
-  [1, 2], // Dubai → Frankfurt
-  [1, 3], // Dubai → Singapore
+  [0, 1], // Ahmedabad to London
+  [0, 3], // Ahmedabad to Singapore
+  [0, 4], // Ahmedabad to Sydney
+  [1, 0], // Dubai to New York
+  [1, 2], // Dubai to Frankfurt
+  [1, 3], // Dubai to Singapore
 ];
 
 /* ------------------------------------------------------------------ */
@@ -78,8 +78,8 @@ const DOT_VERT = /* glsl */ `
 `;
 
 const DOT_FRAG = /* glsl */ `
-  uniform vec3 uCobalt;
-  uniform vec3 uHaze;
+  uniform vec3 uBase;
+  uniform vec3 uHigh;
   varying float vAlpha;
   varying float vMix;
   void main(){
@@ -87,7 +87,7 @@ const DOT_FRAG = /* glsl */ `
     float d = length(c);
     if (d > 0.5) discard;
     float a = smoothstep(0.5, 0.15, d) * vAlpha;
-    vec3 col = mix(uCobalt * 1.4, uHaze, smoothstep(0.45, 0.9, vMix));
+    vec3 col = mix(uBase * 1.35, uHigh, smoothstep(0.45, 0.9, vMix));
     gl_FragColor = vec4(col, a);
   }
 `;
@@ -119,8 +119,8 @@ function DotSphere({ count = 5200 }: { count?: number }) {
     () => ({
       uTime: { value: 0 },
       uPixelRatio: { value: 1 },
-      uCobalt: { value: new THREE.Color("#2B2BFF") },
-      uHaze: { value: new THREE.Color("#B9B8FF") },
+      uBase: { value: new THREE.Color("#1F5FA6") }, // brand
+      uHigh: { value: new THREE.Color("#A7E3F2") }, // ice
     }),
     [],
   );
@@ -193,8 +193,8 @@ function Arc({ from, to, offset }: { from: THREE.Vector3; to: THREE.Vector3; off
     () => ({
       uTime: { value: 0 },
       uOffset: { value: offset },
-      uColor: { value: new THREE.Color("#4D4DFF") },
-      uHead: { value: new THREE.Color("#FFE94A") },
+      uColor: { value: new THREE.Color("#3B9CBB") }, // teal
+      uHead: { value: new THREE.Color("#FFFFFF") },
     }),
     [offset],
   );
@@ -290,17 +290,17 @@ function Globe() {
       {/* dark core hides back-facing arcs and gives the sphere a body */}
       <mesh>
         <sphereGeometry args={[R * 0.985, 48, 48]} />
-        <meshBasicMaterial color="#0b0b26" />
+        <meshBasicMaterial color="#0A1E52" />
       </mesh>
       <DotSphere />
       {ROUTES.map(([o, d], i) => (
         <Arc key={i} from={officePts[o]} to={destPts[d]} offset={i / ROUTES.length} />
       ))}
       {destPts.map((p, i) => (
-        <Marker key={`d${i}`} position={p} color="#B9B8FF" size={0.012} />
+        <Marker key={`d${i}`} position={p} color="#3B9CBB" size={0.012} />
       ))}
       {officePts.map((p, i) => (
-        <Marker key={`o${i}`} position={p} color="#FFE94A" size={0.02} pulse />
+        <Marker key={`o${i}`} position={p} color="#A7E3F2" size={0.02} pulse />
       ))}
     </group>
   );

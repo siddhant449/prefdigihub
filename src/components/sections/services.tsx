@@ -1,254 +1,224 @@
 "use client";
 
-import {
-  AnimatePresence,
-  motion,
-  useMotionValue,
-  useSpring,
-  useTransform,
-  useVelocity,
-} from "motion/react";
-import { Plus, ArrowUpRight } from "lucide-react";
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
+import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { serviceHref, services, type Service, type ServiceKey } from "@/lib/content";
-import { cn, easeOutExpo } from "@/lib/utils";
-import { SplitReveal } from "@/components/ui/split-reveal";
+import { cn } from "@/lib/utils";
+import { dur, ease, inViewMargin, stagger } from "@/lib/motion";
 import { Button } from "@/components/ui/button";
+import { LineReveal } from "@/components/ui/text/line-reveal";
 import { ServiceVisual } from "@/components/visuals/service-visuals";
 
-const PANEL_W = 360;
-const PANEL_H = 250;
-
+/**
+ * v2 services (Markage360 / Locomotive pattern): a numbered editorial index
+ * on the left, a white detail panel on the right that swaps with a masked
+ * reveal. Below lg the index becomes an accordion with the panel inline.
+ * Selection is click / keyboard only, so moving the pointer to the panel never
+ * changes what you are reading.
+ */
 export function Services() {
-  const [hovered, setHovered] = useState<ServiceKey | null>(null);
-  const [expanded, setExpanded] = useState<ServiceKey | null>(null);
-  const listRef = useRef<HTMLUListElement>(null);
+  const uid = useId();
+  const reduce = useReducedMotion();
+  const [active, setActive] = useState<ServiceKey>(services[0].key);
+  const [collapsed, setCollapsed] = useState(false);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const current = services.find((s) => s.key === active)!;
 
-  // Floating preview follows the pointer with a spring and tilts with velocity.
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 170, damping: 22, mass: 0.5 });
-  const sy = useSpring(y, { stiffness: 170, damping: 22, mass: 0.5 });
-  const vx = useVelocity(sx);
-  const rotate = useTransform(vx, [-1500, 0, 1500], [-8, 0, 8], { clamp: true });
-
-  const pointer = useRef<{ x: number; y: number } | null>(null);
-  const place = useCallback(() => {
-    if (!pointer.current || !listRef.current) return;
-    const r = listRef.current.getBoundingClientRect();
-    const px = pointer.current.x - r.left;
-    const py = pointer.current.y - r.top;
-    x.set(px > r.width - PANEL_W - 60 ? px - PANEL_W - 32 : px + 32);
-    y.set(py - PANEL_H / 2);
-  }, [x, y]);
-  const onMove = (e: React.PointerEvent) => {
-    if (e.pointerType !== "mouse") return;
-    pointer.current = { x: e.clientX, y: e.clientY };
-    place();
+  const select = (k: ServiceKey) => {
+    if (k === active) setCollapsed((c) => !c);
+    else {
+      setActive(k);
+      setCollapsed(false);
+    }
   };
-  // Keep the panel under the cursor while the page scrolls beneath a still mouse.
-  useEffect(() => {
-    if (hovered === null) return;
-    window.addEventListener("scroll", place, { passive: true });
-    return () => window.removeEventListener("scroll", place);
-  }, [hovered, place]);
 
-  const showPanel = hovered !== null && hovered !== expanded;
-  const hoveredService = services.find((s) => s.key === hovered);
+  const onKey = (e: KeyboardEvent, i: number) => {
+    const next = e.key === "ArrowDown" ? i + 1 : e.key === "ArrowUp" ? i - 1 : null;
+    if (next === null) return;
+    e.preventDefault();
+    const j = (next + services.length) % services.length;
+    tabs.current[j]?.focus();
+    setActive(services[j].key);
+    setCollapsed(false);
+  };
+
+  const panelId = `${uid}-panel`;
 
   return (
-    <section id="services" className="relative bg-paper py-24 text-ink sm:py-32">
+    <section id="services" className="relative scroll-mt-24 bg-mist py-[clamp(5rem,14svh,10rem)] text-ink">
       <div className="container-x">
-        <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
-          <SplitReveal
-            lines={["Everything you need", "to build digital growth"]}
-            className="text-[clamp(2rem,5.2vw,4.6rem)] font-bold"
-          />
-          <p className="max-w-md text-lg text-ink/65 lg:justify-self-end">
-            Seven services that work as one system. Open any of them to see it in motion and exactly what we
-            do.
-          </p>
+        {/* header */}
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <motion.span
+              aria-hidden
+              className="numeral block text-[clamp(1.75rem,3vw,3rem)] leading-none"
+              initial={reduce ? false : { opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: inViewMargin }}
+              transition={{ duration: dur.md, ease: ease.out }}
+            >
+              02
+            </motion.span>
+            <LineReveal
+              className="mt-5 text-[clamp(2.25rem,min(4.6vw,8svh),5rem)] leading-[1.02] tracking-[-0.04em]"
+              lines={["Everything you need", <span key="2" className="text-brand">to build digital growth</span>]}
+            />
+          </div>
+          <motion.p
+            className="max-w-[26rem] text-[17px] leading-relaxed text-slate lg:col-span-4 lg:justify-self-end"
+            initial={reduce ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: inViewMargin }}
+            transition={{ duration: dur.md, ease: ease.out, delay: 0.2 }}
+          >
+            Seven services that work as one system. Pick one to see what it does and how we run it for you.
+          </motion.p>
         </div>
 
-        <ul
-          ref={listRef}
-          onPointerMove={onMove}
-          onPointerLeave={() => setHovered(null)}
-          className="relative mt-16 border-b border-ink/15 sm:mt-20"
-        >
-          {services.map((s, i) => (
-            <ServiceRow
-              key={s.key}
-              service={s}
-              index={i}
-              expanded={expanded === s.key}
-              dimmed={hovered !== null && hovered !== s.key && expanded === null}
-              onHover={() => setHovered(s.key)}
-              onToggle={() => setExpanded((cur) => (cur === s.key ? null : s.key))}
-            />
-          ))}
-
-          {/* Floating live preview (desktop pointers only) */}
-          <motion.div
-            aria-hidden
-            className="pointer-events-none absolute top-0 left-0 z-20 hidden lg:block"
-            style={{ x: sx, y: sy, rotate, width: PANEL_W, height: PANEL_H }}
-          >
-            <AnimatePresence>
-              {showPanel && hoveredService && (
-                <motion.div
-                  key="panel"
-                  className="h-full w-full overflow-hidden rounded-2xl shadow-[0_30px_80px_-20px_rgba(8,8,28,0.55)]"
-                  initial={{ opacity: 0, scale: 0.85, clipPath: "inset(50% 50% 50% 50% round 16px)" }}
-                  animate={{ opacity: 1, scale: 1, clipPath: "inset(0% 0% 0% 0% round 16px)" }}
-                  exit={{ opacity: 0, scale: 0.9, clipPath: "inset(50% 50% 50% 50% round 16px)" }}
-                  transition={{ duration: 0.5, ease: easeOutExpo }}
+        <div className="mt-[clamp(2.5rem,7svh,5rem)] grid gap-10 lg:grid-cols-12 lg:items-start xl:gap-16">
+          {/* index */}
+          <ul className="border-b border-line lg:col-span-6 xl:col-span-5">
+            {services.map((s, i) => {
+              const on = s.key === active;
+              const open = on && !collapsed;
+              return (
+                <motion.li
+                  key={s.key}
+                  className="border-t border-line"
+                  initial={reduce ? false : { opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: inViewMargin }}
+                  transition={{ duration: dur.md, ease: ease.out, delay: i * stagger.items }}
                 >
-                  <AnimatePresence mode="popLayout" initial={false}>
-                    <motion.div
-                      key={hoveredService.key}
-                      className="h-full w-full"
-                      initial={{ y: "100%" }}
-                      animate={{ y: "0%" }}
-                      exit={{ y: "-100%" }}
-                      transition={{ duration: 0.55, ease: easeOutExpo }}
+                  <button
+                    ref={(el) => {
+                      tabs.current[i] = el;
+                    }}
+                    type="button"
+                    onClick={() => select(s.key)}
+                    onKeyDown={(e) => onKey(e, i)}
+                    aria-expanded={open}
+                    aria-controls={`${panelId} ${uid}-inline-${s.key}`}
+                    className={cn(
+                      "relative grid w-full grid-cols-[2.75rem_1fr_auto] items-center gap-3 py-[clamp(0.9rem,2.2svh,1.35rem)] text-left transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand sm:grid-cols-[3.5rem_1fr_auto]",
+                      on ? "text-ink" : "text-slate hover:text-ink focus-visible:text-ink",
+                    )}
+                  >
+                    {/* active marker */}
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "absolute -top-px left-0 h-[2px] origin-left bg-brand transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                        "w-full",
+                        on ? "scale-x-100" : "scale-x-0",
+                      )}
+                    />
+                    <span className="font-display text-[15px] font-medium tabular-nums">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="font-display text-[clamp(1.375rem,2.3vw,2.25rem)] leading-[1.1] font-medium tracking-[-0.03em]">
+                      {s.title}
+                    </span>
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "grid size-10 place-items-center rounded-full border transition-[background-color,border-color,color,transform] duration-500",
+                        on ? "border-brand bg-brand text-white" : "border-line bg-white text-ink",
+                      )}
                     >
-                      <ServiceVisual service={hoveredService.key} accent={hoveredService.accent} />
-                    </motion.div>
+                      <ArrowRight size={18} className="hidden lg:block" />
+                      <Plus
+                        size={18}
+                        className={cn("transition-transform duration-500 lg:hidden", open && "rotate-45")}
+                      />
+                    </span>
+                  </button>
+
+                  {/* inline panel below lg */}
+                  <AnimatePresence initial={false}>
+                    {open && (
+                      <motion.div
+                        id={`${uid}-inline-${s.key}`}
+                        className="overflow-hidden lg:hidden"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.6, ease: ease.out }}
+                      >
+                        <div className="pb-8">
+                          <Detail service={s} />
+                        </div>
+                      </motion.div>
+                    )}
                   </AnimatePresence>
+                </motion.li>
+              );
+            })}
+          </ul>
+
+          {/* detail panel, lg and up */}
+          <div className="hidden lg:col-span-6 lg:block xl:col-span-7 [@media(min-height:760px)]:sticky [@media(min-height:760px)]:top-24">
+            <div
+              id={panelId}
+              role="region"
+              aria-live="polite"
+              aria-label={current.title}
+              className="relative overflow-hidden rounded-[clamp(1.25rem,2vw,2rem)] border border-line bg-white p-[clamp(1rem,1.6vw,1.75rem)] shadow-[var(--shadow-card)]"
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={current.key}
+                  initial={reduce ? { opacity: 0 } : { opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduce ? { opacity: 0 } : { opacity: 0, y: -12, transition: { duration: 0.2, ease: ease.inOut } }}
+                  transition={{ duration: 0.45, ease: ease.out }}
+                >
+                  <Detail service={current} wide />
                 </motion.div>
-              )}
-            </AnimatePresence>
-          </motion.div>
-        </ul>
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
 }
 
-function ServiceRow({
-  service: s,
-  index,
-  expanded,
-  dimmed,
-  onHover,
-  onToggle,
-}: {
-  service: Service;
-  index: number;
-  expanded: boolean;
-  dimmed: boolean;
-  onHover: () => void;
-  onToggle: () => void;
-}) {
-  const id = useId();
-
+function Detail({ service: s, wide = false }: { service: Service; wide?: boolean }) {
+  const reduce = useReducedMotion();
   return (
-    <li
-      className="group relative border-t border-ink/15"
-      onPointerEnter={(e) => e.pointerType === "mouse" && onHover()}
-    >
-      {/* accent sweep on hover */}
-      <span
-        aria-hidden
-        className="absolute inset-x-0 -top-px h-[2px] origin-left scale-x-0 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
-        style={{ backgroundColor: s.accent === "#FFE94A" ? "#08081C" : s.accent }}
-      />
-      <button
-        type="button"
-        onClick={onToggle}
-        aria-expanded={expanded}
-        aria-controls={`${id}-panel`}
+    <div className={cn(wide && "2xl:grid 2xl:grid-cols-[1fr_1fr] 2xl:gap-8")}>
+      <motion.div
         className={cn(
-          "grid w-full grid-cols-[2.5rem_1fr_auto] items-center gap-4 py-7 text-left transition-opacity duration-500 sm:grid-cols-[4rem_1fr_auto] sm:py-9 lg:grid-cols-[5rem_minmax(0,1.3fr)_minmax(0,1fr)_auto]",
-          dimmed && "opacity-35",
+          "h-[clamp(12rem,27svh,15.5rem)]",
+          wide && "2xl:h-full 2xl:min-h-[clamp(16rem,40svh,22rem)]",
         )}
+        initial={reduce ? false : { clipPath: "inset(12% 12% 12% 12% round 16px)", opacity: 0 }}
+        animate={{ clipPath: "inset(0% 0% 0% 0% round 16px)", opacity: 1 }}
+        transition={{ duration: dur.md, ease: ease.out }}
       >
-        <span className="self-start pt-2 text-sm text-ink/70 tabular-nums sm:pt-3">
-          {String(index + 1).padStart(2, "0")}
-        </span>
-        <span className="block">
-          <span className="block font-display text-[clamp(1.35rem,3.6vw,3rem)] leading-[1.05] font-bold transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-3">
-            {s.title}
-          </span>
-          <span className="mt-2 block text-[16px] text-ink/75 lg:hidden">{s.short}</span>
-        </span>
-        <span className="hidden max-w-sm text-[17px] leading-relaxed text-ink/80 lg:block">
-          {s.short}
-          <span className="mt-2 block text-[14px] text-ink/70">{s.features.join(", ")}</span>
-        </span>
-        <span
-          className={cn(
-            "grid size-11 place-items-center rounded-full border border-ink/20 transition-all duration-500 group-hover:border-ink group-hover:bg-ink group-hover:text-paper sm:size-14",
-            expanded && "rotate-45 border-ink bg-ink text-paper",
-          )}
-        >
-          <Plus size={20} />
-        </span>
-      </button>
+        <ServiceVisual service={s.key} />
+      </motion.div>
 
-      <AnimatePresence initial={false}>
-        {expanded && (
-          <motion.div
-            id={`${id}-panel`}
-            role="region"
-            aria-label={s.title}
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.7, ease: easeOutExpo }}
-            className="overflow-hidden"
-          >
-            <div className="grid gap-10 pb-12 sm:pl-16 lg:grid-cols-[1.1fr_1fr] lg:pl-20">
-              <div>
-                <p className="font-display text-lg font-semibold sm:text-xl">{s.tag}</p>
-                {s.body.map((p, i) => (
-                  <p key={i} className="mt-4 max-w-[62ch] text-ink/70">
-                    {p}
-                  </p>
-                ))}
-                <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
-                  {s.bullets.map((b, i) => (
-                    <motion.li
-                      key={b}
-                      initial={{ opacity: 0, x: -12 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.25 + i * 0.07, duration: 0.6, ease: easeOutExpo }}
-                      className="flex items-start gap-3 text-[16px]"
-                    >
-                      <span
-                        className="mt-2 size-2 shrink-0 rounded-full"
-                        style={{ backgroundColor: s.accent === "#FFE94A" ? "#08081C" : s.accent }}
-                      />
-                      {b}
-                    </motion.li>
-                  ))}
-                </ul>
-                <div className="mt-8 flex flex-wrap gap-2">
-                  {s.features.map((f) => (
-                    <span key={f} className="rounded-full border border-ink/15 px-3 py-1 text-[14px] text-ink/75">
-                      {f}
-                    </span>
-                  ))}
-                </div>
-                <div className="mt-8">
-                  <Button variant="ink" href={serviceHref[s.key]} icon={<ArrowUpRight size={18} />}>
-                    Learn more about {s.title}
-                  </Button>
-                </div>
-              </div>
-              <motion.div
-                initial={{ opacity: 0, y: 30, scale: 0.97 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ delay: 0.15, duration: 0.8, ease: easeOutExpo }}
-                className="h-64 sm:h-72"
-              >
-                <ServiceVisual service={s.key} accent={s.accent} />
-              </motion.div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </li>
+      <div className={cn("mt-5", wide && "2xl:mt-0 2xl:flex 2xl:flex-col 2xl:justify-center")}>
+        <p className="text-[13px] font-medium tracking-[0.08em] text-brand uppercase">{s.title}</p>
+        <h3 className="mt-2 text-[clamp(1.375rem,2vw,2rem)] leading-[1.1] tracking-[-0.02em] text-ink">{s.tag}</h3>
+        <p className="mt-3 text-[16px] leading-relaxed text-slate">{s.summary}</p>
+        <ul className="mt-4 flex flex-wrap gap-2" aria-label={`${s.title} includes`}>
+          {s.features.map((f) => (
+            <li key={f} className="rounded-full border border-line bg-mist px-3 py-1.5 text-[14px] text-ink">
+              {f}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-6">
+          <Button variant="primary" href={serviceHref[s.key]} icon={<ArrowUpRight size={18} />}>
+            Learn more about {s.title}
+          </Button>
+        </div>
+      </div>
+    </div>
   );
 }

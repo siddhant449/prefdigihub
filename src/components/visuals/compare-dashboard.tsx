@@ -1,11 +1,11 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import { useId } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
+import { useId, useRef } from "react";
 
 /**
- * Visibility dashboard. Shows trend shapes only — the real numbers come from
- * each client's live data, so values read "Your data" until connected.
+ * Visibility dashboard (v2). Shows trend shapes only: the real numbers come
+ * from each client's live data, so values read "Your data" until connected.
  */
 type Tile = {
   label: string;
@@ -15,12 +15,12 @@ type Tile = {
 };
 
 const TILES: Tile[] = [
-  { label: "Organic rankings", kind: "area", data: [8, 10, 9, 14, 13, 18, 22, 21, 27, 31], color: "#2B2BFF" },
-  { label: "AI mentions", kind: "bars", data: [3, 4, 4, 6, 7, 9, 11, 12, 15, 17], color: "#7a5cff" },
-  { label: "AI visibility", kind: "ring", data: [72], color: "#08081C" },
-  { label: "Search impressions", kind: "line", data: [12, 14, 13, 17, 19, 18, 23, 26, 25, 31], color: "#2B2BFF" },
-  { label: "Clicks", kind: "area", data: [5, 6, 8, 7, 9, 12, 11, 14, 16, 19], color: "#3ee6a8" },
-  { label: "Conversions", kind: "bars", data: [2, 3, 3, 4, 5, 5, 7, 8, 9, 11], color: "#ff6b5b" },
+  { label: "Organic rankings", kind: "area", data: [8, 10, 9, 14, 13, 18, 22, 21, 27, 31], color: "#1F5FA6" },
+  { label: "AI mentions", kind: "bars", data: [3, 4, 4, 6, 7, 9, 11, 12, 15, 17], color: "#3B9CBB" },
+  { label: "AI visibility", kind: "ring", data: [72], color: "#1F5FA6" },
+  { label: "Search impressions", kind: "line", data: [12, 14, 13, 17, 19, 18, 23, 26, 25, 31], color: "#06163F" },
+  { label: "Clicks", kind: "area", data: [5, 6, 8, 7, 9, 12, 11, 14, 16, 19], color: "#1FA97A" },
+  { label: "Conversions", kind: "bars", data: [2, 3, 3, 4, 5, 5, 7, 8, 9, 11], color: "#1F5FA6" },
 ];
 
 const W = 220;
@@ -45,19 +45,22 @@ function smoothPath(pts: number[][]) {
 }
 
 export function CompareDashboard() {
+  const ref = useRef<HTMLDivElement>(null);
+  const live = useInView(ref, { margin: "100px" });
+  const reduce = useReducedMotion();
   return (
-    <div className="rounded-2xl border border-ink/10 bg-white p-4 shadow-[0_30px_80px_-40px_rgba(8,8,28,0.35)] sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/10 pb-4">
+    <div ref={ref} className="rounded-[20px] border border-line bg-white p-4 shadow-[var(--shadow-card)] sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
         <div className="flex items-center gap-2.5">
           <span className="relative flex size-2.5">
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-mint opacity-75" />
+            {live && !reduce && <span className="absolute inline-flex size-full animate-ping rounded-full bg-mint opacity-75" />}
             <span className="relative inline-flex size-2.5 rounded-full bg-mint" />
           </span>
-          <span className="font-display text-sm font-semibold text-ink">Search &amp; AI visibility overview</span>
+          <span className="font-display text-[15px] font-semibold text-ink">Search and AI visibility overview</span>
         </div>
-        <span className="rounded-full bg-paper px-3 py-1 text-[13px] text-ink/70">Connects to your live data</span>
+        <span className="rounded-full bg-mist px-3 py-1 text-[13px] text-slate">Connects to your live data</span>
       </div>
-      <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
+      <div className="mt-4 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 lg:grid-cols-3">
         {TILES.map((t, i) => (
           <TileCard key={t.label} tile={t} index={i} />
         ))}
@@ -79,11 +82,11 @@ function TileCard({ tile, index }: { tile: Tile; index: number }) {
       initial={reduce ? false : { opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
-      className="rounded-xl border border-ink/[0.07] bg-paper/60 p-3.5"
+      className="rounded-2xl border border-line bg-mist/70 p-3.5"
     >
       <div className="flex items-baseline justify-between gap-2">
-        <span className="text-[14px] font-medium text-ink/75">{tile.label}</span>
-        <span className="text-[13px] text-ink/70">Your data</span>
+        <span className="text-[14px] font-medium text-ink">{tile.label}</span>
+        <span className="shrink-0 text-[13px] text-slate">Your data</span>
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 h-16 w-full overflow-visible" aria-hidden preserveAspectRatio={tile.kind === "ring" ? "xMidYMid meet" : "none"}>
         {tile.kind === "area" && (
@@ -115,7 +118,7 @@ function TileCard({ tile, index }: { tile: Tile; index: number }) {
         {tile.kind === "line" && (
           <>
             {[0.25, 0.5, 0.75].map((f) => (
-              <line key={f} x1="0" x2={W} y1={H * f} y2={H * f} stroke="rgba(8,8,28,0.07)" vectorEffect="non-scaling-stroke" />
+              <line key={f} x1="0" x2={W} y1={H * f} y2={H * f} stroke="rgba(11,18,32,0.08)" vectorEffect="non-scaling-stroke" />
             ))}
             <motion.path
               d={line}
@@ -149,11 +152,11 @@ function TileCard({ tile, index }: { tile: Tile; index: number }) {
           })}
         {tile.kind === "ring" && (
           <g transform={`translate(${W / 2} ${H / 2})`}>
-            <circle r="30" fill="none" stroke="rgba(8,8,28,0.08)" strokeWidth="8" />
+            <circle r="30" fill="none" stroke="rgba(11,18,32,0.08)" strokeWidth="8" />
             <motion.circle
               r="30"
               fill="none"
-              stroke="#2B2BFF"
+              stroke={tile.color}
               strokeWidth="8"
               strokeLinecap="round"
               transform="rotate(-90)"
@@ -163,7 +166,7 @@ function TileCard({ tile, index }: { tile: Tile; index: number }) {
             />
             <motion.circle
               r="18"
-              fill="#FFE94A"
+              fill="#A7E3F2"
               initial={reduce ? false : { scale: 0 }}
               animate={{ scale: [0, 1.1, 1] }}
               transition={{ duration: 0.6, delay: delay + 1.2 }}

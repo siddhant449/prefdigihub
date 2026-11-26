@@ -6,19 +6,22 @@ import { useRef, type RefObject } from "react";
 /**
  * Five small looping glyphs, one per process step. Each one acts out its step:
  * radar sweep, scan over bars, route connecting, channels launching, trend + loop.
- * `active` brightens the glyph to Signal yellow.
+ * v2: brand blue with a teal accent when active, quiet slate when not.
+ * Only the active glyph loops, and only while on screen.
  */
 type GlyphProps = { active?: boolean; className?: string };
 
-const SIGNAL = "#FFE94A";
-const HAZE = "#B9B8FF";
+const BRAND = "#1F5FA6";
+const TEAL = "#3B9CBB";
+const QUIET = "#9AA8BC";
+const ALERT = "#E5484D";
 
-/** Loops run only while the glyph is (nearly) on screen and motion is allowed. */
-function useRun() {
+/** Loops run only for the active glyph, while on screen, with motion allowed. */
+function useRun(active?: boolean) {
   const ref = useRef<SVGSVGElement>(null);
   const reduce = useReducedMotion();
   const inView = useInView(ref, { margin: "100px" });
-  return { ref, run: inView && !reduce };
+  return { ref, run: !!active && inView && !reduce, c: active ? BRAND : QUIET, t: active ? TEAL : QUIET };
 }
 
 function Frame({
@@ -41,8 +44,7 @@ function Frame({
 }
 
 export function RadarGlyph({ active, className }: GlyphProps) {
-  const { ref, run } = useRun();
-  const c = active ? SIGNAL : HAZE;
+  const { ref, run, c, t } = useRun(active);
   return (
     <Frame className={className} frameRef={ref} run={run}>
       {[18, 34, 50].map((r) => (
@@ -55,7 +57,7 @@ export function RadarGlyph({ active, className }: GlyphProps) {
         animate={!run ? undefined : { rotate: 360 }}
         transition={{ duration: 3.2, repeat: Infinity, ease: "linear" }}
       >
-        <path d="M60 60 L60 10 A50 50 0 0 1 103 35 Z" fill={c} fillOpacity={0.22} />
+        <path d="M60 60 L60 10 A50 50 0 0 1 103 35 Z" fill={t} fillOpacity={0.2} />
         <line x1={60} y1={60} x2={60} y2={10} stroke={c} strokeWidth={1.5} />
       </motion.g>
       {[
@@ -79,8 +81,7 @@ export function RadarGlyph({ active, className }: GlyphProps) {
 }
 
 export function ScanGlyph({ active, className }: GlyphProps) {
-  const { ref, run } = useRun();
-  const c = active ? SIGNAL : HAZE;
+  const { ref, run, c, t } = useRun(active);
   const bars = [44, 70, 30, 82, 56, 64];
   return (
     <Frame className={className} frameRef={ref} run={run}>
@@ -104,13 +105,13 @@ export function ScanGlyph({ active, className }: GlyphProps) {
         transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut", times: [0, 0.5, 1] }}
       >
         <line x1={12} y1={10} x2={12} y2={106} stroke={c} strokeWidth={1.5} />
-        <rect x={4} y={10} width={16} height={96} fill={c} fillOpacity={0.08} />
+        <rect x={4} y={10} width={16} height={96} fill={t} fillOpacity={0.12} />
       </motion.g>
       <motion.circle
         cx={68}
         cy={20}
         r={5}
-        stroke="#FF6B5B"
+        stroke={active ? ALERT : QUIET}
         strokeWidth={1.5}
         animate={!run ? undefined : { scale: [1, 1.6, 1], opacity: [1, 0.3, 1] }}
         transition={{ duration: 1.4, repeat: Infinity }}
@@ -121,8 +122,7 @@ export function ScanGlyph({ active, className }: GlyphProps) {
 }
 
 export function RouteGlyph({ active, className }: GlyphProps) {
-  const { ref, run } = useRun();
-  const c = active ? SIGNAL : HAZE;
+  const { ref, run, c, t } = useRun(active);
   const pts: [number, number][] = [
     [18, 90],
     [46, 40],
@@ -148,7 +148,7 @@ export function RouteGlyph({ active, className }: GlyphProps) {
           cx={x}
           cy={y}
           r={i === pts.length - 1 ? 7 : 5}
-          fill={i === pts.length - 1 ? c : "#08081C"}
+          fill={i === pts.length - 1 ? t : "#FFFFFF"}
           stroke={c}
           strokeWidth={1.5}
           animate={!run ? undefined : { scale: [1, 1.35, 1] }}
@@ -161,8 +161,7 @@ export function RouteGlyph({ active, className }: GlyphProps) {
 }
 
 export function LaunchGlyph({ active, className }: GlyphProps) {
-  const { ref, run } = useRun();
-  const c = active ? SIGNAL : HAZE;
+  const { ref, run, c, t } = useRun(active);
   const lanes = [30, 60, 90];
   return (
     <Frame className={className} frameRef={ref} run={run}>
@@ -175,7 +174,7 @@ export function LaunchGlyph({ active, className }: GlyphProps) {
             transition={{ duration: 1.8, repeat: Infinity, delay: i * 0.45, ease: [0.5, 0, 0.2, 1], times: [0, 0.15, 0.8, 1] }}
           >
             <rect x={24} y={y - 4} width={14} height={8} rx={4} fill={c} />
-            <rect x={14} y={y - 1} width={10} height={2} rx={1} fill={c} fillOpacity={0.4} />
+            <rect x={14} y={y - 1} width={10} height={2} rx={1} fill={t} fillOpacity={0.6} />
           </motion.g>
           <circle cx={112} cy={y} r={3} fill={c} fillOpacity={0.5} />
         </g>
@@ -185,8 +184,7 @@ export function LaunchGlyph({ active, className }: GlyphProps) {
 }
 
 export function TrendGlyph({ active, className }: GlyphProps) {
-  const { ref, run } = useRun();
-  const c = active ? SIGNAL : HAZE;
+  const { ref, run, c, t } = useRun(active);
   const d = "M10 92 L32 78 L50 84 L70 56 L88 62 L108 28";
   return (
     <Frame className={className} frameRef={ref} run={run}>
@@ -205,8 +203,8 @@ export function TrendGlyph({ active, className }: GlyphProps) {
       />
       <motion.path
         d={`${d} L108 104 L10 104 Z`}
-        fill={c}
-        initial={{ fillOpacity: 0.12 }}
+        fill={t}
+        initial={{ fillOpacity: 0.14 }}
         animate={!run ? undefined : { fillOpacity: [0, 0.14, 0.14, 0] }}
         transition={{ duration: 3, repeat: Infinity, times: [0, 0.6, 0.9, 1] }}
       />

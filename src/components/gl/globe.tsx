@@ -22,7 +22,7 @@ export function Globe({ className }: { className?: string }) {
 
   return (
     <div ref={ref} className={cn("relative", className)}>
-      {/* Placeholder glow — visible instantly, cross-fades out when WebGL is ready */}
+      {/* Placeholder glow: visible instantly, cross-fades out when WebGL is ready */}
       <div
         aria-hidden
         className={cn(
@@ -32,7 +32,7 @@ export function Globe({ className }: { className?: string }) {
         style={{
           // soft falloff in the gradient itself (no CSS filter next to the animating canvas)
           background:
-            "radial-gradient(circle at 45% 40%, rgba(77,77,255,0.5), rgba(43,43,255,0.16) 48%, transparent 72%)",
+            "radial-gradient(circle at 45% 40%, rgba(59,156,187,0.42), rgba(31,95,166,0.2) 48%, transparent 72%)",
         }}
       />
       {mounted && (

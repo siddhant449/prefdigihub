@@ -4,31 +4,35 @@ import { motion, useInView, useReducedMotion } from "motion/react";
 import { useRef } from "react";
 import { cn } from "@/lib/utils";
 
-const GOLD = "#E2B866";
+const BRAND = "#1F5FA6";
+const TEAL = "#3B9CBB";
 
 /**
- * Tesse: concentric gold rings that breathe and slowly counter-rotate,
- * with a small orbiting bead: demand building where there was none.
+ * Tesse (v2): concentric brand and teal rings that breathe and slowly
+ * counter-rotate, with beads in orbit: demand building where there was none.
+ * The glow is a plain radial gradient (no blur filter: the panel scales on
+ * scroll). Loops only run while the rings are near the screen.
  */
 export function CaseRings({ className }: { className?: string }) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
-  // Loops only run while the rings are (nearly) on screen.
   const live = useInView(ref, { margin: "100px" });
   const still = reduce || !live;
   const rings = [
-    { r: 150, w: 1, dash: "", speed: 80, dir: 1 },
-    { r: 118, w: 1, dash: "2 6", speed: 60, dir: -1 },
-    { r: 86, w: 1.25, dash: "", speed: 40, dir: 1 },
-    { r: 54, w: 1, dash: "1 4", speed: 30, dir: -1 },
+    { r: 150, w: 1, dash: "", speed: 80, dir: 1, color: TEAL },
+    { r: 118, w: 1.25, dash: "2 6", speed: 60, dir: -1, color: BRAND },
+    { r: 86, w: 1.5, dash: "", speed: 40, dir: 1, color: TEAL },
+    { r: 54, w: 1.25, dash: "1 4", speed: 30, dir: -1, color: BRAND },
   ];
 
   return (
     <div ref={ref} className={cn("pointer-events-none relative aspect-square", className)} aria-hidden>
-      {/* soft glow as a plain gradient (no blur filter: the panel around it scales on scroll) */}
       <div
-        className="absolute inset-[8%] rounded-full"
-        style={{ background: `radial-gradient(circle, ${GOLD}40 0%, ${GOLD}1f 30%, transparent 62%)` }}
+        className="absolute inset-[6%] rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(167,227,242,0.75) 0%, rgba(167,227,242,0.35) 34%, rgba(167,227,242,0) 66%)",
+        }}
       />
       <svg viewBox="-170 -170 340 340" className="relative size-full overflow-visible">
         {rings.map((ring, i) => (
@@ -43,20 +47,21 @@ export function CaseRings({ className }: { className?: string }) {
             <circle
               r={ring.r}
               fill="none"
-              stroke={GOLD}
-              strokeOpacity={0.25 + i * 0.15}
+              stroke={ring.color}
+              strokeOpacity={0.35 + i * 0.15}
               strokeWidth={ring.w}
               strokeDasharray={ring.dash || undefined}
             />
-            {i % 2 === 0 && <circle cx={ring.r} cy={0} r={3 - i * 0.5} fill={GOLD} />}
+            {i % 2 === 0 && <circle cx={ring.r} cy={0} r={4 - i * 0.6} fill={ring.color} />}
           </motion.g>
         ))}
-        <circle r={10} fill={GOLD} />
+        <circle r={12} fill={BRAND} />
         <motion.circle
-          r={10}
+          r={12}
           fill="none"
-          stroke={GOLD}
-          animate={still ? { r: 10, opacity: 0 } : { r: [10, 46], opacity: [0.8, 0] }}
+          stroke={BRAND}
+          strokeWidth={1.5}
+          animate={still ? { r: 12, opacity: 0 } : { r: [12, 50], opacity: [0.8, 0] }}
           transition={{ duration: 2.6, repeat: Infinity, ease: "easeOut" }}
         />
       </svg>

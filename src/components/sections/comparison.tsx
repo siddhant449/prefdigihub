@@ -9,13 +9,20 @@ import {
   useReducedMotion,
   type MotionValue,
 } from "motion/react";
-import { useEffect, useRef, useState } from "react";
-import { cn, easeOutExpo } from "@/lib/utils";
-import { SplitReveal } from "@/components/ui/split-reveal";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { dur, ease, inViewMargin, stagger } from "@/lib/motion";
+import { cn } from "@/lib/utils";
+import { LineReveal } from "@/components/ui/text/line-reveal";
 import { CompareSerp } from "@/components/visuals/compare-serp";
 import { CompareAi } from "@/components/visuals/compare-ai";
 import { CompareDashboard } from "@/components/visuals/compare-dashboard";
 
+/**
+ * 06 Comparison (v2). Light editorial section: a numbered tab index on the
+ * left auto-advances (a brand line fills under the active row) and the live
+ * mock on the right swaps with a soft rise. Pauses on hover, focus, off
+ * screen and for reduced motion.
+ */
 const DURATION = 6;
 
 const TABS = [
@@ -28,13 +35,13 @@ const TABS = [
   {
     key: "ai",
     title: "AI search visibility",
-    text: "How a brand appears in AI-generated answers across Google AI Mode, ChatGPT, Gemini & Perplexity.",
+    text: "How a brand appears in AI-generated answers across Google AI Mode, ChatGPT, Gemini and Perplexity.",
     Panel: CompareAi,
   },
   {
     key: "data",
     title: "Multi-platform analytics",
-    text: "Measurable data on rankings, mentions & performance across traditional and AI search.",
+    text: "Measurable data on rankings, mentions and performance across traditional and AI search.",
     Panel: CompareDashboard,
   },
 ] as const;
@@ -49,7 +56,7 @@ export function Comparison() {
 
   const running = inView && !hovered && !reduce;
 
-  // Auto-advance: the active tab's bar fills over DURATION, then moves on.
+  // Auto-advance: the active row's line fills over DURATION, then moves on.
   useEffect(() => {
     if (!running) return;
     const remaining = DURATION * (1 - progress.get());
@@ -69,69 +76,130 @@ export function Comparison() {
     setActive(i);
   };
 
+  const onKey = (e: KeyboardEvent, i: number) => {
+    const dir = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
+    if (!dir) return;
+    e.preventDefault();
+    const j = (i + dir + TABS.length) % TABS.length;
+    select(j);
+    document.getElementById(`tab-${TABS[j].key}`)?.focus();
+  };
+
   const { Panel } = TABS[active];
 
   return (
     <section
       ref={section}
       id="comparison"
-      className="relative overflow-hidden bg-paper py-28 text-ink sm:py-36"
+      className="relative scroll-mt-24 bg-mist py-[clamp(5rem,14svh,10rem)] text-ink"
       onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
       onPointerLeave={() => setHovered(false)}
       onFocusCapture={() => setHovered(true)}
       onBlurCapture={() => setHovered(false)}
     >
-      <div className="dot-grid-ink pointer-events-none absolute inset-0 [mask-image:linear-gradient(180deg,#000,transparent_45%)]" />
-      <div className="container-x relative">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <SplitReveal
-            as="h2"
-            text="See the difference: traditional search vs. AI search visibility"
-            className="text-[clamp(1.9rem,4.4vw,3.75rem)] lg:col-span-8"
-          />
-          <p className="max-w-md text-ink/65 lg:col-span-4">
-            Real examples across Google Search, Google AI Mode, ChatGPT, Gemini, and Perplexity, showing where your
+      <div className="container-x">
+        {/* header */}
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <motion.span
+              aria-hidden
+              className="numeral block text-[clamp(1.75rem,3vw,3rem)] leading-none"
+              initial={reduce ? false : { opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: inViewMargin }}
+              transition={{ duration: dur.md, ease: ease.out }}
+            >
+              06
+            </motion.span>
+            <LineReveal
+              className="mt-5 text-[clamp(2.25rem,min(4.6vw,8svh),5rem)] leading-[1.02] tracking-[-0.04em]"
+              lines={[
+                "See the difference:",
+                "traditional search vs.",
+                <span key="3" className="text-brand">
+                  AI search visibility
+                </span>,
+              ]}
+            />
+          </div>
+          <motion.p
+            className="max-w-[26rem] text-[17px] leading-relaxed text-slate lg:col-span-4 lg:justify-self-end"
+            initial={reduce ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: inViewMargin }}
+            transition={{ duration: dur.md, ease: ease.out, delay: 0.2 }}
+          >
+            Real examples across Google Search, Google AI Mode, ChatGPT, Gemini and Perplexity, showing where your
             brand appears, how it is discovered, and the data behind that visibility.
-          </p>
+          </motion.p>
         </div>
 
-        <div className="mt-14 grid gap-8 lg:mt-20 lg:grid-cols-12">
-          <div role="tablist" aria-label="Search visibility examples" className="flex flex-col gap-2 lg:col-span-4">
+        <div className="mt-[clamp(2.5rem,7svh,5rem)] grid gap-8 lg:grid-cols-12 lg:gap-10 xl:gap-16">
+          {/* index */}
+          <div
+            role="tablist"
+            aria-label="Search visibility examples"
+            aria-orientation="vertical"
+            className="border-b border-line lg:col-span-4"
+          >
             {TABS.map((t, i) => (
-              <TabButton
+              <motion.div
                 key={t.key}
-                title={t.title}
-                text={t.text}
-                active={i === active}
-                progress={progress}
-                onSelect={() => select(i)}
-                id={t.key}
-              />
+                initial={reduce ? false : { opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: inViewMargin }}
+                transition={{ duration: dur.md, ease: ease.out, delay: i * stagger.items }}
+              >
+                <TabButton
+                  id={t.key}
+                  index={i}
+                  title={t.title}
+                  text={t.text}
+                  active={i === active}
+                  progress={progress}
+                  onSelect={() => select(i)}
+                  onKeyDown={(e) => onKey(e, i)}
+                />
+              </motion.div>
             ))}
           </div>
 
-          <div className="relative lg:col-span-8">
-            <p className="mb-3 text-right text-[14px] text-ink/70">Illustrative example</p>
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={TABS[active].key}
-                role="tabpanel"
-                id={`panel-${TABS[active].key}`}
-                aria-labelledby={`tab-${TABS[active].key}`}
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }}
-                transition={{ duration: 0.55, ease: easeOutExpo }}
-              >
-                <Panel />
-              </motion.div>
-            </AnimatePresence>
+          {/* live mock */}
+          <div className="relative min-w-0 lg:col-span-8">
+            <div className="mb-3 flex items-center justify-between gap-4 text-[13px] text-slate">
+              <span className="font-display font-medium tabular-nums text-ink">
+                0{active + 1} <span className="text-slate">/ 0{TABS.length}</span>
+              </span>
+              <span>Illustrative example</span>
+            </div>
+            <div className="rounded-[clamp(1.25rem,2.4vw,2rem)] border border-line bg-white/60 p-2 sm:p-3">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={TABS[active].key}
+                  role="tabpanel"
+                  id={`panel-${TABS[active].key}`}
+                  aria-labelledby={`tab-${TABS[active].key}`}
+                  initial={reduce ? false : { opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduce ? undefined : { opacity: 0, y: -16 }}
+                  transition={{ duration: 0.55, ease: ease.out }}
+                >
+                  <Panel />
+                </motion.div>
+              </AnimatePresence>
+            </div>
           </div>
         </div>
 
-        <p className="mt-16 font-display text-[clamp(1.1rem,2vw,1.6rem)] font-semibold lg:mt-24">
-          Real search experiences. Real visibility. Measurable results.
-        </p>
+        <LineReveal
+          as="p"
+          className="mt-[clamp(3rem,9svh,6rem)] font-display text-[clamp(1.375rem,2vw,2rem)] leading-tight font-medium tracking-[-0.02em]"
+          lines={[
+            <>
+              Real search experiences. Real visibility. <span className="text-brand">Measurable results.</span>
+            </>,
+          ]}
+        />
       </div>
     </section>
   );
@@ -139,46 +207,57 @@ export function Comparison() {
 
 function TabButton({
   id,
+  index,
   title,
   text,
   active,
   progress,
   onSelect,
+  onKeyDown,
 }: {
   id: string;
+  index: number;
   title: string;
   text: string;
   active: boolean;
   progress: MotionValue<number>;
   onSelect: () => void;
+  onKeyDown: (e: KeyboardEvent) => void;
 }) {
   return (
     <button
       role="tab"
+      type="button"
       id={`tab-${id}`}
       aria-selected={active}
       aria-controls={`panel-${id}`}
+      tabIndex={active ? 0 : -1}
       onClick={onSelect}
+      onKeyDown={onKeyDown}
       className={cn(
-        "group relative overflow-hidden rounded-2xl border p-5 text-left transition-colors duration-500",
-        active ? "border-ink bg-ink text-white" : "border-ink/10 bg-white/50 hover:border-ink/30 hover:bg-white",
+        "relative grid w-full grid-cols-[2.75rem_1fr] gap-x-3 border-t border-line py-[clamp(1rem,2.6svh,1.5rem)] text-left transition-colors duration-500 focus-visible:outline-offset-4",
+        active ? "text-ink" : "text-slate hover:text-ink focus-visible:text-ink",
       )}
     >
-      <span className="block font-display text-base font-semibold sm:text-lg">{title}</span>
+      <span className={cn("pt-1 font-display text-[15px] tabular-nums transition-colors duration-500", active && "text-brand")}>
+        0{index + 1}
+      </span>
+      <span className="font-display text-[clamp(1.25rem,1.6vw,1.6rem)] leading-tight font-medium tracking-[-0.02em]">
+        {title}
+      </span>
       <span
         className={cn(
-          "grid transition-[grid-template-rows,opacity] duration-500",
+          "col-start-2 grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
           active ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
         )}
       >
         <span className="overflow-hidden">
-          <span className="block pt-2 text-[15px] text-white/75">{text}</span>
+          <span className="block pt-2 text-[15px] leading-relaxed text-slate">{text}</span>
         </span>
       </span>
-      <span className="absolute inset-x-0 bottom-0 h-[3px] bg-white/10" aria-hidden>
-        {active && (
-          <motion.span className="block h-full origin-left bg-signal" style={{ scaleX: progress }} />
-        )}
+      {/* progress line over the row's top hairline */}
+      <span aria-hidden className="absolute inset-x-0 -top-px h-[2px] overflow-hidden">
+        {active && <motion.span className="block h-full origin-left bg-brand" style={{ scaleX: progress }} />}
       </span>
     </button>
   );
