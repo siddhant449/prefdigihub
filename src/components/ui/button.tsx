@@ -4,31 +4,56 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { Magnetic } from "./magnetic";
 
-type Variant = "signal" | "ghost" | "ink" | "cobalt";
+type Variant =
+  | "primary" // logo blue
+  | "dark" // ink
+  | "light" // white, for dark backgrounds
+  | "outline" // ink outline on light backgrounds
+  | "outline-light" // white outline on dark backgrounds
+  // v1 names kept as aliases until every v1 section is replaced
+  | "signal"
+  | "ghost"
+  | "ink"
+  | "cobalt";
 
-const variants: Record<Variant, string> = {
-  signal: "bg-signal text-ink",
-  ghost: "border border-white/20 text-white hover:border-white/60",
-  ink: "bg-ink text-white",
-  cobalt: "bg-cobalt text-white",
+const alias: Record<Variant, Exclude<Variant, "signal" | "ghost" | "ink" | "cobalt">> = {
+  primary: "primary",
+  dark: "dark",
+  light: "light",
+  outline: "outline",
+  "outline-light": "outline-light",
+  signal: "primary",
+  ghost: "outline-light",
+  ink: "dark",
+  cobalt: "primary",
 };
 
-const fills: Record<Variant, string> = {
-  signal: "bg-white",
-  ghost: "bg-white",
-  ink: "bg-cobalt",
-  cobalt: "bg-signal",
-};
+const variants = {
+  primary: "bg-brand text-white",
+  dark: "bg-ink text-white",
+  light: "bg-white text-ink",
+  outline: "border border-ink/20 text-ink",
+  "outline-light": "border border-white/35 text-white",
+} as const;
 
-// Text colour while the fill is showing. Applied with `hover:` / `focus-visible:`
-// on the button itself (not `group-hover:`, which only reaches descendants),
-// so the label always contrasts with the fill that slides in behind it.
-const hoverText: Record<Variant, string> = {
-  signal: "hover:text-ink focus-visible:text-ink",
-  ghost: "hover:text-ink focus-visible:text-ink hover:border-white focus-visible:border-white",
-  ink: "hover:text-white focus-visible:text-white",
-  cobalt: "hover:text-ink focus-visible:text-ink",
-};
+// The fill that wipes up on hover, and the label colour while it shows.
+// Colours are set with hover:/focus-visible: on the button itself, so the
+// label always contrasts with the fill behind it.
+const fills = {
+  primary: "bg-ink",
+  dark: "bg-brand",
+  light: "bg-ice",
+  outline: "bg-ink",
+  "outline-light": "bg-white",
+} as const;
+
+const hoverText = {
+  primary: "hover:text-white focus-visible:text-white",
+  dark: "hover:text-white focus-visible:text-white",
+  light: "hover:text-ink focus-visible:text-ink",
+  outline: "hover:text-white focus-visible:text-white hover:border-ink focus-visible:border-ink",
+  "outline-light": "hover:text-ink focus-visible:text-ink hover:border-white focus-visible:border-white",
+} as const;
 
 /**
  * Pill button: a fill wipes up from below on hover and the label rolls to a
@@ -36,7 +61,7 @@ const hoverText: Record<Variant, string> = {
  */
 export function Button({
   children,
-  variant = "signal",
+  variant = "primary",
   className,
   icon,
   magnetic = true,
@@ -53,8 +78,8 @@ export function Button({
       {...(props as ComponentProps<"a">)}
       className={cn(
         "group relative isolate inline-flex items-center gap-3 overflow-hidden rounded-full px-6 py-3.5 text-[15px] font-medium transition-colors duration-500",
-        variants[variant],
-        hoverText[variant],
+        variants[alias[variant]],
+        hoverText[alias[variant]],
         className,
       )}
     >
@@ -62,7 +87,7 @@ export function Button({
         aria-hidden
         className={cn(
           "absolute inset-0 -z-10 translate-y-[101%] rounded-[inherit] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0",
-          fills[variant],
+          fills[alias[variant]],
         )}
       />
       <span className="relative block overflow-hidden">

@@ -39,7 +39,7 @@ export function Logo({ className }: { className?: string; tone?: "light" | "dark
       aria-label="Pref Digi Hub, back to top"
       className={cn("flex items-center transition-opacity hover:opacity-85 focus-visible:opacity-85", className)}
     >
-      <BrandLogo height={32} className="max-sm:!h-[28px] max-sm:!w-[159px]" />
+      <BrandLogo tone="color" height={32} className="max-sm:!h-[28px] max-sm:!w-[159px]" />
     </a>
   );
 }
@@ -79,7 +79,7 @@ export function Navbar() {
       <AnimatePresence>
         {megaOpen && (
           <motion.div
-            className="fixed inset-0 z-[58] hidden bg-ink/75 backdrop-blur-sm lg:block"
+            className="fixed inset-0 z-[58] hidden bg-ink/35 lg:block"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -96,21 +96,23 @@ export function Navbar() {
         transition={{ duration: 0.55, ease: easeOutExpo }}
         onMouseLeave={() => setMegaOpen(false)}
       >
+        {/* solid mist bar once scrolled (no backdrop blur: it re-filters on every scroll frame) */}
         <div
           className={cn(
-            "border-b bg-ink transition-shadow duration-500",
-            scrolled ? "border-white/10 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.6)]" : "border-transparent",
+            "border-b transition-colors duration-500",
+            scrolled || megaOpen ? "border-line bg-mist" : "border-transparent bg-transparent",
           )}
         >
           <nav className="container-x flex h-[76px] items-center justify-between gap-6" aria-label="Main">
             <Logo />
 
-            <ul className="hidden h-full items-center gap-1 lg:flex">
-              <li className="h-full">
+            {/* floating pill of links (Unanim / Markage style) */}
+            <ul className="relative hidden items-center gap-0.5 rounded-full border border-line bg-white p-1.5 shadow-[var(--shadow-card)] lg:flex">
+              <li>
                 <button
                   className={cn(
-                    "relative flex h-full items-center gap-1.5 px-4 text-base font-medium transition-colors",
-                    megaOpen ? "text-white" : "text-white/85 hover:text-white",
+                    "relative flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-medium transition-colors",
+                    megaOpen ? "bg-ink text-white" : "text-ink hover:bg-mist focus-visible:bg-mist",
                   )}
                   aria-expanded={megaOpen}
                   aria-controls="mega-services"
@@ -118,20 +120,16 @@ export function Navbar() {
                   onClick={() => setMegaOpen((v) => !v)}
                 >
                   Services
-                  <ChevronDown size={16} className={cn("transition-transform duration-300", megaOpen && "rotate-180")} />
-                  {megaOpen && (
-                    <motion.span layoutId="nav-underline" className="absolute inset-x-4 bottom-0 h-[3px] rounded-full bg-signal" />
-                  )}
+                  <ChevronDown size={15} className={cn("transition-transform duration-300", megaOpen && "rotate-180")} />
                 </button>
               </li>
               {navLinks.map((l) => (
-                <li key={l.label} className="h-full" onMouseEnter={() => setMegaOpen(false)}>
+                <li key={l.label} onMouseEnter={() => setMegaOpen(false)}>
                   <a
                     href={l.href}
-                    className="group relative flex h-full items-center px-4 text-base font-medium text-white/85 transition-colors hover:text-white"
+                    className="block rounded-full px-4 py-2 text-[15px] font-medium text-ink transition-colors hover:bg-mist focus-visible:bg-mist"
                   >
                     {l.label}
-                    <span className="absolute inset-x-4 bottom-0 h-[3px] origin-left scale-x-0 rounded-full bg-signal transition-transform duration-300 group-hover:scale-x-100" />
                   </a>
                 </li>
               ))}
@@ -140,25 +138,25 @@ export function Navbar() {
             <div className="flex items-center gap-3">
               <a
                 href={contact.phoneHref}
-                className="hidden items-center gap-2 text-[15px] font-medium text-white/85 transition hover:text-white xl:flex"
+                className="hidden items-center gap-2 text-[15px] font-medium text-ink transition-colors hover:text-brand focus-visible:text-brand xl:flex"
               >
                 <Phone size={16} />
                 {contact.phone}
               </a>
               <button
                 onClick={() => open()}
-                className="hidden rounded-full bg-signal px-5 py-3 text-[15px] font-semibold text-ink transition hover:bg-white sm:block"
+                className="hidden rounded-full bg-brand px-5 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-ink focus-visible:bg-ink sm:block"
               >
                 Free growth audit
               </button>
               <button
-                className="relative grid size-12 place-items-center rounded-full border border-white/20 lg:hidden"
+                className="relative grid size-12 place-items-center rounded-full border border-ink/15 bg-white lg:hidden"
                 aria-label={mobileOpen ? "Close menu" : "Open menu"}
                 aria-expanded={mobileOpen}
                 onClick={() => setMobileOpen((v) => !v)}
               >
-                <span className={cn("absolute h-0.5 w-5 bg-white transition-transform duration-500", mobileOpen ? "rotate-45" : "-translate-y-1")} />
-                <span className={cn("absolute h-0.5 w-5 bg-white transition-transform duration-500", mobileOpen ? "-rotate-45" : "translate-y-1")} />
+                <span className={cn("absolute h-0.5 w-5 bg-ink transition-transform duration-500", mobileOpen ? "rotate-45" : "-translate-y-1")} />
+                <span className={cn("absolute h-0.5 w-5 bg-ink transition-transform duration-500", mobileOpen ? "-rotate-45" : "translate-y-1")} />
               </button>
             </div>
           </nav>
@@ -169,7 +167,7 @@ export function Navbar() {
           {megaOpen && (
             <motion.div
               id="mega-services"
-              className="absolute inset-x-0 top-full hidden origin-top border-b border-ink/10 bg-paper text-ink shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)] lg:block"
+              className="absolute inset-x-0 top-full hidden origin-top border-b border-line bg-white text-ink shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)] lg:block"
               initial={{ opacity: 0, y: -12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
@@ -191,9 +189,9 @@ export function Navbar() {
                           <a
                             href="#services"
                             onClick={() => setMegaOpen(false)}
-                            className="group flex items-start gap-4 rounded-2xl p-4 transition-colors hover:bg-white"
+                            className="group flex items-start gap-4 rounded-2xl p-4 transition-colors hover:bg-mist"
                           >
-                            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-ink text-white transition-colors duration-300 group-hover:bg-cobalt">
+                            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-mist text-brand transition-colors duration-300 group-hover:bg-brand group-hover:text-white">
                               <Icon size={20} />
                             </span>
                             <span className="min-w-0">
@@ -216,14 +214,14 @@ export function Navbar() {
                 <motion.a
                   href="#results"
                   onClick={() => setMegaOpen(false)}
-                  className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-cobalt p-7 text-white"
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-navy p-7 text-white"
                   initial={{ opacity: 0, x: 16 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.12, duration: 0.5, ease: easeOutExpo }}
                 >
-                  <div className="pointer-events-none absolute -right-16 -bottom-16 size-56 rounded-full bg-signal/25 blur-3xl transition-transform duration-700 group-hover:scale-125" />
+                  <div className="pointer-events-none absolute -right-16 -bottom-16 size-72 rounded-full bg-[radial-gradient(closest-side,rgba(59,156,187,0.45),transparent)] transition-transform duration-700 group-hover:scale-125" />
                   <div className="relative">
-                    <p className="text-[15px] text-haze">Case study</p>
+                    <p className="text-[15px] text-ice">Case study</p>
                     <p className="mt-2 font-display text-xl leading-tight font-semibold">{featured.client}</p>
                   </div>
                   <div className="relative mt-8 grid grid-cols-2 gap-4">
@@ -258,7 +256,7 @@ export function Navbar() {
                       setMegaOpen(false);
                       open();
                     }}
-                    className="inline-flex items-center gap-2 font-semibold text-cobalt hover:text-ink"
+                    className="inline-flex items-center gap-2 font-semibold text-brand hover:text-ink"
                   >
                     Not sure where to start? Get a free growth audit
                     <ArrowRight size={16} />
@@ -274,7 +272,7 @@ export function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            className="fixed inset-0 z-[55] flex flex-col bg-paper px-6 pt-24 pb-8 text-ink lg:hidden"
+            className="fixed inset-0 z-[55] flex flex-col bg-white px-6 pt-24 pb-8 text-ink lg:hidden"
             initial={{ clipPath: "circle(0% at calc(100% - 48px) 38px)" }}
             animate={{ clipPath: "circle(150% at calc(100% - 48px) 38px)" }}
             exit={{ clipPath: "circle(0% at calc(100% - 48px) 38px)" }}
@@ -298,7 +296,7 @@ export function Navbar() {
                         onClick={() => setMobileOpen(false)}
                         className="flex items-center gap-3 py-2.5 text-lg font-semibold"
                       >
-                        <span className="grid size-9 place-items-center rounded-lg bg-ink text-white">
+                        <span className="grid size-9 place-items-center rounded-lg bg-mist text-brand">
                           <Icon size={17} />
                         </span>
                         {s.title}
@@ -327,7 +325,7 @@ export function Navbar() {
                 setMobileOpen(false);
                 open();
               }}
-              className="mt-6 w-full rounded-full bg-ink py-4 text-base font-semibold text-white"
+              className="mt-6 w-full rounded-full bg-brand py-4 text-base font-semibold text-white"
             >
               Get a free growth audit
             </button>

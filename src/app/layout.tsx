@@ -1,30 +1,19 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { GeistSans } from "geist/font/sans";
 import { SmoothScroll } from "@/components/providers/smooth-scroll";
 import { AuditModalProvider } from "@/components/providers/audit-modal";
 import { IntroProvider } from "@/components/providers/intro";
 import { Preloader } from "@/components/preloader";
 import "./globals.css";
 
-// Panchang — a wide display face from Indian Type Foundry. Width reads as reach.
-const panchang = localFont({
-  variable: "--font-panchang",
+// General Sans (Indian Type Foundry, Fontshare): the display face.
+const general = localFont({
+  variable: "--font-general",
   display: "swap",
   src: [
-    // Two weights cover the whole scale: 500 resolves to 600, 700 resolves to 800.
-    { path: "../fonts/Panchang-600.woff2", weight: "600" },
-    { path: "../fonts/Panchang-800.woff2", weight: "800" },
-  ],
-});
-
-// Switzer — a quiet neo-grotesk for reading.
-const switzer = localFont({
-  variable: "--font-switzer",
-  display: "swap",
-  src: [
-    { path: "../fonts/Switzer-400.woff2", weight: "400" },
-    { path: "../fonts/Switzer-500.woff2", weight: "500" },
-    { path: "../fonts/Switzer-600.woff2", weight: "600" },
+    { path: "../fonts/GeneralSans-500.woff2", weight: "500" },
+    { path: "../fonts/GeneralSans-600.woff2", weight: "600" },
   ],
 });
 
@@ -35,12 +24,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08081C",
+  themeColor: "#F5F6F8",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${panchang.variable} ${switzer.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${general.variable} ${GeistSans.variable}`} suppressHydrationWarning>
       <head>
         {/* Runs before first paint: skip the intro on repeat visits in this session. */}
         <script
@@ -49,7 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body className="grain">
+      <body>
         <SmoothScroll>
           <IntroProvider>
             <AuditModalProvider>
