@@ -236,7 +236,7 @@ function CaseIndex() {
                   key={shown.key}
                   className={cn(
                     "absolute -top-28 left-6 w-[19rem] overflow-hidden rounded-[22px] p-5 shadow-[0_30px_60px_-25px_rgba(6,22,63,0.45)]",
-                    isNavy(shown) ? "bg-navy text-white" : "border border-line bg-white text-ink",
+                    isNavy(shown) ? "bg-navy text-white" : "border border-line bg-surface text-ink",
                   )}
                   initial={{ opacity: 0, scale: 0.85, clipPath: "inset(40% 20% 40% 20% round 22px)" }}
                   animate={{ opacity: 1, scale: 1, clipPath: "inset(0% 0% 0% 0% round 22px)" }}
@@ -320,7 +320,7 @@ function PinnedStory({ study, index }: { study: CaseStudy; index: number }) {
           style={{ clipPath: circle, scale }}
           className={cn(
             "relative flex h-full flex-col overflow-hidden rounded-[clamp(1.25rem,2.4vw,2rem)]",
-            navy ? "bg-navy text-white" : "border border-line bg-white text-ink",
+            navy ? "bg-navy text-white" : "border border-line bg-surface text-ink",
           )}
         >
           <Backdrop navy={navy} />
@@ -602,7 +602,7 @@ function FlatStory({ study, index }: { study: CaseStudy; index: number }) {
         data-surface={navy ? "dark" : undefined}
         className={cn(
           "relative overflow-hidden rounded-[clamp(1.25rem,2.4vw,2rem)]",
-          navy ? "bg-navy text-white" : "border border-line bg-white text-ink",
+          navy ? "bg-navy text-white" : "border border-line bg-surface text-ink",
         )}
         initial={reduce ? false : { opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}

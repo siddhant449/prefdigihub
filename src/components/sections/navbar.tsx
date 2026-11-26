@@ -10,6 +10,8 @@ import {
   Filter,
   Mail,
   MessagesSquare,
+  Moon,
+  Sun,
   Phone,
   Search,
   Sparkles,
@@ -23,6 +25,7 @@ import { useAudit } from "@/components/providers/audit-modal";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { Scramble } from "@/components/motion/scramble";
 import { usePageTheme } from "@/lib/page-theme";
+import { toggleNight, useNight } from "@/lib/night";
 
 export const serviceIcons: Record<ServiceKey, LucideIcon> = {
   seo: Search,
@@ -66,6 +69,7 @@ export function Navbar() {
   const theme = usePageTheme();
   // the bar turns navy over dark sections, unless the light mega menu is open
   const dark = theme === "dark";
+  const night = useNight();
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { open } = useAudit();
@@ -128,15 +132,15 @@ export function Navbar() {
           )}
         >
           <nav className="container-x flex h-[76px] items-center justify-between gap-6" aria-label="Main">
-            <Logo dark={dark} />
+            <Logo dark={dark || night} />
 
             {/* floating pill of links (Unanim / Markage style) */}
-            <ul className="relative hidden items-center gap-0.5 rounded-full border border-line bg-white p-1.5 shadow-[var(--shadow-card)] lg:flex">
+            <ul className="relative hidden items-center gap-0.5 rounded-full border border-line bg-surface p-1.5 shadow-[var(--shadow-card)] lg:flex">
               <li>
                 <button
                   className={cn(
                     "relative flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-medium transition-colors",
-                    megaOpen ? "bg-ink text-white" : "text-ink hover:bg-mist focus-visible:bg-mist",
+                    megaOpen ? "bg-ink text-on-ink" : "text-ink hover:bg-mist focus-visible:bg-mist",
                   )}
                   aria-expanded={megaOpen}
                   aria-controls="mega-services"
@@ -160,6 +164,7 @@ export function Navbar() {
             </ul>
 
             <div className="flex items-center gap-3">
+              <ThemeToggle night={night} dark={dark} />
               <a
                 href={contact.phoneHref}
                 className={cn(
@@ -172,12 +177,12 @@ export function Navbar() {
               </a>
               <button
                 onClick={() => open()}
-                className="hidden rounded-full bg-brand px-5 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-ink focus-visible:bg-ink sm:block"
+                className="hidden rounded-full bg-brand px-5 py-3 text-[15px] font-semibold text-on-ink transition-colors hover:bg-ink focus-visible:bg-ink sm:block"
               >
                 Free growth audit
               </button>
               <button
-                className="relative grid size-12 place-items-center rounded-full border border-ink/15 bg-white lg:hidden"
+                className="relative grid size-12 place-items-center rounded-full border border-ink/15 bg-surface lg:hidden"
                 aria-label={mobileOpen ? "Close menu" : "Open menu"}
                 aria-expanded={mobileOpen}
                 onClick={() => setMobileOpen((v) => !v)}
@@ -194,7 +199,7 @@ export function Navbar() {
           {megaOpen && (
             <motion.div
               id="mega-services"
-              className="absolute inset-x-0 top-full hidden origin-top border-b border-line bg-white text-ink shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)] lg:block"
+              className="absolute inset-x-0 top-full hidden origin-top border-b border-line bg-surface text-ink shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)] lg:block"
               initial={{ opacity: 0, y: -12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
@@ -299,7 +304,7 @@ export function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            className="fixed inset-0 z-[55] flex flex-col bg-white px-6 pt-24 pb-8 text-ink lg:hidden"
+            className="fixed inset-0 z-[55] flex flex-col bg-surface px-6 pt-24 pb-8 text-ink lg:hidden"
             initial={{ clipPath: "circle(0% at calc(100% - 48px) 38px)" }}
             animate={{ clipPath: "circle(150% at calc(100% - 48px) 38px)" }}
             exit={{ clipPath: "circle(0% at calc(100% - 48px) 38px)" }}
@@ -360,5 +365,44 @@ export function Navbar() {
         )}
       </AnimatePresence>
     </>
+  );
+}
+
+/** Night mode switch: sun and moon swap with a turn; the theme wipes out from here. */
+function ThemeToggle({ night, dark }: { night: boolean; dark: boolean }) {
+  return (
+    <button
+      type="button"
+      aria-label={night ? "Switch to day mode" : "Switch to night mode"}
+      aria-pressed={night}
+      data-cursor={night ? "Day" : "Night"}
+      onClick={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        toggleNight({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+      }}
+      className={cn(
+        "relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border transition-colors duration-500",
+        dark
+          ? "border-white/25 text-white hover:border-white focus-visible:border-white"
+          : "border-ink/15 text-ink hover:border-ink focus-visible:border-ink",
+      )}
+    >
+      <Sun
+        size={18}
+        aria-hidden
+        className={cn(
+          "absolute transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.19,1,0.22,1)]",
+          night ? "translate-y-6 rotate-90 opacity-0" : "translate-y-0 rotate-0 opacity-100",
+        )}
+      />
+      <Moon
+        size={18}
+        aria-hidden
+        className={cn(
+          "absolute transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.19,1,0.22,1)]",
+          night ? "translate-y-0 rotate-0 opacity-100" : "-translate-y-6 -rotate-90 opacity-0",
+        )}
+      />
+    </button>
   );
 }

@@ -8,6 +8,7 @@ import { AuditModalProvider } from "@/components/providers/audit-modal";
 import { IntroProvider } from "@/components/providers/intro";
 import { Preloader } from "@/components/preloader";
 import { Cursor } from "@/components/motion/cursor";
+import { nightScript } from "@/lib/night-script";
 import "./globals.css";
 
 // General Sans (Indian Type Foundry, Fontshare): the display face.
@@ -44,6 +45,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${general.variable} ${GeistSans.variable} ${GeistMono.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
+        {/* Runs before first paint: night mode, so the page never flashes the wrong theme. */}
+        <script dangerouslySetInnerHTML={{ __html: nightScript }} />
         {/* Runs before first paint: skip the intro on repeat visits in this session. */}
         <script
           dangerouslySetInnerHTML={{

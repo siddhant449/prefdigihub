@@ -80,7 +80,7 @@ export function CompareAi() {
             key={x.name}
             className={cn(
               "rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors duration-500",
-              i === engine ? "bg-white text-navy" : "bg-white/10 text-white/75",
+              i === engine ? "bg-surface text-navy" : "bg-white/10 text-white/75",
             )}
           >
             {x.name}

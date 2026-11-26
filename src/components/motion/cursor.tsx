@@ -102,7 +102,7 @@ export function Cursor() {
 
   if (!enabled) return null;
 
-  const tone = dark ? "border-white bg-white" : "border-ink bg-ink";
+  const tone = dark ? "border-white bg-surface" : "border-ink bg-ink";
   return (
     <div aria-hidden className={cn("pointer-events-none fixed inset-0 z-[200] transition-opacity duration-300", hidden && "opacity-0")}>
       <div ref={ring} className="absolute top-0 left-0">

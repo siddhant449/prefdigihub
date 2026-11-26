@@ -190,7 +190,7 @@ function Split() {
           onPointerMove={onMove}
           onPointerUp={onUp}
           onPointerCancel={onUp}
-          className="relative h-[34rem] touch-pan-y overflow-hidden rounded-[28px] border border-line bg-white select-none sm:h-[36rem] lg:h-[clamp(26rem,min(62svh,44vw),40rem)]"
+          className="relative h-[34rem] touch-pan-y overflow-hidden rounded-[28px] border border-line bg-surface select-none sm:h-[36rem] lg:h-[clamp(26rem,min(62svh,44vw),40rem)]"
         >
           {/* after: AI answer view */}
           <div className="absolute inset-0">
@@ -203,7 +203,7 @@ function Split() {
 
           {/* handle */}
           <motion.div className="pointer-events-none absolute inset-y-0 z-10" style={{ left }}>
-            <span aria-hidden className="absolute inset-y-0 -left-px w-[2px] bg-white shadow-[0_0_0_1px_rgba(11,18,32,0.12)]" />
+            <span aria-hidden className="absolute inset-y-0 -left-px w-[2px] bg-surface shadow-[0_0_0_1px_rgba(11,18,32,0.12)]" />
             <div
               role="slider"
               tabIndex={0}
@@ -214,7 +214,7 @@ function Split() {
               aria-valuetext={`${value}% traditional search, ${100 - value}% AI search`}
               aria-orientation="horizontal"
               onKeyDown={onKey}
-              className="pointer-events-auto absolute top-1/2 left-0 grid size-14 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize place-items-center rounded-full bg-white text-ink shadow-[0_12px_30px_-10px_rgba(6,22,63,0.55)] ring-1 ring-ink/10 outline-none focus-visible:ring-4 focus-visible:ring-brand/60"
+              className="pointer-events-auto absolute top-1/2 left-0 grid size-14 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize place-items-center rounded-full bg-surface text-ink shadow-[0_12px_30px_-10px_rgba(6,22,63,0.55)] ring-1 ring-ink/10 outline-none focus-visible:ring-4 focus-visible:ring-brand/60"
             >
               <span aria-hidden className="flex items-center">
                 <ChevronLeft size={18} />

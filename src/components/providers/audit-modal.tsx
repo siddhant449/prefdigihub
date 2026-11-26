@@ -45,7 +45,7 @@ export function AuditModalProvider({ children }: { children: ReactNode }) {
 }
 
 const field =
-  "w-full rounded-2xl border border-line bg-white px-4 py-3 text-[16px] text-ink placeholder:text-slate/80 outline-none transition-colors hover:border-ink/30 focus:border-brand focus:ring-4 focus:ring-brand/10";
+  "w-full rounded-2xl border border-line bg-surface px-4 py-3 text-[16px] text-ink placeholder:text-slate/80 outline-none transition-colors hover:border-ink/30 focus:border-brand focus:ring-4 focus:ring-brand/10";
 
 function Field({ label, children, wide }: { label: string; children: ReactNode; wide?: boolean }) {
   return (
@@ -81,7 +81,7 @@ function AuditDialog({ service, onClose }: { service?: string; onClose: () => vo
       />
       <motion.div
         data-lenis-prevent
-        className="relative max-h-[92svh] w-full max-w-xl overflow-y-auto rounded-[28px] bg-white p-6 text-ink shadow-[0_40px_100px_-30px_rgba(6,22,63,0.45)] sm:p-10"
+        className="relative max-h-[92svh] w-full max-w-xl overflow-y-auto rounded-[28px] bg-surface p-6 text-ink shadow-[0_40px_100px_-30px_rgba(6,22,63,0.45)] sm:p-10"
         initial={reduce ? { opacity: 0 } : { y: 48, scale: 0.97, opacity: 0 }}
         animate={{ y: 0, scale: 1, opacity: 1 }}
         exit={reduce ? { opacity: 0 } : { y: 32, scale: 0.98, opacity: 0 }}
@@ -89,7 +89,7 @@ function AuditDialog({ service, onClose }: { service?: string; onClose: () => vo
       >
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 grid size-10 place-items-center rounded-full border border-line text-slate transition hover:rotate-90 hover:border-ink hover:bg-ink hover:text-white focus-visible:border-ink focus-visible:bg-ink focus-visible:text-white"
+          className="absolute top-5 right-5 grid size-10 place-items-center rounded-full border border-line text-slate transition hover:rotate-90 hover:border-ink hover:bg-ink hover:text-on-ink focus-visible:border-ink focus-visible:bg-ink focus-visible:text-on-ink"
           aria-label="Close dialog"
         >
           <X size={18} />
@@ -150,7 +150,7 @@ function AuditDialog({ service, onClose }: { service?: string; onClose: () => vo
               </div>
               <button
                 type="submit"
-                className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-brand px-6 py-4 text-[16px] font-medium text-white transition-colors hover:bg-ink focus-visible:bg-ink"
+                className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-brand px-6 py-4 text-[16px] font-medium text-on-ink transition-colors hover:bg-ink focus-visible:bg-ink"
               >
                 Get my free growth audit
                 <ArrowUpRight size={18} aria-hidden />
@@ -179,7 +179,7 @@ function AuditDialog({ service, onClose }: { service?: string; onClose: () => vo
               </p>
               <button
                 onClick={onClose}
-                className="mt-8 rounded-full border border-ink/20 px-6 py-3 text-[15px] font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white focus-visible:border-ink focus-visible:bg-ink focus-visible:text-white"
+                className="mt-8 rounded-full border border-ink/20 px-6 py-3 text-[15px] font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-on-ink focus-visible:border-ink focus-visible:bg-ink focus-visible:text-on-ink"
               >
                 Back to the site
               </button>

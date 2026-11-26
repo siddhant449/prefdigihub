@@ -109,7 +109,8 @@ function splitNode(node: ReactNode, counter: { i: number }): ReactNode {
         if (!word) return null;
         if (/^\s+$/.test(word)) return " ";
         return (
-          <span key={w} className="inline-block whitespace-nowrap">
+          // each word is its own mask, so a line that wraps still hides every row
+          <span key={w} className="-mr-[0.06em] -mb-[0.14em] inline-block overflow-hidden pr-[0.06em] pb-[0.14em] whitespace-nowrap">
             {[...word].map((ch, c) => (
               <span key={c} className="split-char" style={{ "--i": Math.min(counter.i++, 36) } as CSSProperties}>
                 {ch}

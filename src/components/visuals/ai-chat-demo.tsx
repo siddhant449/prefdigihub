@@ -117,7 +117,7 @@ export function AiChatDemo({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-[clamp(1.25rem,2vw,1.75rem)] bg-white text-ink shadow-[0_40px_90px_-40px_rgba(0,0,0,0.7)]",
+        "overflow-hidden rounded-[clamp(1.25rem,2vw,1.75rem)] bg-surface text-ink shadow-[0_40px_90px_-40px_rgba(0,0,0,0.7)]",
         className,
       )}
     >
@@ -141,7 +141,7 @@ export function AiChatDemo({
                 {on && (
                   <motion.span
                     layoutId="chat-engine"
-                    className="absolute inset-0 rounded-full bg-white shadow-[var(--shadow-soft)]"
+                    className="absolute inset-0 rounded-full bg-surface shadow-[var(--shadow-soft)]"
                     transition={{ type: "spring", stiffness: 420, damping: 36 }}
                   />
                 )}
@@ -162,7 +162,7 @@ export function AiChatDemo({
       <div className="border-t border-line px-4 py-3 sm:px-6">
         <div className="flex items-center gap-3 rounded-full border border-line bg-mist py-1.5 pr-1.5 pl-4">
           <span className="flex-1 truncate text-[14px] text-slate">Ask {e.name} anything</span>
-          <span aria-hidden className="grid size-8 place-items-center rounded-full bg-ink text-white">
+          <span aria-hidden className="grid size-8 place-items-center rounded-full bg-ink text-on-ink">
             <ArrowUp size={16} />
           </span>
         </div>
@@ -214,11 +214,11 @@ function Conversation({
     <div className="flex h-full flex-col gap-4">
       {/* the question */}
       <div className="flex justify-end">
-        <p className="max-w-[85%] rounded-[1.25rem] rounded-br-md bg-ink px-4 py-2.5 text-[15px] leading-snug text-white">
+        <p className="max-w-[85%] rounded-[1.25rem] rounded-br-md bg-ink px-4 py-2.5 text-[15px] leading-snug text-on-ink">
           <span className="sr-only">{script.q}</span>
           <span aria-hidden>
             {typed}
-            {step < Q && <span className="ml-0.5 inline-block h-[1em] w-px translate-y-[0.15em] animate-[blink_1s_steps(1)_infinite] bg-white" />}
+            {step < Q && <span className="ml-0.5 inline-block h-[1em] w-px translate-y-[0.15em] animate-[blink_1s_steps(1)_infinite] bg-surface" />}
           </span>
         </p>
       </div>
@@ -342,13 +342,13 @@ function Extra({ pillar }: { pillar: number }) {
               key={s}
               className={cn(
                 "inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[13px] font-medium",
-                i === 0 ? "border-brand bg-brand text-white" : "border-line bg-white text-slate",
+                i === 0 ? "border-brand bg-brand text-white" : "border-line bg-surface text-slate",
               )}
             >
               <span
                 className={cn(
                   "grid size-5 place-items-center rounded-full text-[11px] font-semibold",
-                  i === 0 ? "bg-white text-brand" : "bg-mist text-ink",
+                  i === 0 ? "bg-surface text-brand" : "bg-mist text-ink",
                 )}
               >
                 {i + 1}
@@ -361,7 +361,7 @@ function Extra({ pillar }: { pillar: number }) {
     case 2:
       return (
         <div className={cn(box, "grid gap-3 sm:grid-cols-[auto_1fr] sm:items-center")}>
-          <div className="flex items-center gap-3 rounded-xl bg-white px-3 py-2">
+          <div className="flex items-center gap-3 rounded-xl bg-surface px-3 py-2">
             <span className="font-display text-[26px] leading-none font-semibold">4.9</span>
             <span>
               <span className="flex gap-0.5 text-[#F5B83D]">
@@ -401,7 +401,7 @@ function Extra({ pillar }: { pillar: number }) {
             { p: "Business Review", k: "Quoted" },
             { p: "Trade Talk", k: "Podcast guest" },
           ].map((m) => (
-            <div key={m.p} className="rounded-xl border border-line bg-white px-3 py-2.5">
+            <div key={m.p} className="rounded-xl border border-line bg-surface px-3 py-2.5">
               <p className="text-[13px] text-slate">{m.k}</p>
               <p className="font-display text-[15px] font-semibold">{m.p}</p>
             </div>
@@ -412,7 +412,7 @@ function Extra({ pillar }: { pillar: number }) {
       return (
         <ul className={cn(box, "grid gap-1.5 sm:grid-cols-2")}>
           {["Google Business", "LinkedIn", "Instagram", "Website"].map((p) => (
-            <li key={p} className="flex items-center justify-between gap-2 rounded-lg bg-white px-3 py-2 text-[13px]">
+            <li key={p} className="flex items-center justify-between gap-2 rounded-lg bg-surface px-3 py-2 text-[13px]">
               <span className="font-medium text-ink">{p}</span>
               <span className="flex items-center gap-1 text-mint">
                 <Check size={14} /> match

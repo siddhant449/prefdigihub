@@ -11,6 +11,7 @@ import { FooterWordmark } from "@/components/visuals/footer-wordmark";
 import { askAi, contact, offices, serviceHref, services } from "@/lib/content";
 import { dur, ease, inViewMargin, stagger } from "@/lib/motion";
 import { useDarkZone } from "@/lib/page-theme";
+import { AmbientLiquid } from "@/components/gl/ambient-liquid";
 
 const company = [
   { label: "About Us", href: "#process" },
@@ -74,7 +75,8 @@ export function Footer() {
     <footer ref={ref} data-surface="dark" className="relative bg-navy text-white">
       {/* the panel: sits above the wordmark layer and slides off it like a curtain */}
       <div className="relative z-10 mx-[clamp(0.5rem,1vw,1rem)] rounded-[clamp(1.25rem,2.4vw,2rem)] bg-navy-2 pt-[clamp(4rem,12svh,8rem)] pb-[clamp(2rem,5svh,3rem)] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)]">
-      <div className="container-x">
+      <AmbientLiquid className="rounded-[inherit]" opacity={0.45} />
+      <div className="relative container-x">
         <FooterNewsletter />
 
         {/* link grid */}
@@ -158,7 +160,7 @@ export function Footer() {
                   href={e.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.04] px-4 py-2 text-[15px] font-medium text-white transition-colors hover:border-white hover:bg-white hover:text-navy focus-visible:border-white focus-visible:bg-white focus-visible:text-navy"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.04] px-4 py-2 text-[15px] font-medium text-white transition-colors hover:border-white hover:bg-surface hover:text-navy focus-visible:border-white focus-visible:bg-surface focus-visible:text-navy"
                 >
                   {e.name}
                   <ArrowUpRight size={15} aria-hidden />
@@ -187,7 +189,7 @@ export function Footer() {
             className="group flex w-fit items-center gap-3 rounded-full border border-white/20 bg-white/[0.04] py-1.5 pr-1.5 pl-5 text-[15px] font-medium text-white transition-colors hover:border-white focus-visible:border-white"
           >
             Back to top
-            <span className="relative grid size-9 place-items-center overflow-hidden rounded-full bg-ice text-navy transition-colors group-hover:bg-white group-focus-visible:bg-white">
+            <span className="relative grid size-9 place-items-center overflow-hidden rounded-full bg-ice text-navy transition-colors group-hover:bg-surface group-focus-visible:bg-surface">
               <ArrowUp
                 size={16}
                 aria-hidden

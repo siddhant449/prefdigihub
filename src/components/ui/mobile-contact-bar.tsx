@@ -46,7 +46,7 @@ export function MobileContactBar() {
           exit={{ y: "110%" }}
           transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 34 }}
         >
-          <div className="mx-auto grid max-w-md grid-cols-2 gap-2 rounded-[22px] border border-line bg-white p-2 shadow-[0_20px_50px_-20px_rgba(6,22,63,0.35)]">
+          <div className="mx-auto grid max-w-md grid-cols-2 gap-2 rounded-[22px] border border-line bg-surface p-2 shadow-[0_20px_50px_-20px_rgba(6,22,63,0.35)]">
             <a
               href={contact.whatsapp.href}
               target="_blank"
@@ -58,7 +58,7 @@ export function MobileContactBar() {
             </a>
             <a
               href={contact.phoneHref}
-              className="flex items-center justify-center gap-2 rounded-2xl bg-ink py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-brand focus-visible:bg-brand active:bg-brand"
+              className="flex items-center justify-center gap-2 rounded-2xl bg-ink py-3.5 text-[15px] font-semibold text-on-ink transition-colors hover:bg-brand focus-visible:bg-brand active:bg-brand"
             >
               <Phone size={18} aria-hidden />
               Call

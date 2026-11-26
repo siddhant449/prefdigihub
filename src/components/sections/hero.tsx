@@ -10,6 +10,7 @@ import { useAudit } from "@/components/providers/audit-modal";
 import { useIntroReady } from "@/components/providers/intro";
 import { industries, whatsapp, type IndustryKey } from "@/lib/hero-data";
 import { dur, ease } from "@/lib/motion";
+import { Tilt } from "@/components/motion/scroll-fx";
 
 // WebGL is decoration: load it after the page is interactive.
 const LiquidField = dynamic(() => import("@/components/gl/liquid-field").then((m) => m.LiquidField), {
@@ -62,7 +63,7 @@ export function Hero() {
         className="hero-frame relative mx-[clamp(0.5rem,1vw,1rem)] mb-[clamp(0.5rem,1vw,1rem)] flex-1 origin-top overflow-hidden rounded-[clamp(1.25rem,2.4vw,2rem)]"
         initial={false}
         animate={{
-          clipPath: ready || reduce ? "inset(0% 0% 0% 0% round 0px)" : "inset(30% 34% 30% 34% round 48px)",
+          clipPath: ready || reduce ? "inset(0% 0% 0% 0% round 0px)" : "inset(4% 4% 4% 4% round 40px)",
         }}
         transition={{ duration: reduce ? 0 : 1.5, ease: ease.inOut }}
       >
@@ -167,7 +168,9 @@ export function Hero() {
               className="hidden lg:block"
               style={reduce ? undefined : { y: cardY, rotate: cardRotate }}
             >
-              <BusinessCard ready={ready} />
+              <Tilt max={7}>
+                <BusinessCard ready={ready} />
+              </Tilt>
             </motion.div>
           </div>
         </motion.div>
@@ -210,7 +213,7 @@ function BusinessCard({ ready }: { ready: boolean }) {
   return (
     <motion.div
       ref={ref}
-      className="relative ml-auto w-full max-w-[440px] rounded-[24px] bg-white p-5 text-ink shadow-[0_40px_80px_-30px_rgba(0,0,0,0.55)] [@media(max-height:780px)]:p-4"
+      className="relative ml-auto w-full max-w-[440px] rounded-[24px] bg-surface p-5 text-ink shadow-[0_40px_80px_-30px_rgba(0,0,0,0.55)] [@media(max-height:780px)]:p-4"
       initial={{ opacity: 0, y: 60, rotate: 2 }}
       animate={ready ? { opacity: 1, y: 0, rotate: 0 } : undefined}
       transition={{ duration: dur.lg, ease: ease.out, delay: 1.05 }}
@@ -281,7 +284,7 @@ function BusinessCard({ ready }: { ready: boolean }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ type: "spring", stiffness: 380, damping: 32 }}
-              className="rounded-2xl border border-line bg-white px-4 py-3"
+              className="rounded-2xl border border-line bg-surface px-4 py-3"
             >
               <div className="flex items-center justify-between gap-3 text-[13px] text-slate">
                 <span className="flex items-center gap-1.5">

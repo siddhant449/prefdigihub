@@ -254,7 +254,7 @@ function Dial({ pos, active, looping }: { pos: MotionValue<number>; active: numb
                 />
                 <div
                   className={cn(
-                    "relative grid size-full place-items-center rounded-full border bg-white transition-[transform,border-color,box-shadow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                    "relative grid size-full place-items-center rounded-full border bg-surface transition-[transform,border-color,box-shadow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
                     on
                       ? "scale-[1.22] border-2 border-brand shadow-[0_18px_40px_-18px_rgba(31,95,166,0.6)]"
                       : done
@@ -402,7 +402,7 @@ function StackedProcess() {
           return (
             <motion.li
               key={step.title}
-              className="relative rounded-[20px] border border-line bg-white p-6 sm:p-8"
+              className="relative rounded-[20px] border border-line bg-surface p-6 sm:p-8"
               initial={reduce ? false : { opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: inViewMargin }}

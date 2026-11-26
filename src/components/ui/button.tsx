@@ -30,8 +30,8 @@ const alias: Record<Variant, Exclude<Variant, "signal" | "ghost" | "ink" | "coba
 
 const variants = {
   primary: "bg-brand text-white",
-  dark: "bg-ink text-white",
-  light: "bg-white text-ink",
+  dark: "bg-ink text-on-ink",
+  light: "bg-surface text-ink",
   outline: "border border-ink/20 text-ink",
   "outline-light": "border border-white/35 text-white",
 } as const;
@@ -44,14 +44,14 @@ const fills = {
   dark: "bg-brand",
   light: "bg-ice",
   outline: "bg-ink",
-  "outline-light": "bg-white",
+  "outline-light": "bg-surface",
 } as const;
 
 const hoverText = {
-  primary: "hover:text-white focus-visible:text-white",
+  primary: "hover:text-on-ink focus-visible:text-on-ink",
   dark: "hover:text-white focus-visible:text-white",
   light: "hover:text-ink focus-visible:text-ink",
-  outline: "hover:text-white focus-visible:text-white hover:border-ink focus-visible:border-ink",
+  outline: "hover:text-on-ink focus-visible:text-on-ink hover:border-ink focus-visible:border-ink",
   "outline-light": "hover:text-ink focus-visible:text-ink hover:border-white focus-visible:border-white",
 } as const;
 

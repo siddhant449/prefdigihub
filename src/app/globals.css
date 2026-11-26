@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* night: variant for the few hand-tuned colours (html.night, outside dark surfaces) */
+@custom-variant night (&:where(.night *):not(:where([data-surface="dark"] *, .keep-light *)));
+
 /*
   Pref Digi Hub v2: "Clear Signal"  (spec: docs/v2-design.md)
   Light, editorial, built around the logo blues.
@@ -17,6 +20,9 @@
   --color-teal: #3b9cbb;
   --color-ice: #a7e3f2;
   --color-mint: #1fa97a;
+  /* card surfaces and text on ink fills: these flip in night mode */
+  --color-surface: #ffffff;
+  --color-on-ink: #ffffff;
 
   --font-display: var(--font-general), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -48,10 +54,14 @@
   }
   html {
     background: var(--color-mist);
+    /* sections stream in and grow while hydrating; browser scroll anchoring
+       would nudge the page and Lenis then smooths that nudge into a drift */
+    overflow-anchor: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
   body {
+    overflow-anchor: none;
     font-family: var(--font-sans);
     background: var(--color-mist);
     color: var(--color-ink);
@@ -153,10 +163,54 @@ html[data-theme="dark"] body { background-color: var(--color-navy); }
   html.has-cursor :is(input, textarea, select, [contenteditable]) { cursor: auto !important; }
 }
 
+/* ------------------------------------------------------------------
+   Night mode (html.night, set before paint by the head script).
+   Light sections remap to a deep night palette; navy "dark surfaces" and
+   .keep-light islands restore the day tokens so they render unchanged.
+   ------------------------------------------------------------------ */
+html.night {
+  color-scheme: dark;
+  --color-mist: #070b16;
+  --color-ink: #e8edf5;
+  --color-slate: #a1acc0;
+  --color-line: #1d2841;
+  --color-surface: #0e1629;
+  --color-on-ink: #0b1220;
+  --shadow-card: 0 18px 40px -24px rgba(0, 0, 0, 0.7);
+  --shadow-soft: 0 30px 60px -30px rgba(0, 0, 0, 0.7);
+}
+html.night :is([data-surface="dark"], .keep-light) {
+  --color-mist: #f5f6f8;
+  --color-ink: #0b1220;
+  --color-slate: #4a5568;
+  --color-line: #e3e7ed;
+  --color-surface: #ffffff;
+  --color-on-ink: #ffffff;
+}
+/* the logo blue is too dark for text on night; lift it outside navy areas */
+html.night .text-brand { color: #78acea; }
+html.night :is([data-surface="dark"], .keep-light) .text-brand { color: var(--color-brand); }
+html.night ::selection { background: var(--color-ice); color: #0b1220; }
+
+/* theme switch: the new theme wipes out as a circle from the toggle */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) {
+  animation: theme-wipe 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+}
+@keyframes theme-wipe {
+  from { clip-path: circle(0px at var(--wipe-x, 90%) var(--wipe-y, 0%)); }
+  to { clip-path: circle(var(--wipe-r, 150vmax) at var(--wipe-x, 90%) var(--wipe-y, 0%)); }
+}
+
 /* Intro loader: hidden before paint on repeat visits, and the hero frame
    starts fully open (it only plays its opening after the first-visit intro) */
 .intro-seen .preloader { display: none; }
 .intro-seen .hero-frame { clip-path: none !important; }
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
 
 @keyframes scroll-cue {
   0% { transform: translateY(-100%); }

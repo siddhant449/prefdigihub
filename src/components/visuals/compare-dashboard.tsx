@@ -51,7 +51,7 @@ export function CompareDashboard() {
   const seen = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
   const reduce = useReducedMotion();
   return (
-    <div ref={ref} className="overflow-hidden rounded-[24px] border border-line bg-white shadow-[var(--shadow-card)]">
+    <div ref={ref} className="overflow-hidden rounded-[24px] border border-line bg-surface shadow-[var(--shadow-card)]">
       {/* ledger header */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3.5 sm:px-5">
         <div className="flex items-center gap-2.5">
@@ -87,7 +87,7 @@ function TileCard({ tile, index, play }: { tile: Tile; index: number; play: bool
       initial={reduce ? false : { opacity: 0, y: 14 }}
       animate={play ? { opacity: 1, y: 0 } : undefined}
       transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
-      className="bg-white px-4 py-3.5 sm:px-5"
+      className="bg-surface px-4 py-3.5 sm:px-5"
     >
       <div className="flex flex-col gap-1">
         <span className="mono-label truncate text-slate">

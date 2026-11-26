@@ -63,7 +63,7 @@ function Frame({
   );
 }
 
-const card = "rounded-xl bg-white ring-1 ring-line";
+const card = "rounded-xl bg-surface ring-1 ring-line";
 
 /* SEO: "yourbrand.com" climbs the results to #1 ------------------------ */
 
@@ -93,7 +93,7 @@ function SeoVisual() {
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
               className={cn(
                 "flex items-center gap-3 rounded-lg px-3 py-1.5 text-[13px]",
-                brand ? "bg-brand text-white" : "bg-white text-slate ring-1 ring-line",
+                brand ? "bg-brand text-white" : "bg-surface text-slate ring-1 ring-line",
               )}
             >
               <span className="w-4 tabular-nums">{i + 1}</span>
@@ -102,7 +102,7 @@ function SeoVisual() {
                 <motion.span
                   initial={{ scale: 0.6, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
-                  className="ml-auto rounded-full bg-white px-2 py-0.5 text-[13px] font-semibold text-brand"
+                  className="ml-auto rounded-full bg-surface px-2 py-0.5 text-[13px] font-semibold text-brand"
                 >
                   #1
                 </motion.span>
@@ -130,9 +130,9 @@ function AiVisual() {
 
   return (
     <Frame frameRef={ref}>
-      <div className="ml-auto w-fit max-w-[88%] rounded-2xl rounded-br-md bg-ink px-3 py-2 text-[13px] leading-snug text-white">
+      <div className="ml-auto w-fit max-w-[88%] rounded-2xl rounded-br-md bg-ink px-3 py-2 text-[13px] leading-snug text-on-ink">
         {typed || " "}
-        {step < L && <span className="ml-0.5 inline-block h-3 w-[2px] translate-y-0.5 animate-blink bg-white" />}
+        {step < L && <span className="ml-0.5 inline-block h-3 w-[2px] translate-y-0.5 animate-blink bg-surface" />}
       </div>
       <div className={cn(card, "mt-3 p-3")}>
         <p className="text-[13px] font-medium text-slate">Assistant</p>

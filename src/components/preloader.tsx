@@ -4,31 +4,25 @@ import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion } fr
 import { useLenis } from "lenis/react";
 import { useEffect, useRef, useState } from "react";
 import { INTRO_KEY, useIntro } from "@/components/providers/intro";
+import { MARK, MARK_VIEWBOX as VB } from "@/components/visuals/logo-mark";
 import { ease } from "@/lib/motion";
+import { cn } from "@/lib/utils";
 
 /**
- * v3 intro (first visit per session), decoded from Bulletproof's
- * "BULLET [media] PROOF": the brand name in giant type with a rounded media
- * window between the words. While real loading signals (fonts, window load)
- * advance, the window cycles through the places customers search. On exit the
- * words fly apart and the window turns navy and travels to the exact rect the
- * hero frame opens from, so the intro hands over to the hero in one move.
+ * v4 intro (first visit per session), built on the logo mark:
+ * 1. the mark assembles: the P's arc and stroke settle, the four dots pop in
+ * 2. real loading progress (fonts, window load) fills the mark with a liquid
+ *    wave in the logo gradient, while the places customers search light up
+ * 3. exit: the mark turns navy and the camera zooms through its top bar until
+ *    the screen is navy, then it dissolves into the hero
  * Server-rendered so it covers the first paint; hidden before paint on repeat
- * visits by the inline script in layout.tsx.
+ * visits by the inline script in layout.tsx. Works in day and night themes.
  */
-const MIN_MS = 1800;
-const MAX_MS = 4200;
-
-const TILES = [
-  { name: "Google", query: "best agency near me", bg: "#FFFFFF", fg: "#0B1220", dot: "#1F5FA6" },
-  { name: "ChatGPT", query: "who should I hire?", bg: "#0B2557", fg: "#FFFFFF", dot: "#1FA97A" },
-  { name: "Maps", query: "open now, 4.9 rating", bg: "#A7E3F2", fg: "#0B1220", dot: "#E5484D" },
-  { name: "Instagram", query: "saw your reel", bg: "#1F5FA6", fg: "#FFFFFF", dot: "#FFFFFF" },
-  { name: "Gemini", query: "compare the top three", bg: "#E3E7ED", fg: "#0B1220", dot: "#1F5FA6" },
-  { name: "Perplexity", query: "sources: yourbrand.com", bg: "#3B9CBB", fg: "#0B1220", dot: "#FFFFFF" },
-];
-
-type Rect = { x: number; y: number; w: number; h: number };
+const MIN_MS = 2000;
+const MAX_MS = 4500;
+const PLATFORMS = ["Google", "ChatGPT", "Maps", "Instagram", "Gemini", "Perplexity"];
+// a point inside the P's solid top bar (as % of the mark's own box): the zoom goes through here
+const ZOOM_ORIGIN = "42% 8%";
 
 export function Preloader() {
   const { finish } = useIntro();
@@ -37,10 +31,8 @@ export function Preloader() {
   const [visible, setVisible] = useState(true);
   const [phase, setPhase] = useState<"load" | "exit">("load");
   const [pct, setPct] = useState(0);
-  const [tile, setTile] = useState(0);
-  const [flight, setFlight] = useState<{ from: Rect; to: Rect } | null>(null);
   const progress = useMotionValue(0);
-  const windowRef = useRef<HTMLDivElement>(null);
+  const wave = useRef<SVGPathElement>(null);
   const finished = useRef(false);
 
   const seen = () => document.documentElement.classList.contains("intro-seen");
@@ -54,10 +46,10 @@ export function Preloader() {
   // real loading signals → target progress; the shown value eases toward it
   useEffect(() => {
     if (seen()) return;
-    let target = 6;
+    let target = 4;
     const bump = (v: number) => {
       target = Math.max(target, v);
-      animate(progress, target, { duration: 0.8, ease: "easeOut" });
+      animate(progress, target, { duration: 0.9, ease: "easeOut" });
     };
     const fonts = document.fonts?.ready.then(() => bump(55));
     const load =
@@ -70,18 +62,35 @@ export function Preloader() {
     Promise.race([Promise.all([fonts, load, minWait]), cap]).then(() => {
       if (finished.current) return;
       bump(100);
-      setTimeout(() => setPhase("exit"), 450);
+      setTimeout(() => setPhase("exit"), 750);
     });
     const unsub = progress.on("change", (v) => setPct(Math.round(v)));
     return () => unsub();
   }, [progress, reduce]);
 
-  // the window cycles platforms while loading
+  // liquid surface: a travelling sine wave at the current fill level
   useEffect(() => {
-    if (phase !== "load" || reduce) return;
-    const t = setInterval(() => setTile((i) => (i + 1) % TILES.length), 420);
-    return () => clearInterval(t);
-  }, [phase, reduce]);
+    if (!visible || seen()) return;
+    let raf = 0;
+    const t0 = performance.now();
+    const draw = (now: number) => {
+      const p = Math.min(1, progress.get() / 100);
+      const level = VB.y + VB.h * (1 - p) - (p > 0.99 ? 8 : 0);
+      const amp = reduce ? 0 : 4.5 * Math.sin(Math.PI * Math.min(1, p * 1.15)) + 0.8;
+      const t = (now - t0) / 1000;
+      let d = `M ${VB.x - 4} ${VB.y + VB.h + 4} L ${VB.x - 4} ${level}`;
+      for (let i = 0; i <= 28; i++) {
+        const x = VB.x - 4 + ((VB.w + 8) * i) / 28;
+        const y = level + Math.sin(i * 0.55 + t * 3.2) * amp + Math.sin(i * 0.23 - t * 1.7) * amp * 0.6;
+        d += ` L ${x.toFixed(1)} ${y.toFixed(1)}`;
+      }
+      d += ` L ${VB.x + VB.w + 4} ${VB.y + VB.h + 4} Z`;
+      wave.current?.setAttribute("d", d);
+      raf = requestAnimationFrame(draw);
+    };
+    raf = requestAnimationFrame(draw);
+    return () => cancelAnimationFrame(raf);
+  }, [visible, progress, reduce]);
 
   useEffect(() => {
     if (phase !== "exit") return;
@@ -89,23 +98,9 @@ export function Preloader() {
     try {
       sessionStorage.setItem(INTRO_KEY, "1");
     } catch {}
-
-    // fly the window to the rect the hero frame opens from (inset 30% / 34%)
-    const win = windowRef.current?.getBoundingClientRect();
-    const frame = document.querySelector(".hero-frame")?.getBoundingClientRect();
-    let raf = 0;
-    if (win && frame && !reduce) {
-      const next = {
-        from: { x: win.left, y: win.top, w: win.width, h: win.height },
-        to: { x: frame.left + frame.width * 0.34, y: frame.top + frame.height * 0.3, w: frame.width * 0.32, h: frame.height * 0.4 },
-      };
-      raf = requestAnimationFrame(() => setFlight(next));
-    }
-    // hand over as the window lands; the hero frame then opens from there
-    const t1 = setTimeout(finish, reduce ? 0 : 780);
-    const t2 = setTimeout(() => setVisible(false), reduce ? 200 : 1050);
+    const t1 = setTimeout(finish, reduce ? 0 : 950);
+    const t2 = setTimeout(() => setVisible(false), reduce ? 200 : 1150);
     return () => {
-      cancelAnimationFrame(raf);
       clearTimeout(t1);
       clearTimeout(t2);
     };
@@ -118,115 +113,149 @@ export function Preloader() {
   };
 
   const exit = phase === "exit";
-  const t = TILES[tile];
+  const lit = Math.floor((pct / 100) * PLATFORMS.length + 0.001);
+
+  const shapes = [
+    { d: MARK.arc, delay: 0 },
+    { d: MARK.stroke, delay: 0.12 },
+    ...MARK.dots.map((d, i) => ({ d, delay: 0.32 + i * 0.09, dot: true })),
+  ];
 
   return (
     <AnimatePresence>
       {visible && (
         <motion.div
-          className="preloader fixed inset-0 z-[100] overflow-hidden"
+          className="preloader fixed inset-0 z-[100] flex flex-col overflow-hidden bg-mist text-ink"
           role="status"
           aria-label="Loading Pref Digi Hub"
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.25 }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
         >
-          {/* mist backdrop lifts away while the window flies */}
           <motion.div
-            className="absolute inset-0 bg-mist"
-            initial={false}
+            className="container-x flex h-[76px] items-center justify-between"
             animate={{ opacity: exit ? 0 : 1 }}
-            transition={{ duration: reduce ? 0.2 : 0.7, ease: ease.inOut, delay: exit && !reduce ? 0.35 : 0 }}
-          />
+            transition={{ duration: 0.3 }}
+          >
+            <span className="mono-label text-slate">Pref Digi Hub</span>
+            <button
+              onClick={skip}
+              className="mono-label rounded-full border border-ink/20 px-4 py-2 text-ink transition-colors hover:border-ink hover:bg-ink hover:text-on-ink focus-visible:bg-ink focus-visible:text-on-ink"
+            >
+              Skip intro
+            </button>
+          </motion.div>
 
-          <div className="relative flex h-full flex-col text-ink">
-            <div className="container-x flex h-[76px] items-center justify-between">
-              <motion.span className="mono-label text-slate" animate={{ opacity: exit ? 0 : 1 }}>
-                Pref Digi Hub
-              </motion.span>
-              <motion.button
-                onClick={skip}
-                animate={{ opacity: exit ? 0 : 1 }}
-                className="mono-label rounded-full border border-ink/20 px-4 py-2 text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white focus-visible:bg-ink focus-visible:text-white"
+          <div className="flex flex-1 flex-col items-center justify-center gap-[clamp(1.5rem,5svh,3rem)]">
+            <svg
+              viewBox={`${VB.x - 4} ${VB.y - 4} ${VB.w + 8} ${VB.h + 8}`}
+              className="h-auto w-[clamp(9rem,32vmin,21rem)] overflow-visible"
+              aria-hidden
+            >
+              <defs>
+                <linearGradient id="pl-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stopColor="#3B9CBB" />
+                  <stop offset="1" stopColor="#1F5FA6" />
+                </linearGradient>
+                <clipPath id="pl-liquid">
+                  <path ref={wave} d="" />
+                </clipPath>
+              </defs>
+
+              <motion.g
+                style={{ transformBox: "fill-box", transformOrigin: ZOOM_ORIGIN }}
+                initial={false}
+                animate={exit && !reduce ? { scale: 70 } : { scale: 1 }}
+                transition={{ duration: 1.05, ease: [0.7, 0, 0.2, 1] }}
               >
-                Skip intro
-              </motion.button>
-            </div>
-
-            {/* PREF [window] DIGI HUB */}
-            <div className="flex flex-1 items-center justify-center">
-              <div className="flex items-center gap-[clamp(0.5rem,1.6vw,1.75rem)] font-display text-[clamp(2.75rem,10vw,11rem)] leading-none font-medium tracking-[-0.055em]">
-                <motion.span
-                  animate={exit ? { x: "-60vw", opacity: 0 } : { x: 0, opacity: 1 }}
-                  transition={{ duration: 0.9, ease: ease.inOut }}
+                {/* the empty vessel */}
+                <g className="fill-line">
+                  {shapes.map((s, i) => (
+                    <Shape key={`g${i}`} {...s} reduce={!!reduce} />
+                  ))}
+                </g>
+                {/* the liquid fill, clipped by the moving wave */}
+                <g clipPath="url(#pl-liquid)" fill="url(#pl-grad)">
+                  {shapes.map((s, i) => (
+                    <Shape key={`f${i}`} {...s} reduce={!!reduce} />
+                  ))}
+                </g>
+                {/* turns navy as we zoom through */}
+                <motion.g
+                  className="fill-navy"
+                  initial={false}
+                  animate={{ opacity: exit ? 1 : 0 }}
+                  transition={{ duration: 0.35, delay: exit ? 0.1 : 0 }}
                 >
-                  Pref
-                </motion.span>
+                  {shapes.map((s, i) => (
+                    <path key={`n${i}`} d={s.d} />
+                  ))}
+                </motion.g>
+              </motion.g>
+            </svg>
 
-                <div ref={windowRef} className="relative h-[0.78em] w-[1.25em] shrink-0">
-                  {!flight && (
-                    <div className="absolute inset-0 overflow-hidden rounded-[0.16em]" style={{ background: t.bg }}>
-                      <AnimatePresence initial={false}>
-                        <motion.div
-                          key={tile}
-                          className="absolute inset-0 flex flex-col justify-between p-[0.08em]"
-                          style={{ background: t.bg, color: t.fg }}
-                          initial={reduce ? false : { clipPath: "inset(100% 0% 0% 0%)" }}
-                          animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
-                          transition={{ duration: 0.38, ease: ease.out }}
-                        >
-                          <span className="mono-label flex items-center gap-1.5 !text-[clamp(13px,0.9vw,13px)] max-lg:hidden">
-                            <span className="size-[0.5em] rounded-full" style={{ background: t.dot }} />
-                            {t.name}
-                          </span>
-                          <span className="font-serif text-[clamp(13px,1.15vw,17px)] leading-tight tracking-normal italic max-lg:hidden">
-                            {t.query}
-                          </span>
-                        </motion.div>
-                      </AnimatePresence>
-                    </div>
-                  )}
-                </div>
-
-                <motion.span
-                  className="whitespace-nowrap"
-                  animate={exit ? { x: "60vw", opacity: 0 } : { x: 0, opacity: 1 }}
-                  transition={{ duration: 0.9, ease: ease.inOut }}
-                >
-                  Digi <span className="em-serif">hub</span>
-                </motion.span>
-              </div>
-            </div>
-
-            {/* counter + progress */}
             <motion.div
-              className="container-x flex items-end justify-between gap-6 pb-[clamp(1rem,4svh,2.5rem)]"
-              animate={{ opacity: exit ? 0 : 1 }}
+              className="flex flex-col items-center gap-4"
+              animate={{ opacity: exit ? 0 : 1, y: exit ? 10 : 0 }}
               transition={{ duration: 0.3 }}
             >
-              <span className="mono-label text-slate">
-                Loading <span className="text-ink tabular-nums">{String(pct).padStart(3, "0")}%</span>
-              </span>
-              <div className="hidden w-[min(22rem,30vw)] sm:block">
-                <p className="mono-label text-right text-slate">Get found. Get chosen. Get more customers.</p>
-                <div className="mt-3 h-px overflow-hidden bg-line">
-                  <motion.div className="h-full origin-left bg-brand" style={{ scaleX: pct / 100 }} />
-                </div>
-              </div>
+              <p className="font-display text-[clamp(1.75rem,3.2vw,2.75rem)] leading-none font-medium tracking-[-0.04em] tabular-nums">
+                {String(pct).padStart(3, "0")}
+                <span className="em-serif text-brand">%</span>
+              </p>
+              <ul className="flex max-w-[92vw] flex-wrap items-center justify-center gap-x-5 gap-y-2">
+                {PLATFORMS.map((name, i) => (
+                  <li
+                    key={name}
+                    className={cn(
+                      "mono-label flex items-center gap-2 transition-colors duration-500",
+                      i < lit ? "text-ink" : "text-slate/60",
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        "size-1.5 rounded-full transition-[background-color,transform] duration-500",
+                        i < lit ? "scale-125 bg-teal" : "bg-line",
+                      )}
+                    />
+                    {name}
+                  </li>
+                ))}
+              </ul>
             </motion.div>
           </div>
 
-          {/* the window, turned navy, flying to the hero frame's opening rect */}
-          {flight && (
-            <motion.div
-              aria-hidden
-              className="fixed top-0 left-0 bg-navy"
-              initial={{ x: flight.from.x, y: flight.from.y, width: flight.from.w, height: flight.from.h, borderRadius: 18 }}
-              animate={{ x: flight.to.x, y: flight.to.y, width: flight.to.w, height: flight.to.h, borderRadius: 48 }}
-              transition={{ duration: 0.8, ease: ease.inOut }}
-            />
-          )}
+          {/* once the zoom has covered the screen, hold navy so the hand-off to the hero is navy to navy */}
+          <motion.div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 z-10 bg-navy"
+            initial={false}
+            animate={{ opacity: exit && !reduce ? 1 : 0 }}
+            transition={{ duration: 0.2, delay: exit ? 0.8 : 0 }}
+          />
+
+          <motion.p
+            className="mono-label container-x pb-[clamp(1rem,4svh,2.25rem)] text-center text-slate"
+            animate={{ opacity: exit ? 0 : 1 }}
+          >
+            Get found. Get chosen. Get more customers.
+          </motion.p>
         </motion.div>
       )}
     </AnimatePresence>
+  );
+}
+
+/** One piece of the mark: settles in on mount (dots pop with a spring). */
+function Shape({ d, delay, dot, reduce }: { d: string; delay: number; dot?: boolean; reduce: boolean }) {
+  return (
+    <motion.path
+      d={d}
+      style={{ transformBox: "fill-box", transformOrigin: "50% 50%" }}
+      initial={reduce ? false : dot ? { scale: 0, opacity: 0 } : { opacity: 0, y: 18, scale: 0.92 }}
+      animate={{ scale: 1, opacity: 1, y: 0 }}
+      transition={
+        dot ? { type: "spring", stiffness: 520, damping: 16, delay } : { duration: 0.9, ease: ease.out, delay }
+      }
+    />
   );
 }

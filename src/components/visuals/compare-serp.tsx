@@ -27,7 +27,7 @@ export function CompareSerp() {
   const reduce = useReducedMotion();
 
   return (
-    <div ref={ref} className="absolute inset-0 flex flex-col bg-white text-ink">
+    <div ref={ref} className="keep-light absolute inset-0 flex flex-col bg-surface text-ink">
       {/* browser chrome */}
       <div className="flex items-center gap-3 border-b border-line px-4 py-3 sm:px-6">
         <span aria-hidden className="hidden gap-1.5 sm:flex">
@@ -106,7 +106,7 @@ export function CompareSerp() {
               />
             ))}
           </div>
-          <div className="rounded-2xl border border-line bg-white p-3.5">
+          <div className="rounded-2xl border border-line bg-surface p-3.5">
             <p className="text-[13px] text-slate">Local results</p>
             <p className="mt-1 text-[15px] leading-snug text-ink">Four similar pins. Which one gets the call?</p>
           </div>

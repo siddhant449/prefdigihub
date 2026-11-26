@@ -107,14 +107,14 @@ export function Clients() {
                   <span className="mono-label hidden text-slate sm:block">{SECTOR[c.name] ?? "Client"}</span>
                   <span className="flex items-center gap-3">
                     {/* touch devices: inline logo instead of the floating card */}
-                    <span className="relative isolate hidden h-8 w-16 items-center justify-center bg-mist max-lg:flex [@media(pointer:coarse)]:flex">
+                    <span className="keep-light relative isolate hidden h-8 w-16 items-center justify-center rounded-md bg-mist max-lg:flex [@media(pointer:coarse)]:flex">
                       <Image src={c.src} alt="" width={c.w} height={c.h} sizes="64px" className="max-h-8 w-auto object-contain mix-blend-multiply" />
                     </span>
                     <span
                       aria-hidden
                       className={cn(
                         "grid size-10 place-items-center rounded-full border transition-[background-color,border-color,color,transform] duration-500",
-                        on ? "rotate-45 border-ink bg-ink text-white" : "border-line text-slate",
+                        on ? "rotate-45 border-ink bg-ink text-on-ink" : "border-line text-slate",
                       )}
                     >
                       <ArrowUpRight size={17} />
@@ -134,7 +134,7 @@ export function Clients() {
             >
               <div
                 className={cn(
-                  "grid h-[clamp(9rem,13vw,12rem)] w-[clamp(13rem,19vw,17rem)] place-items-center rounded-[22px] bg-white p-6 shadow-[0_30px_60px_-25px_rgba(11,18,32,0.35)] transition-[opacity,scale] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)]",
+                  "keep-light grid h-[clamp(9rem,13vw,12rem)] w-[clamp(13rem,19vw,17rem)] place-items-center rounded-[22px] bg-surface p-6 shadow-[0_30px_60px_-25px_rgba(11,18,32,0.35)] transition-[opacity,scale] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)]",
                   shown ? "scale-100 opacity-100" : "scale-75 opacity-0",
                 )}
               >

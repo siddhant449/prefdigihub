@@ -45,7 +45,7 @@ export function FooterNewsletter() {
               />
               <button
                 type="submit"
-                className="flex h-full items-center gap-2 rounded-full bg-ice px-5 text-[15px] font-medium text-navy transition-colors hover:bg-white focus-visible:bg-white sm:px-6 [&:hover>svg]:translate-x-0.5"
+                className="flex h-full items-center gap-2 rounded-full bg-ice px-5 text-[15px] font-medium text-navy transition-colors hover:bg-surface focus-visible:bg-surface sm:px-6 [&:hover>svg]:translate-x-0.5"
               >
                 Subscribe
                 <ArrowRight size={16} aria-hidden className="transition-transform" />

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionTemplate, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useMotionTemplate, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { useRef, type ReactNode } from "react";
 import { useVelocitySkew } from "@/lib/scroll-velocity";
 import { cn } from "@/lib/utils";
@@ -70,6 +70,38 @@ export function ClipReveal({
       <motion.div className={cn("h-full", innerClassName)} style={reduce ? undefined : { scale }}>
         {children}
       </motion.div>
+    </motion.div>
+  );
+}
+
+/**
+ * Leans toward the pointer in 3D (springy), like a card held in the hand.
+ * Fine pointers with motion allowed only; transforms only.
+ */
+export function Tilt({ children, max = 6, className }: { children: ReactNode; max?: number; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const rx = useSpring(0, { stiffness: 160, damping: 18, mass: 0.6 });
+  const ry = useSpring(0, { stiffness: 160, damping: 18, mass: 0.6 });
+  return (
+    <motion.div
+      ref={ref}
+      className={cn("[transform-style:preserve-3d]", className)}
+      style={reduce ? undefined : { rotateX: rx, rotateY: ry, transformPerspective: 1100 }}
+      onPointerMove={(e) => {
+        if (reduce || e.pointerType !== "mouse" || !ref.current) return;
+        const r = ref.current.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        ry.set(px * max * 2);
+        rx.set(-py * max * 2);
+      }}
+      onPointerLeave={() => {
+        rx.set(0);
+        ry.set(0);
+      }}
+    >
+      {children}
     </motion.div>
   );
 }

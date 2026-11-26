@@ -41,7 +41,7 @@ const ICON: Record<ServiceKey, LucideIcon> = {
 };
 
 type Tone = { panel: string; dark: boolean; muted: string; chip: string; rule: string };
-const LIGHT: Tone = { panel: "bg-white", dark: false, muted: "text-slate", chip: "border-line bg-mist text-ink", rule: "bg-line" };
+const LIGHT: Tone = { panel: "bg-surface", dark: false, muted: "text-slate", chip: "border-line bg-mist text-ink", rule: "bg-line" };
 const TONE: Record<ServiceKey, Tone> = {
   seo: LIGHT,
   ai: {
@@ -51,9 +51,9 @@ const TONE: Record<ServiceKey, Tone> = {
     chip: "border-white/20 bg-white/[0.06] text-white",
     rule: "bg-white/15",
   },
-  social: { panel: "bg-[#E6F4F8]", dark: false, muted: "text-slate", chip: "border-ink/10 bg-white text-ink", rule: "bg-ink/10" },
+  social: { panel: "bg-[#E6F4F8] night:bg-[#0F2333]", dark: false, muted: "text-slate", chip: "border-ink/10 bg-surface text-ink", rule: "bg-ink/10" },
   performance: LIGHT,
-  email: { panel: "bg-[#E7EEF7]", dark: false, muted: "text-slate", chip: "border-ink/10 bg-white text-ink", rule: "bg-ink/10" },
+  email: { panel: "bg-[#E7EEF7] night:bg-[#111C35]", dark: false, muted: "text-slate", chip: "border-ink/10 bg-surface text-ink", rule: "bg-ink/10" },
   webdev: LIGHT,
   leads: {
     panel: "bg-brand",
@@ -296,7 +296,8 @@ function PanelBody({ service: s, index, tone, reduce }: { service: Service; inde
           into a rounded rectangle while it scales up */}
       <motion.div
         className={cn(
-          "relative h-full max-h-[26rem] min-h-0 self-center overflow-hidden",
+          // keep-light: the product mock reads like a screenshot in night mode too
+          "keep-light relative h-full max-h-[26rem] min-h-0 self-center overflow-hidden",
           tone.dark ? "bg-white/[0.06]" : "bg-ink/[0.03]",
         )}
         style={{ borderRadius: 20 }}
@@ -383,7 +384,7 @@ function CardDeck() {
                 <AccentTitle title={s.title} accent={tone.dark ? "text-ice" : "text-brand"} />
               </h3>
               <p className={cn("mono-label mt-2", tone.dark ? "text-ice" : "text-brand")}>{s.tag}</p>
-              <div className="mt-5 h-[clamp(11rem,44vw,15rem)]">
+              <div className="keep-light mt-5 h-[clamp(11rem,44vw,15rem)]">
                 <ServiceVisual service={s.key} />
               </div>
               <div className="mt-5">

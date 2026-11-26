@@ -11,6 +11,7 @@ import { dur, ease, inViewMargin } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { SectionHead } from "@/components/ui/section-head";
 import { useDarkZone } from "@/lib/page-theme";
+import { AmbientLiquid } from "@/components/gl/ambient-liquid";
 
 /**
  * 07 Final CTA (v2): giant type and a real search bar. Type a business name and
@@ -75,6 +76,8 @@ export function FinalCta() {
         style={reduce ? undefined : { scale: frameScale }}
         className="relative isolate h-full overflow-hidden rounded-[clamp(1.25rem,2.4vw,2rem)] bg-navy text-white"
       >
+        {/* living backdrop: the hero's liquid */}
+        <AmbientLiquid className="-z-10" opacity={0.9} />
         {/* atmosphere: plain gradients only */}
         <div
           aria-hidden
@@ -216,12 +219,12 @@ function VisibilityCheck() {
           placeholder="Type your business name"
           autoComplete="organization"
           aria-describedby={hintId}
-          className="h-[clamp(3.5rem,8svh,4.5rem)] w-full rounded-full border-2 border-transparent bg-white pr-[4.75rem] pl-16 font-display text-[clamp(1.0625rem,1.5vw,1.375rem)] font-medium tracking-[-0.01em] text-ink transition-colors placeholder:text-slate focus-visible:border-ice focus-visible:outline-none"
+          className="h-[clamp(3.5rem,8svh,4.5rem)] w-full rounded-full border-2 border-transparent bg-surface pr-[4.75rem] pl-16 font-display text-[clamp(1.0625rem,1.5vw,1.375rem)] font-medium tracking-[-0.01em] text-ink transition-colors placeholder:text-slate focus-visible:border-ice focus-visible:outline-none"
         />
         <button
           type="submit"
           aria-label="Check visibility"
-          className="absolute top-1/2 right-2 grid size-[clamp(2.75rem,6.5svh,3.5rem)] -translate-y-1/2 place-items-center rounded-full bg-brand text-white transition-colors hover:bg-ink focus-visible:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ice"
+          className="absolute top-1/2 right-2 grid size-[clamp(2.75rem,6.5svh,3.5rem)] -translate-y-1/2 place-items-center rounded-full bg-brand text-on-ink transition-colors hover:bg-ink focus-visible:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ice"
         >
           <ArrowRight size={22} />
         </button>
