@@ -60,10 +60,30 @@ export function Clients() {
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
+    // scrolling moves the list under a still pointer and fires no pointer
+    // events: re-read what is under the pointer, move the card with it, and
+    // close it once the pointer is no longer over a row
+    const last = { x: -1, y: -1 };
+    const onWindowMove = (e: PointerEvent) => {
+      last.x = e.clientX;
+      last.y = e.clientY;
+    };
+    const onScroll = () => {
+      if (last.x < 0 || el.contains(document.activeElement)) return;
+      const r = el.getBoundingClientRect();
+      target.x = last.x - r.left;
+      target.y = last.y - r.top;
+      const row = document.elementFromPoint(last.x, last.y)?.closest<HTMLElement>("[data-row]");
+      setActive(row && el.contains(row) ? Number(row.dataset.row) : null);
+    };
     el.addEventListener("pointermove", onMove);
+    window.addEventListener("pointermove", onWindowMove, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       cancelAnimationFrame(raf);
       el.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointermove", onWindowMove);
+      window.removeEventListener("scroll", onScroll);
     };
   }, [reduce]);
 
@@ -88,6 +108,7 @@ export function Clients() {
               >
                 <div
                   tabIndex={0}
+                  data-row={i}
                   onPointerEnter={() => setActive(i)}
                   onFocus={() => setActive(i)}
                   onBlur={() => setActive(null)}

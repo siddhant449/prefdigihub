@@ -162,6 +162,31 @@ function CaseIndex() {
     target.current = { x: e.clientX - r.left, y: e.clientY - r.top };
   };
 
+  // scrolling moves the list under a still pointer and fires no pointer events:
+  // re-read what is under the pointer and close the card once it has left the rows
+  useEffect(() => {
+    if (!fine || reduce) return;
+    const last = { x: -1, y: -1 };
+    const onWindowMove = (e: PointerEvent) => {
+      last.x = e.clientX;
+      last.y = e.clientY;
+    };
+    const onScroll = () => {
+      const el = area.current;
+      if (!el || last.x < 0 || el.contains(document.activeElement)) return;
+      const r = el.getBoundingClientRect();
+      target.current = { x: last.x - r.left, y: last.y - r.top };
+      const row = document.elementFromPoint(last.x, last.y)?.closest<HTMLElement>("[data-row]");
+      setHover(row && el.contains(row) ? Number(row.dataset.row) : null);
+    };
+    window.addEventListener("pointermove", onWindowMove, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", onWindowMove);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [fine, reduce]);
+
   const shown = hover !== null ? caseStudies[hover] : null;
   const big = shown ? biggest(shown) : null;
 
@@ -194,6 +219,7 @@ function CaseIndex() {
               <a
                 href={`#case-${c.key}`}
                 data-cursor="View"
+                data-row={i}
                 onPointerEnter={() => setHover(i)}
                 onFocus={(e) => {
                   // keyboard: park the card beside the focused row
