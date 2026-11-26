@@ -148,8 +148,10 @@ export function Navbar() {
               <li>
                 <button
                   className={cn(
-                    "relative flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-medium whitespace-nowrap transition-colors",
-                    megaOpen ? "bg-ink text-on-ink" : "text-ink hover:bg-mist focus-visible:bg-mist",
+                    "relative flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-medium whitespace-nowrap transition-colors duration-300",
+                    megaOpen
+                      ? "bg-ink text-on-ink"
+                      : "text-ink hover:bg-ink hover:text-on-ink focus-visible:bg-ink focus-visible:text-on-ink",
                   )}
                   aria-expanded={megaOpen}
                   aria-controls="mega-services"
@@ -164,7 +166,7 @@ export function Navbar() {
                 <li key={l.label} onMouseEnter={() => setMegaOpen(false)}>
                   <a
                     href={l.href}
-                    className="block rounded-full px-4 py-2 text-[15px] font-medium whitespace-nowrap text-ink transition-colors hover:bg-mist focus-visible:bg-mist"
+                    className="block rounded-full px-4 py-2 text-[15px] font-medium whitespace-nowrap text-ink transition-colors duration-300 hover:bg-ink hover:text-on-ink focus-visible:bg-ink focus-visible:text-on-ink"
                   >
                     {l.label}
                   </a>
