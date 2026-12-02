@@ -120,7 +120,6 @@ function CaseSlider({ reduce }: { reduce: boolean }) {
         role="region"
         aria-roledescription="carousel"
         aria-label="Case studies"
-        data-cursor="Drag"
         className="no-scrollbar relative flex snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain"
       >
         {caseStudies.map((c, i) => (

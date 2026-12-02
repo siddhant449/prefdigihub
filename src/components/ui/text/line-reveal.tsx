@@ -68,7 +68,7 @@ export function LineReveal({
             <motion.span
               key={li}
               aria-hidden
-              className="split-line block overflow-hidden pb-[0.12em] -mb-[0.12em]"
+              className="split-line block overflow-hidden pb-[0.28em] -mb-[0.28em]"
               style={lineStyles?.[li]}
             >
               <span
@@ -88,10 +88,10 @@ export function LineReveal({
     <Tag ref={ref} className={className}>
       {label && <span className="sr-only">{label}</span>}
       {lines.map((line, i) => (
-        <span key={i} aria-hidden={label ? true : undefined} className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
+        <span key={i} aria-hidden={label ? true : undefined} className="block overflow-hidden pb-[0.28em] -mb-[0.28em]">
           <motion.span
             className={cn("block will-change-transform", lineClassName)}
-            initial={reduce ? false : { y: "108%" }}
+            initial={reduce ? false : { y: "145%" }}
             animate={show || reduce ? { y: "0%" } : undefined}
             transition={{ duration: dur.lg, ease: ease.out, delay: delay + i * stagger.lines }}
           >
@@ -112,8 +112,9 @@ function splitNode(node: ReactNode, counter: { i: number }): ReactNode {
         if (!word) return null;
         if (/^\s+$/.test(word)) return " ";
         return (
-          // each word is its own mask, so a line that wraps still hides every row
-          <span key={w} className="-mr-[0.06em] -mb-[0.14em] inline-block overflow-hidden pr-[0.06em] pb-[0.14em] whitespace-nowrap">
+          // each word is its own mask, so a line that wraps still hides every row;
+          // deep enough padding that serif italic descenders (g, y, p) never clip
+          <span key={w} className="-mr-[0.12em] -mb-[0.28em] inline-block overflow-hidden pr-[0.12em] pb-[0.28em] whitespace-nowrap">
             {[...word].map((ch, c) => (
               <span key={c} className="split-char" style={{ "--i": Math.min(counter.i++, 36) } as CSSProperties}>
                 {ch}

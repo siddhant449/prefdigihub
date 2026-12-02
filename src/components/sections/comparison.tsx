@@ -182,8 +182,7 @@ function Split() {
       <ClipReveal radius={28} inset={5} zoom={1.03}>
         <div
           ref={stage}
-          data-cursor="Drag"
-          onPointerDown={onDown}
+            onPointerDown={onDown}
           onPointerMove={onMove}
           onPointerUp={onUp}
           onPointerCancel={onUp}
