@@ -1,49 +1,26 @@
 "use client";
 
-import { motion } from "motion/react";
-import {
-  ArrowUpRight,
-  Code2,
-  Mail,
-  MessageSquareText,
-  Search,
-  Share2,
-  Target,
-  TrendingUp,
-  type LucideIcon,
-} from "lucide-react";
-import type { ReactNode } from "react";
-import { serviceHref, services, type Service, type ServiceKey } from "@/lib/content";
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowUpRight, Plus } from "lucide-react";
+import { useId, useState, type ReactNode } from "react";
+import { serviceHref, services, type Service } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { dur, ease, inViewMargin } from "@/lib/motion";
 import { LineReveal } from "@/components/ui/text/line-reveal";
 import { ServiceVisual } from "@/components/visuals/service-visuals";
 import { SectionHead } from "@/components/ui/section-head";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
-import { useAudit } from "@/components/providers/audit-modal";
 
 /**
- * 02 Services as a bento grid: all seven services visible at once, nothing
- * hidden behind a click, so they are easy to scan and compare.
- * Every card: the service's live product mock, mono index + icon, title with a
- * serif accent, one-line summary, what's included, and "Learn more about X"
- * (client requirement) linking to the service page. The whole card is the link
- * target; hover lifts it and turns the arrow brand blue.
- * Every service gets the same card, size and weight: no service is featured
- * over another. Desktop: 4 equal columns (two rows of four; the eighth tile is
- * a clearly different "not sure where to start?" prompt that opens the audit).
- * Tablet: 2 columns. Phone: one column.
+ * 02 Services as an editorial ledger (Polpharma pipeline / Signal-A tables):
+ * seven equal full-width rows, never cards, so they are scannable and none
+ * looks more important than another. Each row: mono index, the service name in
+ * large type (serif accent), a one-line summary and a +/- control. Clicking a
+ * row opens it in place (one at a time, the first open by default): what's
+ * included, the service's live product mock and "Learn more about X"
+ * (client requirement) linking to the service page. Nothing moves until you
+ * ask it to. Same layout on phones, stacked.
  */
-const ICON: Record<ServiceKey, LucideIcon> = {
-  seo: Search,
-  ai: MessageSquareText,
-  social: Share2,
-  performance: TrendingUp,
-  email: Mail,
-  webdev: Code2,
-  leads: Target,
-};
-
 const num = (i: number) => String(i + 1).padStart(2, "0");
 
 /** "Lead Generation" -> Lead <serif italic>Generation</serif>; single words stay sans. */
@@ -59,6 +36,7 @@ function AccentTitle({ title }: { title: string }): ReactNode {
 
 export function Services() {
   const reduce = useSafeReducedMotion();
+  const [open, setOpen] = useState(0);
 
   return (
     <section id="services" className="relative scroll-mt-24 bg-mist pt-[clamp(3.5rem,9svh,6rem)] pb-[clamp(5rem,14svh,10rem)] text-ink">
@@ -83,120 +61,125 @@ export function Services() {
             viewport={{ once: true, margin: inViewMargin }}
             transition={{ duration: dur.md, ease: ease.out, delay: 0.2 }}
           >
-            Seven services that work as one system. Every one is planned, run and measured by the same team.
+            Seven services that work as one system. Open any of them to see what it includes.
           </motion.p>
         </div>
 
-        <ul className="mt-[clamp(2.5rem,7svh,5rem)] grid gap-4 md:grid-cols-2 xl:grid-cols-4 xl:gap-5">
+        <ul className="mt-[clamp(2.5rem,7svh,5rem)] border-b border-line">
           {services.map((s, i) => (
-            <ServiceCard key={s.key} service={s} index={i} reduce={reduce} />
+            <ServiceRow
+              key={s.key}
+              service={s}
+              index={i}
+              open={open === i}
+              onToggle={() => setOpen((o) => (o === i ? -1 : i))}
+              reduce={reduce}
+            />
           ))}
-          <AuditTile reduce={reduce} index={services.length} />
         </ul>
       </div>
     </section>
   );
 }
 
-function ServiceCard({ service: s, index, reduce }: { service: Service; index: number; reduce: boolean }) {
-  const Icon = ICON[s.key];
+function ServiceRow({
+  service: s,
+  index,
+  open,
+  onToggle,
+  reduce,
+}: {
+  service: Service;
+  index: number;
+  open: boolean;
+  onToggle: () => void;
+  reduce: boolean;
+}) {
+  const panelId = useId();
 
   return (
     <motion.li
-      initial={reduce ? false : { opacity: 0, y: 28 }}
+      className="border-t border-line"
+      initial={reduce ? false : { opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: inViewMargin }}
-      transition={{ duration: dur.lg, ease: ease.out, delay: (index % 4) * 0.08 }}
+      transition={{ duration: dur.md, ease: ease.out, delay: index * 0.05 }}
     >
-      <article
-        className={cn(
-          // the whole card lifts on hover/focus-within; colours set on the card itself
-          "group relative flex h-full flex-col overflow-hidden rounded-[28px] border border-line bg-surface p-2 transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)]",
-          "hover:-translate-y-1 hover:border-brand/40 hover:shadow-[var(--shadow-card)] focus-within:-translate-y-1 focus-within:border-brand/40 focus-within:shadow-[var(--shadow-card)]",
-        )}
-      >
-        {/* the live product mock (stays light in night mode, like a screenshot) */}
-        <div className="keep-light relative h-[clamp(12rem,15vw,14rem)] overflow-hidden rounded-[22px] bg-mist max-xl:h-[clamp(12rem,30vw,15rem)]">
-          <div className="absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-[1.03]">
-            <ServiceVisual service={s.key} />
-          </div>
-        </div>
-
-        <div className="flex flex-1 flex-col px-4 pt-5 pb-4 sm:px-5">
-          <div className="flex items-center justify-between gap-4">
-            <span className="mono-label text-slate">({num(index)})</span>
-            <span className="grid size-10 place-items-center rounded-full border border-line text-brand transition-colors duration-300 group-hover:border-brand group-hover:bg-brand group-hover:text-white">
-              <Icon size={18} aria-hidden />
-            </span>
-          </div>
-
-          <h3 className="mt-3 font-display text-[clamp(1.5rem,1.75vw,1.85rem)] leading-[1.05] font-medium tracking-[-0.03em]">
+      <h3>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={onToggle}
+          className={cn(
+            "grid w-full grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 py-[clamp(1.1rem,2.6svh,1.6rem)] text-left transition-colors duration-300 md:grid-cols-[3.5rem_minmax(0,1.1fr)_minmax(0,1fr)_auto] md:gap-x-8",
+            // hover tint on the row itself
+            "rounded-xl px-1 hover:bg-surface focus-visible:bg-surface",
+          )}
+        >
+          <span className="mono-label self-start pt-2 text-slate md:self-center md:pt-0">({num(index)})</span>
+          <span className="font-display text-[clamp(1.6rem,3vw,2.75rem)] leading-[1.05] font-medium tracking-[-0.035em]">
             <AccentTitle title={s.title} />
-          </h3>
-          <p className="mono-label mt-2 text-brand">{s.tag}</p>
-          <p className="mt-3 text-[16px] leading-relaxed text-slate">{s.short}</p>
-
-          <ul className="mt-4 flex flex-wrap gap-2" aria-label={`${s.title} includes`}>
-            {s.features.map((f) => (
-              <li key={f} className="rounded-full border border-line bg-mist px-3 py-1 text-[14px] text-ink">
-                {f}
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-auto pt-5">
-            <a
-              href={serviceHref[s.key]}
-              className="inline-flex items-center gap-2 rounded-full py-1 text-[15px] font-semibold text-ink transition-colors hover:text-brand focus-visible:text-brand after:absolute after:inset-0 after:rounded-[28px] after:content-['']"
-            >
-              Learn more about {s.title}
-              <span className="grid size-8 place-items-center rounded-full bg-ink text-on-ink transition-[transform,background-color] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:rotate-45 group-hover:bg-brand group-hover:text-white">
-                <ArrowUpRight size={15} aria-hidden />
-              </span>
-            </a>
-          </div>
-        </div>
-      </article>
-    </motion.li>
-  );
-}
-
-/** The eighth tile: not a service, a prompt for people who don't know which one they need. */
-function AuditTile({ reduce, index }: { reduce: boolean; index: number }) {
-  const { open } = useAudit();
-  return (
-    <motion.li
-      initial={reduce ? false : { opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: inViewMargin }}
-      transition={{ duration: dur.lg, ease: ease.out, delay: (index % 4) * 0.08 }}
-    >
-      <button
-        type="button"
-        data-surface="dark"
-        onClick={() => open()}
-        className="group relative flex h-full min-h-[22rem] w-full flex-col justify-between overflow-hidden rounded-[28px] bg-navy p-7 text-left text-white transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] hover:-translate-y-1 focus-visible:-translate-y-1"
-      >
-        <span
-          aria-hidden
-          className="pointer-events-none absolute -right-20 -bottom-20 size-80 rounded-full bg-[radial-gradient(closest-side,rgba(59,156,187,0.5),transparent)] transition-transform duration-700 group-hover:scale-125"
-        />
-        <span className="relative">
-          <span className="mono-label text-ice">Not sure where to start?</span>
-          <span className="mt-4 block font-display text-[clamp(1.75rem,2vw,2.25rem)] leading-[1.05] font-medium tracking-[-0.03em]">
-            Get a free <span className="em-serif text-ice">growth audit</span>
           </span>
-          <span className="mt-3 block text-[16px] leading-relaxed text-white/80">
-            Tell us about your business and we will recommend which of these to start with.
+          <span className="col-start-2 row-start-2 text-[15px] leading-snug text-slate md:col-start-3 md:row-start-1 md:text-[16px]">
+            {s.short}
           </span>
-        </span>
-        <span className="relative mt-8 inline-flex items-center gap-2 text-[15px] font-semibold">
-          Start my free audit
-          <span className="grid size-8 place-items-center rounded-full bg-white text-navy transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:rotate-45">
-            <ArrowUpRight size={15} aria-hidden />
+          <span
+            aria-hidden
+            className={cn(
+              "col-start-3 row-start-1 grid size-11 place-items-center self-start rounded-full border transition-[transform,background-color,border-color,color] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] md:col-start-4 md:self-center",
+              open ? "rotate-45 border-ink bg-ink text-on-ink" : "border-line text-ink",
+            )}
+          >
+            <Plus size={18} />
           </span>
-        </span>
-      </button>
+        </button>
+      </h3>
+
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            id={panelId}
+            role="region"
+            aria-label={s.title}
+            className="overflow-hidden"
+            initial={reduce ? false : { height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={reduce ? undefined : { height: 0, opacity: 0 }}
+            transition={{ duration: 0.55, ease: ease.out }}
+          >
+            <div className="grid gap-6 pb-[clamp(1.5rem,4svh,2.5rem)] md:grid-cols-[3.5rem_minmax(0,1.1fr)_minmax(0,1fr)] md:gap-x-8">
+              <div className="hidden md:block" />
+              <div className="flex flex-col">
+                <p className="mono-label text-brand">{s.tag}</p>
+                <p className="mt-3 max-w-[38rem] text-[16px] leading-relaxed text-slate">{s.summary}</p>
+                <ul className="mt-4 flex flex-wrap gap-2" aria-label={`${s.title} includes`}>
+                  {s.features.map((f) => (
+                    <li key={f} className="rounded-full border border-line bg-surface px-3 py-1 text-[14px] text-ink">
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-6">
+                  <a
+                    href={serviceHref[s.key]}
+                    className="inline-flex items-center gap-2 rounded-full bg-ink py-2.5 pr-2.5 pl-5 text-[15px] font-semibold text-on-ink transition-colors hover:bg-brand hover:text-white focus-visible:bg-brand focus-visible:text-white"
+                  >
+                    Learn more about {s.title}
+                    <span className="grid size-8 place-items-center rounded-full bg-on-ink/15">
+                      <ArrowUpRight size={15} aria-hidden />
+                    </span>
+                  </a>
+                </div>
+              </div>
+              {/* the live product mock (stays light in night mode, like a screenshot) */}
+              <div className="keep-light relative h-[clamp(13rem,26vw,17rem)] overflow-hidden rounded-[22px] border border-line bg-mist">
+                <ServiceVisual service={s.key} />
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.li>
   );
 }

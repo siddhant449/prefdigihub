@@ -14,8 +14,8 @@ import { SectionHead } from "@/components/ui/section-head";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 /**
- * 05 Case studies as a horizontal slider: one case card at a time with the
- * next one peeking in, swipe/drag on touch and trackpads (native scroll-snap),
+ * 05 Case studies as a horizontal slider: exactly one full-width case card in
+ * view at a time, swipe/drag on touch and trackpads (native scroll-snap),
  * previous/next buttons and a "01 / 02" counter. Replaces the long pinned
  * vertical stories so the page stays calm and short.
  *
@@ -121,7 +121,7 @@ function CaseSlider({ reduce }: { reduce: boolean }) {
         aria-roledescription="carousel"
         aria-label="Case studies"
         data-cursor="Drag"
-        className="no-scrollbar relative -mx-1 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-1 pb-2 lg:gap-6"
+        className="no-scrollbar relative flex snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain"
       >
         {caseStudies.map((c, i) => (
           <CaseSlide key={c.key} study={c} index={i} total={total} />
@@ -194,7 +194,7 @@ function CaseSlide({ study, index, total }: { study: CaseStudy; index: number; t
       aria-label={`${index + 1} of ${total}: ${study.client}`}
       data-surface={navy ? "dark" : undefined}
       className={cn(
-        "relative shrink-0 basis-[92%] snap-start overflow-hidden rounded-[28px] p-[clamp(1.5rem,3.2vw,3rem)] sm:basis-[88%] lg:basis-[84%]",
+        "relative w-full shrink-0 basis-full snap-start snap-always overflow-hidden rounded-[28px] p-[clamp(1.5rem,3.2vw,3rem)]",
         navy ? "bg-navy text-white" : "border border-line bg-surface text-ink",
       )}
     >
