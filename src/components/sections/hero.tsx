@@ -89,7 +89,7 @@ export function Hero() {
           style={reduce ? undefined : { y: copyY }}
           className="container-x relative z-10 flex h-full flex-col justify-between py-[clamp(1.25rem,4svh,3rem)]"
         >
-          {/* top row: section numeral + scroll cue */}
+          {/* top row: section label */}
           <div className="flex items-start justify-between">
             <motion.span
               className="mono-label flex items-baseline gap-3 text-ice"
@@ -99,18 +99,6 @@ export function Hero() {
             >
               <span className="text-white">(01)</span> Digital growth agency
             </motion.span>
-            <motion.div
-              aria-hidden
-              className="mono-label hidden items-center gap-3 text-white/75 sm:flex"
-              initial={{ opacity: 0 }}
-              animate={ready ? { opacity: 1 } : undefined}
-              transition={{ duration: dur.md, delay: 1.4 }}
-            >
-              Scroll to explore
-              <span className="relative h-10 w-px overflow-hidden bg-white/20">
-                <span className="absolute inset-x-0 top-0 h-1/2 animate-[scroll-cue_1.8s_cubic-bezier(0.65,0,0.35,1)_infinite] bg-ice" />
-              </span>
-            </motion.div>
           </div>
 
           {/* bottom: message + product card */}

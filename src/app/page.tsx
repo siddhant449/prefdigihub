@@ -13,7 +13,6 @@ import { ScrollProgress } from "@/components/ui/scroll-progress";
  */
 const Clients = dynamic(() => import("@/components/sections/clients").then((m) => m.Clients));
 const Services = dynamic(() => import("@/components/sections/services").then((m) => m.Services));
-const KineticBand = dynamic(() => import("@/components/sections/kinetic-band").then((m) => m.KineticBand));
 const AiSearch = dynamic(() => import("@/components/sections/ai-search").then((m) => m.AiSearch));
 const Process = dynamic(() => import("@/components/sections/process").then((m) => m.Process));
 const Results = dynamic(() => import("@/components/sections/results").then((m) => m.Results));
@@ -36,9 +35,6 @@ export default function Home() {
         </Suspense>
         <Suspense>
           <Services />
-        </Suspense>
-        <Suspense>
-          <KineticBand />
         </Suspense>
         <Suspense>
           <AiSearch />

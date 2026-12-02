@@ -5,8 +5,8 @@ import { cn } from "@/lib/utils";
 
 /**
  * Cursor accent. The native pointer always stays visible (precise clicks);
- * this only adds a soft trailing ring and, over [data-cursor="Label"] areas,
- * a small label pill beside the pointer (never on top of what you point at).
+ * nothing trails it. Over [data-cursor="Label"] areas only, a small label pill
+ * appears beside the pointer (never on top of what you point at).
  * - the ring hides over links/buttons/inputs and anywhere in the navbar,
  *   where the element's own hover state is the feedback
  * - white on [data-surface="dark"] areas, ink elsewhere
@@ -93,7 +93,7 @@ export function Cursor() {
       aria-hidden
       className={cn(
         "pointer-events-none fixed inset-0 z-[200] transition-opacity duration-300",
-        (away || mode === "hidden") && "opacity-0",
+        (away || mode !== "label") && "opacity-0",
       )}
     >
       <div ref={ring} className="absolute top-0 left-0">
