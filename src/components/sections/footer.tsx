@@ -11,7 +11,6 @@ import { FooterWordmark } from "@/components/visuals/footer-wordmark";
 import { askAi, contact, serviceHref, services } from "@/lib/content";
 import { dur, ease, inViewMargin, stagger } from "@/lib/motion";
 import { useDarkZone } from "@/lib/page-theme";
-import { AmbientLiquid } from "@/components/gl/ambient-liquid";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 const company = [
@@ -76,8 +75,8 @@ export function Footer() {
   return (
     <footer ref={ref} data-surface="dark" className="relative bg-navy text-white">
       {/* the panel: sits above the wordmark layer and slides off it like a curtain */}
-      <div className="relative z-10 mx-[clamp(0.5rem,1vw,1rem)] rounded-[clamp(1.25rem,2.4vw,2rem)] bg-navy-2 pt-[clamp(4rem,12svh,8rem)] pb-[clamp(2rem,5svh,3rem)] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)]">
-      <AmbientLiquid className="rounded-[inherit]" opacity={0.45} />
+      {/* full-bleed, square-edged (not another rounded panel); a hairline marks the curtain edge */}
+      <div className="relative z-10 border-b border-white/10 bg-navy-2 pt-[clamp(4rem,12svh,8rem)] pb-[clamp(2rem,5svh,3rem)] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)]">
       <div className="relative container-x">
         <FooterNewsletter />
 

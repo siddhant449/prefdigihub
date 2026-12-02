@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, ArrowUpRight, Check, Phone, RotateCcw, Search } from "lucide-react";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { useAudit } from "@/components/providers/audit-modal";
@@ -10,8 +10,6 @@ import { contact } from "@/lib/content";
 import { dur, ease, inViewMargin } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { SectionHead } from "@/components/ui/section-head";
-import { useDarkZone } from "@/lib/page-theme";
-import { AmbientLiquid } from "@/components/gl/ambient-liquid";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 /**
@@ -35,82 +33,54 @@ const rise = (delay: number) => ({
 
 export function FinalCta() {
   const ref = useRef<HTMLElement>(null);
-  const reduce = useSafeReducedMotion();
-
-  // the frame settles into place as it arrives (mirror of the hero frame)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start start"] });
-  const frameScale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
-  useDarkZone(ref);
 
   return (
-    <section id="contact" ref={ref} className="relative p-[clamp(0.5rem,1vw,1rem)] lg:h-[100svh] lg:min-h-[620px]">
-      <motion.div
-        data-surface="dark"
-        style={reduce ? undefined : { scale: frameScale }}
-        className="relative isolate h-full overflow-hidden rounded-[clamp(1.25rem,2.4vw,2rem)] bg-navy text-white"
-      >
-        {/* living backdrop: the hero's liquid */}
-        <AmbientLiquid className="-z-10" opacity={0.9} />
-        {/* atmosphere: plain gradients only */}
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10"
-          style={{
-            background:
-              "radial-gradient(50% 60% at 90% 10%, rgba(59,156,187,0.32), transparent 70%), radial-gradient(60% 55% at 75% 105%, rgba(31,95,166,0.5), transparent 72%), radial-gradient(45% 50% at 0% 0%, rgba(11,37,87,0.9), transparent 70%)",
-          }}
+    // no panel here on purpose: after the framed hero, the boxed AI chapter and the
+    // case cards, the close is pure type on the page (Signal-A / Bulletproof)
+    <section id="contact" ref={ref} className="relative bg-mist py-[clamp(5rem,14svh,10rem)] text-ink">
+      <div className="container-x flex flex-col gap-[clamp(2rem,6svh,3.5rem)]">
+        <SectionHead index="07" label="Get started" note="Free search visibility check" />
+
+        {/* editorial statement: staggered lines (left, right, indented), grotesk mixed with serif italic */}
+        <LineReveal
+          as="h2"
+          delay={0.1}
+          label="Is your brand showing up where your customers search?"
+          className="text-[clamp(2.6rem,min(7.8vw,11svh),9rem)] leading-[0.94] tracking-[-0.05em]"
+          lineStyles={[undefined, { textAlign: "right" }, { paddingLeft: "clamp(0rem, 9vw, 10rem)" }]}
+          lines={[
+            "Is your brand",
+            <>
+              <span className="em-serif text-brand">showing up</span> where
+            </>,
+            <>
+              your customers <span className="em-serif text-brand">search?</span>
+            </>,
+          ]}
         />
 
-        <div className="container-x flex h-full flex-col gap-[clamp(1.5rem,4svh,2.5rem)] py-[clamp(2.5rem,8svh,4rem)] lg:justify-between lg:py-[clamp(1.25rem,4svh,3rem)]">
-          <SectionHead tone="dark" index="07" label="Get started" note="Free search visibility check" />
+        <div className="grid gap-8 border-t border-line pt-[clamp(1.75rem,5svh,3rem)] lg:grid-cols-12 lg:items-start lg:gap-10">
+          <motion.div {...rise(0.25)} className="lg:col-span-7">
+            <VisibilityCheck />
+          </motion.div>
 
-          {/* editorial statement: staggered lines (left, right, indented), grotesk mixed with serif italic */}
-          <LineReveal
-            as="h2"
-            delay={0.1}
-            label="Is your brand showing up where your customers search?"
-            className="text-[clamp(2.6rem,min(7.4vw,10.5svh),8.25rem)] leading-[0.94] tracking-[-0.05em] text-white"
-            lineStyles={[undefined, { textAlign: "right" }, { paddingLeft: "clamp(0rem, 9vw, 10rem)" }]}
-            lines={[
-              "Is your brand",
-              <>
-                <span className="em-serif text-ice">showing up</span> where
-              </>,
-              <>
-                your customers <span className="em-serif text-ice">search?</span>
-              </>,
-            ]}
-          />
-
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
-            <motion.div {...rise(0.25)} className="lg:col-span-7">
-              <VisibilityCheck />
+          <div className="lg:col-span-4 lg:col-start-9">
+            <motion.p {...rise(0.35)} className="max-w-[42ch] text-[17px] leading-relaxed text-slate">
+              Find out how visible your business really is across Google, AI search, and the platforms influencing
+              your next customer.
+            </motion.p>
+            <motion.div {...rise(0.4)} className="mt-4">
+              <Button variant="outline" href={contact.phoneHref} icon={<Phone size={16} />}>
+                Talk to a search expert
+              </Button>
             </motion.div>
-
-            <div className="lg:col-span-5">
-              <motion.p
-                {...rise(0.35)}
-                className="max-w-[42ch] text-[clamp(1rem,min(1.2vw,2.1svh),1.125rem)] leading-relaxed text-white/80"
-              >
-                Find out how visible your business really is across Google, AI search, and the platforms influencing
-                your next customer.
-              </motion.p>
-              <motion.div {...rise(0.4)} className="mt-4">
-                <Button variant="outline-light" href={contact.phoneHref} icon={<Phone size={16} />}>
-                  Talk to a search expert
-                </Button>
-              </motion.div>
-              <motion.p
-                {...rise(0.5)}
-                className="mono-label mt-[clamp(1rem,3svh,1.75rem)] flex max-w-md items-center gap-2 border-t border-white/15 pt-3 text-white/75"
-              >
-                <span aria-hidden className="size-1.5 rounded-full bg-ice" />
-                Working with businesses globally
-              </motion.p>
-            </div>
+            <motion.p {...rise(0.5)} className="mono-label mt-[clamp(1rem,3svh,1.75rem)] flex items-center gap-2 text-slate">
+              <span aria-hidden className="size-1.5 rounded-full bg-teal" />
+              Working with businesses globally
+            </motion.p>
           </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
@@ -178,17 +148,17 @@ function VisibilityCheck() {
           placeholder="Type your business name"
           autoComplete="organization"
           aria-describedby={hintId}
-          className="h-[clamp(3.5rem,8svh,4.5rem)] w-full rounded-full border-2 border-transparent bg-surface pr-[4.75rem] pl-16 font-display text-[clamp(1.0625rem,1.5vw,1.375rem)] font-medium tracking-[-0.01em] text-ink transition-colors placeholder:text-slate focus-visible:border-ice focus-visible:outline-none"
+          className="h-[clamp(3.5rem,8svh,4.5rem)] w-full rounded-full border-2 border-ink/15 bg-surface pr-[4.75rem] pl-16 font-display text-[clamp(1.0625rem,1.5vw,1.375rem)] font-medium tracking-[-0.01em] text-ink transition-colors placeholder:text-slate hover:border-ink/30 focus-visible:border-brand focus-visible:outline-none"
         />
         <button
           type="submit"
           aria-label="Check visibility"
-          className="absolute top-1/2 right-2 grid size-[clamp(2.75rem,6.5svh,3.5rem)] -translate-y-1/2 place-items-center rounded-full bg-brand text-white transition-colors hover:bg-ink focus-visible:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ice"
+          className="absolute top-1/2 right-2 grid size-[clamp(2.75rem,6.5svh,3.5rem)] -translate-y-1/2 place-items-center rounded-full bg-brand text-white transition-colors hover:bg-ink focus-visible:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
           <ArrowRight size={22} />
         </button>
       </form>
-      <p id={hintId} aria-live="polite" className="mt-2 min-h-[1.25rem] pl-6 text-[14px] text-ice">
+      <p id={hintId} aria-live="polite" className="mt-2 min-h-[1.25rem] pl-6 text-[14px] text-brand">
         {hint}
       </p>
 
@@ -203,30 +173,30 @@ function VisibilityCheck() {
             transition={{ duration: 0.5, ease: ease.out }}
             aria-live="polite"
           >
-            <p className="flex min-w-0 items-baseline gap-3 text-[15px] text-white/80">
-              <span className="mono-label shrink-0 text-ice">Quick look</span>
-              <span className="truncate font-semibold text-white">&ldquo;{query}&rdquo;</span>
+            <p className="flex min-w-0 items-baseline gap-3 text-[15px] text-slate">
+              <span className="mono-label shrink-0 text-brand">Quick look</span>
+              <span className="truncate font-semibold text-ink">&ldquo;{query}&rdquo;</span>
             </p>
             {/* mono ledger: platform left, status right, hairline rows */}
-            <ul className="mt-2 grid border-b border-white/15 sm:grid-cols-2 sm:gap-x-8">
+            <ul className="mt-2 grid border-b border-line sm:grid-cols-2 sm:gap-x-8">
               {PLATFORMS.map((p, i) => {
                 const ok = i < resolved;
                 return (
-                  <li key={p.name} className="flex items-center justify-between gap-4 border-t border-white/15 py-2">
-                    <span className="mono-label flex shrink-0 items-center gap-2 text-white">
+                  <li key={p.name} className="flex items-center justify-between gap-4 border-t border-line py-2">
+                    <span className="mono-label flex shrink-0 items-center gap-2 text-ink">
                       {ok ? (
-                        <span className="grid size-4 shrink-0 place-items-center rounded-full bg-ice text-navy">
+                        <span className="grid size-4 shrink-0 place-items-center rounded-full bg-brand text-white">
                           <Check size={11} strokeWidth={3} aria-hidden />
                         </span>
                       ) : (
                         <span
                           aria-hidden
-                          className="size-4 shrink-0 animate-spin rounded-full border-2 border-white/25 border-t-ice"
+                          className="size-4 shrink-0 animate-spin rounded-full border-2 border-line border-t-brand"
                         />
                       )}
                       {p.name}
                     </span>
-                    <span className="truncate text-right text-[14px] text-white/75">{ok ? p.ready : "Scanning"}</span>
+                    <span className="truncate text-right text-[14px] text-slate">{ok ? p.ready : "Scanning"}</span>
                   </li>
                 );
               })}
@@ -237,10 +207,10 @@ function VisibilityCheck() {
                 phase === "done" ? "opacity-100" : "pointer-events-none opacity-0",
               )}
             >
-              <p className="text-[15px] text-white">A quick scan can&rsquo;t tell you enough. Let&rsquo;s check this properly.</p>
+              <p className="text-[15px] text-ink">A quick scan can&rsquo;t tell you enough. Let&rsquo;s check this properly.</p>
               <div className="flex flex-wrap items-center gap-2">
                 <Button
-                  variant="light"
+                  variant="dark"
                   onClick={() => open("AI Search Visibility")}
                   icon={<ArrowUpRight size={18} />}
                   tabIndex={phase === "done" ? 0 : -1}
@@ -251,7 +221,7 @@ function VisibilityCheck() {
                   type="button"
                   onClick={reset}
                   tabIndex={phase === "done" ? 0 : -1}
-                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[14px] text-white/80 underline decoration-white/30 underline-offset-4 transition-colors hover:text-ice focus-visible:text-ice"
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[14px] text-slate underline decoration-ink/30 underline-offset-4 transition-colors hover:text-brand focus-visible:text-brand"
                 >
                   <RotateCcw size={14} aria-hidden />
                   Check another
@@ -264,10 +234,10 @@ function VisibilityCheck() {
 
       {phase === "idle" && (
         <div className="flex flex-wrap items-center gap-3">
-          <Button variant="light" onClick={() => open()} icon={<ArrowUpRight size={18} />}>
+          <Button variant="dark" onClick={() => open()} icon={<ArrowUpRight size={18} />}>
             Check my search visibility
           </Button>
-          <span className="text-[14px] text-white/75">or type your business name above</span>
+          <span className="text-[14px] text-slate">or type your business name above</span>
         </div>
       )}
     </div>

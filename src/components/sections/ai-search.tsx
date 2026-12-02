@@ -19,7 +19,6 @@ import { LineReveal } from "@/components/ui/text/line-reveal";
 import { SectionHead } from "@/components/ui/section-head";
 import { AiChatDemo } from "@/components/visuals/ai-chat-demo";
 import { useDarkZone } from "@/lib/page-theme";
-import { AmbientLiquid } from "@/components/gl/ambient-liquid";
 import { Tilt } from "@/components/motion/scroll-fx";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
@@ -68,19 +67,19 @@ export function AiSearch() {
   });
 
   return (
-    <section ref={ref} id="ai" className="relative px-[clamp(0.5rem,1vw,1rem)] py-[clamp(0.5rem,1vw,1rem)]">
+    <section ref={ref} id="ai" className="relative">
       <div
         data-surface="dark"
-        // overflow-clip (not hidden): trims the decorative frame without
-        // creating a scroll container, so the sticky columns keep working
-        className="relative overflow-clip rounded-[clamp(1.25rem,2.4vw,2rem)] bg-navy text-white"
+        // a full-bleed chapter (not another rounded panel): square edges, no
+        // liquid; a still gradient plus a faint dot grid gives it its own texture.
+        // overflow-clip (not hidden) keeps the sticky columns working.
+        className="relative overflow-clip bg-navy text-white"
         style={{
-          // static light, no filters: blue bloom top right, teal pool bottom left
           backgroundImage:
-            "radial-gradient(ellipse 70% 55% at 88% 0%, rgba(31,95,166,0.75), transparent 70%), radial-gradient(ellipse 55% 45% at 0% 100%, rgba(59,156,187,0.28), transparent 70%)",
+            "radial-gradient(circle at 1px 1px, rgba(167,227,242,0.12) 1px, transparent 0), radial-gradient(ellipse 70% 55% at 88% 0%, rgba(31,95,166,0.7), transparent 70%), radial-gradient(ellipse 55% 45% at 0% 100%, rgba(59,156,187,0.25), transparent 70%)",
+          backgroundSize: "28px 28px, auto, auto",
         }}
       >
-        <AmbientLiquid opacity={0.75} />
         <div className="relative container-x py-[clamp(4rem,12svh,9rem)]">
           <SectionHead tone="dark" index="03" label="AI search visibility" note="Six pillars, one answer" />
 
