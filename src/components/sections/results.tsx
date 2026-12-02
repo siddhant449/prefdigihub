@@ -1,18 +1,8 @@
 "use client";
 
-import {
-  AnimatePresence,
-  motion,
-  useMotionTemplate,
-  useMotionValueEvent,
-  useScroll,
-  useTransform,
-  type MotionValue,
-  type Variants,
-} from "motion/react";
-import { useLenis } from "lenis/react";
-import { ArrowUpRight } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { caseStudies, type CaseStat } from "@/lib/content";
 import { dur, ease, inViewMargin } from "@/lib/motion";
 import { cn } from "@/lib/utils";
@@ -21,67 +11,36 @@ import { Button } from "@/components/ui/button";
 import { Counter } from "@/components/ui/counter";
 import { LineReveal } from "@/components/ui/text/line-reveal";
 import { SectionHead } from "@/components/ui/section-head";
-import { VelocitySkew } from "@/components/motion/scroll-fx";
-import { useDarkZone } from "@/lib/page-theme";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 /**
- * 05 Case studies as "big number" stories. Each case pins for a while and its
- * hero element is ONE giant number that rolls through the case's results as
- * you scroll (Ad spend, Impressions, CTR, Conversions, ROAS), with a rail of
- * metric labels showing where you are. ABC Cargo is a navy story (the page
- * turns navy around it), Tesse a light one.
+ * 05 Case studies as a horizontal slider: one case card at a time with the
+ * next one peeking in, swipe/drag on touch and trackpads (native scroll-snap),
+ * previous/next buttons and a "01 / 02" counter. Replaces the long pinned
+ * vertical stories so the page stays calm and short.
  *
+ * Each card: case label + sector, client, headline, short story, the meta
+ * ledger, every real metric as a large counted number, and the two actions.
  * Client rule: a metric with `value: null` is waiting for the real number and
- * is skipped entirely. Tesse has a single metric, so it shows one static
- * number with no fake steps.
- *
- * Below lg, under 720px tall, or with reduced motion: unpinned panels with
- * every metric as a large row.
+ * is never shown.
  */
 type CaseStudy = (typeof caseStudies)[number];
-type Metric = { label: CaseStat["label"]; value: number; text: string };
-
-const PIN_QUERY = "(min-width: 1024px) and (min-height: 720px)";
-
-function usePinnable() {
-  const [on, setOn] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia(PIN_QUERY);
-    const update = () => setOn(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-  return on;
-}
-
-const fmt = (s: CaseStat) =>
-  (s.prefix ?? "") +
-  (s.value ?? 0).toLocaleString("en-US", {
-    minimumFractionDigits: s.decimals ?? 0,
-    maximumFractionDigits: s.decimals ?? 0,
-  }) +
-  (s.suffix ?? "");
+type Metric = { label: CaseStat["label"]; value: number; prefix: string; suffix: string; decimals: number };
 
 /** Only the metrics the client has given us, in the fixed order. */
 const metricsOf = (c: CaseStudy): Metric[] =>
   c.stats
     .filter((s): s is CaseStat & { value: number } => s.value !== null)
-    .map((s) => ({ label: s.label, value: s.value, text: fmt(s) }));
+    .map((s) => ({ label: s.label, value: s.value, prefix: s.prefix ?? "", suffix: s.suffix ?? "", decimals: s.decimals ?? 0 }));
 
 const isNavy = (c: CaseStudy) => c.theme === "cobalt";
+const pad = (n: number) => String(n).padStart(2, "0");
 
 export function Results() {
-  const pinnable = usePinnable();
   const reduce = useSafeReducedMotion();
-  const pinned = pinnable && !reduce;
 
   return (
-    <section
-      id="results"
-      className="relative scroll-mt-24 bg-mist pt-[clamp(5rem,14svh,10rem)] pb-[clamp(3rem,10svh,7rem)] text-ink"
-    >
+    <section id="results" className="relative scroll-mt-24 bg-mist py-[clamp(5rem,14svh,10rem)] text-ink">
       <div className="container-x">
         <SectionHead index="05" label="Case studies" note="Real numbers only" />
         <div className="mt-[clamp(2rem,6svh,4rem)] grid gap-6 lg:grid-cols-12 lg:items-end">
@@ -100,117 +59,207 @@ export function Results() {
           </motion.p>
         </div>
 
-      </div>
-
-      <div className="mt-[clamp(2.5rem,7svh,5rem)] space-y-[clamp(1.25rem,4svh,3rem)]">
-        {caseStudies.map((c, i) =>
-          pinned ? <PinnedStory key={c.key} study={c} index={i} /> : <FlatStory key={c.key} study={c} index={i} />,
-        )}
+        <CaseSlider reduce={reduce} />
       </div>
     </section>
   );
 }
 
-/* ---------------------------------------------------------------------------
- * Pinned story (lg, tall enough, motion allowed)
- * ------------------------------------------------------------------------- */
-
-const NO_REF = { current: null };
-
-function PinnedStory({ study, index }: { study: CaseStudy; index: number }) {
-  const wrap = useRef<HTMLDivElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
-  const lenis = useLenis();
-  const navy = isNavy(study);
-  const metrics = metricsOf(study);
-  const m = metrics.length;
-  const multi = m > 1;
+function CaseSlider({ reduce }: { reduce: boolean }) {
+  const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const total = caseStudies.length;
 
-  // navy story: the whole page turns navy around it while it is pinned
-  useDarkZone(navy ? stage : NO_REF);
-
-  // pinned progress decides which metric the big number shows
-  const { scrollYProgress } = useScroll({ target: wrap, offset: ["start start", "end end"] });
-  useMotionValueEvent(scrollYProgress, "change", (v) => {
-    const i = Math.min(m - 1, Math.max(0, Math.floor(v * m)));
-    setActive((a) => (a === i ? a : i));
-  });
-
-  // entry: the panel opens out of a circle growing from its bottom edge
-  const { scrollYProgress: enter } = useScroll({ target: wrap, offset: ["start end", "start start"] });
-  const radius = useTransform(enter, [0, 0.85], [16, 140]);
-  const circle = useMotionTemplate`circle(${radius}% at 50% 100%)`;
-  const scale = useTransform(enter, [0, 0.9], [0.92, 1]);
-
-  const goTo = (i: number) => {
-    const el = wrap.current;
+  // which slide is in front: the one whose left edge is closest to the track's
+  useEffect(() => {
+    const el = track.current;
     if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    const range = el.offsetHeight - window.innerHeight;
-    const y = top + ((i + 0.5) / m) * range;
-    if (lenis) lenis.scrollTo(y, { duration: 1.2 });
-    else window.scrollTo({ top: y, behavior: "smooth" });
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const slides = [...el.children] as HTMLElement[];
+        let best = 0;
+        let bestD = Infinity;
+        slides.forEach((s, i) => {
+          // slides are positioned relative to the track: measure from the first one
+          const d = Math.abs(s.offsetLeft - slides[0].offsetLeft - el.scrollLeft);
+          if (d < bestD) {
+            bestD = d;
+            best = i;
+          }
+        });
+        setActive(best);
+      });
+    };
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      el.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  const go = (i: number) => {
+    const el = track.current;
+    const slides = el ? ([...el.children] as HTMLElement[]) : [];
+    const slide = slides[Math.max(0, Math.min(total - 1, i))];
+    if (!el || !slide) return;
+    el.scrollTo({ left: slide.offsetLeft - slides[0].offsetLeft, behavior: reduce ? "auto" : "smooth" });
   };
 
   return (
-    <div
-      ref={wrap}
-      id={`case-${study.key}`}
-      className="relative scroll-mt-[76px]"
-      // each metric gets ~70% of a screen of scroll; a single metric just holds briefly
-      style={{ height: multi ? `${100 + m * 70}svh` : "130svh" }}
+    <motion.div
+      className="mt-[clamp(2.5rem,7svh,5rem)]"
+      initial={reduce ? false : { opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: inViewMargin }}
+      transition={{ duration: dur.lg, ease: ease.out }}
     >
       <div
-        ref={stage}
-        className="sticky top-[76px] h-[calc(100svh-76px)] px-[clamp(0.5rem,1vw,1rem)] pb-[clamp(0.5rem,1vw,1rem)]"
+        ref={track}
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Case studies"
+        data-cursor="Drag"
+        className="no-scrollbar relative -mx-1 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-1 pb-2 lg:gap-6"
       >
-        <motion.article
-          aria-label={`Case study: ${study.client}`}
-          data-surface={navy ? "dark" : undefined}
-          style={{ clipPath: circle, scale }}
+        {caseStudies.map((c, i) => (
+          <CaseSlide key={c.key} study={c} index={i} total={total} />
+        ))}
+      </div>
+
+      {/* controls: counter + progress, previous / next */}
+      <div className="mt-6 flex items-center justify-between gap-6">
+        <div className="flex items-center gap-4">
+          <span className="mono-label text-ink tabular-nums" aria-live="polite">
+            {pad(active + 1)} <span className="text-slate">/ {pad(total)}</span>
+          </span>
+          <span className="flex gap-1.5" aria-hidden>
+            {caseStudies.map((c, i) => (
+              <span
+                key={c.key}
+                className={cn(
+                  "h-[3px] rounded-full transition-[width,background-color] duration-500",
+                  i === active ? "w-10 bg-brand" : "w-5 bg-line",
+                )}
+              />
+            ))}
+          </span>
+        </div>
+        <div className="flex items-center gap-2">
+          <SlideButton label="Previous case study" disabled={active === 0} onClick={() => go(active - 1)}>
+            <ArrowLeft size={18} aria-hidden />
+          </SlideButton>
+          <SlideButton label="Next case study" disabled={active === total - 1} onClick={() => go(active + 1)}>
+            <ArrowRight size={18} aria-hidden />
+          </SlideButton>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+function SlideButton({
+  label,
+  disabled,
+  onClick,
+  children,
+}: {
+  label: string;
+  disabled: boolean;
+  onClick: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      disabled={disabled}
+      onClick={onClick}
+      className="grid size-12 place-items-center rounded-full border border-ink/20 text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-on-ink focus-visible:border-ink focus-visible:bg-ink focus-visible:text-on-ink disabled:pointer-events-none disabled:opacity-35"
+    >
+      {children}
+    </button>
+  );
+}
+
+function CaseSlide({ study, index, total }: { study: CaseStudy; index: number; total: number }) {
+  const navy = isNavy(study);
+  const metrics = metricsOf(study);
+  const headline = study.headline.replace(/\.$/, "");
+
+  return (
+    <article
+      aria-roledescription="slide"
+      aria-label={`${index + 1} of ${total}: ${study.client}`}
+      data-surface={navy ? "dark" : undefined}
+      className={cn(
+        "relative shrink-0 basis-[92%] snap-start overflow-hidden rounded-[28px] p-[clamp(1.5rem,3.2vw,3rem)] sm:basis-[88%] lg:basis-[84%]",
+        navy ? "bg-navy text-white" : "border border-line bg-surface text-ink",
+      )}
+    >
+      <Backdrop navy={navy} />
+
+      <div className="relative grid gap-[clamp(1.5rem,4svh,2.5rem)] lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-7">
+          <div className={cn("flex flex-wrap items-baseline gap-x-3 gap-y-1", navy ? "text-ice" : "text-slate")}>
+            <span className={cn("mono-label", navy ? "text-white" : "text-ink")}>(Case {pad(index + 1)})</span>
+            <span className="em-serif text-[clamp(1.05rem,1.6vw,1.35rem)] leading-tight">{study.sector}</span>
+          </div>
+          <h3 className="mt-3 text-[clamp(2rem,3.6vw,3.75rem)] leading-[0.98] tracking-[-0.04em]">{study.client}</h3>
+          <p
+            className={cn(
+              "mt-3 max-w-[40rem] text-[clamp(1.05rem,1.3vw,1.25rem)] leading-snug",
+              navy ? "text-white/85" : "text-slate",
+            )}
+          >
+            {headline}: <span className={cn("font-medium", navy ? "text-ice" : "text-brand")}>{study.highlight}</span>.
+          </p>
+          <p className={cn("mt-3 max-w-[40rem] text-[15px] leading-relaxed", navy ? "text-white/75" : "text-slate")}>
+            {study.text}
+          </p>
+        </div>
+
+        {/* ledger: mono headers, hairline rows */}
+        <dl className={cn("self-start border-b lg:col-span-5", navy ? "border-white/15" : "border-line")}>
+          {study.meta.map((row) => (
+            <div
+              key={row.k}
+              className={cn(
+                "grid grid-cols-[minmax(7rem,38%)_1fr] items-baseline gap-4 border-t py-2.5",
+                navy ? "border-white/15" : "border-line",
+              )}
+            >
+              <dt className={cn("mono-label", navy ? "text-ice" : "text-slate")}>{row.k}</dt>
+              <dd className="text-[15px] leading-snug font-medium">{row.v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      {/* the real numbers (nulls never shown) */}
+      {metrics.length > 0 && (
+        <dl
           className={cn(
-            "relative flex h-full flex-col overflow-hidden rounded-[clamp(1.25rem,2.4vw,2rem)]",
-            navy ? "bg-navy text-white" : "border border-line bg-surface text-ink",
+            "relative mt-[clamp(1.75rem,5svh,3rem)] grid grid-cols-2 border-t lg:grid-cols-4",
+            navy ? "border-white/15" : "border-line",
           )}
         >
-          <Backdrop navy={navy} />
-          <div className="container-x relative flex h-full flex-col py-[clamp(1.25rem,4svh,3rem)]">
-            <StoryHead study={study} index={index} navy={navy} />
-
-            {/* the big number */}
-            <div className="mt-auto grid items-end gap-x-8 gap-y-[clamp(0.75rem,2svh,1.25rem)] pt-[clamp(1rem,3svh,2rem)] xl:grid-cols-[minmax(0,1fr)_auto]">
-              <div className="min-w-0">
-                <MetricLabel label={metrics[active].label} navy={navy} />
-                <VelocitySkew max={3}>
-                  <div
-                    aria-hidden
-                    className="font-display text-[clamp(3.75rem,min(11vw,20svh),14rem)] leading-[0.9] font-medium tracking-[-0.05em]"
-                  >
-                    {multi ? <RollValue text={metrics[active].text} /> : <StaticValue metric={metrics[0]} />}
-                  </div>
-                </VelocitySkew>
-                {/* the numbers for screen readers, all at once */}
-                <ul className="sr-only">
-                  {metrics.map((x) => (
-                    <li key={x.label}>
-                      {x.label}: {x.text}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="flex flex-col items-start gap-[clamp(0.75rem,2.4svh,1.5rem)] xl:items-end">
-                {multi && (
-                  <Rail metrics={metrics} progress={scrollYProgress} active={active} onPick={goTo} navy={navy} />
-                )}
-                <StoryActions study={study} navy={navy} />
-              </div>
+          {metrics.map((m) => (
+            <div key={m.label} className="pt-4 pr-4">
+              <dt className={cn("mono-label", navy ? "text-ice" : "text-slate")}>{m.label}</dt>
+              <dd className="mt-1 font-display text-[clamp(1.9rem,3.6vw,3.5rem)] leading-none font-medium tracking-[-0.04em]">
+                <StaticValue metric={m} />
+              </dd>
             </div>
-          </div>
-        </motion.article>
+          ))}
+        </dl>
+      )}
+
+      <div className="relative mt-[clamp(1.75rem,5svh,2.5rem)]">
+        <StoryActions study={study} navy={navy} />
       </div>
-    </div>
+    </article>
   );
 }
 
@@ -223,68 +272,9 @@ function Backdrop({ navy }: { navy: boolean }) {
       style={{
         background: navy
           ? "radial-gradient(60% 70% at 100% 0%, rgba(31,95,166,0.55), transparent 70%), radial-gradient(45% 55% at 0% 100%, rgba(59,156,187,0.28), transparent 70%)"
-          : "radial-gradient(55% 65% at 100% 100%, rgba(167,227,242,0.55), transparent 70%)",
+          : "radial-gradient(55% 65% at 100% 100%, rgba(167,227,242,0.45), transparent 70%)",
       }}
     />
-  );
-}
-
-function StoryHead({
-  study,
-  index,
-  navy,
-  compact,
-}: {
-  study: CaseStudy;
-  index: number;
-  navy: boolean;
-  compact?: boolean;
-}) {
-  const headline = study.headline.replace(/\.$/, "");
-  return (
-    <div className="grid gap-[clamp(1rem,3svh,2rem)] lg:grid-cols-12 lg:gap-10">
-      <div className="lg:col-span-7">
-        <div className={cn("flex flex-wrap items-baseline gap-x-3 gap-y-1", navy ? "text-ice" : "text-slate")}>
-          <span className={cn("mono-label", navy ? "text-white" : "text-ink")}>(Case {String(index + 1).padStart(2, "0")})</span>
-          <span className="em-serif text-[clamp(1.05rem,2.4svh,1.4rem)] leading-tight">{study.sector}</span>
-        </div>
-        <h3 className="mt-[clamp(0.5rem,1.8svh,1.25rem)] text-[clamp(2rem,min(3.6vw,6.4svh),4.25rem)] leading-[0.98] tracking-[-0.04em]">
-          {study.client}
-        </h3>
-        <p
-          className={cn(
-            "mt-[clamp(0.5rem,1.8svh,1rem)] max-w-[40rem] text-[clamp(1rem,min(1.35vw,2.5svh),1.3rem)] leading-snug",
-            navy ? "text-white/85" : "text-slate",
-          )}
-        >
-          {headline}: <span className={cn("font-medium", navy ? "text-ice" : "text-brand")}>{study.highlight}</span>.
-        </p>
-        <p
-          className={cn(
-            "mt-3 max-w-[40rem] leading-relaxed",
-            compact ? "text-[16px]" : "text-[15px] [@media(max-height:900px)]:hidden",
-            navy ? "text-white/75" : "text-slate",
-          )}
-        >
-          {study.text}
-        </p>
-      </div>
-      {/* Signal-A ledger: mono headers, hairline rows */}
-      <dl className={cn("self-start border-b lg:col-span-5", navy ? "border-white/15" : "border-line")}>
-        {study.meta.map((row) => (
-          <div
-            key={row.k}
-            className={cn(
-              "grid grid-cols-[minmax(7rem,38%)_1fr] items-baseline gap-4 border-t py-[clamp(0.5rem,1.4svh,0.8rem)]",
-              navy ? "border-white/15" : "border-line",
-            )}
-          >
-            <dt className={cn("mono-label", navy ? "text-ice" : "text-slate")}>{row.k}</dt>
-            <dd className="text-[15px] leading-snug font-medium">{row.v}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
   );
 }
 
@@ -303,180 +293,12 @@ function StoryActions({ study, navy }: { study: CaseStudy; navy: boolean }) {
   );
 }
 
-function MetricLabel({ label, navy }: { label: string; navy: boolean }) {
-  return (
-    <div className="mono-label relative mb-[clamp(0.25rem,1svh,0.75rem)] h-[1.6em] overflow-hidden">
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.p
-          key={label}
-          className={cn("flex items-center gap-2", navy ? "text-ice" : "text-brand")}
-          initial={{ y: "100%" }}
-          animate={{ y: "0%" }}
-          exit={{ y: "-100%" }}
-          transition={{ duration: 0.5, ease: ease.out }}
-        >
-          <span aria-hidden className={cn("size-2 rounded-full", navy ? "bg-ice" : "bg-brand")} />
-          {label}
-        </motion.p>
-      </AnimatePresence>
-    </div>
-  );
-}
-
-/* Slot-machine roll: the old value's characters lift out, the new ones rise in, staggered. */
-const rollParent: Variants = { hidden: {}, show: {}, gone: {} };
-const rollChar: Variants = {
-  hidden: { y: "105%" },
-  show: (i: number) => ({ y: "0%", transition: { duration: 0.75, ease: ease.out, delay: i * 0.035 } }),
-  gone: (i: number) => ({ y: "-105%", transition: { duration: 0.45, ease: ease.inOut, delay: i * 0.02 } }),
-};
-
-function RollValue({ text }: { text: string }) {
-  return (
-    <span className="relative block overflow-hidden pb-[0.06em] whitespace-nowrap">
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.span key={text} className="flex" variants={rollParent} initial="hidden" animate="show" exit="gone">
-          {[...text].map((ch, i) => (
-            <motion.span key={i} custom={i} variants={rollChar} className="inline-block whitespace-pre">
-              {ch}
-            </motion.span>
-          ))}
-        </motion.span>
-      </AnimatePresence>
-    </span>
-  );
-}
-
-function StaticValue({ metric }: { metric: Metric }) {
-  // counts up once; the value itself is the client's real number
-  const start = metric.text.search(/\d/);
-  const prefix = metric.text.slice(0, start);
-  const suffix = metric.text.slice(start).replace(/^[\d,.]+/, "");
+function StaticValue({ metric: m }: { metric: Metric }) {
+  // counts up once, using the stat's own prefix/suffix (e.g. "10 to " + 15 + "%");
+  // the value itself is the client's real number
   return (
     <span className="block whitespace-nowrap">
-      <Counter value={metric.value} prefix={prefix} suffix={suffix} duration={2.4} />
+      <Counter value={m.value} prefix={m.prefix} suffix={m.suffix} decimals={m.decimals} duration={2.2} />
     </span>
-  );
-}
-
-function Rail({
-  metrics,
-  progress,
-  active,
-  onPick,
-  navy,
-}: {
-  metrics: Metric[];
-  progress: MotionValue<number>;
-  active: number;
-  onPick: (i: number) => void;
-  navy: boolean;
-}) {
-  return (
-    <ol className="flex flex-wrap gap-x-1 gap-y-2 xl:justify-end" aria-label="Results in this case">
-      {metrics.map((x, i) => (
-        <RailItem
-          key={x.label}
-          i={i}
-          n={metrics.length}
-          label={x.label}
-          progress={progress}
-          on={i === active}
-          onPick={onPick}
-          navy={navy}
-        />
-      ))}
-    </ol>
-  );
-}
-
-function RailItem({
-  i,
-  n,
-  label,
-  progress,
-  on,
-  onPick,
-  navy,
-}: {
-  i: number;
-  n: number;
-  label: string;
-  progress: MotionValue<number>;
-  on: boolean;
-  onPick: (i: number) => void;
-  navy: boolean;
-}) {
-  const fill = useTransform(progress, (v) => Math.min(1, Math.max(0, v * n - i)));
-  return (
-    <li>
-      <button
-        type="button"
-        onClick={() => onPick(i)}
-        aria-current={on ? "true" : undefined}
-        className={cn(
-          "mono-label flex w-[7.5rem] flex-col gap-2 rounded-lg px-2 py-1.5 text-left transition-colors duration-300",
-          navy
-            ? on
-              ? "text-white"
-              : "text-white/70 hover:text-white focus-visible:text-white"
-            : on
-              ? "text-ink"
-              : "text-slate hover:text-ink focus-visible:text-ink",
-        )}
-      >
-        <span className={cn("block h-[3px] w-full overflow-hidden rounded-full", navy ? "bg-white/15" : "bg-line")}>
-          <motion.span
-            className={cn("block h-full origin-left rounded-full", navy ? "bg-ice" : "bg-brand")}
-            style={{ scaleX: fill }}
-          />
-        </span>
-        {label}
-      </button>
-    </li>
-  );
-}
-
-/* ---------------------------------------------------------------------------
- * Flat story (mobile, short screens, reduced motion): every metric as a row
- * ------------------------------------------------------------------------- */
-
-function FlatStory({ study, index }: { study: CaseStudy; index: number }) {
-  const reduce = useSafeReducedMotion();
-  const navy = isNavy(study);
-  const metrics = metricsOf(study);
-  return (
-    <div id={`case-${study.key}`} className="scroll-mt-24 px-[clamp(0.5rem,1vw,1rem)]">
-      <motion.article
-        aria-label={`Case study: ${study.client}`}
-        data-surface={navy ? "dark" : undefined}
-        className={cn(
-          "relative overflow-hidden rounded-[clamp(1.25rem,2.4vw,2rem)]",
-          navy ? "bg-navy text-white" : "border border-line bg-surface text-ink",
-        )}
-        initial={reduce ? false : { opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: inViewMargin }}
-        transition={{ duration: dur.lg, ease: ease.out }}
-      >
-        <Backdrop navy={navy} />
-        <div className="container-x relative py-[clamp(1.75rem,5vw,3.5rem)]">
-          <StoryHead study={study} index={index} navy={navy} compact />
-          <ul className={cn("mt-8 grid border-t sm:grid-cols-2", navy ? "border-white/15" : "border-line")}>
-            {metrics.map((x) => (
-              <li key={x.label} className={cn("border-b py-5 sm:odd:pr-6", navy ? "border-white/15" : "border-line")}>
-                <p className={cn("mono-label", navy ? "text-ice" : "text-brand")}>{x.label}</p>
-                <p className="mt-1 font-display text-[clamp(2.75rem,11vw,5rem)] leading-none font-medium tracking-[-0.04em] whitespace-nowrap">
-                  {x.text}
-                </p>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-8">
-            <StoryActions study={study} navy={navy} />
-          </div>
-        </div>
-      </motion.article>
-    </div>
   );
 }
