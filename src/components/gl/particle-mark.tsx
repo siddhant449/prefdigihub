@@ -124,7 +124,9 @@ export function ParticleMark({
     const lowPower = small || (navigator.hardwareConcurrency ?? 8) <= 4;
     // no GPU (software GL): treat like reduced motion, a still assembled mark
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches || isSoftwareGL(gl);
-    const home = sampleMark(lowPower ? 9 : 6.5);
+    // phones: noticeably fewer dots (calmer, lighter); tablets: a little fewer
+    const phone = window.matchMedia("(max-width: 639px)").matches;
+    const home = sampleMark(phone ? 11 : lowPower ? 9 : 6.5);
     const n = home.length / 2;
     const seeds = new Float32Array(n * 3);
     for (let i = 0; i < seeds.length; i++) seeds[i] = Math.random();
@@ -161,7 +163,7 @@ export function ParticleMark({
       gl.uniform2f(uRes, W * dpr, H * dpr);
       gl.uniform2f(uCenter, cx * dpr, cy * dpr);
       gl.uniform1f(uSize, size * dpr);
-      gl.uniform1f(uPt, (wide ? 3.4 : 3) * dpr * (size / 380 + 0.45));
+      gl.uniform1f(uPt, (wide ? 3.4 : 2.6) * dpr * (size / 380 + 0.45));
       redrawStill?.();
     };
     layout();
@@ -200,7 +202,8 @@ export function ParticleMark({
       if (playRef.current && intro < 1) intro = Math.min(1, intro + dt / 2.1);
       mouse.x += (target.x - mouse.x) * 0.12;
       mouse.y += (target.y - mouse.y) * 0.12;
-      const s = scatter ? Math.pow(Math.min(1, Math.max(0, scatter.get() * 1.5)), 1.4) : 0;
+      // no burst-on-scroll on small/touch screens (calmer); it only fades with the hero
+      const s = scatter && !small ? Math.pow(Math.min(1, Math.max(0, scatter.get() * 1.5)), 1.4) : 0;
       gl.uniform1f(uTime, (now - t0) / 1000);
       gl.uniform1f(uIntro, intro);
       gl.uniform1f(uScatter, reduce ? 0 : s);

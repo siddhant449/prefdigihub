@@ -92,7 +92,7 @@ function PinnedProcess() {
   };
 
   return (
-    <div ref={wrap} className="relative hidden h-[400vh] lg:motion-safe:block">
+    <div ref={wrap} className="relative hidden h-[300vh] lg:motion-safe:block">
       {/* one screen: 76px navbar + the stage */}
       <div className="sticky top-0 flex h-svh flex-col overflow-hidden pt-[76px]">
         <div className="container-x pt-[clamp(0.75rem,2.4svh,1.75rem)]">

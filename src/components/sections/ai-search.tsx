@@ -19,8 +19,8 @@ import { LineReveal } from "@/components/ui/text/line-reveal";
 import { SectionHead } from "@/components/ui/section-head";
 import { AiChatDemo } from "@/components/visuals/ai-chat-demo";
 import { useDarkZone } from "@/lib/page-theme";
-import { Tilt } from "@/components/motion/scroll-fx";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
+import { useCalmMotion } from "@/components/ui/use-calm-motion";
 
 const DWELL_MS = 2600;
 const num = (i: number) => String(i + 1).padStart(2, "0");
@@ -235,9 +235,7 @@ export function AiSearch() {
               transition={{ duration: dur.lg, ease: ease.out, delay: 0.1 }}
             >
               <Frame step={active} reduce={!!reduce} />
-              <Tilt max={4}>
-                <AiChatDemo pillar={active} play={inView} onDone={onDone} className="relative mx-auto max-w-[720px]" />
-              </Tilt>
+              <AiChatDemo pillar={active} play={inView} onDone={onDone} className="relative mx-auto max-w-[720px]" />
             </motion.div>
           </div>
 
@@ -306,7 +304,7 @@ const STATEMENT_TEXT = STATEMENT.map((s) => s.w).join(" ");
  */
 function Statement({ className }: { className?: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
-  const reduce = useSafeReducedMotion();
+  const reduce = useCalmMotion(); // no scroll-scrubbed words on small or touch screens
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.5"] });
   const n = STATEMENT.length;
   return (

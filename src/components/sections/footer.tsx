@@ -24,7 +24,7 @@ const legal = ["Privacy Policy", "Terms & Conditions", "Cookie Policy"];
 
 // below lg the links get a 40px min height so they are comfortable tap targets
 const linkCls =
-  "text-[16px] leading-[1.4] text-white/85 transition-colors hover:text-ice focus-visible:text-ice max-lg:min-h-10 max-lg:items-center";
+  "text-[16px] leading-[1.4] text-white/85 transition-colors hover:text-ice focus-visible:text-ice max-lg:min-h-10 max-lg:items-center pointer-coarse:min-h-10 pointer-coarse:items-center";
 
 function Column({ title, children, i = 0 }: { title: string; children: ReactNode; i?: number }) {
   return (
@@ -168,7 +168,7 @@ export function Footer() {
               <RollLink
                 key={l}
                 href="#"
-                className="text-[15px] leading-[1.4] text-white/70 transition-colors hover:text-white focus-visible:text-white max-lg:min-h-10 max-lg:items-center"
+                className="text-[15px] leading-[1.4] text-white/70 transition-colors hover:text-white focus-visible:text-white max-lg:min-h-10 max-lg:items-center pointer-coarse:min-h-10 pointer-coarse:items-center"
               >
                 {l}
               </RollLink>

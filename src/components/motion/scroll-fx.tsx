@@ -5,6 +5,7 @@ import { useRef, type ReactNode } from "react";
 import { useVelocitySkew } from "@/lib/scroll-velocity";
 import { cn } from "@/lib/utils";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
+import { useCalmMotion } from "@/components/ui/use-calm-motion";
 
 /** Moves its content at a different speed from the page (depth). */
 export function Parallax({
@@ -18,7 +19,7 @@ export function Parallax({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useSafeReducedMotion();
+  const reduce = useCalmMotion(); // no parallax on small or touch screens
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [-speed * 180, speed * 180]);
   return (
@@ -61,7 +62,7 @@ export function ClipReveal({
   zoom?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useSafeReducedMotion();
+  const reduce = useCalmMotion(); // no clip/zoom scrubbing on small or touch screens
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 0.35"] });
   const i = useTransform(scrollYProgress, [0, 1], [inset, 0]);
   const clip = useMotionTemplate`inset(${i}% ${i}% 0% ${i}% round ${radius}px)`;

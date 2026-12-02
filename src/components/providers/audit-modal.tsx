@@ -125,7 +125,7 @@ function AuditDialog({ service, onClose }: { service?: string; onClose: () => vo
                   <input required type="email" name="email" placeholder="you@company.com" className={field} autoComplete="email" />
                 </Field>
                 <Field label="Phone">
-                  <input name="phone" type="tel" placeholder="+91 or +971" className={field} autoComplete="tel" />
+                  <input name="phone" type="tel" placeholder="Phone with country code" className={field} autoComplete="tel" />
                 </Field>
                 <Field label="Company or website">
                   <input name="company" placeholder="yourbusiness.com" className={field} autoComplete="organization" />

@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  AnimatePresence,
   animate,
   motion,
   useInView,
@@ -64,6 +65,7 @@ export function Comparison() {
         </div>
 
         <Split />
+        <PhoneCompare />
 
         <LineReveal
           as="p"
@@ -161,7 +163,7 @@ function Split() {
   };
 
   return (
-    <div className="mt-[clamp(2.5rem,7svh,5rem)]">
+    <div className="mt-[clamp(2.5rem,7svh,5rem)] hidden sm:block">
       {/* side labels: pinned to each side, fading as the handle covers them */}
       <div className="mb-3 flex items-end justify-between gap-4">
         <motion.p style={reduce ? undefined : { opacity: leftLabel }} className="flex items-baseline gap-2.5">
@@ -219,6 +221,62 @@ function Split() {
           </motion.div>
         </div>
       </ClipReveal>
+    </div>
+  );
+}
+
+/**
+ * Phones: two full screens squeezed side by side were unreadable, so a calm
+ * two-option toggle shows one example at a time, full width, with a soft fade.
+ */
+function PhoneCompare() {
+  const reduce = useSafeReducedMotion();
+  const [view, setView] = useState<"serp" | "ai">("serp");
+  const tabs = [
+    { key: "serp" as const, label: "Traditional search" },
+    { key: "ai" as const, label: "AI search" },
+  ];
+  return (
+    <div className="mt-8 sm:hidden">
+      <div role="tablist" aria-label="Compare search experiences" className="grid grid-cols-2 gap-1 rounded-full border border-line bg-surface p-1">
+        {tabs.map((t) => (
+          <button
+            key={t.key}
+            type="button"
+            role="tab"
+            id={`cmp-tab-${t.key}`}
+            aria-selected={view === t.key}
+            aria-controls="cmp-phone-panel"
+            onClick={() => setView(t.key)}
+            className={
+              view === t.key
+                ? "min-h-11 rounded-full bg-ink px-3 text-[15px] font-medium text-on-ink transition-colors"
+                : "min-h-11 rounded-full px-3 text-[15px] font-medium text-slate transition-colors hover:text-ink focus-visible:text-ink"
+            }
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+      <div
+        id="cmp-phone-panel"
+        role="tabpanel"
+        aria-labelledby={`cmp-tab-${view}`}
+        className="relative mt-3 h-[34rem] overflow-hidden rounded-[24px] border border-line bg-surface"
+      >
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={view}
+            className="absolute inset-0"
+            initial={reduce ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduce ? undefined : { opacity: 0, y: -6, transition: { duration: 0.15 } }}
+            transition={{ duration: 0.35, ease: ease.out }}
+          >
+            {view === "serp" ? <CompareSerp /> : <CompareAi />}
+          </motion.div>
+        </AnimatePresence>
+      </div>
     </div>
   );
 }

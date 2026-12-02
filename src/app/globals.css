@@ -153,6 +153,19 @@ html.lenis, html.lenis body { height: auto; }
 }
 [data-shown="true"] .split-char { transform: none; }
 
+/* Small screens and touch devices: calmer headings. Letters stay put; each line
+   rises once as a whole (shorter, softer), instead of a per-letter cascade. */
+@media (max-width: 1023px), (pointer: coarse) {
+  .split-char { transform: none; transition: none; }
+  .split-line > span {
+    transform: translate3d(0, 60%, 0);
+    opacity: 0;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease-out;
+    transition-delay: var(--d, 0ms);
+  }
+  [data-shown="true"] > .split-line > span { transform: none; opacity: 1; }
+}
+
 /* Page backdrop: shifts to navy while a dark section owns the screen, so the
    inset navy frames dissolve into a full-bleed world (see ThemeWatcher). */
 body { transition: background-color 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
@@ -216,6 +229,7 @@ html.night ::selection { background: var(--color-ice); color: #0b1220; }
 
 @media (prefers-reduced-motion: reduce) {
   .split-char { transform: none; }
+  .split-line > span { transform: none !important; opacity: 1 !important; }
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;

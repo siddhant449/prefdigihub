@@ -10,7 +10,6 @@ import { useAudit } from "@/components/providers/audit-modal";
 import { useIntroReady } from "@/components/providers/intro";
 import { industries, whatsapp, type IndustryKey } from "@/lib/hero-data";
 import { dur, ease } from "@/lib/motion";
-import { Tilt } from "@/components/motion/scroll-fx";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 // WebGL is decoration: load it after the page is interactive.
@@ -162,9 +161,7 @@ export function Hero() {
               className="hidden lg:block"
               style={reduce ? undefined : { y: cardY, rotate: cardRotate }}
             >
-              <Tilt max={7}>
-                <BusinessCard ready={ready} />
-              </Tilt>
+              <BusinessCard ready={ready} />
             </motion.div>
           </div>
         </motion.div>

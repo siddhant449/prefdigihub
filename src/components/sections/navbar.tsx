@@ -47,7 +47,7 @@ export function Logo({ className, dark = false }: { className?: string; dark?: b
     <a
       href="#top"
       aria-label="Pref Digi Hub, back to top"
-      className={cn("relative flex items-center transition-opacity hover:opacity-85 focus-visible:opacity-85", className)}
+      className={cn("relative flex min-h-11 items-center transition-opacity hover:opacity-85 focus-visible:opacity-85", className)}
     >
       {/* colour and white versions crossfade with the page theme */}
       <BrandLogo

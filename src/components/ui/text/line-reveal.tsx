@@ -68,7 +68,7 @@ export function LineReveal({
             <motion.span
               key={li}
               aria-hidden
-              className="block overflow-hidden pb-[0.12em] -mb-[0.12em]"
+              className="split-line block overflow-hidden pb-[0.12em] -mb-[0.12em]"
               style={lineStyles?.[li]}
             >
               <span
