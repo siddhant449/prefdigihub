@@ -16,7 +16,6 @@ import { dur, ease, inViewMargin } from "@/lib/motion";
 import { LineReveal } from "@/components/ui/text/line-reveal";
 import { CompareSerp } from "@/components/visuals/compare-serp";
 import { CompareAi } from "@/components/visuals/compare-ai";
-import { CompareDashboard } from "@/components/visuals/compare-dashboard";
 import { SectionHead } from "@/components/ui/section-head";
 import { ClipReveal } from "@/components/motion/scroll-fx";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
@@ -26,7 +25,7 @@ import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
  * page sits on top, clipped to the left of the handle; the AI answer view sits
  * underneath. Drag anywhere on the stage (touch keeps vertical scrolling), or
  * focus the handle and use the arrow keys. On first view the handle sweeps
- * once as a hint. The multi-platform analytics strip sits underneath.
+ * once as a hint.
  */
 const clamp = (v: number) => Math.min(100, Math.max(0, v));
 
@@ -60,15 +59,11 @@ export function Comparison() {
             transition={{ duration: dur.md, ease: ease.out, delay: 0.1 }}
           >
             Real examples across Google Search, Google AI Mode, ChatGPT, Gemini and Perplexity, showing where your
-            brand appears, how it is discovered, and the data behind that visibility.
+            brand appears and how it is discovered.
           </motion.p>
         </div>
 
         <Split />
-
-        <div className="mt-3 sm:mt-4">
-          <CompareDashboard />
-        </div>
 
         <LineReveal
           as="p"
