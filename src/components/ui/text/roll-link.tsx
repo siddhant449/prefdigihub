@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { SmartLink } from "@/components/ui/smart-link";
 
 /**
  * Text that rolls to a copy of itself on hover/focus (CSS only, no JS).
@@ -12,7 +13,7 @@ export function RollLink({
   ...props
 }: { children: ReactNode } & ComponentProps<"a">) {
   return (
-    <a
+    <SmartLink
       {...props}
       className={cn(
         "relative inline-flex overflow-hidden align-top",
@@ -28,6 +29,6 @@ export function RollLink({
       >
         {children}
       </span>
-    </a>
+    </SmartLink>
   );
 }

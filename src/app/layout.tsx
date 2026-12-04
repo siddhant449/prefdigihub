@@ -9,6 +9,7 @@ import { IntroProvider } from "@/components/providers/intro";
 import { Preloader } from "@/components/preloader";
 import { Cursor } from "@/components/motion/cursor";
 import { nightScript } from "@/lib/night-script";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // General Sans (Indian Type Foundry, Fontshare): the display face.
@@ -32,7 +33,8 @@ const serif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Pref Digi Hub | Digital Growth, Engineered",
+  metadataBase: new URL(SITE_URL),
+  title: { default: "Pref Digi Hub | Digital Growth, Engineered", template: "%s | Pref Digi Hub" },
   description:
     "SEO, AI Search Visibility, Social Media, Performance Marketing, Email, Web Development and Lead Generation. One growth system that gets you found, chosen and paid.",
 };
@@ -47,10 +49,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         {/* Runs before first paint: night mode, so the page never flashes the wrong theme. */}
         <script dangerouslySetInnerHTML={{ __html: nightScript }} />
-        {/* Runs before first paint: skip the intro on repeat visits in this session. */}
+        {/* Runs before first paint: the intro plays only on a first visit that starts on the home page. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(sessionStorage.getItem("pdh-intro-seen"))document.documentElement.classList.add("intro-seen")}catch(e){}`,
+            __html: `try{if(location.pathname!=="/"||sessionStorage.getItem("pdh-intro-seen"))document.documentElement.classList.add("intro-seen")}catch(e){}`,
           }}
         />
       </head>

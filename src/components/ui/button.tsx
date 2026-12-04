@@ -3,6 +3,7 @@
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { Magnetic } from "./magnetic";
+import { SmartLink } from "./smart-link";
 
 type Variant =
   | "primary" // logo blue
@@ -72,7 +73,7 @@ export function Button({
   icon?: ReactNode;
   magnetic?: boolean;
 } & (ComponentProps<"a"> & ComponentProps<"button">)) {
-  const Tag = (props.href ? "a" : "button") as "a";
+  const Tag = (props.href ? SmartLink : "button") as "a";
   const inner = (
     <Tag
       {...(props as ComponentProps<"a">)}

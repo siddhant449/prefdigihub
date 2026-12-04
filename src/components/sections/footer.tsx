@@ -6,6 +6,7 @@ import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { useRef, type ReactNode } from "react";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { RollLink } from "@/components/ui/text/roll-link";
+import { SmartLink } from "@/components/ui/smart-link";
 import { FooterNewsletter } from "@/components/visuals/footer-newsletter";
 import { FooterWordmark } from "@/components/visuals/footer-wordmark";
 import { askAi, contact, serviceHref, services } from "@/lib/content";
@@ -14,10 +15,10 @@ import { useDarkZone } from "@/lib/page-theme";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 const company = [
-  { label: "About Us", href: "#process" },
-  { label: "Case Studies", href: "#results" },
-  { label: "Careers", href: "#" },
-  { label: "Contact Us", href: "#contact" },
+  { label: "About Us", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Case Studies", href: "/#results" },
+  { label: "Contact Us", href: "/#contact" },
 ];
 
 const legal = ["Privacy Policy", "Terms & Conditions", "Cookie Policy"];
@@ -89,13 +90,13 @@ export function Footer() {
             transition={{ duration: dur.md, ease: ease.out }}
             className="flex flex-col items-start gap-5 sm:col-span-2 lg:col-span-1"
           >
-            <a
-              href="#top"
-              aria-label="Pref Digi Hub, back to top"
+            <SmartLink
+              href="/#top"
+              aria-label="Pref Digi Hub, home"
               className="inline-flex rounded-md py-1.5 transition-opacity hover:opacity-80 focus-visible:opacity-80"
             >
               <BrandLogo tone="white" height={34} />
-            </a>
+            </SmartLink>
             <p className="max-w-[34ch] text-[16px] leading-relaxed text-white/70">
               We help businesses build stronger digital visibility, attract the right audience and turn attention
               into measurable growth.

@@ -19,7 +19,9 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { caseStudies, contact, navLinks, services, type CaseStat, type ServiceKey } from "@/lib/content";
+import { caseStudies, contact, navLinks, serviceHref, services, type CaseStat, type ServiceKey } from "@/lib/content";
+import { SmartLink } from "@/components/ui/smart-link";
+import { usePathname } from "next/navigation";
 import { cn, easeOutExpo } from "@/lib/utils";
 import { useAudit } from "@/components/providers/audit-modal";
 import { BrandLogo } from "@/components/ui/brand-logo";
@@ -44,9 +46,9 @@ function formatStat(st: CaseStat) {
 
 export function Logo({ className, dark = false }: { className?: string; dark?: boolean }) {
   return (
-    <a
-      href="#top"
-      aria-label="Pref Digi Hub, back to top"
+    <SmartLink
+      href="/#top"
+      aria-label="Pref Digi Hub, home"
       className={cn("relative flex min-h-11 items-center transition-opacity hover:opacity-85 focus-visible:opacity-85", className)}
     >
       {/* colour and white versions crossfade with the page theme */}
@@ -63,9 +65,11 @@ export function Logo({ className, dark = false }: { className?: string; dark?: b
           !dark && "opacity-0",
         )}
       />
-    </a>
+    </SmartLink>
   );
 }
+
+const MotionLink = motion.create(SmartLink);
 
 export function Navbar() {
   const { scrollY } = useScroll();
@@ -79,6 +83,15 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { open } = useAudit();
   const lenis = useLenis();
+  const pathname = usePathname();
+
+  // a route change closes both menus (render-time reset, no effect needed)
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
+    setMegaOpen(false);
+    setMobileOpen(false);
+  }
 
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
@@ -164,12 +177,13 @@ export function Navbar() {
               </li>
               {navLinks.map((l) => (
                 <li key={l.label} onMouseEnter={() => setMegaOpen(false)}>
-                  <a
+                  <SmartLink
                     href={l.href}
-                    className="block rounded-full px-4 py-2 text-[15px] font-medium whitespace-nowrap text-ink transition-colors duration-300 hover:bg-ink hover:text-on-ink focus-visible:bg-ink focus-visible:text-on-ink"
+                    aria-current={pathname === l.href ? "page" : undefined}
+                    className="block rounded-full px-4 py-2 text-[15px] font-medium whitespace-nowrap text-ink transition-colors duration-300 hover:bg-ink hover:text-on-ink focus-visible:bg-ink focus-visible:text-on-ink aria-[current=page]:bg-ink aria-[current=page]:text-on-ink"
                   >
                     {l.label}
-                  </a>
+                  </SmartLink>
                 </li>
               ))}
             </ul>
@@ -222,7 +236,13 @@ export function Navbar() {
                     <span>
                       <span className="text-ink">(02)</span> Services
                     </span>
-                    <span>Seven disciplines, one system</span>
+                    <SmartLink
+                      href="/services"
+                      onClick={() => setMegaOpen(false)}
+                      className="rounded-full text-ink underline decoration-line underline-offset-4 transition-colors hover:text-brand hover:decoration-brand focus-visible:text-brand"
+                    >
+                      All services
+                    </SmartLink>
                   </div>
                   <ul className="grid grid-cols-2 gap-x-10">
                     {services.map((s, i) => {
@@ -235,8 +255,8 @@ export function Navbar() {
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: 0.06 + i * 0.035, duration: 0.5, ease: easeOutExpo }}
                         >
-                          <a
-                            href="#services"
+                          <SmartLink
+                            href={serviceHref[s.key]}
                             onClick={() => setMegaOpen(false)}
                             className="group grid grid-cols-[2.25rem_1fr_auto] items-center gap-3 rounded-xl px-2 py-3.5 transition-colors hover:bg-mist focus-visible:bg-mist"
                           >
@@ -250,15 +270,15 @@ export function Navbar() {
                             <span className="grid size-9 place-items-center rounded-full border border-line text-brand transition-colors duration-300 group-hover:border-brand group-hover:bg-brand group-hover:text-white">
                               <Icon size={16} />
                             </span>
-                          </a>
+                          </SmartLink>
                         </motion.li>
                       );
                     })}
                   </ul>
                 </div>
 
-                <motion.a
-                  href="#results"
+                <MotionLink
+                  href="/#results"
                   data-surface="dark"
                   onClick={() => setMegaOpen(false)}
                   className="group relative flex flex-col justify-between overflow-hidden rounded-[28px] bg-navy p-7 text-white"
@@ -286,7 +306,7 @@ export function Navbar() {
                     Read the case study
                     <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
                   </span>
-                </motion.a>
+                </MotionLink>
               </div>
 
               <div className="border-t border-line">
@@ -328,7 +348,16 @@ export function Navbar() {
             data-lenis-prevent
           >
             <div className="flex-1 overflow-y-auto">
-              <p className="text-[15px] font-semibold text-ink/60">Services</p>
+              <div className="flex items-baseline justify-between">
+                <p className="text-[15px] font-semibold text-ink/60">Services</p>
+                <SmartLink
+                  href="/services"
+                  onClick={() => setMobileOpen(false)}
+                  className="py-2 text-[15px] font-semibold text-brand underline underline-offset-4"
+                >
+                  All services
+                </SmartLink>
+              </div>
               <ul className="mt-3 space-y-1">
                 {services.map((s, i) => {
                   const Icon = serviceIcons[s.key];
@@ -339,8 +368,8 @@ export function Navbar() {
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.15 + i * 0.04, ease: easeOutExpo, duration: 0.5 }}
                     >
-                      <a
-                        href="#services"
+                      <SmartLink
+                        href={serviceHref[s.key]}
                         onClick={() => setMobileOpen(false)}
                         className="flex items-center gap-3 py-2.5 text-lg font-semibold"
                       >
@@ -348,7 +377,7 @@ export function Navbar() {
                           <Icon size={17} />
                         </span>
                         {s.title}
-                      </a>
+                      </SmartLink>
                     </motion.li>
                   );
                 })}
@@ -361,9 +390,9 @@ export function Navbar() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.45 + i * 0.05, ease: easeOutExpo, duration: 0.5 }}
                   >
-                    <a href={l.href} onClick={() => setMobileOpen(false)} className="block py-2 text-xl font-medium">
+                    <SmartLink href={l.href} onClick={() => setMobileOpen(false)} className="block py-2 text-xl font-medium">
                       {l.label}
-                    </a>
+                    </SmartLink>
                   </motion.li>
                 ))}
               </ul>

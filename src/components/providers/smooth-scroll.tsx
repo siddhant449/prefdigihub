@@ -3,6 +3,7 @@
 import { ReactLenis, useLenis } from "lenis/react";
 import { useReducedMotion } from "motion/react";
 import { useEffect, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { scrollVelocity } from "@/lib/scroll-velocity";
 
 /**
@@ -32,6 +33,30 @@ function KeepInSync() {
   return null;
 }
 
+/**
+ * After a route change: start the new page at the top, or at its #hash target
+ * (e.g. "/#results" from an inner page). Lenis keeps its own scroll target, so
+ * it has to be told; Next's native scroll alone would be undone.
+ */
+function RouteScroll() {
+  const lenis = useLenis();
+  const pathname = usePathname();
+  useEffect(() => {
+    if (!lenis) return;
+    const hash = window.location.hash;
+    lenis.scrollTo(0, { immediate: true, force: true });
+    if (!hash) return;
+    let raf = requestAnimationFrame(() => {
+      raf = requestAnimationFrame(() => {
+        const el = document.querySelector<HTMLElement>(hash);
+        if (el) lenis.scrollTo(el, { offset: -80, immediate: true, force: true });
+      });
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [pathname, lenis]);
+  return null;
+}
+
 /** Publishes Lenis' velocity for scroll-reactive motion (marquees, skew). */
 function VelocityTracker() {
   useLenis((l) => scrollVelocity.set(l.velocity));
@@ -52,6 +77,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       }}
     >
       <KeepInSync />
+      <RouteScroll />
       <VelocityTracker />
       {children}
     </ReactLenis>

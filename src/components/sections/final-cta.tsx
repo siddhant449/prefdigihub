@@ -31,7 +31,7 @@ const rise = (delay: number) => ({
   transition: { duration: dur.md, ease: ease.out, delay },
 });
 
-export function FinalCta() {
+export function FinalCta({ index = "07" }: { index?: string }) {
   const ref = useRef<HTMLElement>(null);
 
   return (
@@ -39,7 +39,7 @@ export function FinalCta() {
     // case cards, the close is pure type on the page (Signal-A / Bulletproof)
     <section id="contact" ref={ref} className="relative bg-mist py-[clamp(5rem,14svh,10rem)] text-ink">
       <div className="container-x flex flex-col gap-[clamp(2rem,6svh,3.5rem)]">
-        <SectionHead index="07" label="Get started" note="Free search visibility check" />
+        <SectionHead index={index} label="Get started" note="Free search visibility check" />
 
         {/* editorial statement: staggered lines (left, right, indented), grotesk mixed with serif italic */}
         <LineReveal

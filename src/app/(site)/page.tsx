@@ -1,8 +1,6 @@
 import dynamic from "next/dynamic";
 import { Suspense } from "react";
-import { Navbar } from "@/components/sections/navbar";
 import { Hero } from "@/components/sections/hero";
-import { ScrollProgress } from "@/components/ui/scroll-progress";
 
 /*
  * Above the fold (navbar + hero) ships in the main bundle. Everything below is
@@ -18,16 +16,10 @@ const Process = dynamic(() => import("@/components/sections/process").then((m) =
 const Results = dynamic(() => import("@/components/sections/results").then((m) => m.Results));
 const Comparison = dynamic(() => import("@/components/sections/comparison").then((m) => m.Comparison));
 const FinalCta = dynamic(() => import("@/components/sections/final-cta").then((m) => m.FinalCta));
-const Footer = dynamic(() => import("@/components/sections/footer").then((m) => m.Footer));
-const MobileContactBar = dynamic(() =>
-  import("@/components/ui/mobile-contact-bar").then((m) => m.MobileContactBar),
-);
 
 export default function Home() {
   return (
     <>
-      <ScrollProgress />
-      <Navbar />
       <main>
         <Hero />
         <Suspense>
@@ -52,12 +44,6 @@ export default function Home() {
           <FinalCta />
         </Suspense>
       </main>
-      <Suspense>
-        <Footer />
-      </Suspense>
-      <Suspense>
-        <MobileContactBar />
-      </Suspense>
     </>
   );
 }

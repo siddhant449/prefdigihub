@@ -211,10 +211,10 @@ export const services: Service[] = [
 ];
 
 export const navLinks = [
-  { label: "About Us", href: "#process" },
-  { label: "Case Studies", href: "#results" },
-  { label: "Insights", href: "#ai" },
-  { label: "Contact Us", href: "#contact" },
+  { label: "About Us", href: "/about" },
+  { label: "Case Studies", href: "/#results" },
+  { label: "Insights", href: "/#ai" },
+  { label: "Contact Us", href: "/#contact" },
 ];
 
 export const clients = [

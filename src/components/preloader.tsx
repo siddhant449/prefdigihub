@@ -98,7 +98,11 @@ export function Preloader() {
       sessionStorage.setItem(INTRO_KEY, "1");
     } catch {}
     const t1 = setTimeout(finish, reduce ? 0 : 950);
-    const t2 = setTimeout(() => setVisible(false), reduce ? 200 : 1150);
+    const t2 = setTimeout(() => {
+      setVisible(false);
+      // later client-side visits to "/" (from another page) start with the hero open
+      document.documentElement.classList.add("intro-seen");
+    }, reduce ? 200 : 1150);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);

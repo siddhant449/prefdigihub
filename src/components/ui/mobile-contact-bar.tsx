@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { MessageCircle, Phone } from "lucide-react";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { contact } from "@/lib/content";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
@@ -16,6 +17,7 @@ export function MobileContactBar() {
   const reduce = useSafeReducedMotion();
   const [pastHero, setPastHero] = useState(false);
   const [atFooter, setAtFooter] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const hero = document.getElementById("top");
@@ -32,7 +34,7 @@ export function MobileContactBar() {
       observers.push(io);
     }
     return () => observers.forEach((o) => o.disconnect());
-  }, []);
+  }, [pathname]); // every page's hero is #top; re-observe after a route change
 
   const show = pastHero && !atFooter;
 
