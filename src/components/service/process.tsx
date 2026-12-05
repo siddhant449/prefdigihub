@@ -3,7 +3,7 @@
 import { motion, useMotionValueEvent, useScroll, useSpring } from "motion/react";
 import { useRef, useState } from "react";
 import type { ServicePage } from "@/lib/service-pages";
-import { SectionHead } from "@/components/ui/section-head";
+import { ChapterHead } from "@/components/ui/chapter-head";
 import { cn } from "@/lib/utils";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { Heading, Rise, pad2 } from "./parts";
@@ -32,7 +32,7 @@ export function ServiceProcess({ page }: { page: ServicePage }) {
   return (
     <section id="process" className="relative scroll-mt-24 bg-mist py-[clamp(4rem,12svh,8rem)] text-ink">
       <div className="container-x">
-        <SectionHead index="04" label={p.label} note={`${n} steps`} />
+        <ChapterHead index="04" label={p.label} note={`${n} steps`} />
         <div className="mt-[clamp(2rem,6svh,4rem)] grid gap-6 lg:grid-cols-12 lg:items-end">
           <Heading lines={p.lines} className="lg:col-span-8" />
           <Rise delay={0.2} className="lg:col-span-4 lg:justify-self-end">

@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { ServicePage } from "@/lib/service-pages";
-import { SectionHead } from "@/components/ui/section-head";
+import { ChapterHead } from "@/components/ui/chapter-head";
 import { cn } from "@/lib/utils";
 import { ease } from "@/lib/motion";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
@@ -43,7 +43,7 @@ export function ServiceOfferings({ page }: { page: ServicePage }) {
   return (
     <section id="offerings" className="relative scroll-mt-24 bg-surface py-[clamp(4rem,12svh,8rem)] text-ink">
       <div className="container-x">
-        <SectionHead index="02" label={offerings.label} note={`${items.length} services`} />
+        <ChapterHead index="02" label={offerings.label} note={`${items.length} services`} />
 
         <div className="mt-[clamp(2rem,6svh,4rem)] grid gap-10 lg:grid-cols-12 lg:gap-12">
           {/* pinned column */}

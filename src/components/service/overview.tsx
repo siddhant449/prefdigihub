@@ -3,12 +3,11 @@
 import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { serviceHref, services } from "@/lib/content";
+import { servicePages } from "@/lib/service-pages";
+import { accent } from "@/components/ui/text/accent";
 import { useIntroReady } from "@/components/providers/intro";
-import { SectionHead } from "@/components/ui/section-head";
 import { SmartLink } from "@/components/ui/smart-link";
-import { ServiceVisual } from "@/components/visuals/service-visuals";
 import { dur, ease } from "@/lib/motion";
-import { cn } from "@/lib/utils";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { Heading, Rise, pad2 } from "./parts";
 
@@ -24,7 +23,7 @@ export function ServicesHero() {
   return (
     <section id="top" className="relative bg-mist pt-[clamp(6.5rem,15svh,9rem)] pb-[clamp(2.5rem,7svh,4rem)] text-ink">
       <div className="container-x">
-        <motion.div {...enter(0)} className="mono-label flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-line pb-3 text-slate">
+        <motion.div {...enter(0)} className="mono-label flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 text-slate">
           <nav aria-label="Breadcrumb">
             <ol className="flex items-baseline gap-2">
               <li>
@@ -69,50 +68,71 @@ export function ServicesHero() {
   );
 }
 
-/** The seven services as equal chapters: copy on one side, the live product screen on the other, alternating. */
+/**
+ * The seven services as equal, text-led chapters: a serif chapter numeral,
+ * the service name, its own promise (from its page) and what it includes as a
+ * plain hairline list. No product visuals: those belong to the home page.
+ */
 export function ServicesChapters() {
   return (
     <section aria-label="All services" className="relative bg-mist pb-[clamp(4rem,12svh,8rem)] text-ink">
       <div className="container-x">
         {services.map((s, i) => {
-          const flip = i % 2 === 1;
+          const page = servicePages[s.key];
+          const href = serviceHref[s.key];
+          const includes = (page?.offerings.items.map((o) => o.label) ?? s.features).slice(0, 6);
           return (
             <article
               key={s.key}
               id={`svc-${s.key}`}
-              className="grid scroll-mt-28 gap-8 border-t border-line py-[clamp(2.5rem,8svh,5rem)] lg:grid-cols-12 lg:items-center lg:gap-12"
+              className="group/ch grid scroll-mt-28 gap-x-12 gap-y-6 border-t border-line py-[clamp(2.75rem,9svh,5.5rem)] lg:grid-cols-12"
             >
-              <div className={cn("lg:col-span-5", flip && "lg:order-2 lg:col-start-8")}>
-                <SectionHead index={pad2(i + 1)} label={s.tag} />
-                <h2 className="mt-6 font-display text-[clamp(2.25rem,4.4vw,4.25rem)] leading-[0.98] font-medium tracking-[-0.045em]">
-                  <SmartLink href={serviceHref[s.key]} className="transition-colors hover:text-brand focus-visible:text-brand">
+              <Rise className="flex items-baseline gap-5 lg:col-span-2 lg:block">
+                <span aria-hidden className="em-serif block text-[clamp(3.25rem,7vw,7.5rem)] leading-[0.8] text-brand">
+                  {pad2(i + 1)}
+                </span>
+                <span className="mono-label text-slate lg:mt-4 lg:block">{s.tag}</span>
+              </Rise>
+
+              <div className="lg:col-span-6">
+                <h2 className="font-display text-[clamp(2.25rem,4.4vw,4.5rem)] leading-[0.98] font-medium tracking-[-0.045em]">
+                  <SmartLink href={href} className="transition-colors duration-300 hover:text-brand focus-visible:text-brand">
                     {s.title}
                   </SmartLink>
                 </h2>
-                <Rise delay={0.1}>
-                  <p className="mt-4 max-w-[32rem] text-[17px] leading-relaxed text-slate">{s.summary}</p>
-                  <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${s.title} includes`}>
-                    {s.features.map((f) => (
-                      <li key={f} className="rounded-full border border-line bg-surface px-3 py-1 text-[14px] text-ink">
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
+                {page && (
+                  <Rise delay={0.08}>
+                    <p className="mt-5 max-w-[34rem] font-display text-[clamp(1.3rem,1.9vw,1.75rem)] leading-[1.2] tracking-[-0.025em] text-ink/80">
+                      {accent(page.hero.lines.join(" "), "em-serif text-brand")}
+                    </p>
+                  </Rise>
+                )}
+                <Rise delay={0.14}>
                   <SmartLink
-                    href={serviceHref[s.key]}
-                    className="mt-7 inline-flex items-center gap-2 rounded-full bg-ink py-2.5 pr-2.5 pl-5 text-[15px] font-semibold text-on-ink transition-colors hover:bg-brand hover:text-white focus-visible:bg-brand focus-visible:text-white"
+                    href={href}
+                    className="group mt-8 inline-flex items-center gap-3 text-[16px] font-semibold text-ink"
                   >
-                    Explore {s.title}
-                    <span className="grid size-8 place-items-center rounded-full bg-on-ink/15">
-                      <ArrowUpRight size={15} aria-hidden />
+                    <span className="relative">
+                      Explore {s.title}
+                      <span aria-hidden className="absolute -bottom-1 left-0 h-px w-full origin-left bg-current transition-transform duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-x-0 group-focus-visible:scale-x-0" />
+                    </span>
+                    <span className="grid size-10 place-items-center rounded-full border border-ink transition-colors duration-300 group-hover:bg-ink group-hover:text-on-ink group-focus-visible:bg-ink group-focus-visible:text-on-ink">
+                      <ArrowUpRight size={17} aria-hidden className="transition-transform duration-300 group-hover:rotate-45" />
                     </span>
                   </SmartLink>
                 </Rise>
               </div>
-              <Rise delay={0.05} y={28} className={cn("lg:col-span-7", flip && "lg:order-1 lg:col-start-1")}>
-                <div className="keep-light relative h-[clamp(16rem,32vw,24rem)] overflow-hidden rounded-[28px] border border-line bg-mist">
-                  <ServiceVisual service={s.key} />
-                </div>
+
+              <Rise delay={0.1} className="lg:col-span-4">
+                <p className="mono-label text-slate">Includes</p>
+                <ul className="mt-3" aria-label={`${s.title} includes`}>
+                  {includes.map((f) => (
+                    <li key={f} className="flex items-center gap-3 border-t border-line py-2.5 text-[16px] text-ink last:border-b">
+                      <span aria-hidden className="size-1 rounded-full bg-teal" />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
               </Rise>
             </article>
           );

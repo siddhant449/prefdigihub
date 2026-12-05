@@ -5,7 +5,7 @@ import { Plus } from "lucide-react";
 import { useId, useState } from "react";
 import type { ServicePage } from "@/lib/service-pages";
 import { contact } from "@/lib/content";
-import { SectionHead } from "@/components/ui/section-head";
+import { ChapterHead } from "@/components/ui/chapter-head";
 import { RollLink } from "@/components/ui/text/roll-link";
 import { cn } from "@/lib/utils";
 import { ease } from "@/lib/motion";
@@ -18,7 +18,7 @@ export function ServiceFaq({ page, title }: { page: ServicePage; title: string }
   return (
     <section className="relative bg-surface py-[clamp(4rem,12svh,8rem)] text-ink">
       <div className="container-x">
-        <SectionHead index="07" label="FAQ" note={`${title} questions`} />
+        <ChapterHead index="07" label="FAQ" note={`${title} questions`} />
         <div className="mt-[clamp(2rem,6svh,4rem)] grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-[clamp(6rem,16svh,9rem)]">

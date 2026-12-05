@@ -1,7 +1,7 @@
 "use client";
 
 import { about } from "@/lib/about";
-import { SectionHead } from "@/components/ui/section-head";
+import { ChapterHead } from "@/components/ui/chapter-head";
 import { Heading, Rise, pad2 } from "@/components/service/parts";
 
 /**
@@ -13,7 +13,7 @@ export function AboutValues() {
   return (
     <section className="relative bg-mist py-[clamp(4rem,12svh,8rem)] text-ink">
       <div className="container-x">
-        <SectionHead index="04" label="Our values" note="How we behave" />
+        <ChapterHead index="04" label="Our values" note="How we behave" />
         <Heading lines={["What we hold", "*ourselves* to"]} className="mt-[clamp(2rem,6svh,4rem)]" />
         <ul className="mt-[clamp(2.5rem,7svh,4.5rem)] border-b border-line">
           {about.values.map((v, i) => (

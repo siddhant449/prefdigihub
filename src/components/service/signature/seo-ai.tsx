@@ -4,7 +4,7 @@ import { motion, useInView } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { ServicePage } from "@/lib/service-pages";
-import { SectionHead } from "@/components/ui/section-head";
+import { ChapterHead } from "@/components/ui/chapter-head";
 import { Button } from "@/components/ui/button";
 import { useDarkZone } from "@/lib/page-theme";
 import { cn } from "@/lib/utils";
@@ -12,10 +12,9 @@ import { useCalmMotion } from "@/components/ui/use-calm-motion";
 import { Heading, Rise, pad2 } from "../parts";
 
 /**
- * SEO signature: the one navy chapter of the page. One brand, four search
- * surfaces: a "Your brand" citation steps calmly from Google Search to AI
- * Overviews, AI Mode and ChatGPT, showing that the same foundations carry
- * across. Then the four foundations and the link to AI Search Visibility.
+ * SEO signature: the one navy chapter of the page. Four search surfaces in
+ * large type, each with how a brand shows up there, coming forward in turn:
+ * the same foundations carry across all of them. Then the four foundations and the link to AI Search Visibility.
  */
 export function SeoAiSignature({ page }: { page: ServicePage }) {
   const sig = page.signature;
@@ -34,7 +33,7 @@ export function SeoAiSignature({ page }: { page: ServicePage }) {
         }}
       />
       <div className="container-x relative">
-        <SectionHead index="03" label={sig.label} note="Google and AI search" tone="dark" />
+        <ChapterHead index="03" label={sig.label} note="Google and AI search" tone="dark" />
 
         <div className="mt-[clamp(2rem,6svh,4rem)] grid gap-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6">
@@ -73,9 +72,12 @@ export function SeoAiSignature({ page }: { page: ServicePage }) {
   );
 }
 
-/** Four surfaces; the brand citation moves between them every few seconds while in view. */
+/**
+ * Four surfaces as large type. One at a time comes forward (while in view) with
+ * how a brand shows up there; a thin ice rail glides to it. Static on calm motion.
+ */
 function Surfaces({ surfaces }: { surfaces: string[] }) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLUListElement>(null);
   const inView = useInView(ref, { margin: "-15% 0px -15% 0px" });
   const calm = useCalmMotion();
   const [on, setOn] = useState(0);
@@ -87,47 +89,42 @@ function Surfaces({ surfaces }: { surfaces: string[] }) {
   }, [inView, calm, surfaces.length]);
 
   return (
-    <div ref={ref} className="relative" role="list" aria-label="Search surfaces">
-      {surfaces.map((s, i) => {
+    <ul ref={ref} className="relative" aria-label="Search surfaces">
+      {surfaces.map((raw, i) => {
+        const [name, how] = raw.split(": ");
         const lit = calm || i === on;
         return (
-          <div
-            role="listitem"
-            key={s}
-            className={cn(
-              "relative grid grid-cols-[minmax(7.5rem,10rem)_1fr] items-center gap-5 border-t border-white/15 py-5 transition-colors duration-700 last:border-b",
-              lit ? "text-white" : "text-white/45",
-            )}
+          <li
+            key={name}
+            className="relative grid items-baseline gap-x-6 gap-y-1 border-t border-white/15 py-[clamp(0.9rem,2.4svh,1.4rem)] last:border-b sm:grid-cols-[minmax(0,1fr)_auto]"
           >
-            <span className="mono-label">{s}</span>
-            <span className="flex flex-col gap-2">
-              {/* the answer: three lines, the second carries the citation */}
-              <span className="h-2 w-[86%] rounded-full bg-white/12" />
-              <span className="flex items-center gap-2.5">
-                <span className="h-2 w-[38%] rounded-full bg-white/12" />
-                <span
-                  className={cn(
-                    "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[13px] font-semibold whitespace-nowrap transition-[opacity,transform,border-color,background-color] duration-700 ease-[cubic-bezier(0.19,1,0.22,1)]",
-                    lit ? "translate-x-0 border-ice/60 bg-ice/15 text-white opacity-100" : "-translate-x-2 border-white/10 opacity-0",
-                  )}
-                >
-                  <span aria-hidden className="size-1.5 rounded-full bg-ice" />
-                  Your brand
-                </span>
-              </span>
-              <span className="h-2 w-[64%] rounded-full bg-white/12" />
+            <span
+              className={cn(
+                "font-display text-[clamp(1.75rem,3.1vw,3rem)] leading-none font-medium tracking-[-0.04em] transition-colors duration-700",
+                lit ? "text-white" : "text-white/40",
+              )}
+            >
+              {name}
+            </span>
+            <span
+              className={cn(
+                "mono-label transition-[color,transform] duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] sm:text-right",
+                lit ? "translate-x-0 text-ice" : "translate-x-1 text-white/55",
+              )}
+            >
+              {how}
             </span>
             {i === on && !calm && (
               <motion.span
                 layoutId="surface-rail"
                 aria-hidden
-                className="absolute top-0 left-0 h-px w-full bg-ice"
+                className="absolute -top-px left-0 h-[2px] w-full bg-ice"
                 transition={{ duration: 0.7, ease: [0.19, 1, 0.22, 1] }}
               />
             )}
-          </div>
+          </li>
         );
       })}
-    </div>
+    </ul>
   );
 }

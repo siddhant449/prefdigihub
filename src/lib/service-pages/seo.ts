@@ -57,7 +57,8 @@ export const seo: ServicePage = {
       { title: "Information architecture", text: "Important information structured so it can be discovered and interpreted clearly." },
       { title: "Authority and trust", text: "The signals that support your brand's credibility and relevance." },
     ],
-    tokens: ["Google Search", "AI Overviews", "AI Mode", "ChatGPT"],
+    // "Surface: how a brand appears there"
+    tokens: ["Google Search: Ranked in the results", "AI Overviews: Cited as a source", "AI Mode: Linked in the answer", "ChatGPT: Named and recommended"],
     link: { label: "Explore AI Search Visibility", href: "/services/ai-search-visibility" },
   },
   process: {

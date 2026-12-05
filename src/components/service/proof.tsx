@@ -3,7 +3,7 @@
 import { ArrowUpRight } from "lucide-react";
 import type { ServicePage } from "@/lib/service-pages";
 import { caseStudies } from "@/lib/content";
-import { Counter } from "@/components/ui/counter";
+import { RollNumber } from "@/components/ui/roll-number";
 import { SmartLink } from "@/components/ui/smart-link";
 import { Rise } from "./parts";
 
@@ -39,7 +39,7 @@ export function ServiceProof({ page }: { page: ServicePage }) {
                 <span key={s.label}>
                   <span className="mono-label block opacity-70">{s.label}</span>
                   <span className="mt-1 block font-display text-[clamp(1.75rem,2.8vw,2.6rem)] leading-none font-medium tracking-[-0.04em] whitespace-nowrap">
-                    <Counter value={s.value ?? 0} prefix={s.prefix ?? ""} suffix={s.suffix ?? ""} decimals={s.decimals ?? 0} />
+                    <RollNumber value={s.value ?? 0} prefix={s.prefix ?? ""} suffix={s.suffix ?? ""} decimals={s.decimals ?? 0} />
                   </span>
                 </span>
               ))}

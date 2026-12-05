@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useRef, useState } from "react";
 import { about } from "@/lib/about";
-import { SectionHead } from "@/components/ui/section-head";
+import { ChapterHead } from "@/components/ui/chapter-head";
 import { accent } from "@/components/ui/text/accent";
 import { useDarkZone } from "@/lib/page-theme";
 import { cn } from "@/lib/utils";
@@ -41,7 +41,7 @@ export function AboutPurpose() {
       <div ref={pin} className="relative hidden lg:block" style={{ height: `${items.length * 100}svh` }}>
         <div className="sticky top-0 flex h-svh flex-col justify-center">
           <div className="container-x w-full">
-            <SectionHead index="03" label="What drives us" note="Mission · Vision · Goal" tone="dark" />
+            <ChapterHead index="03" label="What drives us" note="Mission · Vision · Goal" tone="dark" />
             <div className="mt-[clamp(2.5rem,8svh,5rem)] grid grid-cols-12 gap-10">
               <ol className="col-span-3 flex flex-col gap-4" aria-label="Mission, vision and goal">
                 {items.map((it, i) => (
@@ -77,7 +77,7 @@ export function AboutPurpose() {
 
       {/* phones and tablets: stacked */}
       <div className="container-x relative py-[clamp(4rem,12svh,7rem)] lg:hidden">
-        <SectionHead index="03" label="What drives us" note="Mission · Vision · Goal" tone="dark" />
+        <ChapterHead index="03" label="What drives us" note="Mission · Vision · Goal" tone="dark" />
         <div className="mt-10 flex flex-col gap-12">
           {items.map((it, i) => (
             <Rise key={it.key} delay={0.05 * i} className="border-t border-white/20 pt-6">

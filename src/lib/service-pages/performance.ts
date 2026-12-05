@@ -1,0 +1,113 @@
+import type { ServicePage } from "./types";
+
+export const performance: ServicePage = {
+  key: "performance",
+  meta: {
+    title: "Performance Marketing Services",
+    description:
+      "Google Ads, Meta Ads, conversion tracking, landing pages and continuous optimization that connect ad spend to qualified leads, sales and revenue.",
+  },
+  hero: {
+    tags: ["Paid media", "Google Ads", "Meta Ads", "Tracking"],
+    lines: ["Turn ad spend into", "*measurable* growth."],
+    sub: "Campaigns that connect advertising spend to qualified leads, sales and revenue, with the tracking, testing and reporting to show what's working.",
+    chips: ["Google Ads", "Meta Ads", "Conversion tracking", "Landing pages and CRO", "Remarketing"],
+    primary: "Get your free ads audit",
+  },
+  intro: {
+    label: "Performance marketing",
+    lines: ["Outcomes,", "not just *impressions*."],
+    body: "Performance marketing is measurable advertising focused on leads, sales, revenue and customer acquisition, not simply how many people saw an ad. Every decision connects back to conversion data.",
+    points: [
+      { title: "Traditional advertising", text: "Measures reach and broad awareness through mass-media channels." },
+      { title: "Digital marketing", text: "Builds visibility, engagement and relationships across online channels." },
+      { title: "Performance marketing", text: "Ties advertising to measurable actions and uses data to improve efficiency." },
+      { title: "Tracking before scaling", text: "Reliable measurement first, so budget grows on evidence instead of guesswork." },
+    ],
+  },
+  offerings: {
+    label: "What we do",
+    lines: ["Paid media built around", "your *growth goals*"],
+    body: "From campaign setup to conversion analysis: the strategy, tracking and optimization that make paid media accountable.",
+    items: [
+      { label: "Google Ads Management", title: "Reach people actively searching for you.", text: "Search, Shopping, Performance Max, YouTube and display campaigns aligned to intent, budget and conversion goals." },
+      { label: "Meta Ads Management", title: "The right audience, offer and creative.", text: "Lead generation and eCommerce campaigns across Facebook and Instagram, with retargeting, creative testing and budget optimization." },
+      { label: "Conversion Tracking and Analytics", title: "See what happens after the click.", text: "GA4, Google Tag Manager, pixels, conversion events, CRM integrations and attribution you can rely on." },
+      { label: "Landing Pages and CRO", title: "A better path from click to conversion.", text: "Landing page strategy, conversion-focused messaging, form optimization, A/B testing and user journey improvements." },
+      { label: "Remarketing and Retargeting", title: "Re-engage people who showed interest.", text: "Audience segmentation, funnel-based and cross-channel campaigns, with frequency and audience controls." },
+      { label: "Reporting and Optimization", title: "Data turned into the next decision.", text: "Structured performance reviews, budget allocation, creative and audience testing and reporting you can act on." },
+    ],
+  },
+  signature: {
+    kind: "performance-flow",
+    label: "From spend to outcomes",
+    lines: ["Every dollar,", "followed to the *outcome*"],
+    body: "The goal isn't just traffic. It's knowing which activity contributes to real business outcomes, then putting the next dollar there.",
+    items: [
+      { title: "Ad spend", text: "Budget placed where intent and audience fit." },
+      { title: "Clicks and visits", text: "The right people arriving at the right page." },
+      { title: "Conversions", text: "Calls, forms, bookings and purchases, tracked." },
+      { title: "Qualified customers", text: "Lead quality checked against what the business needs." },
+      { title: "Revenue", text: "Outcomes fed back in to guide the next budget." },
+    ],
+    tokens: ["Investment", "Interest", "Action", "Value", "Growth"],
+  },
+  process: {
+    label: "How we work",
+    lines: ["From strategy", "to *scale*"],
+    body: "Clear goals, reliable measurement and a repeatable optimization cycle.",
+    steps: [
+      { title: "Discover and audit", text: "Goals, funnel, audience, existing campaigns and tracking." },
+      { title: "Plan", text: "KPIs, channel mix, budget, audiences, offers and measurement plan." },
+      { title: "Build and launch", text: "Campaigns, tracking, audiences, creative and landing pages." },
+      { title: "Test and optimize", text: "Creative, audiences, keywords, bids and funnel performance." },
+      { title: "Scale and report", text: "Grow what's proven and report on outcomes that matter." },
+    ],
+  },
+  focus: {
+    kind: "industries",
+    label: "Built for different growth models",
+    lines: ["A strategy that fits", "*your business*"],
+    body: "Objectives, buying journeys and measurement priorities differ by business model. The campaigns should too.",
+    items: [
+      { title: "eCommerce and D2C", text: "" },
+      { title: "Real estate", text: "" },
+      { title: "Healthcare", text: "" },
+      { title: "Education", text: "" },
+      { title: "B2B and SaaS", text: "" },
+      { title: "Local businesses", text: "" },
+      { title: "Automotive", text: "" },
+      { title: "Hospitality", text: "" },
+    ],
+  },
+  why: {
+    label: "Why Pref Digi Hub",
+    lines: ["More than", "*campaign management*"],
+    body: "Effective paid media needs a clear connection between strategy, measurement and business decisions.",
+    items: [
+      { title: "Business-first strategy", text: "Planning starts with your commercial goals and what a valuable outcome means." },
+      { title: "Tracking before scaling", text: "Reliable conversion data comes before bigger budgets." },
+      { title: "Transparent reporting", text: "What happened, why it matters and the next practical action." },
+      { title: "Continuous testing", text: "Creative, audience, keyword and landing page decisions improve through structured tests." },
+      { title: "Full-funnel thinking", text: "From first interaction to conversion and, where data allows, revenue." },
+      { title: "Clear communication", text: "Priorities and recommendations you can act on with confidence." },
+    ],
+  },
+  proof: "tesse",
+  faqs: [
+    { q: "What is performance marketing?", a: "A measurable approach to digital advertising focused on outcomes such as leads, sales, revenue and customer acquisition. It uses tracking, testing and optimization to connect ad activity with business results." },
+    { q: "Do you manage Google Ads and Meta Ads?", a: "Yes. That includes campaign planning and setup, audience and keyword strategy, creative testing, budget optimization and performance reporting." },
+    { q: "How is performance marketing different from digital marketing?", a: "Digital marketing is the broad discipline of marketing online. Performance marketing is the measurement-focused part of it, built around trackable actions and business outcomes." },
+    { q: "How do you measure success?", a: "It depends on the business model. Common measures include cost per lead, cost per qualified lead, customer acquisition cost, return on ad spend, conversion rate, revenue and pipeline value." },
+    { q: "How long does it take to see results?", a: "It varies with channel, budget, offer, audience, tracking and buying cycle. Early signals can appear quickly; reliable optimization and meaningful outcomes take a period of testing and learning." },
+    { q: "How much does performance marketing cost?", a: "It depends on campaign complexity, ad spend, number of channels, creative needs, tracking setup, landing pages and reporting scope. We discuss pricing once we understand the work involved." },
+    { q: "Can you help improve lead quality?", a: "Yes. Through audience targeting, messaging, landing page improvements, conversion tracking, qualification steps and CRM feedback where the data is available." },
+    { q: "Will I see what's happening in my campaigns?", a: "Yes. Reporting covers the relevant KPIs, key changes, observations and practical next steps, at the level of detail agreed for your engagement." },
+  ],
+  cta: {
+    lines: ["Make your advertising", "*more measurable*"],
+    body: "Let's review your goals, current campaigns and tracking, and map out what a performance strategy could look like for your business.",
+    primary: "Get my free ads audit",
+    secondary: "Talk to a paid media strategist",
+  },
+};

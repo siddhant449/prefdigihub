@@ -8,10 +8,32 @@ import { useAudit } from "@/components/providers/audit-modal";
 import { Button } from "@/components/ui/button";
 import { Heading, Rise } from "./parts";
 
-/** Closing call: the page's question in giant centered type and two ways to answer it. */
+/** Service page close: the page's own question. */
 export function ServiceCta({ service, page }: { service: Service; page: ServicePage }) {
+  return <PageCta {...page.cta} topic={service.title} />;
+}
+
+/**
+ * Inner-page closing call (About, Services, each service): the page's question
+ * in giant centered type and two ways to answer it. Separate from the home
+ * page's closing section on purpose.
+ */
+export function PageCta({
+  lines,
+  body,
+  primary,
+  secondary,
+  topic,
+}: {
+  lines: string[];
+  body: string;
+  primary: string;
+  secondary: string;
+  /** preselects the audit form's service; omit for a general enquiry */
+  topic?: string;
+}) {
   const { open } = useAudit();
-  const { cta } = page;
+  const cta = { lines, body, primary, secondary };
   return (
     <section id="contact" className="relative overflow-hidden bg-mist py-[clamp(5rem,15svh,10rem)] text-ink">
       <div
@@ -34,7 +56,7 @@ export function ServiceCta({ service, page }: { service: Service; page: ServiceP
           <p className="mx-auto mt-6 max-w-[36rem] text-[17px] leading-relaxed text-slate">{cta.body}</p>
         </Rise>
         <Rise delay={0.3} className="mt-9 flex flex-wrap items-center justify-center gap-3">
-          <Button variant="dark" icon={<ArrowUpRight size={18} />} onClick={() => open(service.title)}>
+          <Button variant="dark" icon={<ArrowUpRight size={18} />} onClick={() => open(topic)}>
             {cta.primary}
           </Button>
           <Button variant="outline" href={contact.phoneHref} icon={<Phone size={16} />}>

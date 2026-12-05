@@ -11,8 +11,7 @@ export const metadata: Metadata = {
 };
 
 const ServicesChapters = dynamic(() => import("@/components/service/overview").then((m) => m.ServicesChapters));
-const AboutHow = dynamic(() => import("@/components/about/how").then((m) => m.AboutHow));
-const FinalCta = dynamic(() => import("@/components/sections/final-cta").then((m) => m.FinalCta));
+const PageCta = dynamic(() => import("@/components/service/cta").then((m) => m.PageCta));
 
 export default function ServicesPage() {
   return (
@@ -22,10 +21,12 @@ export default function ServicesPage() {
         <ServicesChapters />
       </Suspense>
       <Suspense>
-        <AboutHow />
-      </Suspense>
-      <Suspense>
-        <FinalCta index="06" />
+        <PageCta
+          lines={["Not sure where to start?", "Start with *one audit*"]}
+          body="We'll look at your search, ads, social and website together and tell you which service will move your numbers first."
+          primary="Get your free growth audit"
+          secondary="Talk to our team"
+        />
       </Suspense>
     </main>
   );

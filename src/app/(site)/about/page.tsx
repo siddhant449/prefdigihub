@@ -13,12 +13,10 @@ export const metadata: Metadata = {
 
 const AboutStory = dynamic(() => import("@/components/about/story").then((m) => m.AboutStory));
 const AboutStats = dynamic(() => import("@/components/about/stats").then((m) => m.AboutStats));
-const Clients = dynamic(() => import("@/components/sections/clients").then((m) => m.Clients));
 const AboutPurpose = dynamic(() => import("@/components/about/purpose").then((m) => m.AboutPurpose));
 const AboutValues = dynamic(() => import("@/components/about/values").then((m) => m.AboutValues));
-const AboutHow = dynamic(() => import("@/components/about/how").then((m) => m.AboutHow));
 const AboutTestimonials = dynamic(() => import("@/components/about/testimonials").then((m) => m.AboutTestimonials));
-const FinalCta = dynamic(() => import("@/components/sections/final-cta").then((m) => m.FinalCta));
+const PageCta = dynamic(() => import("@/components/service/cta").then((m) => m.PageCta));
 
 export default function AboutPage() {
   return (
@@ -31,22 +29,21 @@ export default function AboutPage() {
         <AboutStats />
       </Suspense>
       <Suspense>
-        <Clients />
-      </Suspense>
-      <Suspense>
         <AboutPurpose />
       </Suspense>
       <Suspense>
         <AboutValues />
       </Suspense>
       <Suspense>
-        <AboutHow />
-      </Suspense>
-      <Suspense>
         <AboutTestimonials />
       </Suspense>
       <Suspense>
-        <FinalCta index="07" />
+        <PageCta
+          lines={["Let's write the next", "chapter of *your growth*"]}
+          body="Tell us where your business is today and where you want it to be. We'll show you the clearest path there."
+          primary="Get your free growth audit"
+          secondary="Talk to our team"
+        />
       </Suspense>
     </main>
   );

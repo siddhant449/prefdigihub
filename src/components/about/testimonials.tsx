@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useInView } from "motion/react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { about } from "@/lib/about";
-import { SectionHead } from "@/components/ui/section-head";
+import { ChapterHead } from "@/components/ui/chapter-head";
 import { cn } from "@/lib/utils";
 import { ease } from "@/lib/motion";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
@@ -39,7 +39,7 @@ export function AboutTestimonials() {
       className="relative bg-surface pb-[clamp(4rem,12svh,8rem)] text-ink"
     >
       <div className="container-x">
-        <SectionHead index="06" label="In their words" note={`${list.length} clients`} />
+        <ChapterHead index="05" label="In their words" note={`${list.length} clients`} />
         <div className="mt-[clamp(2rem,6svh,4rem)] grid gap-10 lg:grid-cols-12">
           <div className="relative min-h-[clamp(16rem,40svh,22rem)] lg:col-span-10" aria-live="polite">
             <AnimatePresence mode="wait" initial={false}>

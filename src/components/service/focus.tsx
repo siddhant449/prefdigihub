@@ -1,7 +1,7 @@
 "use client";
 
 import type { ServicePage } from "@/lib/service-pages";
-import { SectionHead } from "@/components/ui/section-head";
+import { ChapterHead } from "@/components/ui/chapter-head";
 import { Heading, Rise, pad2 } from "./parts";
 
 /**
@@ -14,7 +14,7 @@ export function ServiceFocus({ page }: { page: ServicePage }) {
   return (
     <section className="relative bg-surface py-[clamp(4rem,12svh,8rem)] text-ink">
       <div className="container-x">
-        <SectionHead index="05" label={f.label} note={f.kind === "measures" ? "What we report" : "Who it's for"} />
+        <ChapterHead index="05" label={f.label} note={f.kind === "measures" ? "What we report" : "Who it's for"} />
         <div className="mt-[clamp(2rem,6svh,4rem)] grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Heading lines={f.lines} className="text-[clamp(2rem,min(3.4vw,6.5svh),3.75rem)]" />

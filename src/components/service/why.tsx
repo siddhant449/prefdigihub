@@ -1,7 +1,7 @@
 "use client";
 
 import type { ServicePage } from "@/lib/service-pages";
-import { SectionHead } from "@/components/ui/section-head";
+import { ChapterHead } from "@/components/ui/chapter-head";
 import { Heading, Rise, pad2 } from "./parts";
 
 /** 06 Why Pref Digi Hub: centered statement, then six points led by large serif numerals (no boxes). */
@@ -10,7 +10,7 @@ export function ServiceWhy({ page }: { page: ServicePage }) {
   return (
     <section className="relative bg-mist py-[clamp(4rem,12svh,8rem)] text-ink">
       <div className="container-x">
-        <SectionHead index="06" label={why.label} note="How we work with you" />
+        <ChapterHead index="06" label={why.label} note="How we work with you" />
         <div className="mx-auto mt-[clamp(2.5rem,7svh,4.5rem)] max-w-[60rem] text-center">
           <Heading lines={why.lines} className="text-[clamp(2.1rem,min(4.2vw,7.5svh),4.6rem)]" />
           <Rise delay={0.15}>

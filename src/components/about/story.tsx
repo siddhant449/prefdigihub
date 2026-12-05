@@ -3,7 +3,7 @@
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useRef } from "react";
 import { about } from "@/lib/about";
-import { SectionHead } from "@/components/ui/section-head";
+import { ChapterHead } from "@/components/ui/chapter-head";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 /** 01 Our story: one paragraph in large type whose words light up as you read down the page. */
@@ -16,7 +16,7 @@ export function AboutStory() {
   return (
     <section className="relative bg-mist py-[clamp(4rem,12svh,8rem)] text-ink">
       <div className="container-x">
-        <SectionHead index="01" label="Our story" note="Why we exist" />
+        <ChapterHead index="01" label="Our story" note="Why we exist" />
         <p
           ref={ref}
           className="mt-[clamp(2rem,6svh,4rem)] max-w-[68rem] font-display text-[clamp(1.75rem,3.6vw,3.6rem)] leading-[1.12] font-medium tracking-[-0.035em]"
