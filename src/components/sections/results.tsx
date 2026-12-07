@@ -21,8 +21,8 @@ import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
  *
  * Each card: case label + sector, client, headline, short story, the meta
  * ledger, every real metric as a large counted number, and the two actions.
- * Client rule: a metric with `value: null` is waiting for the real number and
- * is never shown.
+ * Client rule: a metric with `value: null` is never shown. Some values are
+ * flagged `placeholder` in content.ts until the client confirms them.
  */
 type CaseStudy = (typeof caseStudies)[number];
 type Metric = { label: CaseStat["label"]; value: number; prefix: string; suffix: string; decimals: number };
@@ -236,18 +236,18 @@ function CaseSlide({ study, index, total }: { study: CaseStudy; index: number; t
         </dl>
       </div>
 
-      {/* the real numbers (nulls never shown) */}
+      {/* the numbers (nulls never shown; some are flagged placeholders in content.ts) */}
       {metrics.length > 0 && (
         <dl
           className={cn(
-            "relative mt-[clamp(1.75rem,5svh,3rem)] grid grid-cols-2 border-t lg:grid-cols-4",
+            "relative mt-[clamp(1.75rem,5svh,3rem)] grid grid-cols-2 border-t sm:grid-cols-3 lg:grid-cols-5",
             navy ? "border-white/15" : "border-line",
           )}
         >
           {metrics.map((m) => (
             <div key={m.label} className="pt-4 pr-4">
               <dt className={cn("mono-label", navy ? "text-ice" : "text-slate")}>{m.label}</dt>
-              <dd className="mt-1 font-display text-[clamp(1.9rem,3.6vw,3.5rem)] leading-none font-medium tracking-[-0.04em]">
+              <dd className="mt-1 font-display text-[clamp(1.9rem,3vw,3.25rem)] leading-none whitespace-nowrap font-medium tracking-[-0.04em]">
                 <StaticValue metric={m} />
               </dd>
             </div>

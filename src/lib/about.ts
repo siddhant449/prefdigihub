@@ -38,6 +38,19 @@ export const about = {
       text: "Exceed expectations with personalized solutions that aim for at least three times return on investment, so every business we partner with thrives.",
     },
   ],
+  /** figures drawn beside Mission, Vision and Goal (About "What drives us") */
+  purposeVisual: {
+    sizes: ["Startup", "Local", "Growing", "Mid-market", "Enterprise"],
+    regions: [
+      { name: "USA", lon: -98, lat: 39 },
+      { name: "UK", lon: -2, lat: 54 },
+      { name: "Europe", lon: 12, lat: 48 },
+      { name: "Middle East", lon: 50, lat: 25 },
+      { name: "Asia-Pacific", lon: 115, lat: 5 },
+    ],
+    // PLACEHOLDER (user OK'd placeholders, 2026-12-07): replace with the real client average return.
+    roi: { target: 3, average: 3.6, placeholder: true },
+  },
   values: [
     { title: "Innovation", text: "We test new channels, tools and ideas before they become the norm." },
     { title: "Creativity", text: "Work people remember, built on insight rather than templates." },

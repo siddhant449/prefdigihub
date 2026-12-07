@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
 import { useRef, useState } from "react";
 import { about } from "@/lib/about";
 import { ChapterHead } from "@/components/ui/chapter-head";
@@ -10,11 +10,15 @@ import { cn } from "@/lib/utils";
 import { ease } from "@/lib/motion";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { Rise } from "@/components/service/parts";
+import { PurposeVisual, PurposeVisualInView, type PurposeKind } from "./purpose-visuals";
 
 /**
  * 03 Mission, vision, goal: the page's one navy chapter. On desktop it pins
  * for a few screens and the three statements take the stage one after another
- * (the index on the left tracks progress). Phones read them stacked.
+ * (the index on the left tracks progress), each with its own figure on the
+ * right that draws as the stage scrolls: business sizes for the mission, a
+ * turning globe for the vision, the 3x return for the goal. Phones read them
+ * stacked, each figure drawing once in view.
  */
 export function AboutPurpose() {
   const ref = useRef<HTMLElement>(null);
@@ -28,6 +32,9 @@ export function AboutPurpose() {
   useMotionValueEvent(scrollYProgress, "change", (v) => setActive(Math.min(items.length - 1, Math.floor(v * items.length))));
 
   const cur = items[active];
+  const n = items.length;
+  // how far through the current statement's stage (0..1), for its figure
+  const local = useTransform(scrollYProgress, (v) => Math.min(1, Math.max(0, v * n - Math.min(n - 1, Math.floor(v * n)))));
 
   return (
     <section ref={ref} data-surface="dark" className="relative bg-navy text-white">
@@ -42,8 +49,8 @@ export function AboutPurpose() {
         <div className="sticky top-0 flex h-svh flex-col justify-center">
           <div className="container-x w-full">
             <ChapterHead index="03" label="What drives us" note="Mission · Vision · Goal" tone="dark" />
-            <div className="mt-[clamp(2.5rem,8svh,5rem)] grid grid-cols-12 gap-10">
-              <ol className="col-span-3 flex flex-col gap-4" aria-label="Mission, vision and goal">
+            <div className="mt-[clamp(2rem,6svh,4rem)] grid grid-cols-12 items-center gap-x-10">
+              <ol className="col-span-2 flex flex-col gap-4 self-start" aria-label="Mission, vision and goal">
                 {items.map((it, i) => (
                   <li key={it.key} className="flex items-center gap-4">
                     <span aria-hidden className={cn("size-2 rounded-full border transition-colors duration-500", i === active ? "border-ice bg-ice" : "border-white/35 bg-transparent")} />
@@ -51,7 +58,7 @@ export function AboutPurpose() {
                   </li>
                 ))}
               </ol>
-              <div className="relative col-span-9 min-h-[clamp(16rem,44svh,24rem)]" aria-live="polite">
+              <div className="relative col-span-5 min-h-[clamp(16rem,40svh,22rem)] self-start" aria-live="polite">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div
                     key={cur.key}
@@ -61,10 +68,24 @@ export function AboutPurpose() {
                     transition={{ duration: 0.55, ease: ease.out }}
                   >
                     <p className="mono-label text-ice">({cur.key})</p>
-                    <h3 className="mt-4 font-display text-[clamp(2.75rem,min(5.4vw,10svh),6.25rem)] leading-[0.98] font-medium tracking-[-0.05em]">
+                    <h3 className="mt-4 font-display text-[clamp(2.5rem,min(4.4vw,8.5svh),5.25rem)] leading-[0.98] font-medium tracking-[-0.05em]">
                       {accent(cur.lead, "em-serif text-ice")}
                     </h3>
-                    <p className="mt-6 max-w-[40rem] text-[clamp(1.05rem,1.3vw,1.25rem)] leading-relaxed text-white/75">{cur.text}</p>
+                    <p className="mt-6 max-w-[32rem] text-[clamp(1.05rem,1.2vw,1.2rem)] leading-relaxed text-white/75">{cur.text}</p>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+              <div className="relative col-span-5 flex justify-end">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={cur.key}
+                    className="w-full max-w-[min(100%,calc(100svh-17rem))]"
+                    initial={reduce ? false : { opacity: 0, scale: 0.96 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={reduce ? undefined : { opacity: 0, scale: 1.03 }}
+                    transition={{ duration: 0.5, ease: ease.out }}
+                  >
+                    <PurposeVisual kind={cur.key as PurposeKind} progress={local} />
                   </motion.div>
                 </AnimatePresence>
               </div>
@@ -84,6 +105,7 @@ export function AboutPurpose() {
                 {accent(it.lead, "em-serif text-ice")}
               </h3>
               <p className="mt-4 text-[16px] leading-relaxed text-white/75">{it.text}</p>
+              <PurposeVisualInView kind={it.key as PurposeKind} className={cn("mx-auto mt-8 w-full max-w-[22rem]", it.key === "Vision" && "mb-16")} />
             </Rise>
           ))}
         </div>

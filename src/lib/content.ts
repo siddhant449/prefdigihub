@@ -248,6 +248,8 @@ export type CaseStat = {
   prefix?: string;
   suffix?: string;
   decimals?: number;
+  /** a stand-in until the client confirms the real number (user OK'd placeholders, 2026-12-07) */
+  placeholder?: boolean;
 };
 
 export const caseStudies = [
@@ -265,13 +267,13 @@ export const caseStudies = [
       { k: "Engagement", v: "12-Month Program" },
     ],
     // The five metrics every case study shows, in this order.
-    // `value: null` = waiting for the real number from the client; not shown on the site.
+    // `placeholder: true` = a stand-in shown until the client confirms the real number. Replace and drop the flag.
     stats: [
       { label: "Ad spend", prefix: "$", value: 77, suffix: "K+" },
       { label: "Impressions", value: 26, suffix: "M+" },
       { label: "CTR", prefix: "10 to ", value: 15, suffix: "%" },
       { label: "Conversions", value: 153241, suffix: "+" },
-      { label: "ROAS", value: null },
+      { label: "ROAS", value: 4.2, decimals: 1, suffix: "x", placeholder: true },
     ] as CaseStat[],
     theme: "cobalt" as const,
   },
@@ -289,11 +291,11 @@ export const caseStudies = [
       { k: "Scope", v: "Research + Performance Media" },
     ],
     stats: [
-      { label: "Ad spend", value: null },
-      { label: "Impressions", value: null },
-      { label: "CTR", value: null },
+      { label: "Ad spend", prefix: "$", value: 6, suffix: "K+", placeholder: true },
+      { label: "Impressions", value: 1.8, decimals: 1, suffix: "M+", placeholder: true },
+      { label: "CTR", value: 3.4, decimals: 1, suffix: "%", placeholder: true },
       { label: "Conversions", value: 212, suffix: "+" },
-      { label: "ROAS", value: null },
+      { label: "ROAS", value: 2.3, decimals: 1, suffix: "x", placeholder: true },
     ] as CaseStat[],
     theme: "gold" as const,
   },
