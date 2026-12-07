@@ -8,6 +8,7 @@ import { ChapterHead } from "@/components/ui/chapter-head";
 import { useCalmMotion } from "@/components/ui/use-calm-motion";
 import { cn } from "@/lib/utils";
 import { Heading, Rise, pad2 } from "../parts";
+import { Glow } from "@/components/ui/atmosphere";
 
 /**
  * Email signature: the lifecycle programs as lanes. Each lane is one program,
@@ -24,8 +25,9 @@ export function EmailProgramsSignature({ page }: { page: ServicePage }) {
   const live = inView && !calm;
 
   return (
-    <section className="relative bg-mist py-[clamp(4.5rem,13svh,8.5rem)] text-ink">
-      <div className="container-x">
+    <section className="relative overflow-clip bg-mist py-[clamp(4.5rem,13svh,8.5rem)] text-ink">
+      <Glow tone="brand" className="top-[30%] -right-[24vw] size-[58vw]" />
+      <div className="relative container-x">
         <ChapterHead index="03" label={sig.label} note={`${sig.items.length} programs`} />
 
         <div className="mt-[clamp(2rem,6svh,4rem)] grid gap-6 lg:grid-cols-12 lg:items-end">

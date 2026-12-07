@@ -5,6 +5,7 @@ import type { ServicePage } from "@/lib/service-pages";
 import { caseStudies } from "@/lib/content";
 import { RollNumber } from "@/components/ui/roll-number";
 import { SmartLink } from "@/components/ui/smart-link";
+import { Glow } from "@/components/ui/atmosphere";
 import { Rise } from "./parts";
 
 /**
@@ -18,15 +19,16 @@ export function ServiceProof({ page }: { page: ServicePage }) {
   const stats = c.stats.filter((s) => s.value !== null).slice(0, 2);
 
   return (
-    <section aria-label="Case study" className="relative bg-mist pb-[clamp(3rem,9svh,6rem)] text-ink">
-      <div className="container-x">
+    <section aria-label="Case study" className="relative overflow-hidden bg-mist pb-[clamp(3rem,9svh,6rem)] text-ink">
+      <Glow tone="teal" className="top-1/2 -left-[10vw] size-[40vw] -translate-y-1/2" drift={40} />
+      <div className="relative container-x">
         <Rise>
           <SmartLink
             href="/#results"
-            className="group grid items-center gap-6 border-y border-ink py-[clamp(1.5rem,4svh,2.5rem)] transition-colors duration-500 hover:bg-ink hover:text-on-ink focus-visible:bg-ink focus-visible:text-on-ink md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_auto] md:px-6"
+            className="group grid items-center gap-6 border-y border-ink py-[clamp(1.5rem,4svh,2.5rem)] transition-colors duration-500 hover:border-brand hover:bg-brand hover:text-white focus-visible:border-brand focus-visible:bg-brand focus-visible:text-white md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_auto] md:px-6"
           >
             <span>
-              <span className="mono-label text-brand transition-colors group-hover:text-on-ink group-focus-visible:text-on-ink">
+              <span className="mono-label text-brand transition-colors group-hover:text-white group-focus-visible:text-white">
                 Case study · {c.sector}
               </span>
               <span className="mt-2 block font-display text-[clamp(1.75rem,3vw,2.75rem)] leading-[1.02] font-medium tracking-[-0.04em]">

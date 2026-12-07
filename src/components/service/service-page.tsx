@@ -1,37 +1,32 @@
 import { services, type ServiceKey } from "@/lib/content";
 import { servicePages } from "@/lib/service-pages";
-import { ServiceHero } from "./hero";
-import { ServiceIntro } from "./intro";
-import { ServiceOfferings } from "./offerings";
-import { ServiceSignature } from "./signature";
-import { ServiceProcess } from "./process";
-import { ServiceFocus } from "./focus";
-import { ServiceWhy } from "./why";
-import { ServiceProof } from "./proof";
-import { ServiceFaq } from "./faq";
-import { ServiceCta } from "./cta";
+import type { ServicePageProps } from "./pages/types";
+import { SeoPage } from "./pages/seo";
+import { AiPage } from "./pages/ai";
+import { SocialPage } from "./pages/social";
+import { PerformancePage } from "./pages/performance";
+import { EmailPage } from "./pages/email";
+import { WebdevPage } from "./pages/webdev";
+import { LeadsPage } from "./pages/leads";
 
 /**
- * One service page. Each chapter has its own form so nothing repeats:
- * framed hero, open ledger, sticky reading split, one navy band, a drawn
- * process line, big-word grid, serif-numeral list, a single proof line,
- * pinned FAQ, centered close.
+ * Each service has its own page composition (pages/<key>.tsx): its own hero,
+ * its own process form and its own supporting chapters, so no two service
+ * pages share a structure. Shared pieces (FAQ, close) stay functional.
  */
+const pages: Record<ServiceKey, (p: ServicePageProps) => React.JSX.Element> = {
+  seo: SeoPage,
+  ai: AiPage,
+  social: SocialPage,
+  performance: PerformancePage,
+  email: EmailPage,
+  webdev: WebdevPage,
+  leads: LeadsPage,
+};
+
 export function ServicePageView({ serviceKey }: { serviceKey: ServiceKey }) {
   const service = services.find((s) => s.key === serviceKey)!;
   const page = servicePages[serviceKey]!;
-  return (
-    <main>
-      <ServiceHero service={service} page={page} />
-      <ServiceIntro service={service} page={page} />
-      <ServiceOfferings page={page} />
-      <ServiceSignature page={page} />
-      <ServiceProcess page={page} />
-      <ServiceFocus page={page} />
-      <ServiceWhy page={page} />
-      <ServiceProof page={page} />
-      <ServiceFaq page={page} title={service.title} />
-      <ServiceCta service={service} page={page} />
-    </main>
-  );
+  const Page = pages[serviceKey];
+  return <Page service={service} page={page} />;
 }

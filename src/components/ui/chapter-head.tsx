@@ -9,10 +9,8 @@ import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 /**
  * Inner-page chapter marker (About, Services). Deliberately unlike the home
  * page's full-width ledger rule: a serif chapter numeral that rises out of a
- * mask, a short stroke that draws toward the label, and the note set quietly
- * on the right. No scramble, no full-width hairline.
- *
- *   03 ──── SEARCH IS EXPANDING                          Google and AI search
+ * mask beside the label, and the note set quietly on the right. No dashes or
+ * strokes, no scramble, no full-width hairline.
  */
 export function ChapterHead({
   index,
@@ -51,17 +49,10 @@ export function ChapterHead({
           </span>
         )}
         <motion.span
-          aria-hidden
-          className={cn("block h-px w-[clamp(2rem,4vw,3.5rem)] origin-left", dark ? "bg-white/40" : "bg-ink/35")}
-          initial={{ scaleX: 0 }}
-          animate={shown ? { scaleX: 1 } : undefined}
-          transition={t(0.15)}
-        />
-        <motion.span
           className={cn("mono-label", dark ? "text-white" : "text-ink")}
           initial={{ opacity: 0, x: -8 }}
           animate={shown ? { opacity: 1, x: 0 } : undefined}
-          transition={t(0.3)}
+          transition={t(0.15)}
         >
           {index && <span className="sr-only">Chapter {index}: </span>}
           {label}

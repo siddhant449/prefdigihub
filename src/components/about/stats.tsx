@@ -4,25 +4,35 @@ import { about } from "@/lib/about";
 import { RollNumber } from "@/components/ui/roll-number";
 import { ChapterHead } from "@/components/ui/chapter-head";
 import { DrawLine, Rise } from "@/components/service/parts";
+import { Glow } from "@/components/ui/atmosphere";
 
-/** 02 By the numbers: three giant rolled figures, one per row, each meaning set right. */
+/**
+ * 02 By the numbers: three rolled figures side by side on a white band, each
+ * with its meaning directly beneath, separated by hairline columns, a soft
+ * teal field drifting behind.
+ */
 export function AboutStats() {
   return (
-    <section aria-label="By the numbers" className="relative bg-mist pb-[clamp(4rem,12svh,8rem)] text-ink">
-      <div className="container-x">
+    <section aria-label="By the numbers" className="relative overflow-clip bg-surface py-[clamp(3.5rem,10svh,6.5rem)] text-ink">
+      <Glow tone="ice" className="-right-[14vw] -bottom-[24vw] size-[52vw]" />
+      <Glow tone="brand" className="-top-[18vw] -left-[16vw] size-[40vw]" drift={50} />
+      <div className="relative container-x">
         <ChapterHead index="02" label="By the numbers" note="Published results" />
-        {/* giant number rows (Instrument): figure left, meaning right, a hairline drawing under each */}
-        <dl className="mt-[clamp(1rem,3svh,2rem)]">
+        <dl className="mt-[clamp(2rem,6svh,3.5rem)] grid gap-y-10 md:grid-cols-3">
           {about.stats.map((s, i) => (
-            <Rise key={s.label} delay={0.08 * i} className="relative grid items-end gap-x-10 gap-y-3 py-[clamp(1.25rem,3.5svh,2.25rem)] md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
-              <dt className="order-2 md:text-right">
-                <span className="block font-display text-[clamp(1.25rem,1.7vw,1.6rem)] font-medium tracking-[-0.02em]">{s.label}</span>
+            <Rise
+              key={s.label}
+              delay={0.08 * i}
+              className="relative flex flex-col-reverse justify-end gap-6 md:border-l md:border-line md:px-[clamp(1.25rem,2.5vw,2.5rem)] md:first:border-l-0 md:first:pl-0"
+            >
+              <dt className="relative pt-4">
+                <DrawLine className="absolute top-0 right-0 left-0" delay={0.1 + 0.1 * i} />
+                <span className="block font-display text-[clamp(1.2rem,1.6vw,1.5rem)] font-medium tracking-[-0.02em]">{s.label}</span>
                 <span className="mono-label mt-1.5 block text-slate">{s.note}</span>
               </dt>
-              <dd className="order-1 font-display text-[clamp(5rem,13vw,11.5rem)] leading-[0.85] font-medium tracking-[-0.06em]">
+              <dd className="font-display text-[clamp(4.5rem,9.5vw,9.5rem)] leading-[0.85] font-medium tracking-[-0.06em]">
                 <RollNumber value={s.value} suffix={s.suffix} />
               </dd>
-              <DrawLine className="absolute right-0 bottom-0 left-0" delay={0.1 + 0.1 * i} />
             </Rise>
           ))}
         </dl>

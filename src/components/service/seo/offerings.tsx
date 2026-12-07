@@ -1,5 +1,6 @@
 "use client";
 
+
 import { AnimatePresence, motion } from "motion/react";
 import { Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -8,15 +9,19 @@ import { ChapterHead } from "@/components/ui/chapter-head";
 import { cn } from "@/lib/utils";
 import { ease } from "@/lib/motion";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
-import { Heading, Rise, pad2 } from "./parts";
+import { Heading, Rise, pad2 } from "../parts";
+import { Glow } from "@/components/ui/atmosphere";
 
 /**
- * 02 Offerings as a sticky reading split (desktop): the names run down the
+ * SEO offerings (02): the sticky reading split, with a Rejouice-style clip
+ * wipe (0.6s, cubic-bezier(.52,0,0,1)) whenever the pinned detail changes.
+ *
+ * Offerings as a sticky reading split (desktop): the names run down the
  * right in large type; whichever crosses the middle of the screen (or is
  * hovered / focused) lights up and its detail shows in the pinned column on
  * the left. Phones get a plain list with every detail visible, no tricks.
  */
-export function ServiceOfferings({ page }: { page: ServicePage }) {
+export function SeoOfferings({ page }: { page: ServicePage }) {
   const { offerings } = page;
   const items = offerings.items;
   const [active, setActive] = useState(0);
@@ -41,8 +46,10 @@ export function ServiceOfferings({ page }: { page: ServicePage }) {
   const cur = items[active];
 
   return (
-    <section id="offerings" className="relative scroll-mt-24 bg-surface py-[clamp(4rem,12svh,8rem)] text-ink">
-      <div className="container-x">
+    <section id="offerings" className="relative scroll-mt-24 overflow-clip bg-mist py-[clamp(4rem,12svh,8rem)] text-ink">
+      <Glow tone="brand" className="top-[6%] -left-[24vw] size-[52vw]" />
+      <Glow tone="ice" className="-right-[18vw] bottom-[8%] size-[50vw]" drift={110} />
+      <div className="relative container-x">
         <ChapterHead index="02" label={offerings.label} note={`${items.length} services`} />
 
         <div className="mt-[clamp(2rem,6svh,4rem)] grid gap-10 lg:grid-cols-12 lg:gap-12">
@@ -64,10 +71,10 @@ export function ServiceOfferings({ page }: { page: ServicePage }) {
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.div
                       key={active}
-                      initial={reduce ? false : { opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={reduce ? undefined : { opacity: 0, y: -8 }}
-                      transition={{ duration: 0.35, ease: ease.out }}
+                      initial={reduce ? false : { clipPath: "inset(0 0 100% 0)", y: 12 }}
+                      animate={{ clipPath: "inset(0 0 0% 0)", y: 0 }}
+                      exit={reduce ? undefined : { opacity: 0, transition: { duration: 0.15 } }}
+                      transition={{ duration: 0.6, ease: [0.52, 0, 0, 1] }}
                     >
                       <h3 className="font-display text-[clamp(1.35rem,1.8vw,1.75rem)] leading-[1.15] font-medium tracking-[-0.02em]">
                         {cur.title}
@@ -104,7 +111,7 @@ export function ServiceOfferings({ page }: { page: ServicePage }) {
                     <span
                       className={cn(
                         "font-display text-[clamp(1.75rem,3vw,3rem)] leading-[1.05] font-medium tracking-[-0.035em] transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)]",
-                        active === i && "translate-x-2",
+                        active === i && "translate-x-2 text-ink",
                       )}
                     >
                       {it.label}

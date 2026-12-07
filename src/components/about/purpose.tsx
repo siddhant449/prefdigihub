@@ -46,9 +46,7 @@ export function AboutPurpose() {
               <ol className="col-span-3 flex flex-col gap-4" aria-label="Mission, vision and goal">
                 {items.map((it, i) => (
                   <li key={it.key} className="flex items-center gap-4">
-                    <span aria-hidden className="relative h-px w-12 overflow-hidden bg-white/20">
-                      <span className={cn("absolute inset-0 origin-left bg-ice transition-transform duration-700", i === active ? "scale-x-100" : "scale-x-0")} />
-                    </span>
+                    <span aria-hidden className={cn("size-2 rounded-full border transition-colors duration-500", i === active ? "border-ice bg-ice" : "border-white/35 bg-transparent")} />
                     <span className={cn("mono-label transition-colors duration-500", i === active ? "text-white" : "text-white/45")}>{it.key}</span>
                   </li>
                 ))}

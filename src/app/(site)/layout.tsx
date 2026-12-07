@@ -2,6 +2,7 @@ import dynamic from "next/dynamic";
 import { Suspense, type ReactNode } from "react";
 import { Navbar } from "@/components/sections/navbar";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
+import { Grain } from "@/components/ui/atmosphere";
 
 /*
  * Shared chrome for every page: reading bar, navbar, footer and the phone
@@ -16,6 +17,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <>
       <ScrollProgress />
+      <Grain />
       <Navbar />
       {children}
       <Suspense>

@@ -9,8 +9,12 @@ import { cn } from "@/lib/utils";
 import { ease } from "@/lib/motion";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { pad2 } from "@/components/service/parts";
+import { Glow } from "@/components/ui/atmosphere";
 
-/** 06 In their words: one quote at a time in large serif, slow to change, easy to steer. */
+/**
+ * 05 In their words: one quote at a time in large serif. Words rise out of
+ * masks; a full-width rule fills over the 8 seconds before the next quote.
+ */
 export function AboutTestimonials() {
   const list = about.testimonials;
   const [i, setI] = useState(0);
@@ -36,27 +40,41 @@ export function AboutTestimonials() {
       onPointerEnter={() => setHeld(true)}
       onPointerLeave={() => setHeld(false)}
       onFocusCapture={() => setHeld(true)}
-      className="relative bg-surface pb-[clamp(4rem,12svh,8rem)] text-ink"
+      className="relative overflow-clip bg-surface py-[clamp(4rem,11svh,7rem)] text-ink"
     >
-      <div className="container-x">
+      <Glow tone="ice" className="-top-[20vw] -left-[18vw] size-[56vw]" />
+      <Glow tone="teal" className="-right-[16vw] -bottom-[22vw] size-[42vw]" drift={50} />
+      <div className="relative container-x">
         <ChapterHead index="05" label="In their words" note={`${list.length} clients`} />
         <div className="mt-[clamp(2rem,6svh,4rem)] grid gap-10 lg:grid-cols-12">
-          <div className="relative min-h-[clamp(16rem,40svh,22rem)] lg:col-span-10" aria-live="polite">
+          <div className="relative min-h-[clamp(13rem,30svh,18rem)] lg:col-span-10" aria-live="polite">
             <AnimatePresence mode="wait" initial={false}>
               <motion.figure
                 key={t.client}
-                initial={reduce ? false : { opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={reduce ? false : { opacity: 1 }}
+                animate={{ opacity: 1 }}
                 exit={reduce ? undefined : { opacity: 0, y: -14 }}
                 transition={{ duration: 0.6, ease: ease.out }}
               >
                 <blockquote className="em-serif text-[clamp(1.9rem,3.6vw,3.6rem)] leading-[1.12] text-ink">
-                  <span aria-hidden className="text-brand">“</span>
-                  {t.quote}
-                  <span aria-hidden className="text-brand">”</span>
+                  <span className="sr-only">{t.quote}</span>
+                  {/* each word rises out of its own mask (Rejouice line rise), 0.025s apart */}
+                  <span aria-hidden>
+                    {`“${t.quote}”`.split(" ").map((w, k) => (
+                      <span key={k} className="-mb-[0.28em] inline-block overflow-hidden pr-[0.18em] pb-[0.28em] align-top">
+                        <motion.span
+                          className="inline-block"
+                          initial={reduce ? false : { y: "110%" }}
+                          animate={{ y: "0%" }}
+                          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: k * 0.025 }}
+                        >
+                          {w}
+                        </motion.span>
+                      </span>
+                    ))}
+                  </span>
                 </blockquote>
                 <figcaption className="mono-label mt-7 flex items-center gap-3 text-slate">
-                  <span aria-hidden className="h-px w-10 bg-ink" />
                   <span className="text-ink">{t.client}</span>
                 </figcaption>
               </motion.figure>
@@ -64,7 +82,19 @@ export function AboutTestimonials() {
           </div>
         </div>
 
-        <div className="mt-8 flex items-center justify-between gap-6 border-t border-line pt-5">
+        {/* the timer: a full-width rule that fills while the quote is shown */}
+        <div aria-hidden className="relative mt-8 h-px w-full bg-line">
+          {inView && !held && !reduce && (
+            <motion.span
+              key={i}
+              className="absolute inset-0 origin-left bg-ink"
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 8, ease: "linear" }}
+            />
+          )}
+        </div>
+        <div className="flex items-center justify-between gap-6 pt-5">
           <span className="mono-label text-ink tabular-nums">
             {pad2(i + 1)} <span className="text-slate">/ {pad2(list.length)}</span>
           </span>

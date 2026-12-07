@@ -1,45 +1,108 @@
 "use client";
 
+import { AnimatePresence, motion, useInView } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import { about } from "@/lib/about";
 import { ChapterHead } from "@/components/ui/chapter-head";
-import { Heading, Rise, pad2 } from "@/components/service/parts";
+import { useCalmMotion } from "@/components/ui/use-calm-motion";
+import { cn } from "@/lib/utils";
+import { Rise } from "@/components/service/parts";
+import { Columns, Glow } from "@/components/ui/atmosphere";
+
+const ease = [0.16, 1, 0.3, 1] as const;
 
 /**
- * 04 Values: five words set very large, each with its one-line meaning.
- * Hovering (or focusing) a value swaps its word into the serif italic, a
- * quiet typographic gesture instead of boxes or icons.
+ * 04 Values as one sentence. The five values are set inline as a single giant
+ * line of type; one value at a time comes forward (serif, brand) while the
+ * others recede, and its meaning rises into the caption beneath. It steps on
+ * its own while in view until someone hovers or focuses a word. Phones and
+ * reduced motion get the plain list: each word with its meaning.
  */
 export function AboutValues() {
+  const values = about.values;
+  const ref = useRef<HTMLElement>(null);
+  const inView = useInView(ref, { margin: "-25% 0px -25% 0px" });
+  const calm = useCalmMotion();
+  const [on, setOn] = useState(0);
+  const [touched, setTouched] = useState(false);
+
+  useEffect(() => {
+    if (!inView || touched || calm) return;
+    const t = setInterval(() => setOn((o) => (o + 1) % values.length), 3200);
+    return () => clearInterval(t);
+  }, [inView, touched, calm, values.length]);
+
+  const pick = (i: number) => {
+    setTouched(true);
+    setOn(i);
+  };
+  const cur = values[on];
+
   return (
-    <section className="relative bg-mist py-[clamp(4rem,12svh,8rem)] text-ink">
-      <div className="container-x">
+    <section ref={ref} className="relative overflow-clip bg-mist py-[clamp(4rem,11svh,7rem)] text-ink">
+      <Columns />
+      <Glow tone="brand" className="top-[10%] -right-[22vw] size-[50vw]" />
+      <div className="relative container-x">
         <ChapterHead index="04" label="Our values" note="How we behave" />
-        <Heading lines={["What we hold", "*ourselves* to"]} className="mt-[clamp(2rem,6svh,4rem)]" />
-        <ul className="mt-[clamp(2.5rem,7svh,4.5rem)] border-b border-line">
-          {about.values.map((v, i) => (
-            <li key={v.title} className="border-t border-line">
-              <Rise
-                delay={0.05 * i}
-                className="group grid items-baseline gap-x-8 gap-y-2 py-[clamp(1rem,2.6svh,1.6rem)] md:grid-cols-[3.5rem_minmax(0,1fr)_minmax(0,22rem)]"
-              >
-                <span className="mono-label text-slate">{pad2(i + 1)}</span>
-                <span className="relative block font-display text-[clamp(2.75rem,7.5vw,8rem)] leading-[0.95] font-medium tracking-[-0.055em]">
-                  {/* sans by default; the serif italic takes over on hover/focus */}
-                  <span className="block transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:-translate-y-2 group-hover:opacity-0 group-focus-visible:-translate-y-2 group-focus-visible:opacity-0">
-                    {v.title}
+
+        {calm ? (
+          <ul className="mt-10">
+            {values.map((v) => (
+              <li key={v.title} className="border-t border-line py-5 last:border-b">
+                <Rise>
+                  <p className="font-display text-[clamp(2.25rem,9vw,3.5rem)] leading-none font-medium tracking-[-0.045em]">{v.title}</p>
+                  <p className="mt-2 text-[16px] leading-relaxed text-slate">{v.text}</p>
+                </Rise>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <>
+            <Rise>
+              <p className="mt-[clamp(2.5rem,8svh,5rem)] font-display text-[clamp(2.75rem,6.4vw,7rem)] leading-[1.04] font-medium tracking-[-0.05em]">
+                {values.map((v, i) => (
+                  <span key={v.title}>
+                    <button
+                      type="button"
+                      aria-pressed={i === on}
+                      onMouseEnter={() => pick(i)}
+                      onFocus={() => pick(i)}
+                      onClick={() => pick(i)}
+                      className={cn(
+                        "relative cursor-default rounded-sm align-baseline transition-[color,opacity] duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] focus-visible:outline-offset-4",
+                        i === on ? "em-serif text-brand" : "text-ink/25 hover:text-ink/60",
+                      )}
+                    >
+                      {v.title}
+                    </button>
+                    {i < values.length - 1 ? <span className="text-ink/25">, </span> : <span className="text-ink/25">.</span>}
                   </span>
-                  <span
-                    aria-hidden
-                    className="em-serif absolute inset-0 block translate-y-2 text-brand opacity-0 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+                ))}
+              </p>
+            </Rise>
+
+            {/* the meaning of the value in front; rises in, the previous one rises out */}
+            <div className="mt-[clamp(2rem,6svh,3.5rem)] grid gap-6 border-t border-line pt-6 md:grid-cols-12" aria-live="polite">
+              <p className="mono-label text-slate md:col-span-3">
+                {String(on + 1).padStart(2, "0")} of {String(values.length).padStart(2, "0")}
+              </p>
+              <div className="relative overflow-hidden pb-[0.28em] md:col-span-7 md:col-start-5">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.p
+                    key={cur.title}
+                    initial={{ y: "110%", opacity: 0 }}
+                    animate={{ y: "0%", opacity: 1 }}
+                    exit={{ y: "-60%", opacity: 0 }}
+                    transition={{ duration: 0.6, ease }}
+                    className="font-display text-[clamp(1.35rem,2.1vw,2rem)] leading-[1.2] tracking-[-0.025em]"
                   >
-                    {v.title}
-                  </span>
-                </span>
-                <p className="text-[16px] leading-relaxed text-slate md:pb-2">{v.text}</p>
-              </Rise>
-            </li>
-          ))}
-        </ul>
+                    {cur.text}
+                  </motion.p>
+                </AnimatePresence>
+              </div>
+            </div>
+          </>
+        )}
       </div>
     </section>
   );

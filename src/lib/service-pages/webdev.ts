@@ -1,8 +1,9 @@
 import type { ServicePage } from "./types";
 
 /**
- * Web Development. Signature "web-chain": `signature.tokens` is the
- * website-to-marketing chain (first = the website, last = the outcome);
+ * Web Development. Signature "web-chain": `signature.tokens` are
+ * "Name: what the website gives it"; the first is the hub (the website), the
+ * rest are its connections, the last being the outcome (leads);
  * `signature.items` is the after-launch care list.
  */
 export const webdev: ServicePage = {
@@ -51,7 +52,15 @@ export const webdev: ServicePage = {
     label: "Built for marketing",
     lines: ["Built for marketing", "from *day one*."],
     body: "We build with the rest of your growth stack in mind, so development, SEO, paid ads, analytics and conversion work together instead of as disconnected pieces.",
-    tokens: ["Website", "SEO", "Ads", "Social", "Email", "Analytics", "Leads"],
+    tokens: [
+      "Website: Where every channel lands",
+      "SEO: Clean structure, fast pages and markup search engines can read",
+      "Ads: Landing pages that load fast and keep the ad's promise",
+      "Social: Pages that share well, with pixels in place from launch",
+      "Email: Forms and sign-ups that feed your lists and automations",
+      "Analytics: Events and conversions tracked from the first visit",
+      "Leads: Enquiries routed to your inbox or CRM, ready for follow-up",
+    ],
     items: [
       { title: "Website updates", text: "Content and functionality kept current as your business changes." },
       { title: "Security monitoring", text: "Ongoing security checks and technical hygiene." },

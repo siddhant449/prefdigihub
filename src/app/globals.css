@@ -45,6 +45,10 @@
   @keyframes blink {
     to { visibility: hidden; }
   }
+  @keyframes glow-breathe {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(3%, -4%, 0) scale(1.08); }
+  }
 }
 
 @layer base {

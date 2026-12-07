@@ -7,6 +7,7 @@ import { SmartLink } from "@/components/ui/smart-link";
 import { dur, ease } from "@/lib/motion";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { Heading } from "@/components/service/parts";
+import { Columns, Glow } from "@/components/ui/atmosphere";
 
 /**
  * About hero: the title in very large type and, beside it, a short ledger of
@@ -32,7 +33,10 @@ export function AboutHero() {
 
   return (
     <section id="top" className="relative overflow-hidden bg-mist pt-[clamp(6.5rem,15svh,9rem)] pb-[clamp(2.5rem,7svh,4.5rem)] text-ink">
-      <div className="container-x">
+      <Glow tone="ice" className="-top-[22vw] -right-[14vw] size-[64vw]" />
+      <Glow tone="brand" className="-bottom-[26vw] -left-[18vw] size-[50vw]" drift={60} />
+      <Columns />
+      <div className="relative container-x">
         <motion.div {...enter(0)} className="mono-label flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 text-slate">
           <nav aria-label="Breadcrumb">
             <ol className="flex items-baseline gap-2">

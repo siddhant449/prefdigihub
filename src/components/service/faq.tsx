@@ -1,96 +1,129 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
 import { Plus } from "lucide-react";
 import { useId, useState } from "react";
 import type { ServicePage } from "@/lib/service-pages";
 import { contact } from "@/lib/content";
-import { ChapterHead } from "@/components/ui/chapter-head";
 import { RollLink } from "@/components/ui/text/roll-link";
 import { cn } from "@/lib/utils";
-import { ease } from "@/lib/motion";
-import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
-import { Heading, Rise } from "./parts";
+import { Glow } from "@/components/ui/atmosphere";
+import { Heading, Rise, pad2 } from "./parts";
 
-/** 07 FAQ: a pinned heading with a human contact, the answers open in place one at a time. */
+/**
+ * FAQ (all service pages): opens with the heading alone at display size and a
+ * human contact set small at its foot, then a full-width numbered accordion
+ * (Hello Monday / Cuberto). Questions are large, numbered in serif; an answer
+ * opens with grid rows 0fr to 1fr (0.5s, .16,1,.3,1), its "+" turns 45deg,
+ * and the other questions step back to 55% while one is open.
+ */
 export function ServiceFaq({ page, title }: { page: ServicePage; title: string }) {
-  const [open, setOpen] = useState(0);
+  const [open, setOpen] = useState(-1);
+  const any = open !== -1;
   return (
-    <section className="relative bg-surface py-[clamp(4rem,12svh,8rem)] text-ink">
-      <div className="container-x">
-        <ChapterHead index="07" label="FAQ" note={`${title} questions`} />
-        <div className="mt-[clamp(2rem,6svh,4rem)] grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-4">
-            <div className="lg:sticky lg:top-[clamp(6rem,16svh,9rem)]">
-              <Heading lines={["Clear answers", "before you *start*"]} className="text-[clamp(2rem,min(3.4vw,6.5svh),3.75rem)]" />
-              <Rise delay={0.15}>
-                <p className="mt-5 max-w-[22rem] text-[16px] leading-relaxed text-slate">
-                  Something else on your mind? Talk to a person, not a form.
-                </p>
-                <p className="mt-4 flex flex-col items-start gap-1 text-[16px] font-medium">
-                  <RollLink href={contact.phoneHref} className="text-ink">
-                    {contact.phone}
-                  </RollLink>
-                  <RollLink href={contact.emailHref} className="text-ink">
-                    {contact.email}
-                  </RollLink>
-                </p>
-              </Rise>
-            </div>
-          </div>
-
-          <ul className="border-b border-line lg:col-span-8">
-            {page.faqs.map((f, i) => (
-              <FaqItem key={f.q} q={f.q} a={f.a} open={open === i} onToggle={() => setOpen((o) => (o === i ? -1 : i))} />
-            ))}
-          </ul>
+    <section
+      aria-label={`${title} questions`}
+      className="relative overflow-hidden bg-surface pt-[clamp(4.5rem,13svh,8.5rem)] pb-[clamp(3rem,8svh,5rem)] text-ink"
+    >
+      <Glow tone="ice" className="-top-[16vw] -right-[14vw] size-[52vw]" />
+      <div className="relative container-x">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <Heading
+            lines={["Clear answers", "before you *start*"]}
+            className="text-[clamp(2.75rem,min(7.2vw,12svh),7.75rem)] leading-[0.95] tracking-[-0.05em] lg:col-span-8"
+          />
+          <Rise delay={0.15} className="lg:col-span-4 lg:justify-self-end">
+            <p className="max-w-[20rem] text-[16px] leading-relaxed text-slate">Something else on your mind? Talk to a person, not a form.</p>
+            <p className="mt-3 flex flex-col items-start gap-1 text-[16px] font-medium">
+              <RollLink href={contact.phoneHref} className="text-ink">
+                {contact.phone}
+              </RollLink>
+              <RollLink href={contact.emailHref} className="text-ink">
+                {contact.email}
+              </RollLink>
+            </p>
+          </Rise>
         </div>
+
+        <ul className="mt-[clamp(2.5rem,8svh,5rem)] border-b border-line">
+          {page.faqs.map((f, i) => (
+            <FaqItem
+              key={f.q}
+              n={i + 1}
+              q={f.q}
+              a={f.a}
+              open={open === i}
+              dim={any && open !== i}
+              onToggle={() => setOpen((o) => (o === i ? -1 : i))}
+            />
+          ))}
+        </ul>
       </div>
     </section>
   );
 }
 
-function FaqItem({ q, a, open, onToggle }: { q: string; a: string; open: boolean; onToggle: () => void }) {
+function FaqItem({
+  n,
+  q,
+  a,
+  open,
+  dim,
+  onToggle,
+}: {
+  n: number;
+  q: string;
+  a: string;
+  open: boolean;
+  dim: boolean;
+  onToggle: () => void;
+}) {
   const id = useId();
-  const reduce = useSafeReducedMotion();
   return (
-    <li className="border-t border-line">
+    <li
+      className={cn(
+        "border-t border-line transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:opacity-100 focus-within:opacity-100",
+        dim ? "opacity-55" : "opacity-100",
+      )}
+    >
       <h3>
         <button
           type="button"
           aria-expanded={open}
           aria-controls={id}
           onClick={onToggle}
-          className="grid w-full grid-cols-[1fr_auto] items-center gap-6 py-[clamp(1.1rem,2.6svh,1.5rem)] text-left transition-colors hover:text-brand focus-visible:text-brand"
+          className="group grid w-full grid-cols-[clamp(2.75rem,5vw,5rem)_1fr_auto] items-baseline gap-x-[clamp(0.75rem,2vw,2rem)] py-[clamp(1.25rem,3.2svh,2rem)] text-left"
         >
-          <span className="font-display text-[clamp(1.15rem,1.6vw,1.45rem)] leading-snug font-medium tracking-[-0.02em]">{q}</span>
+          <span className="em-serif text-[clamp(1.75rem,2.6vw,2.6rem)] leading-none text-brand">{pad2(n)}</span>
+          <span className="font-display text-[clamp(1.5rem,2.3vw,2.35rem)] leading-[1.12] font-medium tracking-[-0.035em] transition-colors duration-300 group-hover:text-brand group-focus-visible:text-brand">
+            {q}
+          </span>
           <span
             aria-hidden
             className={cn(
-              "grid size-10 place-items-center rounded-full border transition-[transform,background-color,border-color,color] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)]",
-              open ? "rotate-45 border-ink bg-ink text-on-ink" : "border-line text-ink",
+              "grid size-11 translate-y-[0.15em] place-items-center self-start rounded-full border transition-[transform,background-color,border-color,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+              open ? "rotate-45 border-ink bg-ink text-on-ink" : "border-line text-ink group-hover:border-ink",
             )}
           >
-            <Plus size={17} />
+            <Plus size={18} />
           </span>
         </button>
       </h3>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            id={id}
-            role="region"
-            aria-label={q}
-            className="overflow-hidden"
-            initial={reduce ? false : { height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={reduce ? undefined : { height: 0, opacity: 0 }}
-            transition={{ duration: 0.5, ease: ease.out }}
-          >
-            <p className="max-w-[46rem] pr-14 pb-6 text-[16px] leading-relaxed text-slate">{a}</p>
-          </motion.div>
+      <div
+        id={id}
+        role="region"
+        aria-label={q}
+        inert={!open}
+        className={cn(
+          "grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
+          open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
         )}
-      </AnimatePresence>
+      >
+        <div className="overflow-hidden">
+          <p className="max-w-[48rem] pb-[clamp(1.5rem,4svh,2.25rem)] pl-[calc(clamp(2.75rem,5vw,5rem)+clamp(0.75rem,2vw,2rem))] text-[17px] leading-relaxed text-slate sm:pr-14">
+            {a}
+          </p>
+        </div>
+      </div>
     </li>
   );
 }
