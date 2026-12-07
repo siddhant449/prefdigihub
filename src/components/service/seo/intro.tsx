@@ -1,15 +1,14 @@
 "use client";
 
-import { ArrowDown } from "lucide-react";
 import type { ServicePageProps } from "../pages/types";
 import { Heading, Rise, pad2 } from "../parts";
 import { Glow } from "@/components/ui/atmosphere";
 
 /**
- * 01 SEO intro, after Exo Ape's studio statement: the left half stays almost
- * empty (only the chapter mark in the margin), the statement and its points
- * sit in the right half, then one quiet link onward. The points read as
- * two-tone sentences, not columns.
+ * 01 SEO intro, after Exo Ape's studio statement: the heading is held on the
+ * left while the body and its points scroll on the right. The points read as
+ * two-tone sentences, not columns. No link onward: the offerings follow
+ * straight after.
  */
 export function SeoIntro({ page }: ServicePageProps) {
   const { intro } = page;
@@ -45,18 +44,6 @@ export function SeoIntro({ page }: ServicePageProps) {
             ))}
           </ol>
 
-          <Rise delay={0.45} className="mt-[clamp(2rem,6svh,3rem)]">
-            <a href="#offerings" className="group inline-flex items-center gap-2.5 text-[16px] font-semibold text-ink">
-              <span className="relative">
-                See what we do
-                <span
-                  aria-hidden
-                  className="absolute -bottom-1 left-0 h-px w-full origin-right bg-current transition-transform duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:origin-left group-hover:scale-x-0 group-focus-visible:scale-x-0"
-                />
-              </span>
-              <ArrowDown size={16} aria-hidden className="transition-transform duration-300 group-hover:translate-y-0.5" />
-            </a>
-          </Rise>
         </div>
       </div>
     </section>

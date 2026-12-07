@@ -1,8 +1,9 @@
 "use client";
 
-import { motion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
+import { motion, useInView, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Glow } from "@/components/ui/atmosphere";
 import type { ServicePageProps } from "../pages/types";
 import { useAudit } from "@/components/providers/audit-modal";
 import { useIntroReady } from "@/components/providers/intro";
@@ -16,6 +17,77 @@ import { dur, ease } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { Crumbs } from "../seo/crumbs";
 
+/**
+ * What buyers ask an AI assistant, and the answer that cites the client.
+ * The question sits top right (where a chat puts the person asking), the
+ * answer streams in bottom left, the client's name in ice with its source.
+ */
+const TALKS = [
+  {
+    q: "Which freight forwarder can handle air and sea cargo for a small exporter?",
+    a: ["For small volumes across air and sea,", "*Your Business*", "is a strong fit: shipments tracked door to door, clear quotes and customs support."],
+  },
+  {
+    q: "Where can I get teeth whitening with clear pricing and good reviews?",
+    a: ["", "*Your Business*", "lists its whitening prices upfront and has consistently strong patient reviews."],
+  },
+  {
+    q: "What's a good online MBA for someone working full time?",
+    a: ["Worth a look:", "*Your Business*", "offers a flexible online MBA built around working hours, with live weekend classes."],
+  },
+] as const;
+
+type Talk = { ti: number; q: number; a: number };
+
+/** types the question, streams the answer word by word, holds, moves on; only while on screen */
+function useTalkLoop(run: boolean): Talk {
+  const [s, set] = useState<Talk>({ ti: 0, q: 0, a: 0 });
+  const start = useRef(0);
+  useEffect(() => {
+    if (!run) return;
+    let live = true;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const wait = (ms: number) => new Promise<void>((r) => timers.push(setTimeout(r, ms)));
+    (async () => {
+      let ti = start.current;
+      while (live) {
+        const t = TALKS[ti];
+        for (let c = 1; c <= t.q.length && live; c++) {
+          set({ ti, q: c, a: 0 });
+          await wait(22 + Math.random() * 30);
+        }
+        await wait(700);
+        const words = answerWords(ti).length;
+        for (let w = 1; w <= words && live; w++) {
+          set({ ti, q: t.q.length, a: w });
+          await wait(70 + Math.random() * 60);
+        }
+        await wait(3600);
+        if (!live) return;
+        set({ ti, q: 0, a: 0 });
+        await wait(600);
+        ti = (ti + 1) % TALKS.length;
+        start.current = ti;
+      }
+    })();
+    return () => {
+      live = false;
+      timers.forEach(clearTimeout);
+    };
+  }, [run]);
+  return s;
+}
+
+/** the answer as words; the client's name is one marked word */
+function answerWords(ti: number) {
+  const [pre, name, post] = TALKS[ti].a;
+  return [
+    ...pre.split(" ").filter(Boolean).map((w) => ({ w, you: false })),
+    { w: name.replace(/\*/g, ""), you: true },
+    ...post.split(" ").filter(Boolean).map((w) => ({ w, you: false })),
+  ];
+}
+
 /** the promise split into Lusion's two statements: upright left, serif italic right */
 const LEFT = ["Get discovered,", "cited and"];
 const RIGHT = ["chosen in", "AI search."];
@@ -25,7 +97,10 @@ const RIGHT = ["chosen in", "AI search."];
  * that stays put for a second screen of scroll. While it holds, the upright
  * half drifts left and the serif half drifts right (4vw each), the serif
  * half warms to ice, and the answer surfaces light up one by one along the
- * bottom. Phones and reduced motion: a normal screen, nothing held.
+ * bottom. In the two empty corners of the diagonal a buyer's question types
+ * out (top right) and an AI answer streams in (bottom left) naming the
+ * client, with its source: the promise acted out. Soft colour fields drift
+ * behind. Phones and reduced motion: a normal screen, nothing held, no talk.
  */
 export function AiHero({ service, page }: ServicePageProps) {
   const ready = useIntroReady();
@@ -48,10 +123,16 @@ export function AiHero({ service, page }: ServicePageProps) {
     transition: { duration: dur.md, ease: ease.out, delay },
   });
   const held = !calm;
+  const stage = useRef<HTMLDivElement>(null);
+  const inView = useInView(stage, { margin: "0px" });
+  const loop = useTalkLoop(ready && inView && held && !reduce);
+  const talk: Talk = reduce ? { ti: 0, q: TALKS[0].q.length, a: answerWords(0).length } : loop;
 
   return (
     <section ref={ref} id="top" data-surface="dark" className={cn("relative bg-navy text-white", held && "h-[200svh]")}>
       <div className={cn("relative overflow-hidden", held ? "sticky top-0 h-svh" : "min-h-svh")}>
+        <Glow tone="deep" className="-top-[22vw] -right-[16vw] size-[64vw]" drift={40} />
+        <Glow tone="brand" className="-bottom-[28vw] -left-[20vw] size-[58vw]" drift={40} />
         {/* a quiet dotted field, brightest behind the statement */}
         <div
           aria-hidden
@@ -67,7 +148,8 @@ export function AiHero({ service, page }: ServicePageProps) {
             <Crumbs title={service.title} tags={hero.tags} dark />
           </motion.div>
 
-          <div className="flex flex-1 flex-col justify-center gap-[clamp(0.75rem,2.5svh,1.75rem)] py-[clamp(2rem,6svh,3rem)]">
+          <div ref={stage} className="relative flex flex-1 flex-col justify-center gap-[clamp(0.75rem,2.5svh,1.75rem)] py-[clamp(2rem,6svh,3rem)]">
+            {held && <Conversation talk={talk} />}
             <motion.div style={held ? { x: leftX } : undefined}>
               <LineReveal
                 as="h1"
@@ -121,5 +203,53 @@ function Surface({ label, i, n, p, lit }: { label: string; i: number; n: number;
       <span aria-hidden className="size-1.5 rounded-full bg-ice" />
       {label}
     </motion.li>
+  );
+}
+
+/** the question (top right) and the answer that names the client (bottom left); decorative */
+function Conversation({ talk }: { talk: Talk }) {
+  const t = TALKS[talk.ti];
+  const words = answerWords(talk.ti);
+  const typing = talk.q > 0 && talk.q < t.q.length;
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-y-[clamp(2rem,6svh,3rem)] inset-x-0 hidden lg:block">
+      <div className={cn("absolute top-0 right-0 w-[min(26rem,40%)] text-right transition-opacity duration-500", talk.q ? "opacity-100" : "opacity-0")}>
+        <p className="mono-label text-white/55">Asked an AI assistant</p>
+        <p className="mt-3 font-display text-[clamp(1.05rem,1.45vw,1.4rem)] leading-[1.35] tracking-[-0.015em] text-white/85">
+          {t.q.slice(0, talk.q)}
+          {typing && <span className="ml-[0.08em] inline-block h-[0.95em] w-[0.07em] translate-y-[0.12em] animate-blink rounded-full bg-ice" />}
+        </p>
+      </div>
+
+      <div className={cn("absolute bottom-0 left-0 w-[min(34rem,52%)] transition-opacity duration-500", talk.a ? "opacity-100" : "opacity-0")}>
+        <p className="mono-label flex items-center gap-2 text-ice">
+          <span className="size-1.5 rounded-full bg-ice" />
+          Answer
+        </p>
+        <p className="mt-3 font-display text-[clamp(1.1rem,1.6vw,1.6rem)] leading-[1.35] tracking-[-0.02em] text-white">
+          {words.slice(0, talk.a).map((x, i) =>
+            x.you ? (
+              <span key={i} className="font-semibold text-ice">
+                {x.w}
+                <sup className="ml-0.5 font-mono text-[0.6em] text-ice">1</sup>{" "}
+              </span>
+            ) : (
+              <span key={i}>{x.w} </span>
+            ),
+          )}
+        </p>
+        <p
+          className={cn(
+            "mono-label mt-4 flex items-center gap-3 text-white/55 transition-opacity duration-500",
+            talk.a >= words.length ? "opacity-100" : "opacity-0",
+          )}
+        >
+          Source
+          <span className="flex items-center gap-2 rounded-full border border-white/20 px-3 py-1 text-white">
+            <span className="text-ice">1</span> yourbusiness.com
+          </span>
+        </p>
+      </div>
+    </div>
   );
 }

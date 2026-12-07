@@ -11,7 +11,7 @@ import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { accent, plain } from "@/components/ui/text/accent";
 import type { ServicePageProps } from "../pages/types";
 import { Crumbs, expo } from "../email/kit";
-import { WebWindow } from "./window";
+import { SiteBuild } from "./site-build";
 import { Glow } from "@/components/ui/atmosphere";
 
 /**
@@ -20,8 +20,8 @@ import { Glow } from "@/components/ui/atmosphere";
  * into place 150ms apart and settling over almost two seconds. The sub and
  * the action sit under them; a ring of type turns in the bottom right where
  * Exo Ape writes "Scroll to explore". On scroll the lines part sideways.
- * Under the hero, a wide workspace photo opens from the container width to
- * the full screen as it scrolls up (see WebWindow).
+ * Under the hero, a sample business site builds itself on a loop in a
+ * browser window and reflows to tablet and phone (see SiteBuild).
  */
 export function WebHero({ service, page }: ServicePageProps) {
   const ready = useIntroReady();
@@ -101,7 +101,7 @@ export function WebHero({ service, page }: ServicePageProps) {
         </div>
       </div>
     </section>
-    <WebWindow />
+    <SiteBuild />
     </>
   );
 }

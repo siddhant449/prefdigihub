@@ -1,53 +1,63 @@
 "use client";
 
-import { motion, useInView, useScroll, useTransform } from "motion/react";
-import { useLayoutEffect, useRef, useState } from "react";
+import { animate, motion, useInView, useMotionValue, useTransform, type MotionValue } from "motion/react";
+import { BarChart3, ClipboardCheck, Compass, MessageCircle, PenTool, Search } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import type { ServicePageProps } from "../pages/types";
 import { useCalmMotion } from "@/components/ui/use-calm-motion";
+import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { cn } from "@/lib/utils";
 import { pad2 } from "../parts";
 import { WordRise } from "./kit";
 import { Glow } from "@/components/ui/atmosphere";
 
-const tones = [
-  "bg-ink text-on-ink",
-  "bg-surface text-ink border border-line",
-  "bg-brand text-white",
-  "bg-surface text-ink border border-line",
-  "bg-navy text-white",
-  "bg-ice text-[#0b1220]",
-];
+/** one glyph per step, in step order (Discover, Audit, Strategize, Create, Engage, Optimize) */
+const GLYPHS = [Search, ClipboardCheck, Compass, PenTool, MessageCircle, BarChart3];
+
+/** seconds each step holds the spotlight */
+const HOLD = 3.6;
 
 /**
- * Social process (Rejouice "at a glance" recipe): a header row (label and
- * heading left, the promise right), then a row of wide cards. As the row comes
- * into view each card tips up from 45 degrees back and 200px below (0.7s,
- * cubic-bezier(.52,0,0,1), 0.1s apart); afterwards the whole row drifts left
- * with the scroll so the last steps slide into view. Calm: a swipe row.
+ * Social process as a story sequence: all six steps sit side by side, always
+ * readable, each under its own segment of a stories-style progress bar. Once
+ * the row is in view the bars fill one after another on their own, lighting
+ * each step as its turn comes, and the sequence loops. Every word stays
+ * visible the whole time, so nothing needs pausing; clicking (or focusing) a
+ * step jumps there. Nothing moves with the scroll.
+ * Phones and reduced motion: the same steps stacked, every bar full.
  */
 export function SocialProcess({ page }: ServicePageProps) {
   const p = page.process;
+  const n = p.steps.length;
   const calm = useCalmMotion();
-  const section = useRef<HTMLElement>(null);
-  const track = useRef<HTMLOListElement>(null);
-  const inView = useInView(track, { once: true, margin: "0px 0px -15% 0px" });
-  const [dist, setDist] = useState(0);
+  const reduce = useSafeReducedMotion();
+  const row = useRef<HTMLOListElement>(null);
+  const inView = useInView(row, { margin: "0px 0px -15% 0px" });
+  const [active, setActive] = useState(0);
+  const fill = useMotionValue(0);
+  const still = calm || reduce;
 
-  useLayoutEffect(() => {
-    const el = track.current;
-    if (!el || calm) return;
-    const measure = () => setDist(Math.max(0, el.scrollWidth - el.clientWidth));
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [calm]);
+  // fill the active bar, then hand over to the next step
+  useEffect(() => {
+    if (still || !inView) return;
+    const c = animate(fill, 1, {
+      duration: HOLD * (1 - fill.get()),
+      ease: "linear",
+      onComplete: () => {
+        fill.set(0);
+        setActive((a) => (a + 1) % n);
+      },
+    });
+    return () => c.stop();
+  }, [active, inView, still, fill, n]);
 
-  const { scrollYProgress } = useScroll({ target: section, offset: ["start end", "end start"] });
-  const x = useTransform(scrollYProgress, [0.25, 0.85], [0, -dist]);
+  const jump = (i: number) => {
+    fill.set(0);
+    setActive(i);
+  };
 
   return (
-    <section ref={section} id="process" className="relative scroll-mt-24 overflow-hidden bg-mist py-[clamp(4.5rem,13svh,8.5rem)] text-ink">
+    <section id="process" className="relative scroll-mt-24 overflow-hidden bg-mist py-[clamp(4.5rem,13svh,8.5rem)] text-ink">
       <Glow tone="brand" className="top-[20%] -left-[22vw] size-[52vw]" />
       <Glow tone="ice" className="-right-[18vw] -bottom-[16vw] size-[46vw]" drift={60} />
       <div className="relative container-x flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
@@ -63,36 +73,102 @@ export function SocialProcess({ page }: ServicePageProps) {
         <p className="max-w-[24rem] text-[17px] leading-relaxed text-slate">{p.body}</p>
       </div>
 
-      <div className="relative mt-[clamp(2.5rem,7svh,4.5rem)]">
-        <motion.ol
-          ref={track}
-          style={calm ? undefined : { x }}
-          className={cn(
-            "flex gap-[clamp(1rem,2vw,1.875rem)] px-[var(--container-pad)] [perspective:1400px]",
-            calm && "snap-x snap-mandatory overflow-x-auto pb-4 [scrollbar-width:none]",
-          )}
+      <div className="relative container-x mt-[clamp(2.5rem,7svh,4.5rem)]">
+        <ol
+          ref={row}
+          className="grid gap-x-[clamp(1rem,1.8vw,1.75rem)] gap-y-10 sm:grid-cols-2 lg:grid-cols-6"
         >
           {p.steps.map((s, i) => (
-            <motion.li
+            <Step
               key={s.title}
-              initial={calm ? false : { rotateX: 45, y: 200, opacity: 0 }}
-              animate={calm || inView ? { rotateX: 0, y: 0, opacity: 1 } : undefined}
-              transition={{ duration: 0.7, ease: [0.52, 0, 0, 1], delay: 0.1 * i }}
-              style={{ transformOrigin: "50% 100%" }}
-              className={cn(
-                "flex h-[clamp(19rem,50svh,26rem)] w-[min(82vw,clamp(17rem,31vw,28rem))] shrink-0 snap-start flex-col justify-between rounded-[22px] p-[clamp(1.25rem,2vw,2rem)]",
-                tones[i % tones.length],
-              )}
-            >
-              <span className="em-serif block text-[clamp(4rem,6.2vw,6.5rem)] leading-[0.85]">{pad2(i + 1)}</span>
-              <div>
-                <h3 className="font-display text-[clamp(1.5rem,2.1vw,2rem)] leading-[1.05] font-medium tracking-[-0.03em]">{s.title}</h3>
-                <p className="mt-3 max-w-[22rem] text-[16px] leading-relaxed opacity-85">{s.text}</p>
-              </div>
-            </motion.li>
+              i={i}
+              title={s.title}
+              text={s.text}
+              state={still ? "done" : i === active ? "active" : i < active ? "done" : "next"}
+              fill={fill}
+              onPick={() => jump(i)}
+              interactive={!still}
+            />
           ))}
-        </motion.ol>
+        </ol>
+        {!still && (
+          <p className="mono-label mt-8 text-slate" aria-hidden>
+            {pad2(active + 1)} / {pad2(n)}
+          </p>
+        )}
       </div>
     </section>
+  );
+}
+
+function Step({
+  i,
+  title,
+  text,
+  state,
+  fill,
+  onPick,
+  interactive,
+}: {
+  i: number;
+  title: string;
+  text: string;
+  state: "active" | "done" | "next";
+  fill: MotionValue<number>;
+  onPick: () => void;
+  interactive: boolean;
+}) {
+  const Glyph = GLYPHS[i % GLYPHS.length];
+  const width = useTransform(fill, (v) => `${v * 100}%`);
+  const on = state === "active";
+  return (
+    <li>
+      <button
+        type="button"
+        disabled={!interactive}
+        onClick={onPick}
+        onFocus={onPick}
+        aria-current={on ? "step" : undefined}
+        className="group block w-full text-left outline-none disabled:cursor-default"
+      >
+        {/* the story segment */}
+        <span aria-hidden className="block h-[3px] w-full overflow-hidden rounded-full bg-ink/12">
+          {state === "active" ? (
+            <motion.span className="block h-full rounded-full bg-brand" style={{ width }} />
+          ) : (
+            <span className={cn("block h-full rounded-full bg-brand transition-[width] duration-500", state === "done" ? "w-full" : "w-0")} />
+          )}
+        </span>
+
+        <span className="mt-5 flex items-center justify-between">
+          <span
+            className={cn(
+              "em-serif text-[clamp(2.75rem,3.6vw,3.75rem)] leading-none transition-colors duration-500",
+              on ? "text-brand" : "text-ink/35",
+            )}
+          >
+            {pad2(i + 1)}
+          </span>
+          <span
+            aria-hidden
+            className={cn(
+              "grid size-11 place-items-center rounded-full border transition-all duration-500",
+              on ? "scale-110 border-brand bg-brand text-white" : "border-line bg-surface text-slate",
+            )}
+          >
+            <Glyph size={18} strokeWidth={1.7} />
+          </span>
+        </span>
+        <span
+          className={cn(
+            "mt-4 block font-display text-[clamp(1.35rem,1.7vw,1.75rem)] leading-[1.08] font-medium tracking-[-0.03em] transition-colors duration-500",
+            on ? "text-brand" : "text-ink",
+          )}
+        >
+          {title}
+        </span>
+        <span className="mt-2.5 block text-[15px] leading-relaxed text-slate group-focus-visible:text-ink">{text}</span>
+      </button>
+    </li>
   );
 }

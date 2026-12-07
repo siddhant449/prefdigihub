@@ -16,22 +16,62 @@ import { Heading } from "../parts";
 import { Crumbs } from "./crumbs";
 
 /**
- * What real customers type, across the industries we work with. The stem is
- * typed into the field; the suggestions complete it the way search engines
- * suggest them, the typed part regular and the completion bold.
+ * What real customers search for, across the industries we work with. The
+ * stem is typed; the suggestions complete it the way search engines do (typed
+ * part regular, completion bold). One is picked, the results come in, and the
+ * client's own site climbs from third to first: the promise of the page.
+ * The other results are generic stand-ins, not real sites.
  */
 const QUERIES = [
-  { stem: "teeth whitening", rest: ["cost", "clinic reviews", "before and after"] },
-  { stem: "running shoes for", rest: ["flat feet", "beginners", "trail and road"] },
-  { stem: "freight forwarder for", rest: ["small exporters", "ecommerce brands", "air and sea cargo"] },
-  { stem: "online mba for", rest: ["working professionals", "career switchers", "finance"] },
+  {
+    stem: "freight forwarding",
+    rest: ["company", "rates", "for ecommerce"],
+    others: [
+      { site: "freightdirectory.com", title: "Top 20 freight forwarders, compared" },
+      { site: "cargomarket.com", title: "Get quotes from freight forwarders" },
+    ],
+    you: "Air, sea and road freight, tracked door to door",
+  },
+  {
+    stem: "teeth whitening",
+    rest: ["clinic", "cost", "at home"],
+    others: [
+      { site: "dentalfinder.com", title: "Compare dental clinics and reviews" },
+      { site: "healthguide.com", title: "Teeth whitening: costs and how it works" },
+    ],
+    you: "Professional teeth whitening, booked in two minutes",
+  },
+  {
+    stem: "running shoes for",
+    rest: ["flat feet", "beginners", "trail and road"],
+    others: [
+      { site: "shoereviews.com", title: "The 12 best running shoes for flat feet" },
+      { site: "megamarket.com", title: "Running shoes: thousands of styles" },
+    ],
+    you: "Running shoes fitted for flat feet, free returns",
+  },
+  {
+    stem: "online mba",
+    rest: ["programs", "fees", "for working professionals"],
+    others: [
+      { site: "coursecompare.com", title: "Compare online MBA programs and fees" },
+      { site: "edureview.com", title: "Is an online MBA worth it?" },
+    ],
+    you: "A flexible online MBA, built around your job",
+  },
 ] as const;
 
-type Loop = { qi: number; text: string; open: boolean; hi: number };
+/** the suggestion each query picks */
+const PICK = 0;
 
-/** types, suggests, highlights one completion, clears, moves on; only while on screen */
+type Mode = "closed" | "suggest" | "results";
+type Loop = { qi: number; text: string; mode: Mode; hi: number; top: boolean };
+
+const full = (qi: number) => `${QUERIES[qi].stem} ${QUERIES[qi].rest[PICK]}`;
+
+/** types, suggests, picks, shows results where the client climbs to first, clears; only while on screen */
 function useQueryLoop(run: boolean): Loop {
-  const [s, set] = useState<Loop>({ qi: 0, text: "", open: false, hi: -1 });
+  const [s, set] = useState<Loop>({ qi: 0, text: "", mode: "closed", hi: -1, top: false });
   const start = useRef(0);
 
   useEffect(() => {
@@ -44,18 +84,24 @@ function useQueryLoop(run: boolean): Loop {
       while (live) {
         const q = QUERIES[qi];
         for (let c = 1; c <= q.stem.length && live; c++) {
-          set({ qi, text: q.stem.slice(0, c), open: c >= 2, hi: -1 });
+          set({ qi, text: q.stem.slice(0, c), mode: c >= 2 ? "suggest" : "closed", hi: -1, top: false });
           await wait(55 + Math.random() * 75);
         }
-        await wait(700);
-        const pick = qi % 3;
-        for (let h = 0; h <= pick && live; h++) {
-          set((v) => ({ ...v, hi: h }));
-          await wait(h === pick ? 1700 : 420);
-        }
-        for (let c = q.stem.length - 1; c >= 0 && live; c--) {
-          set((v) => ({ ...v, text: q.stem.slice(0, c), open: c >= 2, hi: -1 }));
-          await wait(24);
+        await wait(650);
+        if (!live) return;
+        set((v) => ({ ...v, hi: PICK }));
+        await wait(900);
+        if (!live) return;
+        // enter: the field takes the full query and the results come in, the client third
+        set((v) => ({ ...v, text: full(qi), mode: "results", hi: -1, top: false }));
+        await wait(1100);
+        if (!live) return;
+        set((v) => ({ ...v, top: true }));
+        await wait(2800);
+        const t = full(qi);
+        for (let c = t.length - 1; c >= 0 && live; c--) {
+          set((v) => ({ ...v, text: t.slice(0, c), mode: "closed" }));
+          await wait(20);
         }
         await wait(420);
         qi = (qi + 1) % QUERIES.length;
@@ -73,11 +119,12 @@ function useQueryLoop(run: boolean): Loop {
 
 /**
  * SEO hero: the page opens on what the customer does. An oversized search
- * field types real queries; the suggestions beneath it complete the typed
- * prefix live, the completion set bold, one is picked, the field clears and
- * the next query begins. Soft brand colour fields drift behind; the promise and actions sit
- * in the row beneath. Sized by the screen height so the whole hero fits the
- * first view. Reduced motion: one query, its suggestions shown, still.
+ * field types real queries; the suggestions beneath complete the typed prefix
+ * live, one is picked, and the results come in with the client's site third;
+ * it climbs to first and lights up, then the next query begins. Soft brand
+ * colour fields drift behind; the promise and actions sit in the row beneath.
+ * Sized by the screen height so the whole hero fits the first view.
+ * Reduced motion: one query's results, the client already first.
  */
 export function SeoHero({ service, page }: ServicePageProps) {
   const ready = useIntroReady();
@@ -90,7 +137,7 @@ export function SeoHero({ service, page }: ServicePageProps) {
   const inView = useInView(stage, { margin: "0px" });
 
   const loop = useQueryLoop(ready && inView && !reduce);
-  const s: Loop = reduce ? { qi: 0, text: QUERIES[0].stem, open: true, hi: -1 } : loop;
+  const s: Loop = reduce ? { qi: 0, text: full(0), mode: "results", hi: -1, top: true } : loop;
   const q = QUERIES[s.qi];
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -124,7 +171,7 @@ export function SeoHero({ service, page }: ServicePageProps) {
             initial={reduce ? false : { opacity: 0, y: 30, scale: 0.98 }}
             animate={ready ? { opacity: 1, y: 0, scale: 1 } : undefined}
             transition={{ duration: dur.lg, ease: ease.out, delay: 0.12 }}
-            className="overflow-hidden rounded-[clamp(1.75rem,3.4vw,3rem)] border border-line bg-surface shadow-soft"
+            className="overflow-hidden rounded-[clamp(1.75rem,3.4vw,3rem)] border border-line bg-surface shadow-soft [--row:clamp(2.6rem,6.2svh,3.6rem)]"
           >
             <div className="flex h-[clamp(4.25rem,12svh,7.5rem)] items-center gap-[clamp(0.9rem,2vw,1.75rem)] px-[clamp(1.25rem,2.8vw,2.75rem)]">
               <Search className="size-[clamp(1.4rem,2.6vw,2.4rem)] shrink-0 text-slate" strokeWidth={1.6} />
@@ -137,35 +184,46 @@ export function SeoHero({ service, page }: ServicePageProps) {
               </span>
             </div>
 
-            <ul className={cn("transition-opacity duration-300", s.open ? "opacity-100" : "opacity-0")}>
-              <li className="mx-[clamp(1.25rem,2.8vw,2.75rem)] h-px bg-line" />
-              {q.rest.map((r, i) => (
-                <li
-                  key={i}
-                  className={cn(
-                    "flex h-[clamp(2.6rem,6.2svh,3.6rem)] items-center gap-[clamp(0.9rem,2vw,1.75rem)] px-[clamp(1.25rem,2.8vw,2.75rem)] transition-colors duration-300",
-                    s.hi === i ? "bg-mist" : "bg-transparent",
-                    i === q.rest.length - 1 && "mb-[clamp(0.5rem,1.4svh,1rem)]",
-                  )}
-                >
-                  <Search className="size-[clamp(1rem,1.5vw,1.35rem)] shrink-0 text-slate/70" strokeWidth={1.8} />
-                  <span className="min-w-0 truncate font-display text-[clamp(1.05rem,min(1.9vw,3.4svh),1.75rem)] tracking-[-0.02em]">
-                    <span className="text-slate">{s.text}</span>
-                    <span className="font-semibold text-ink">
-                      {q.stem.slice(s.text.length)} {r}
-                    </span>
-                  </span>
-                  <span
-                    className={cn(
-                      "mono-label ml-auto hidden shrink-0 text-brand transition-opacity duration-300 sm:block",
-                      s.hi === i ? "opacity-100" : "opacity-0",
-                    )}
-                  >
-                    Enter
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <div className="relative">
+              <div className="mx-[clamp(1.25rem,2.8vw,2.75rem)] h-px bg-line" />
+              <motion.ul
+                key={s.mode === "results" ? `r${s.qi}` : "s"}
+                initial={reduce ? false : { opacity: 0 }}
+                animate={{ opacity: s.mode === "closed" ? 0 : 1 }}
+                transition={{ duration: 0.3 }}
+                className="mb-[clamp(0.5rem,1.4svh,1rem)]"
+              >
+                {s.mode === "results"
+                  ? (s.top ? (["you", 0, 1] as const) : ([0, 1, "you"] as const)).map((id, i) => (
+                      <ResultRow key={id} id={id} q={q} rank={i + 1} first={i === 0 && id === "you"} reduce={reduce} />
+                    ))
+                  : q.rest.map((r, i) => (
+                      <li
+                        key={i}
+                        className={cn(
+                          "flex h-[var(--row)] items-center gap-[clamp(0.9rem,2vw,1.75rem)] px-[clamp(1.25rem,2.8vw,2.75rem)] transition-colors duration-300",
+                          s.hi === i ? "bg-mist" : "bg-transparent",
+                        )}
+                      >
+                        <Search className="size-[clamp(1rem,1.5vw,1.35rem)] shrink-0 text-slate/70" strokeWidth={1.8} />
+                        <span className="min-w-0 truncate font-display text-[clamp(1.05rem,min(1.9vw,3.4svh),1.75rem)] tracking-[-0.02em]">
+                          <span className="text-slate">{s.text}</span>
+                          <span className="font-semibold text-ink">
+                            {q.stem.slice(s.text.length)} {r}
+                          </span>
+                        </span>
+                        <span
+                          className={cn(
+                            "mono-label ml-auto hidden shrink-0 text-brand transition-opacity duration-300 sm:block",
+                            s.hi === i ? "opacity-100" : "opacity-0",
+                          )}
+                        >
+                          Enter
+                        </span>
+                      </li>
+                    ))}
+              </motion.ul>
+            </div>
           </motion.div>
         </motion.div>
 
@@ -192,5 +250,63 @@ export function SeoHero({ service, page }: ServicePageProps) {
         </div>
       </div>
     </section>
+  );
+}
+
+/** one search result; the client's own row is lit and labelled when it reaches the top */
+function ResultRow({
+  id,
+  q,
+  rank,
+  first,
+  reduce,
+}: {
+  id: "you" | 0 | 1;
+  q: (typeof QUERIES)[number];
+  rank: number;
+  first: boolean;
+  reduce: boolean;
+}) {
+  const you = id === "you";
+  const r = you ? { site: "yourbusiness.com", title: q.you } : q.others[id];
+  return (
+    <motion.li
+      layout={!reduce}
+      initial={reduce ? false : { opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ layout: { duration: 0.9, ease: [0.76, 0, 0.24, 1] }, default: { duration: 0.4, ease: [0.16, 1, 0.3, 1] } }}
+      className={cn(
+        "relative flex h-[var(--row)] items-center gap-[clamp(0.9rem,2vw,1.75rem)] px-[clamp(1.25rem,2.8vw,2.75rem)] transition-colors duration-700",
+        first ? "bg-brand/10 night:bg-brand/25" : "bg-transparent",
+      )}
+    >
+      <span className={cn("mono-label w-5 shrink-0 tabular-nums", first ? "text-brand" : "text-slate/70")}>{rank}</span>
+      <span
+        className={cn(
+          "grid size-[clamp(1.4rem,2vw,1.9rem)] shrink-0 place-items-center rounded-full font-display text-[13px] font-semibold uppercase",
+          you ? "bg-brand text-white" : "bg-mist text-slate",
+        )}
+      >
+        {r.site[0]}
+      </span>
+      <span className="hidden w-[clamp(10rem,16vw,15rem)] shrink-0 truncate font-mono text-[13px] text-slate md:block">{r.site}</span>
+      <span
+        className={cn(
+          "min-w-0 truncate font-display text-[clamp(1.05rem,min(1.9vw,3.4svh),1.75rem)] tracking-[-0.02em]",
+          you ? "font-semibold text-brand" : "text-ink",
+        )}
+      >
+        {r.title}
+      </span>
+      <span
+        className={cn(
+          "mono-label ml-auto hidden shrink-0 items-center gap-2 text-brand transition-opacity duration-500 sm:flex",
+          first ? "opacity-100" : "opacity-0",
+        )}
+      >
+        <span className="size-1.5 rounded-full bg-brand" />
+        No. 1
+      </span>
+    </motion.li>
   );
 }

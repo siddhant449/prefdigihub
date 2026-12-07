@@ -1,180 +1,241 @@
 "use client";
 
-import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
-import { useLayoutEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import type { ServicePageProps } from "../pages/types";
-import { useCalmMotion } from "@/components/ui/use-calm-motion";
+import { Glow } from "@/components/ui/atmosphere";
+import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { cn } from "@/lib/utils";
 import { pad2 } from "../parts";
 import { WordRise } from "./kit";
-import { Glow } from "@/components/ui/atmosphere";
 
-/** Each tile takes a social format's shape; the row alternates them. */
+/** Each card takes a social format's shape; the row alternates them. */
 const shapes = [
-  { ratio: "9:16", w: 0.5625, tone: "bg-ink text-on-ink" },
-  { ratio: "4:5", w: 0.8, tone: "bg-surface text-ink border border-line" },
-  { ratio: "1:1", w: 1, tone: "bg-brand text-white" },
-  { ratio: "4:5", w: 0.8, tone: "bg-ice text-[#0b1220]" },
-  { ratio: "9:16", w: 0.5625, tone: "bg-surface text-ink border border-line" },
-  { ratio: "1:1", w: 1, tone: "bg-navy text-white" },
+  { ratio: "9:16", w: 0.5625 },
+  { ratio: "4:5", w: 0.8 },
+  { ratio: "1:1", w: 1 },
+  { ratio: "4:5", w: 0.8 },
+  { ratio: "9:16", w: 0.5625 },
+  { ratio: "1:1", w: 1 },
 ] as const;
-
-/** Photos set between the offerings (decorative), one after every second tile. */
-const photos = [
-  { src: "/media/social-1.webp", ratio: "9:16", w: 0.5625, pos: "50% 40%" },
-  { src: "/media/social-2.webp", ratio: "4:5", w: 0.8, pos: "50% 50%" },
-  { src: "/media/social-3.webp", ratio: "9:16", w: 0.5625, pos: "50% 45%" },
-  { src: "/media/social-4.webp", ratio: "4:5", w: 0.8, pos: "45% 50%" },
-  { src: "/media/social-5.webp", ratio: "9:16", w: 0.5625, pos: "50% 50%" },
-  { src: "/media/social-6.webp", ratio: "4:5", w: 0.8, pos: "35% 50%" },
-] as const;
-
-/** the held track moves this much faster than the page scrolls, so the longer row stays brisk */
-const PACE = 1.25;
 
 /**
- * Social offerings: a held horizontal track. The section is as tall as the
- * row is wide; while it scrolls past, the viewport holds still and the row of
- * tiles slides left, a hairline counting progress. Each tile is shaped like a
- * format (9:16, 4:5, 1:1), and after every second one sits a photo of content
- * being made or watched, whose image drifts against the track (inner
- * parallax). Calm motion: a native swipe row with snap points.
+ * One photo per offering, in offering order, cropped to that card's format
+ * (Pexels, see public/media/CREDITS.md). Decorative: the card's text carries
+ * the meaning.
+ */
+const photos = [
+  { src: "/media/social-offer-01.webp", pos: "50% 40%" }, // strategy: planning wall
+  { src: "/media/social-offer-02.webp", pos: "50% 40%" }, // content: open planner
+  { src: "/media/social-offer-03.webp", pos: "50% 35%" }, // management: scrolling the feed
+  { src: "/media/social-offer-04.webp", pos: "50% 40%" }, // creative: ring light and phone
+  { src: "/media/social-offer-05.webp", pos: "50% 35%" }, // instagram: shooting a flat lay
+  { src: "/media/social-offer-06.webp", pos: "50% 35%" }, // facebook: sharing a phone
+  { src: "/media/social-offer-07.webp", pos: "50% 35%" }, // linkedin: presenting results
+  { src: "/media/social-offer-08.webp", pos: "50% 40%" }, // video: camera on a tripod
+  { src: "/media/social-offer-09.webp", pos: "50% 40%" }, // paid social: buying on a phone
+  { src: "/media/social-offer-10.webp", pos: "50% 40%" }, // community: replying to messages
+  { src: "/media/social-offer-11.webp", pos: "50% 45%" }, // creators: filming an unboxing
+  { src: "/media/social-offer-12.webp", pos: "60% 45%" }, // analytics: charts on a laptop
+] as const;
+
+/**
+ * Social offerings: a row the reader controls. Every offering is a photo card
+ * shaped like a social format (9:16, 4:5, 1:1) with its name and promise on a
+ * dark scrim. Nothing is tied to the page scroll, so the text is readable at
+ * any scroll speed: the row swipes or drags with snap points, the arrows step
+ * card by card, and a counter and hairline show where you are. Cards wipe in
+ * once as they enter view and the photo eases closer on hover.
  */
 export function SocialOfferings({ page }: ServicePageProps) {
   const { offerings } = page;
-  const calm = useCalmMotion();
-  const section = useRef<HTMLElement>(null);
-  const track = useRef<HTMLUListElement>(null);
-  const [dist, setDist] = useState(0);
-  const [at, setAt] = useState(1);
+  const reduce = useSafeReducedMotion();
+  const row = useRef<HTMLUListElement>(null);
+  const [at, setAt] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const [edges, setEdges] = useState({ start: true, end: false });
+  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
+  const [dragging, setDragging] = useState(false);
   const n = offerings.items.length;
 
-  // how far the row has to travel: its width minus the visible width
-  useLayoutEffect(() => {
-    const el = track.current;
-    if (!el || calm) return;
-    const measure = () => setDist(Math.max(0, el.scrollWidth - el.clientWidth));
-    measure();
-    const ro = new ResizeObserver(measure);
+  const cards = useCallback(() => [...(row.current?.querySelectorAll<HTMLElement>("[data-card]") ?? [])], []);
+
+  // which card sits at the start of the row, how far along the row is, and whether either end is reached
+  const sync = useCallback(() => {
+    const el = row.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    const pad = parseFloat(getComputedStyle(el).paddingLeft) || 0;
+    const left = el.scrollLeft;
+    const list = cards();
+    let i = 0;
+    list.forEach((c, k) => {
+      if (c.offsetLeft - pad <= left + 8) i = k;
+    });
+    if (left >= max - 4) i = list.length - 1;
+    setAt(i);
+    setProgress(max > 0 ? left / max : 0);
+    setEdges({ start: left <= 4, end: left >= max - 4 });
+  }, [cards]);
+
+  useEffect(() => {
+    const el = row.current;
+    if (!el) return;
+    sync();
+    el.addEventListener("scroll", sync, { passive: true });
+    const ro = new ResizeObserver(sync);
     ro.observe(el);
-    return () => ro.disconnect();
-  }, [calm]);
+    return () => {
+      el.removeEventListener("scroll", sync);
+      ro.disconnect();
+    };
+  }, [sync]);
 
-  const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end end"] });
-  const x = useTransform(scrollYProgress, [0, 1], [0, -dist]);
-  const bar = useTransform(scrollYProgress, [0, 1], [0, 1]);
-  // photos drift the other way inside their frames while the row slides left
-  const drift = useTransform(scrollYProgress, [0, 1], ["-7%", "7%"]);
-  useMotionValueEvent(scrollYProgress, "change", (v) => setAt(Math.min(n, Math.floor(v * n) + 1)));
-
-  const head = (
-    <div className="relative container-x flex flex-wrap items-end justify-between gap-6">
-      <WordRise
-        as="h2"
-        lines={offerings.lines}
-        stagger={0.05}
-        duration={0.8}
-        ease={[0.16, 1, 0.3, 1]}
-        className="font-display text-[clamp(2.1rem,min(4.2vw,7.5svh),4.5rem)] leading-[1.02] font-medium tracking-[-0.04em]"
-      />
-      <div className="flex flex-col items-end gap-3">
-        <p className="max-w-[22rem] text-right text-[16px] leading-relaxed text-slate">{offerings.body}</p>
-        {!calm && (
-          <p className="mono-label text-ink" aria-hidden>
-            {pad2(at)} / {pad2(n)}
-          </p>
-        )}
-      </div>
-    </div>
-  );
-
-  const photoTile = (k: number) => {
-    const ph = photos[k % photos.length];
-    return (
-      <li
-        key={`photo-${k}`}
-        aria-hidden
-        style={{ ["--w" as string]: ph.w }}
-        className="relative h-[var(--tile-h)] w-[calc(var(--tile-h)*var(--w))] min-w-[13rem] shrink-0 snap-start overflow-hidden rounded-[22px] bg-ink"
-      >
-        <motion.div className="absolute inset-y-0 -inset-x-[9%]" style={calm ? undefined : { x: drift }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={ph.src}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className="size-full object-cover"
-            style={{ objectPosition: ph.pos }}
-          />
-        </motion.div>
-        <span className="mono-label absolute bottom-3 left-3 rounded-full bg-black/55 px-2.5 py-1 text-white">{ph.ratio}</span>
-      </li>
-    );
+  const step = (dir: 1 | -1) => {
+    const el = row.current;
+    if (!el) return;
+    const list = cards();
+    const pad = parseFloat(getComputedStyle(el).paddingLeft) || 0;
+    const target = list[Math.max(0, Math.min(list.length - 1, at + dir))];
+    if (target) el.scrollTo({ left: target.offsetLeft - pad, behavior: reduce ? "auto" : "smooth" });
   };
 
-  const tiles = offerings.items.flatMap((it, i) => {
-    const s = shapes[i % shapes.length];
-    const text = (
-      <li
-        key={it.label}
-        style={{ ["--w" as string]: s.w }}
-        className={cn(
-          "flex h-[var(--tile-h)] w-[calc(var(--tile-h)*var(--w))] min-w-[15.5rem] shrink-0 snap-start flex-col justify-between rounded-[22px] p-[clamp(1.1rem,1.6vw,1.6rem)]",
-          s.tone,
-        )}
-      >
-        <div className="mono-label flex items-baseline justify-between gap-4 opacity-80">
-          <span>{pad2(i + 1)}</span>
-          <span>{s.ratio}</span>
-        </div>
-        <div>
-          <h3 className="font-display text-[clamp(1.35rem,1.75vw,1.7rem)] leading-[1.08] font-medium tracking-[-0.03em]">{it.label}</h3>
-          <p className="mt-2 text-[15px] leading-snug opacity-85">{it.text}</p>
-        </div>
-      </li>
-    );
-    return i % 2 === 1 ? [text, photoTile((i - 1) / 2)] : [text];
-  });
-
-  if (calm) {
-    return (
-      <section aria-label={offerings.label} className="relative bg-mist py-[clamp(4rem,12svh,7rem)] text-ink">
-        {head}
-        <ul
-          ref={track}
-          className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--container-pad)] pb-4 [--tile-h:26rem] [scrollbar-width:none]"
-        >
-          {tiles}
-        </ul>
-      </section>
-    );
-  }
+  // mouse drag (touch and trackpads scroll natively)
+  const onDown = (e: ReactPointerEvent<HTMLUListElement>) => {
+    if (e.pointerType !== "mouse" || e.button !== 0 || !row.current) return;
+    drag.current = { x: e.clientX, left: row.current.scrollLeft, moved: false };
+  };
+  const onMove = (e: ReactPointerEvent<HTMLUListElement>) => {
+    const d = drag.current;
+    const el = row.current;
+    if (!d || !el) return;
+    const dx = e.clientX - d.x;
+    if (!d.moved && Math.abs(dx) > 4) {
+      d.moved = true;
+      setDragging(true);
+      el.setPointerCapture(e.pointerId);
+    }
+    if (d.moved) el.scrollLeft = d.left - dx;
+  };
+  const onUp = (e: ReactPointerEvent<HTMLUListElement>) => {
+    const d = drag.current;
+    drag.current = null;
+    if (!d?.moved || !row.current) return;
+    row.current.releasePointerCapture(e.pointerId);
+    setDragging(false);
+  };
 
   return (
-    <section
-      ref={section}
-      aria-label={offerings.label}
-      style={{ height: `calc(100svh + ${Math.round(dist / PACE)}px)` }}
-      className="relative bg-mist text-ink"
-    >
-      <div className="sticky top-0 flex h-svh flex-col justify-center gap-[clamp(1.5rem,5svh,3rem)] overflow-hidden pt-[clamp(4rem,9svh,6rem)]">
-        <Glow tone="ice" className="-top-[24vw] -right-[16vw] size-[56vw]" drift={40} />
-        <Glow tone="brand" className="-bottom-[26vw] -left-[18vw] size-[46vw]" drift={40} />
-        {head}
-        <motion.ul
-          ref={track}
-          style={{ x }}
-          className="flex gap-[clamp(1rem,2vw,1.875rem)] px-[var(--container-pad)] [--tile-h:clamp(20rem,52svh,34rem)]"
-        >
-          {tiles}
-        </motion.ul>
-        <div className="relative container-x">
-          <div aria-hidden className="h-px w-full bg-line">
-            <motion.div style={{ scaleX: bar }} className="h-px w-full origin-left bg-ink" />
+    <section aria-label={offerings.label} className="relative overflow-clip bg-mist py-[clamp(4rem,11svh,7rem)] text-ink">
+      <Glow tone="ice" className="-top-[14vw] -right-[18vw] size-[52vw]" />
+      <Glow tone="brand" className="-bottom-[22vw] -left-[18vw] size-[46vw]" drift={50} />
+
+      <div className="relative container-x flex flex-wrap items-end justify-between gap-6">
+        <WordRise
+          as="h2"
+          lines={offerings.lines}
+          stagger={0.05}
+          duration={0.8}
+          ease={[0.16, 1, 0.3, 1]}
+          className="font-display text-[clamp(2.1rem,min(4.2vw,7.5svh),4.5rem)] leading-[1.02] font-medium tracking-[-0.04em]"
+        />
+        <div className="flex flex-col items-start gap-4 sm:items-end">
+          <p className="max-w-[22rem] text-[16px] leading-relaxed text-slate sm:text-right">{offerings.body}</p>
+          <div className="flex items-center gap-4">
+            <p className="mono-label text-ink tabular-nums" aria-live="polite">
+              {pad2(at + 1)} / {pad2(n)}
+            </p>
+            <div className="flex gap-2">
+              <StepButton label="Previous offering" disabled={edges.start} onClick={() => step(-1)}>
+                <ArrowLeft size={18} />
+              </StepButton>
+              <StepButton label="Next offering" disabled={edges.end} onClick={() => step(1)}>
+                <ArrowRight size={18} />
+              </StepButton>
+            </div>
           </div>
         </div>
       </div>
+
+      <ul
+        ref={row}
+        tabIndex={0}
+        aria-label={`${offerings.label}: ${n} offerings, scroll sideways`}
+        onPointerDown={onDown}
+        onPointerMove={onMove}
+        onPointerUp={onUp}
+        onPointerCancel={onUp}
+        className={cn(
+          "relative mt-[clamp(1.75rem,5svh,3rem)] flex gap-[clamp(0.9rem,1.6vw,1.5rem)] overflow-x-auto px-[var(--container-pad)] pb-2 [--tile-h:clamp(23rem,55svh,34rem)] [scroll-padding-inline:var(--container-pad)] [scrollbar-width:none] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand [&::-webkit-scrollbar]:hidden",
+          dragging ? "cursor-grabbing snap-none select-none" : "snap-x snap-mandatory md:cursor-grab",
+        )}
+      >
+        {offerings.items.map((it, i) => {
+          const s = shapes[i % shapes.length];
+          const ph = photos[i % photos.length];
+          return (
+            <motion.li
+              key={it.label}
+              data-card
+              style={{ ["--w" as string]: s.w }}
+              initial={reduce ? false : { clipPath: "inset(100% 0% 0% 0% round 22px)" }}
+              whileInView={{ clipPath: "inset(0% 0% 0% 0% round 22px)" }}
+              viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+              transition={{ duration: 0.9, ease: [0.52, 0, 0, 1], delay: Math.min(i, 4) * 0.08 }}
+              className="group relative h-[var(--tile-h)] w-[calc(var(--tile-h)*var(--w))] max-w-[84vw] min-w-[16rem] shrink-0 snap-start overflow-hidden rounded-[22px] bg-navy text-white"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={ph.src}
+                alt=""
+                draggable={false}
+                loading={i < 4 ? "eager" : "lazy"}
+                decoding="async"
+                className="absolute inset-0 size-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+                style={{ objectPosition: ph.pos }}
+              />
+              {/* scrims: a light veil under the top labels, a deep one under the text */}
+              <div aria-hidden className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/55 to-transparent" />
+              <div aria-hidden className="absolute inset-x-0 bottom-0 h-[72%] bg-gradient-to-t from-[#060d1f] via-[#060d1f]/80 to-transparent" />
+
+              <div className="relative flex h-full flex-col justify-between p-[clamp(1.1rem,1.6vw,1.6rem)]">
+                <div className="mono-label flex items-baseline justify-between gap-4 text-white/90">
+                  <span className="tabular-nums">{pad2(i + 1)}</span>
+                  <span className="rounded-full bg-black/45 px-2.5 py-1">{s.ratio}</span>
+                </div>
+                <div>
+                  <h3 className="font-display text-[clamp(1.35rem,1.75vw,1.7rem)] leading-[1.08] font-medium tracking-[-0.03em]">{it.label}</h3>
+                  <p className="mt-2 text-[15px] leading-snug text-white/85">{it.text}</p>
+                </div>
+              </div>
+            </motion.li>
+          );
+        })}
+      </ul>
+
+      <div className="relative container-x mt-[clamp(1.25rem,3svh,2rem)]">
+        <div aria-hidden className="h-px w-full bg-line">
+          <div
+            className="h-px w-full origin-left bg-ink transition-transform duration-300 ease-out"
+            style={{ transform: `scaleX(${Math.max(1 / n, progress)})` }}
+          />
+        </div>
+      </div>
     </section>
+  );
+}
+
+function StepButton({ label, disabled, onClick, children }: { label: string; disabled: boolean; onClick: () => void; children: ReactNode }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      disabled={disabled}
+      onClick={onClick}
+      className="grid size-11 place-items-center rounded-full border border-ink/25 text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-on-ink focus-visible:border-ink focus-visible:bg-ink focus-visible:text-on-ink disabled:pointer-events-none disabled:opacity-35"
+    >
+      {children}
+    </button>
   );
 }
