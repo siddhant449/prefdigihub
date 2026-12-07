@@ -1,8 +1,9 @@
 "use client";
 
 import { motion } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
-import { serviceHref, services } from "@/lib/content";
+import { ArrowUpRight, Mail, MessageSquareText, Search, ShoppingBag, Sparkles } from "lucide-react";
+import type { ReactNode } from "react";
+import { serviceHref, services, type ServiceKey } from "@/lib/content";
 import { servicePages } from "@/lib/service-pages";
 import { plain } from "@/components/ui/text/accent";
 import { cn } from "@/lib/utils";
@@ -12,6 +13,7 @@ import { dur, ease } from "@/lib/motion";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { Heading, Rise, pad2 } from "./parts";
 import { Columns, Glow } from "@/components/ui/atmosphere";
+import { LiveCard, Photo } from "@/components/ui/photo";
 
 /** /services hero: the promise, and a numbered index that jumps to each chapter. */
 export function ServicesHero() {
@@ -74,10 +76,11 @@ export function ServicesHero() {
 
 /**
  * The seven services as big paragraphs (Basement services): two columns, every
- * other block stepped down half a block (Exo Ape staircase). Each block is one
- * large sentence: the service name as the link, then its promise in a quieter
- * tone. Lines rise out of masks on view; the name's underline sweeps on hover.
- * Equal weight for all seven; no cards, no visuals, no index table.
+ * other block stepped down half a block (Exo Ape staircase). Each block opens
+ * with a graded photo of the service in the real world, with a small live
+ * card on it that comes and goes on a timer ("photo for context, code for
+ * proof"), then one large sentence: the service name as the link and its
+ * promise in a quieter tone. Equal weight for all seven.
  */
 export function ServicesChapters() {
   return (
@@ -93,8 +96,9 @@ export function ServicesChapters() {
             const promise = page ? page.hero.lines.join(" ") : s.summary;
             return (
               <article key={s.key} id={`svc-${s.key}`} className={cn("scroll-mt-28", i % 2 === 1 && "md:translate-y-[clamp(4rem,12svh,9rem)]")}>
+                {SCENES[s.key] && <ChapterPhoto scene={SCENES[s.key]!} />}
                 <Rise>
-                  <p className="mono-label flex items-baseline gap-3 text-slate">
+                  <p className="mono-label mt-[clamp(1.5rem,3.5svh,2.25rem)] flex items-baseline gap-3 text-slate">
                     <span className="text-brand">{pad2(i + 1)}</span>
                     {s.tag}
                   </p>
@@ -123,5 +127,151 @@ export function ServicesChapters() {
         </div>
       </div>
     </section>
+  );
+}
+
+/** one photo and one live card per service; files graded with scripts/grade-photo.py */
+type Scene = { src: string; alt: string; position?: string; card: ReactNode };
+
+function Site({ host }: { host: string }) {
+  return (
+    <span className="flex items-center gap-2">
+      <span aria-hidden className="grid size-5 place-items-center rounded-full bg-brand text-[11px] font-semibold text-white">
+        Y
+      </span>
+      <span className="mono-label text-[12px] text-slate">{host}</span>
+    </span>
+  );
+}
+
+const SCENES: Partial<Record<ServiceKey, Scene>> = {
+  seo: {
+    src: "/media/svc-seo.webp",
+    alt: "Street signs on a corner in a busy city",
+    position: "50% 30%",
+    card: (
+      <span className="flex items-start gap-3">
+        <Search size={15} strokeWidth={2} aria-hidden className="mt-0.5 shrink-0 text-brand" />
+        <span>
+          <Site host="yourbusiness.com" />
+          <span className="mt-1 block font-semibold text-brand">The first result your customers see</span>
+        </span>
+      </span>
+    ),
+  },
+  ai: {
+    src: "/media/svc-ai.webp",
+    alt: "A man at night, his face lit by the phone he is reading",
+    position: "50% 30%",
+    card: (
+      <span className="flex items-start gap-3">
+        <Sparkles size={15} strokeWidth={2} aria-hidden className="mt-0.5 shrink-0 text-brand" />
+        <span>
+          <span className="mono-label block text-[12px] text-slate">Answer</span>
+          <span className="mt-1 block">
+            A good fit is <span className="font-semibold text-brand">Your Business</span>, known for clear pricing.
+          </span>
+        </span>
+      </span>
+    ),
+  },
+  social: {
+    src: "/media/svc-social.webp",
+    alt: "A phone on a stand filming a product in a small home studio",
+    position: "50% 45%",
+    card: (
+      <span>
+        <span className="flex items-center gap-2">
+          <span aria-hidden className="grid size-6 place-items-center rounded-full bg-brand text-[11px] font-semibold text-white">
+            Y
+          </span>
+          <span className="font-semibold">@yourbusiness</span>
+        </span>
+        <span className="mt-1.5 block text-slate">New drop, filmed this morning. Link in bio.</span>
+      </span>
+    ),
+  },
+  performance: {
+    src: "/media/svc-perf.webp",
+    alt: "Delivered parcels waiting on a doorstep",
+    position: "50% 60%",
+    card: (
+      <span className="flex items-center gap-3">
+        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand text-white">
+          <ShoppingBag size={15} strokeWidth={2} aria-hidden />
+        </span>
+        <span>
+          <span className="block font-semibold">New order</span>
+          <span className="block text-slate">From your search campaign</span>
+        </span>
+      </span>
+    ),
+  },
+  email: {
+    src: "/media/svc-email.webp",
+    alt: "A phone, a camera and an iced coffee on a cafe table in the morning sun",
+    position: "50% 55%",
+    card: (
+      <span className="flex items-start gap-3">
+        <Mail size={15} strokeWidth={2} aria-hidden className="mt-0.5 shrink-0 text-brand" />
+        <span>
+          <span className="block font-semibold">Your Business</span>
+          <span className="block text-slate">Early access starts now</span>
+        </span>
+      </span>
+    ),
+  },
+  webdev: {
+    src: "/media/svc-web.webp",
+    alt: "A designer sketching a mobile layout on paper",
+    position: "50% 50%",
+    card: (
+      <span className="block w-[15.5rem] max-w-full">
+        <span className="flex items-center gap-1.5">
+          <span aria-hidden className="size-2 rounded-full bg-line" />
+          <span aria-hidden className="size-2 rounded-full bg-line" />
+          <span aria-hidden className="size-2 rounded-full bg-line" />
+          <span className="mono-label ml-2 text-[12px] text-slate">yourbusiness.com</span>
+        </span>
+        <span className="mt-2 flex items-center justify-between gap-3">
+          <span className="font-semibold">Ready when you are</span>
+          <span className="rounded-full bg-brand px-2.5 py-1 text-[12px] font-medium text-white">Get a quote</span>
+        </span>
+      </span>
+    ),
+  },
+  leads: {
+    src: "/media/svc-leads.webp",
+    alt: "A florist taking a phone call and noting an order at her counter",
+    position: "50% 40%",
+    card: (
+      <span className="flex items-center gap-3">
+        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand text-white">
+          <MessageSquareText size={15} strokeWidth={2} aria-hidden />
+        </span>
+        <span>
+          <span className="block font-semibold">New enquiry</span>
+          <span className="block text-slate">Quote request from your website</span>
+        </span>
+      </span>
+    ),
+  },
+};
+
+function ChapterPhoto({ scene }: { scene: Scene }) {
+  return (
+    <Photo
+      src={scene.src}
+      alt={scene.alt}
+      ratio="16/10"
+      position={scene.position}
+      sizes="(min-width: 768px) 44vw, 92vw"
+      className="w-full"
+    >
+      <LiveCard className="bottom-3 left-3 max-w-[calc(100%-1.5rem)] sm:bottom-5 sm:left-5 sm:max-w-[20rem]">
+        {/* decorative: it comes and goes on a timer, the chapter text carries the meaning */}
+        <span aria-hidden>{scene.card}</span>
+      </LiveCard>
+    </Photo>
   );
 }

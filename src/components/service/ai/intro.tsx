@@ -10,6 +10,7 @@ import { inViewMargin } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { Rise, pad2 } from "../parts";
 import { Glow } from "@/components/ui/atmosphere";
+import { LiveCard, Photo } from "@/components/ui/photo";
 
 /** The intro statement set line by line (from the page's intro heading and body). */
 const LINES = [
@@ -26,7 +27,9 @@ const LINES = [
  * 01 AI intro, after Obys: the statement is the section. Each line rises out
  * of its mask, then as you scroll the lines drift apart like an opening
  * accordion (each one about 1.25 times further than the line above). The
- * four shifts sit as small notes in the right margin. Phones: still lines.
+ * four shifts sit as small notes in the right margin, under a photo of
+ * someone asking their phone, with the AI answer naming Your Business looping
+ * over it. Phones: still lines.
  */
 export function AiIntro({ page }: ServicePageProps) {
   const { intro } = page;
@@ -48,7 +51,22 @@ export function AiIntro({ page }: ServicePageProps) {
           ))}
         </p>
 
-        <aside className="lg:col-span-3 lg:col-start-10">
+        <aside className="lg:col-span-4 lg:col-start-9">
+          <Photo
+            src="/media/ai-ask.webp"
+            alt="A woman asking her phone a question on a city street at night"
+            ratio="4/3"
+            position="72% 40%"
+            sizes="(min-width: 1024px) 30vw, 100vw"
+            className="mb-8"
+          >
+            <LiveCard className="bottom-3 left-3 max-w-[17rem]">
+              <span className="mono-label block text-[13px] text-brand">AI answer</span>
+              <span className="mt-1 block">
+                <span className="font-semibold text-brand">Your Business</span> is a strong fit, with clear pricing and fast replies.
+              </span>
+            </LiveCard>
+          </Photo>
           <Rise>
             <p className="mono-label text-slate">
               <span className="text-brand">01</span>&nbsp;&nbsp;{intro.label}

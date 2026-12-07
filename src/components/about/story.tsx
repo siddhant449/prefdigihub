@@ -3,17 +3,24 @@
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useRef } from "react";
 import { about } from "@/lib/about";
-import Image from "next/image";
 import { ChapterHead } from "@/components/ui/chapter-head";
-import { MediaWindow } from "@/components/ui/media";
+import { Photo } from "@/components/ui/photo";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { Glow } from "@/components/ui/atmosphere";
 
 /**
  * 01 Our story: one paragraph in large type whose words light up as you read
- * down the page, then an off-centre image (a quiet desk) that wipes open from
- * its bottom edge and drifts against the scroll.
+ * down the page, then an uneven collage of four working moments (planning,
+ * workshops, reporting, together), each with a mono caption. Placeholder
+ * stock until real team photos exist (see public/media/CREDITS.md).
  */
+const moments = [
+  { src: "/media/about-team-1.webp", caption: "Planning", alt: "A team planning around a table with notebooks and coffee", ratio: "3/2", cell: "col-span-2 md:col-span-6", sizes: "(min-width: 768px) 48vw, 92vw", position: "50% 55%" },
+  { src: "/media/about-team-3.webp", caption: "Reporting", alt: "Hands marking up a printed report beside a laptop", ratio: "4/5", cell: "md:col-span-3 md:col-start-9 md:mt-[clamp(3rem,12svh,8rem)]", sizes: "(min-width: 768px) 24vw, 46vw", position: "50% 45%" },
+  { src: "/media/about-team-2.webp", caption: "Workshops", alt: "A team workshop at a flipchart covered in sticky notes", ratio: "4/5", cell: "md:col-span-3 md:col-start-2 md:-mt-[clamp(1rem,4svh,3rem)]", sizes: "(min-width: 768px) 24vw, 46vw", position: "66% 50%" },
+  { src: "/media/about-team-4.webp", caption: "Working together", alt: "Colleagues reviewing charts together on a laptop", ratio: "3/2", cell: "col-span-2 md:col-span-5 md:col-start-6 md:mt-[clamp(1.5rem,5svh,3.5rem)]", sizes: "(min-width: 768px) 40vw, 92vw", position: "50% 50%" },
+] as const;
+
 export function AboutStory() {
   const ref = useRef<HTMLParagraphElement>(null);
   const reduce = useSafeReducedMotion();
@@ -39,20 +46,18 @@ export function AboutStory() {
               ))}
         </p>
 
-        {/* atmosphere, not a claim: a quiet desk, wiped open from below and drifting as the page moves */}
-        <div className="mt-[clamp(3rem,10svh,6rem)] grid md:grid-cols-12">
-          <MediaWindow className="aspect-[3/2] rounded-[clamp(14px,1.6vw,24px)] bg-surface md:col-span-8 md:col-start-5 lg:col-span-7 lg:col-start-6">
-            <Image
-              src="/media/about-studio.webp"
-              alt=""
-              fill
-              sizes="(min-width: 1024px) 58vw, (min-width: 768px) 66vw, 92vw"
-              className="object-cover object-[50%_60%]"
-            />
-            {/* night: a navy veil so the white wall doesn't glare on the dark page (no filter on the drifting layer) */}
-            <span aria-hidden className="pointer-events-none absolute inset-0 night:bg-[#0b1220]/40" />
-          </MediaWindow>
-        </div>
+        {/* working moments: an uneven collage, each photo with a small caption */}
+        <ul className="mt-[clamp(3rem,10svh,6rem)] grid grid-cols-2 gap-x-[clamp(0.75rem,2vw,1.75rem)] gap-y-[clamp(1.25rem,3svh,2rem)] md:grid-cols-12 md:items-start">
+          {moments.map((m, i) => (
+            <li key={m.src} className={m.cell}>
+              <Photo src={m.src} alt={m.alt} ratio={m.ratio} sizes={m.sizes} position={m.position} />
+              <p className="mono-label mt-3 flex gap-3 text-[13px] text-slate">
+                <span className="text-brand">{String(i + 1).padStart(2, "0")}</span>
+                {m.caption}
+              </p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

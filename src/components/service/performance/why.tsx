@@ -7,6 +7,8 @@ import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { inViewMargin } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { WordRise } from "../social/kit";
+import { LiveCard, Photo } from "@/components/ui/photo";
+import { ShoppingBag } from "lucide-react";
 
 /** where each block sits on the 12-column grid (desktop); a calm, uneven scatter */
 const spots = [
@@ -14,8 +16,8 @@ const spots = [
   "lg:col-start-1 lg:col-span-4 lg:row-start-2",
   "lg:col-start-5 lg:col-span-4 lg:row-start-2 lg:mt-[clamp(3rem,8svh,5rem)]",
   "lg:col-start-9 lg:col-span-4 lg:row-start-2 lg:mt-[clamp(1rem,3svh,2rem)]",
-  "lg:col-start-3 lg:col-span-4 lg:row-start-3 lg:mt-[clamp(0rem,1svh,1rem)]",
-  "lg:col-start-8 lg:col-span-4 lg:row-start-3 lg:mt-[clamp(2.5rem,7svh,4.5rem)]",
+  "lg:col-start-5 lg:col-span-4 lg:row-start-3 lg:mt-[clamp(0rem,1svh,1rem)]",
+  "lg:col-start-9 lg:col-span-4 lg:row-start-3 lg:mt-[clamp(2.5rem,7svh,4.5rem)]",
 ];
 
 /**
@@ -23,7 +25,9 @@ const spots = [
  * then the reasons as small editorial blocks scattered across the grid, each
  * a tracked label over a paragraph at 70% ink. Blocks rise 50px: opacity
  * 0.8s cubic-bezier(.215,.61,.355,1) +0.1s, transform 0.75s
- * cubic-bezier(.165,.84,.44,1) +0.3s, 0.1s apart. Phones: a plain stack.
+ * cubic-bezier(.165,.84,.44,1) +0.3s, 0.1s apart. The last row opens with a
+ * photo of an order being packed, a "New order" card looping over it.
+ * Phones: a plain stack, the photo last.
  */
 export function PerformanceWhy({ page }: ServicePageProps) {
   const why = page.why;
@@ -61,6 +65,27 @@ export function PerformanceWhy({ page }: ServicePageProps) {
             <p className="mt-3 font-display text-[clamp(1.15rem,1.55vw,1.4rem)] leading-[1.5] tracking-[-0.01em] text-ink/75">{it.text}</p>
           </motion.article>
         ))}
+
+        <Photo
+          src="/media/perf-order.webp"
+          alt="A shop owner packing an order into a box"
+          ratio="4/3"
+          position="60% 50%"
+          sizes="(min-width: 1024px) 30vw, 100vw"
+          className="lg:col-span-4 lg:col-start-1 lg:row-start-3 lg:self-start"
+        >
+          <LiveCard className="right-3 bottom-3">
+            <span className="flex items-center gap-2.5">
+              <span className="grid size-8 place-items-center rounded-full bg-brand text-white">
+                <ShoppingBag size={15} strokeWidth={2} />
+              </span>
+              <span>
+                <span className="block font-semibold">New order</span>
+                <span className="block text-slate">From your ad campaign</span>
+              </span>
+            </span>
+          </LiveCard>
+        </Photo>
       </div>
     </section>
   );

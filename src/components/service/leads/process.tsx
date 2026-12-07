@@ -7,13 +7,17 @@ import { Heading, Rise, pad2 } from "../parts";
 import { cn } from "@/lib/utils";
 import { useCalmMotion } from "@/components/ui/use-calm-motion";
 import { Glow } from "@/components/ui/atmosphere";
+import { LiveCard, Photo } from "@/components/ui/photo";
+import { MessageSquareText } from "lucide-react";
 
 /**
  * 04 How it works, as a held horizontal track (the page's one pinned moment):
  * the section is about 55svh of scroll per step; the view holds while a row of
  * wide step panels slides left with the scroll, a hairline fills with progress
  * and the counter follows. Each panel: a giant serif numeral, the step and one
- * line. Phones, touch and reduced motion get a plain vertical stack.
+ * line. The row ends on the outcome: a phone lighting up on a table with a
+ * "New enquiry" card looping over it. Phones, touch and reduced motion get a
+ * plain vertical stack, the photo after the steps.
  */
 export function LeadsProcess({ page }: ServicePageProps) {
   const calm = useCalmMotion();
@@ -103,6 +107,9 @@ function Held({ p }: { p: P }) {
                 </span>
               </li>
             ))}
+            <li className="h-[clamp(15rem,40svh,24rem)] shrink-0">
+              <EnquiryPhoto className="h-full" />
+            </li>
             {/* breathing room so the last panel can settle in view */}
             <li aria-hidden className="w-[8vw] shrink-0" />
           </motion.ol>
@@ -131,7 +138,34 @@ function Stacked({ p }: { p: P }) {
             </li>
           ))}
         </ol>
+        <EnquiryPhoto className="mt-8 w-full max-w-[24rem]" />
       </div>
     </section>
+  );
+}
+
+/** the outcome of the steps: a phone lit up on a table, a new enquiry arriving */
+function EnquiryPhoto({ className }: { className?: string }) {
+  return (
+    <Photo
+      src="/media/leads-phone.webp"
+      alt="A phone lit up on a wooden table beside a coffee"
+      ratio="9/10"
+      position="45% 45%"
+      sizes="(min-width: 1024px) 26rem, 90vw"
+      className={className}
+    >
+      <LiveCard className="right-4 bottom-4 max-w-[15rem]">
+        <span className="flex items-start gap-2.5">
+          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand text-white">
+            <MessageSquareText size={15} strokeWidth={2} />
+          </span>
+          <span>
+            <span className="block font-semibold">New enquiry</span>
+            <span className="block text-slate">A quote request from your landing page</span>
+          </span>
+        </span>
+      </LiveCard>
+    </Photo>
   );
 }

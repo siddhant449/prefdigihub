@@ -1,18 +1,22 @@
 "use client";
 
 import { motion } from "motion/react";
+import Image from "next/image";
 import { about } from "@/lib/about";
 import { useIntroReady } from "@/components/providers/intro";
 import { SmartLink } from "@/components/ui/smart-link";
 import { dur, ease } from "@/lib/motion";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
-import { Heading } from "@/components/service/parts";
+import { LineReveal } from "@/components/ui/text/line-reveal";
+import { accent } from "@/components/ui/text/accent";
 import { Columns, Glow } from "@/components/ui/atmosphere";
 
 /**
  * About hero: the title in very large type and, beside it, a short ledger of
- * who we are (each row slides out from behind its own hairline). Pure type:
- * the liquid, the logo animation and the product visuals stay the home page's.
+ * who we are (each row slides out from behind its own hairline). One small
+ * photo chip sits in the headline before the serif words and wipes open after
+ * the letters rise. The liquid, the logo animation and the product visuals
+ * stay the home page's.
  */
 const facts = [
   ["Disciplines", "Seven, one system"],
@@ -59,10 +63,16 @@ export function AboutHero() {
             <motion.p {...enter(0.05)} className="mono-label text-brand">
               ({hero.label})
             </motion.p>
-            <Heading
+            <LineReveal
               as="h1"
               play={ready}
-              lines={hero.lines}
+              lines={[
+                accent(hero.lines[0]),
+                <>
+                  <HeroChip play={ready} reduce={reduce} />
+                  {accent(hero.lines[1])}
+                </>,
+              ]}
               className="mt-4 text-[clamp(3.5rem,min(11vw,19svh),12.5rem)] leading-[0.9] tracking-[-0.055em]"
             />
           </div>
@@ -92,5 +102,20 @@ export function AboutHero() {
         </div>
       </div>
     </section>
+  );
+}
+
+/** A small rounded photo in the headline line, sized in em so it scales with the type. */
+function HeroChip({ play, reduce }: { play: boolean; reduce: boolean }) {
+  return (
+    <motion.span
+      aria-hidden
+      className="relative mr-[0.16em] inline-block h-[0.6em] w-[0.98em] translate-y-[0.02em] overflow-hidden rounded-full bg-surface align-baseline"
+      initial={reduce ? false : { clipPath: "inset(0% 100% 0% 0% round 999px)" }}
+      animate={play ? { clipPath: "inset(0% 0% 0% 0% round 999px)" } : undefined}
+      transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.45 }}
+    >
+      <Image src="/media/about-chip.webp" alt="" fill sizes="(min-width: 1024px) 14rem, 6rem" priority className="object-cover object-[50%_45%]" />
+    </motion.span>
   );
 }

@@ -8,12 +8,14 @@ import { accent } from "@/components/ui/text/accent";
 import { cn } from "@/lib/utils";
 import { Mask, expo } from "../email/kit";
 import { Glow } from "@/components/ui/atmosphere";
+import { Photo } from "@/components/ui/photo";
 
 /**
  * Web intro, after Hello Monday's about page: a large upright serif title
  * across the page, then a display paragraph that starts at column 5. The four
  * qualities follow as one sentence with footnote numbers, and their notes sit
- * underneath; pointing at a quality brings its note forward.
+ * underneath; pointing at a quality brings its note forward. The empty
+ * first columns hold one photo: a page sketched as a paper wireframe.
  */
 export function WebIntro({ page }: { page: ServicePage }) {
   const { intro } = page;
@@ -42,8 +44,16 @@ export function WebIntro({ page }: { page: ServicePage }) {
           ))}
         </h2>
 
-        <div className="mt-[clamp(2rem,6svh,3.5rem)] grid lg:grid-cols-12 lg:gap-x-8">
-          <div className="lg:col-span-7 lg:col-start-5">
+        <div className="mt-[clamp(2rem,6svh,3.5rem)] grid gap-y-10 lg:grid-cols-12 lg:gap-x-8">
+          <Photo
+            src="/media/web-wireframe.webp"
+            alt="A website wireframe sketched in a notebook, beside a pen and a phone"
+            ratio="4/5"
+            position="62% 50%"
+            sizes="(min-width: 1024px) 22vw, 90vw"
+            className="max-w-[22rem] lg:col-span-3 lg:row-start-1 lg:max-w-none lg:self-start"
+          />
+          <div className="lg:col-span-7 lg:col-start-5 lg:row-start-1">
             <motion.p {...rise(0.1)} className="font-display text-[clamp(1.15rem,1.6vw,1.5rem)] leading-[1.38] font-medium tracking-[-0.015em] text-ink">
               {intro.body}
             </motion.p>

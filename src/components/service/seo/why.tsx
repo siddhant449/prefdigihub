@@ -6,12 +6,14 @@ import type { ServicePageProps } from "../pages/types";
 import { cn } from "@/lib/utils";
 import { Heading, Rise, pad2 } from "../parts";
 import { Glow } from "@/components/ui/atmosphere";
+import { Photo } from "@/components/ui/photo";
 
 /**
  * 06 Why us, after Hello Monday's "Code of Honor": a serif heading set from
  * the fifth column with its paragraph beneath, then a three-column grid of
  * numbered titles. Each "+" opens its sentence in place (grid rows 0fr to
- * 1fr, 0.5s) and turns 45 degrees.
+ * 1fr, 0.5s) and turns 45 degrees. On desktop a 4:5 photo (an Open sign at
+ * night) sits under the label, the moment SEO is for.
  */
 export function SeoWhy({ page }: ServicePageProps) {
   const { why } = page;
@@ -24,11 +26,21 @@ export function SeoWhy({ page }: ServicePageProps) {
       <Glow tone="ice" className="-right-[16vw] -bottom-[20vw] size-[44vw]" drift={60} />
       <div className="relative container-x">
         <div className="grid gap-6 lg:grid-cols-12">
-          <Rise className="lg:col-span-4">
-            <p className="mono-label text-slate">
-              <span className="text-brand">06</span>&nbsp;&nbsp;{why.label}
-            </p>
-          </Rise>
+          <div className="lg:col-span-4">
+            <Rise>
+              <p className="mono-label text-slate">
+                <span className="text-brand">06</span>&nbsp;&nbsp;{why.label}
+              </p>
+            </Rise>
+            {/* the moment SEO is for: a business that is open and easy to find */}
+            <Photo
+              src="/media/seo-open-sign.webp"
+              alt="A neon Open sign glowing at night"
+              ratio="4/5"
+              sizes="(min-width: 1024px) 18rem, 1px"
+              className="mt-8 hidden w-[min(100%,17rem)] lg:block"
+            />
+          </div>
           <div className="lg:col-span-8 lg:col-start-5">
             <Heading
               lines={why.lines}

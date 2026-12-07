@@ -20,4 +20,23 @@ Videos were trimmed, muted and re-encoded; photos resized to WebP.
 | social-offer-12.webp (analytics) | https://www.pexels.com/photo/7109291/ | Tiger Lily |
 | leads-crowd.mp4, leads-crowd-poster.webp | https://www.pexels.com/video/aerial-view-of-shibuya-crossing-in-tokyo-37570306/ | Stephan Leuzinger (https://www.pexels.com/@stephan/) |
 | email-reading.webp | https://www.pexels.com/photo/7255263/ | MART PRODUCTION |
-| about-studio.webp | https://www.pexels.com/photo/8092466/ | Karolina Grabowska (kaboompics) |
+| svc-seo.webp (services: SEO, street signs) | https://www.pexels.com/photo/close-up-of-a-signpost-in-new-york-city-25312314/ | Raphael Loquellano |
+| svc-ai.webp (services: AI search, face lit by phone) | https://www.pexels.com/photo/man-in-the-dark-with-his-face-illuminated-by-the-phone-15790322/ | Pexels contributor (see page) |
+| svc-social.webp (services: social, phone filming a product) | https://www.pexels.com/photo/professional-product-photography-setup-with-smartphone-40897052/ | Pexels contributor (see page) |
+| svc-perf.webp (services: performance, parcels at a door) | https://www.pexels.com/photo/packages-at-the-doorway-7363199/ | Pexels contributor (see page) |
+| svc-email.webp (services: email, phone and coffee on a cafe table) | https://www.pexels.com/photo/a-table-with-a-phone-a-drink-and-a-purse-27661451/ | Pexels contributor (see page) |
+| svc-web.webp (services: web, sketching a layout on paper) | https://www.pexels.com/photo/person-writing-on-white-paper-3471423/ | Fabian Wiktor |
+| svc-leads.webp (services: leads, florist taking an order call) | https://www.pexels.com/photo/happy-woman-talking-on-smartphone-while-working-5410101/ | Pexels contributor (see page) |
+| about-team-1.webp (planning, overhead table) | https://www.pexels.com/photo/a-group-of-people-having-a-discussion-near-the-wooden-table-with-laptop-6340793/ | Pexels contributor (see page) |
+| about-team-2.webp (workshop, flipchart) | https://www.pexels.com/photo/a-man-and-a-woman-having-a-discussion-over-a-board-with-post-its-7710076/ | Pexels contributor (see page) |
+| about-team-3.webp (reporting, hands on report) | https://www.pexels.com/photo/businessman-man-person-coffee-6931347/ | Pexels contributor (see page) |
+| about-team-4.webp (working together, charts) | https://www.pexels.com/photo/photograph-of-colleagues-talking-near-a-laptop-with-charts-6248980/ | Kampus Production |
+| about-chip.webp (hero chip, overhead table) | https://www.pexels.com/photo/people-sitting-at-the-wooden-coffee-table-with-drinks-and-laptop-8485870/ | Pexels contributor (see page) |
+| seo-open-sign.webp (Neon OPEN sign hanging under an awning at night (SEO, why section inset)) | https://www.pexels.com/photo/open-neon-signage-turned-on-2995188/ | Pratik Gupta |
+| ai-ask.webp (AI Search intro: woman asking her phone on a city street at night (graded)) | https://www.pexels.com/photo/3783519/ | Pexels contributor (see page) |
+| perf-band.mp4, perf-band-poster.webp (Performance hero band: night highway light trails timelapse (cropped 1280x512, graded cool, 1s crossfade seamless loop, 5.3s)) | https://www.pexels.com/video/nighttime-city-highway-timelapse-with-light-trails-34959549/ | Pexels contributor (see page) |
+| perf-order.webp (Performance "More than campaign management": shop owner packing an order (graded)) | https://www.pexels.com/photo/photo-of-a-man-packing-up-a-box-for-a-customer-7223502/ | Pexels contributor (see page) |
+| web-wireframe.webp (Web Development intro: wireframe sketched in a notebook (graded)) | https://www.pexels.com/photo/notebook-beside-the-iphone-on-table-196644/ | picjumbo.com |
+| leads-phone.webp (Lead Generation process: phone on a table, green screen replaced with a lit brand-blue screen (graded)) | https://www.pexels.com/photo/smartphone-with-green-screen-and-earbuds-beside-a-cup-of-coffee-on-wooden-table-7657604/ | Pexels contributor (see page) |
+| case-abc.webp (Aerial container port at golden hour (case study thumbnail, ABC Cargo & Courier)) | https://www.pexels.com/photo/seaport-during-golden-hour-3057960/ | Pexels contributor (see page) |
+| case-tesse.webp (Stacks of ceramic tiles on warehouse shelves (case study thumbnail, Tesse Materials & Sanitary)) | https://www.pexels.com/photo/7221417/ | Dimenshtein Olga |

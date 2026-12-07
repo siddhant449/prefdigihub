@@ -14,13 +14,16 @@ import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { dur, ease } from "@/lib/motion";
 import { Crumbs } from "../social/kit";
 import { accent } from "@/components/ui/text/accent";
+import { LoopVideo } from "@/components/ui/media";
 
 /**
  * Performance hero (Darkroom poster recipe): the promise as an uppercase
  * poster across the full width (bold display, line-height 0.82, tight
  * tracking), each line rising out of its mask; under it a four-column micro
  * row in small type: what we do, for whom, how we report, and the action.
- * As you scroll away the poster lines slide apart (left and right).
+ * As you scroll away the poster lines slide apart (left and right). Below
+ * the fold, one muted band of night traffic light trails (a seamless 5s loop,
+ * graded cool) that only plays while on screen.
  */
 export function PerformanceHero({ service, page }: ServicePageProps) {
   const ready = useIntroReady();
@@ -98,6 +101,13 @@ export function PerformanceHero({ service, page }: ServicePageProps) {
             </SmartLink>
           </motion.div>
         </div>
+
+        <motion.div
+          {...enter(0.8)}
+          className="mt-[clamp(2.5rem,8svh,4.5rem)] h-[clamp(11rem,30svh,20rem)] overflow-hidden rounded-[22px] bg-navy"
+        >
+          <LoopVideo src="/media/perf-band.mp4" poster="/media/perf-band-poster.webp" />
+        </motion.div>
       </div>
     </section>
   );
