@@ -74,16 +74,16 @@ const SEQUENCES = [
 ] as const;
 
 /** ms each program stays on stage when untouched */
-const DWELL = 9000;
+const DWELL = 5600;
 /** ms into a program when each beat happens: trigger, mail 1, opened, mail 2, opened, mail 3, clicked, outcome */
-const BEATS = [0, 500, 1300, 1900, 2700, 3300, 4100, 4700];
+const BEATS = [0, 250, 650, 950, 1350, 1650, 2050, 2400];
 const FINAL = BEATS.length - 1;
 
 /**
  * Email signature: the six lifecycle programs as a list beside a live inbox.
- * The list picks the program (hover, focus or click; it advances by itself
- * every few seconds when untouched and pauses while the pointer or focus is
- * inside). The inbox stages that program: the customer's action, then three
+ * The list picks the program (hover, focus or click); it never pauses and
+ * moves to the next program every few seconds, holding the finished sequence
+ * on screen for about three seconds before it does. The inbox stages that program: the customer's action, then three
  * emails from "Your Business" arriving down a path a few days apart, an
  * envelope travelling to each, opens and the final click marked, ending in
  * the outcome. Time based, never tied to the scroll. Phones and touch: every
@@ -125,19 +125,18 @@ const outcomeWord = (sig: Sig, i: number) => {
 function Stage({ sig }: { sig: Sig }) {
   const reduce = useSafeReducedMotion();
   const wrap = useRef<HTMLDivElement>(null);
-  const inView = useInView(wrap, { margin: "-15% 0px -15% 0px" });
+  const inView = useInView(wrap);
   const [active, setActive] = useState(0);
   const [beat, setBeat] = useState(0);
-  const [held, setHeld] = useState(false);
   const elapsed = useRef(0);
   const beatRef = useRef(0);
   const progress = useMotionValue(0);
   const n = Math.min(sig.items.length, SEQUENCES.length);
 
-  // one clock drives the sequence beats and the auto advance; it stops off screen or while held
+  // one clock drives the sequence beats and the auto advance; it only rests off screen
   useAnimationFrame((_, delta) => {
     if (reduce || !inView) return;
-    if (!held) elapsed.current += Math.min(delta, 64);
+    elapsed.current += Math.min(delta, 64);
     const t = elapsed.current;
     let b = 0;
     BEATS.forEach((ms, k) => {
@@ -170,12 +169,6 @@ function Stage({ sig }: { sig: Sig }) {
   return (
     <div
       ref={wrap}
-      onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
-      onPointerLeave={() => setHeld(false)}
-      onFocus={() => setHeld(true)}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHeld(false);
-      }}
       className="mt-[clamp(2.5rem,7svh,4.5rem)] grid gap-10 lg:grid-cols-12 lg:items-start"
     >
       <ol className="flex flex-col lg:col-span-5" aria-label={`${sig.label}: choose one`}>
@@ -192,7 +185,7 @@ function Stage({ sig }: { sig: Sig }) {
                 onFocus={() => pick(i)}
                 className="group flex w-full items-start gap-4 py-[clamp(0.85rem,2.2svh,1.25rem)] text-left outline-none"
               >
-                <Ring on={on} progress={progress} paused={held || reduce} index={i} />
+                <Ring on={on} progress={progress} paused={reduce} index={i} />
                 <span className="min-w-0 flex-1">
                   <span
                     className={cn(
