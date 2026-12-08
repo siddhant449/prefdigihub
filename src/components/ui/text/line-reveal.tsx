@@ -113,8 +113,8 @@ function splitNode(node: ReactNode, counter: { i: number }): ReactNode {
         if (/^\s+$/.test(word)) return " ";
         return (
           // each word is its own mask, so a line that wraps still hides every row;
-          // deep enough padding that serif italic descenders (g, y, p) never clip
-          <span key={w} className="-mr-[0.12em] -mb-[0.4em] inline-block overflow-hidden pr-[0.12em] pb-[0.4em] whitespace-nowrap">
+          // padding deep enough, and on both sides, that serif italic descenders (g, y, p, j) never clip: the italic g swings left of its word
+          <span key={w} className="-mx-[0.14em] -mb-[0.4em] inline-block overflow-hidden px-[0.14em] pb-[0.4em] whitespace-nowrap">
             {[...word].map((ch, c) => (
               <span key={c} className="split-char" style={{ "--i": Math.min(counter.i++, 36) } as CSSProperties}>
                 {ch}
