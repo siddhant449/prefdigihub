@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
 import { useHydrated } from "@/lib/use-hydrated";
 
 /**
@@ -24,5 +24,8 @@ export function IntroProvider({ children }: { children: ReactNode }) {
   const [finished, setFinished] = useState(false);
   const seen = hydrated && document.documentElement.classList.contains("intro-seen");
   const finish = useCallback(() => setFinished(true), []);
-  return <IntroCtx.Provider value={{ ready: seen || finished, finish }}>{children}</IntroCtx.Provider>;
+  const ready = seen || finished;
+  // a new value only when `ready` changes: every reveal on the page reads this
+  const value = useMemo(() => ({ ready, finish }), [ready, finish]);
+  return <IntroCtx.Provider value={value}>{children}</IntroCtx.Provider>;
 }

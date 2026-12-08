@@ -6,7 +6,6 @@ import { useEffect, useRef, useState } from "react";
 import { INTRO_KEY, useIntro } from "@/components/providers/intro";
 import { MARK, MARK_VIEWBOX as VB } from "@/components/visuals/logo-mark";
 import { ease } from "@/lib/motion";
-import { cn } from "@/lib/utils";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 /**
@@ -29,7 +28,10 @@ export function Preloader() {
   const lenis = useLenis();
   const [visible, setVisible] = useState(true);
   const [phase, setPhase] = useState<"load" | "exit">("load");
-  const [pct, setPct] = useState(0);
+  // the counter and the lit platforms are written straight to the DOM: re-rendering
+  // this tree on every percent would compete with hydration for the main thread
+  const pctRef = useRef<HTMLSpanElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
   const progress = useMotionValue(0);
   const wave = useRef<SVGPathElement>(null);
   const finished = useRef(false);
@@ -63,7 +65,18 @@ export function Preloader() {
       bump(100);
       setTimeout(() => setPhase("exit"), 750);
     });
-    const unsub = progress.on("change", (v) => setPct(Math.round(v)));
+    let shownPct = -1;
+    let shownLit = -1;
+    const unsub = progress.on("change", (v) => {
+      const pct = Math.round(v);
+      if (pct === shownPct) return;
+      shownPct = pct;
+      if (pctRef.current) pctRef.current.textContent = String(pct).padStart(3, "0");
+      const lit = Math.floor((pct / 100) * PLATFORMS.length + 0.001);
+      if (lit === shownLit || !listRef.current) return;
+      shownLit = lit;
+      listRef.current.querySelectorAll("li").forEach((li, i) => li.toggleAttribute("data-lit", i < lit));
+    });
     return () => unsub();
   }, [progress, reduce]);
 
@@ -98,12 +111,16 @@ export function Preloader() {
       sessionStorage.setItem(INTRO_KEY, "1");
     } catch {}
     const t1 = setTimeout(finish, reduce ? 0 : 950);
+    // paint the page once the navy cover is fully opaque (0.8s delay + 0.2s fade),
+    // so the cost of its first paint is never seen
+    const t0 = setTimeout(() => document.documentElement.classList.add("intro-reveal"), reduce ? 0 : 1000);
     const t2 = setTimeout(() => {
       setVisible(false);
       // later client-side visits to "/" (from another page) start with the hero open
       document.documentElement.classList.add("intro-seen");
     }, reduce ? 200 : 1150);
     return () => {
+      clearTimeout(t0);
       clearTimeout(t1);
       clearTimeout(t2);
     };
@@ -116,7 +133,6 @@ export function Preloader() {
   };
 
   const exit = phase === "exit";
-  const lit = Math.floor((pct / 100) * PLATFORMS.length + 0.001);
 
   const shapes = [
     { d: MARK.arc, delay: 0 },
@@ -203,24 +219,19 @@ export function Preloader() {
               transition={{ duration: 0.3 }}
             >
               <p className="font-display text-[clamp(1.75rem,3.2vw,2.75rem)] leading-none font-medium tracking-[-0.04em] tabular-nums">
-                {String(pct).padStart(3, "0")}
+                <span ref={pctRef}>000</span>
                 <span className="em-serif text-brand">%</span>
               </p>
-              <ul className="flex max-w-[92vw] flex-wrap items-center justify-center gap-x-5 gap-y-2">
-                {PLATFORMS.map((name, i) => (
+              <ul
+                ref={listRef}
+                className="flex max-w-[92vw] flex-wrap items-center justify-center gap-x-5 gap-y-2"
+              >
+                {PLATFORMS.map((name) => (
                   <li
                     key={name}
-                    className={cn(
-                      "mono-label flex items-center gap-2 transition-colors duration-500",
-                      i < lit ? "text-ink" : "text-slate/60",
-                    )}
+                    className="group/pl mono-label flex items-center gap-2 text-slate/60 transition-colors duration-500 data-lit:text-ink"
                   >
-                    <span
-                      className={cn(
-                        "size-1.5 rounded-full transition-[background-color,transform] duration-500",
-                        i < lit ? "scale-125 bg-teal" : "bg-line",
-                      )}
-                    />
+                    <span className="size-1.5 rounded-full bg-line transition-[background-color,transform] duration-500 group-data-lit/pl:scale-125 group-data-lit/pl:bg-teal" />
                     {name}
                   </li>
                 ))}

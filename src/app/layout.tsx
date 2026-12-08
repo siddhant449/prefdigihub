@@ -4,6 +4,8 @@ import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { SmoothScroll } from "@/components/providers/smooth-scroll";
 import { AuditModalProvider } from "@/components/providers/audit-modal";
 import { IntroProvider } from "@/components/providers/intro";
+import { Warmup } from "@/components/providers/warmup";
+import { MotionPreference } from "@/components/providers/motion-preference";
 import { Preloader } from "@/components/preloader";
 import { Cursor } from "@/components/motion/cursor";
 import { nightScript } from "@/lib/night-script";
@@ -63,9 +65,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SmoothScroll>
           <IntroProvider>
             <AuditModalProvider>
-              <Preloader />
-              {children}
-              <Cursor />
+              <MotionPreference>
+                <Preloader />
+                {children}
+                <Cursor />
+              </MotionPreference>
+              <Warmup />
             </AuditModalProvider>
           </IntroProvider>
         </SmoothScroll>

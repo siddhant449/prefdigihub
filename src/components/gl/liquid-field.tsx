@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
-import { isSoftwareGL, whenIdle } from "@/lib/gpu";
+import { coveredByIntro, isSoftwareGL, linkProgram, whenIdle } from "@/lib/gpu";
 
 /**
  * v2 "Liquid field": a slow, calm liquid gradient in the logo palette
@@ -121,94 +121,95 @@ export function LiquidField({ className, orbs = false }: { className?: string; o
       host.removeChild(canvas);
       return;
     }
-    const compile = (type: number, src: string) => {
-      const s = gl.createShader(type)!;
-      gl.shaderSource(s, src);
-      gl.compileShader(s);
-      return s;
-    };
-    const prog = gl.createProgram()!;
-    gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
-    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-      host.removeChild(canvas);
-      return;
-    }
-    gl.useProgram(prog);
-    const buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(prog, "p");
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const uRes = gl.getUniformLocation(prog, "uRes");
-    const uTime = gl.getUniformLocation(prog, "uTime");
-    const uMouse = gl.getUniformLocation(prog, "uMouse");
-    gl.uniform1f(gl.getUniformLocation(prog, "uOrbs"), orbs ? 1 : 0);
-
-    const lowPower =
-      window.matchMedia("(max-width: 767px)").matches || (navigator.hardwareConcurrency ?? 8) <= 4;
-    const scale = Math.min(window.devicePixelRatio, 1.5) * (lowPower ? 0.35 : 0.5);
-    const minFrame = lowPower ? 1000 / 30 : 0;
-    let last = 0;
-    let still = false;
-    const resize = () => {
-      const w = Math.max(1, Math.floor(canvas.clientWidth * scale));
-      const h = Math.max(1, Math.floor(canvas.clientHeight * scale));
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w;
-        canvas.height = h;
-        gl.viewport(0, 0, w, h);
+    // compile off the main thread, then set up; `stop` tears down whatever started
+    let stop = () => {};
+    const cancelLink = linkProgram(gl, VERT, FRAG, (prog) => {
+      if (!prog) {
+        canvas.remove();
+        return;
       }
-      gl.uniform2f(uRes, w, h);
+      stop = setup(prog);
+    });
+    const setup = (prog: WebGLProgram) => {
+      gl.useProgram(prog);
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, "p");
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const uRes = gl.getUniformLocation(prog, "uRes");
+      const uTime = gl.getUniformLocation(prog, "uTime");
+      const uMouse = gl.getUniformLocation(prog, "uMouse");
+      gl.uniform1f(gl.getUniformLocation(prog, "uOrbs"), orbs ? 1 : 0);
+
+      const lowPower =
+        window.matchMedia("(max-width: 767px)").matches || (navigator.hardwareConcurrency ?? 8) <= 4;
+      const scale = Math.min(window.devicePixelRatio, 1.5) * (lowPower ? 0.35 : 0.5);
+      const minFrame = lowPower ? 1000 / 30 : 0;
+      let last = 0;
+      let still = false;
+      const resize = () => {
+        const w = Math.max(1, Math.floor(canvas.clientWidth * scale));
+        const h = Math.max(1, Math.floor(canvas.clientHeight * scale));
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+          gl.viewport(0, 0, w, h);
+        }
+        gl.uniform2f(uRes, w, h);
+        if (still) draw(18);
+      };
+      resize();
+      const ro = new ResizeObserver(resize);
+      ro.observe(canvas);
+
+      const target = { x: 0.7, y: 0.6 };
+      const mouse = { x: 0.7, y: 0.6 };
+      const onMove = (e: PointerEvent) => {
+        const r = canvas.getBoundingClientRect();
+        target.x = (e.clientX - r.left) / r.width;
+        target.y = 1 - (e.clientY - r.top) / r.height;
+      };
+      window.addEventListener("pointermove", onMove, { passive: true });
+
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let visible = true;
+      const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
+      io.observe(canvas);
+
+      let raf = 0;
+      const start = performance.now();
+      const draw = (time: number) => {
+        gl.uniform1f(uTime, time);
+        gl.uniform2f(uMouse, mouse.x, mouse.y);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      };
+      const frame = (now: number) => {
+        raf = requestAnimationFrame(frame);
+        if (!visible || coveredByIntro() || now - last < minFrame) return;
+        last = now;
+        mouse.x += (target.x - mouse.x) * 0.03;
+        mouse.y += (target.y - mouse.y) * 0.03;
+        draw((now - start) / 1000);
+      };
+      // no GPU (software GL) or reduced motion: one still frame, no loop
+      let cancelIdle = () => {};
+      still = reduce || isSoftwareGL(gl);
       if (still) draw(18);
-    };
-    resize();
-    const ro = new ResizeObserver(resize);
-    ro.observe(canvas);
+      else cancelIdle = whenIdle(() => (raf = requestAnimationFrame(frame)));
 
-    const target = { x: 0.7, y: 0.6 };
-    const mouse = { x: 0.7, y: 0.6 };
-    const onMove = (e: PointerEvent) => {
-      const r = canvas.getBoundingClientRect();
-      target.x = (e.clientX - r.left) / r.width;
-      target.y = 1 - (e.clientY - r.top) / r.height;
+      return () => {
+        cancelIdle();
+        cancelAnimationFrame(raf);
+        ro.disconnect();
+        io.disconnect();
+        window.removeEventListener("pointermove", onMove);
+      };
     };
-    window.addEventListener("pointermove", onMove, { passive: true });
-
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let visible = true;
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
-    io.observe(canvas);
-
-    let raf = 0;
-    const start = performance.now();
-    const draw = (time: number) => {
-      gl.uniform1f(uTime, time);
-      gl.uniform2f(uMouse, mouse.x, mouse.y);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    };
-    const frame = (now: number) => {
-      raf = requestAnimationFrame(frame);
-      if (!visible || now - last < minFrame) return;
-      last = now;
-      mouse.x += (target.x - mouse.x) * 0.03;
-      mouse.y += (target.y - mouse.y) * 0.03;
-      draw((now - start) / 1000);
-    };
-    // no GPU (software GL) or reduced motion: one still frame, no loop
-    let cancelIdle = () => {};
-    still = reduce || isSoftwareGL(gl);
-    if (still) draw(18);
-    else cancelIdle = whenIdle(() => (raf = requestAnimationFrame(frame)));
-
     return () => {
-      cancelIdle();
-      cancelAnimationFrame(raf);
-      ro.disconnect();
-      io.disconnect();
-      window.removeEventListener("pointermove", onMove);
+      cancelLink();
+      stop();
       gl.getExtension("WEBGL_lose_context")?.loseContext();
       canvas.remove();
     };

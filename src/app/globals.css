@@ -220,6 +220,11 @@ html.night ::selection { background: var(--color-ice); color: #0b1220; }
 /* Intro loader: hidden before paint on repeat visits, and the hero frame
    starts fully open (it only plays its opening after the first-visit intro) */
 .intro-seen .preloader { display: none; }
+/* While the first-visit intro covers the screen, the page underneath is laid
+   out (sizes, scroll and observers are unchanged) but not painted, so no paint,
+   raster or layer work competes with the loader's animation. It is revealed
+   once the loader's zoom has turned the screen navy. */
+html:not(.intro-seen):not(.intro-reveal) body > :not(.preloader) { visibility: hidden; }
 .intro-seen .hero-frame { clip-path: none !important; }
 
 @keyframes fade-in {

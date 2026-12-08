@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import type { MotionValue } from "motion/react";
 import { MARK, MARK_VIEWBOX as VB } from "@/components/visuals/logo-mark";
 import { cn } from "@/lib/utils";
-import { isSoftwareGL, whenIdle } from "@/lib/gpu";
+import { coveredByIntro, isSoftwareGL, linkProgram, whenIdle } from "@/lib/gpu";
 
 /**
  * The logo mark as a field of dots (the mark itself is made of dots), drawn
@@ -102,134 +102,136 @@ export function ParticleMark({
       el.removeChild(canvas);
       return;
     }
-    const compile = (type: number, src: string) => {
-      const s = gl.createShader(type)!;
-      gl.shaderSource(s, src);
-      gl.compileShader(s);
-      return s;
-    };
-    const prog = gl.createProgram()!;
-    gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
-    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-      el.removeChild(canvas);
-      return;
-    }
-    gl.useProgram(prog);
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-
-    const small = window.matchMedia("(max-width: 1023px)").matches;
-    const lowPower = small || (navigator.hardwareConcurrency ?? 8) <= 4;
-    // no GPU (software GL): treat like reduced motion, a still assembled mark
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches || isSoftwareGL(gl);
-    // phones: noticeably fewer dots (calmer, lighter); tablets: a little fewer
-    const phone = window.matchMedia("(max-width: 639px)").matches;
-    const home = sampleMark(phone ? 11 : lowPower ? 9 : 6.5);
-    const n = home.length / 2;
-    const seeds = new Float32Array(n * 3);
-    for (let i = 0; i < seeds.length; i++) seeds[i] = Math.random();
-
-    const bind = (name: string, data: Float32Array, size: number) => {
-      const b = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, b);
-      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-      const loc = gl.getAttribLocation(prog, name);
-      gl.enableVertexAttribArray(loc);
-      gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
-    };
-    bind("aHome", new Float32Array(home), 2);
-    bind("aSeed", seeds, 3);
-
-    const u = (name: string) => gl.getUniformLocation(prog, name);
-    const uRes = u("uRes"), uCenter = u("uCenter"), uSize = u("uSize"), uTime = u("uTime");
-    const uIntro = u("uIntro"), uScatter = u("uScatter"), uMouse = u("uMouse"), uPt = u("uPt"), uMotion = u("uMotion");
-
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let W = 1, H = 1;
-    let redrawStill: (() => void) | null = null;
-    const layout = () => {
-      W = canvas.clientWidth;
-      H = canvas.clientHeight;
-      canvas.width = Math.max(1, Math.floor(W * dpr));
-      canvas.height = Math.max(1, Math.floor(H * dpr));
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      const wide = W >= 1024;
-      // desktop: upper right, clear of the headline (bottom left) and above the card
-      const size = wide ? Math.min(H * 0.46, W * 0.28) : Math.min(W * 0.52, H * 0.24);
-      const cx = wide ? W * 0.7 : W * 0.5;
-      const cy = wide ? H * 0.3 : H * 0.22;
-      gl.uniform2f(uRes, W * dpr, H * dpr);
-      gl.uniform2f(uCenter, cx * dpr, cy * dpr);
-      gl.uniform1f(uSize, size * dpr);
-      gl.uniform1f(uPt, (wide ? 3.4 : 2.6) * dpr * (size / 380 + 0.45));
-      redrawStill?.();
-    };
-    layout();
-    const ro = new ResizeObserver(layout);
-    ro.observe(canvas);
-
-    const mouse = { x: -1e4, y: -1e4 }, target = { x: -1e4, y: -1e4 };
-    const onMove = (e: PointerEvent) => {
-      const r = canvas.getBoundingClientRect();
-      target.x = (e.clientX - r.left) * dpr;
-      target.y = (e.clientY - r.top) * dpr;
-      if (mouse.x < -1e3) {
-        mouse.x = target.x;
-        mouse.y = target.y;
+    // compile off the main thread, then set up; `stop` tears down whatever started
+    let stop = () => {};
+    const cancelLink = linkProgram(gl, VERT, FRAG, (prog) => {
+      if (!prog) {
+        canvas.remove();
+        return;
       }
-    };
-    const onLeave = () => {
-      target.x = -1e4;
-      target.y = -1e4;
-    };
-    window.addEventListener("pointermove", onMove, { passive: true });
-    document.addEventListener("pointerleave", onLeave);
+      stop = setup(prog);
+    });
+    const setup = (prog: WebGLProgram) => {
+      gl.useProgram(prog);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
-    let visible = true;
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
-    io.observe(canvas);
+      const small = window.matchMedia("(max-width: 1023px)").matches;
+      const lowPower = small || (navigator.hardwareConcurrency ?? 8) <= 4;
+      // no GPU (software GL): treat like reduced motion, a still assembled mark
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches || isSoftwareGL(gl);
+      // phones: noticeably fewer dots (calmer, lighter); tablets: a little fewer
+      const phone = window.matchMedia("(max-width: 639px)").matches;
+      const home = sampleMark(phone ? 11 : lowPower ? 9 : 6.5);
+      const n = home.length / 2;
+      const seeds = new Float32Array(n * 3);
+      for (let i = 0; i < seeds.length; i++) seeds[i] = Math.random();
 
-    let intro = reduce ? 1 : 0;
-    let raf = 0, last = performance.now();
-    const t0 = last;
-    const draw = (now: number) => {
-      raf = requestAnimationFrame(draw);
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      if (!visible) return;
-      if (playRef.current && intro < 1) intro = Math.min(1, intro + dt / 2.1);
-      mouse.x += (target.x - mouse.x) * 0.12;
-      mouse.y += (target.y - mouse.y) * 0.12;
-      // no burst-on-scroll on small/touch screens (calmer); it only fades with the hero
-      const s = scatter && !small ? Math.pow(Math.min(1, Math.max(0, scatter.get() * 1.5)), 1.4) : 0;
-      gl.uniform1f(uTime, (now - t0) / 1000);
-      gl.uniform1f(uIntro, intro);
-      gl.uniform1f(uScatter, reduce ? 0 : s);
-      gl.uniform2f(uMouse, mouse.x, mouse.y);
-      gl.uniform1f(uMotion, reduce ? 0 : 1);
-      gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.drawArrays(gl.POINTS, 0, n);
-    };
-    // still mark: draw once; otherwise start the loop when the main thread is idle
-    let cancelIdle = () => {};
-    if (reduce) {
-      redrawStill = () => {
-        draw(performance.now());
-        cancelAnimationFrame(raf);
+      const bind = (name: string, data: Float32Array, size: number) => {
+        const b = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, b);
+        gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(prog, name);
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
       };
-      redrawStill();
-    } else cancelIdle = whenIdle(() => (raf = requestAnimationFrame(draw)));
+      bind("aHome", new Float32Array(home), 2);
+      bind("aSeed", seeds, 3);
 
+      const u = (name: string) => gl.getUniformLocation(prog, name);
+      const uRes = u("uRes"), uCenter = u("uCenter"), uSize = u("uSize"), uTime = u("uTime");
+      const uIntro = u("uIntro"), uScatter = u("uScatter"), uMouse = u("uMouse"), uPt = u("uPt"), uMotion = u("uMotion");
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let W = 1, H = 1;
+      let redrawStill: (() => void) | null = null;
+      const layout = () => {
+        W = canvas.clientWidth;
+        H = canvas.clientHeight;
+        canvas.width = Math.max(1, Math.floor(W * dpr));
+        canvas.height = Math.max(1, Math.floor(H * dpr));
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        const wide = W >= 1024;
+        // desktop: upper right, clear of the headline (bottom left) and above the card
+        const size = wide ? Math.min(H * 0.46, W * 0.28) : Math.min(W * 0.52, H * 0.24);
+        const cx = wide ? W * 0.7 : W * 0.5;
+        const cy = wide ? H * 0.3 : H * 0.22;
+        gl.uniform2f(uRes, W * dpr, H * dpr);
+        gl.uniform2f(uCenter, cx * dpr, cy * dpr);
+        gl.uniform1f(uSize, size * dpr);
+        gl.uniform1f(uPt, (wide ? 3.4 : 2.6) * dpr * (size / 380 + 0.45));
+        redrawStill?.();
+      };
+      layout();
+      const ro = new ResizeObserver(layout);
+      ro.observe(canvas);
+
+      const mouse = { x: -1e4, y: -1e4 }, target = { x: -1e4, y: -1e4 };
+      const onMove = (e: PointerEvent) => {
+        const r = canvas.getBoundingClientRect();
+        target.x = (e.clientX - r.left) * dpr;
+        target.y = (e.clientY - r.top) * dpr;
+        if (mouse.x < -1e3) {
+          mouse.x = target.x;
+          mouse.y = target.y;
+        }
+      };
+      const onLeave = () => {
+        target.x = -1e4;
+        target.y = -1e4;
+      };
+      window.addEventListener("pointermove", onMove, { passive: true });
+      document.addEventListener("pointerleave", onLeave);
+
+      let visible = true;
+      const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
+      io.observe(canvas);
+
+      let intro = reduce ? 1 : 0;
+      let raf = 0, last = performance.now();
+      const t0 = last;
+      const draw = (now: number) => {
+        raf = requestAnimationFrame(draw);
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        // the looping mark skips frames the intro still covers; a still mark always draws
+      if (!visible || (!reduce && coveredByIntro())) return;
+        if (playRef.current && intro < 1) intro = Math.min(1, intro + dt / 2.1);
+        mouse.x += (target.x - mouse.x) * 0.12;
+        mouse.y += (target.y - mouse.y) * 0.12;
+        // no burst-on-scroll on small/touch screens (calmer); it only fades with the hero
+        const s = scatter && !small ? Math.pow(Math.min(1, Math.max(0, scatter.get() * 1.5)), 1.4) : 0;
+        gl.uniform1f(uTime, (now - t0) / 1000);
+        gl.uniform1f(uIntro, intro);
+        gl.uniform1f(uScatter, reduce ? 0 : s);
+        gl.uniform2f(uMouse, mouse.x, mouse.y);
+        gl.uniform1f(uMotion, reduce ? 0 : 1);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.drawArrays(gl.POINTS, 0, n);
+      };
+      // still mark: draw once; otherwise start the loop when the main thread is idle
+      let cancelIdle = () => {};
+      if (reduce) {
+        redrawStill = () => {
+          draw(performance.now());
+          cancelAnimationFrame(raf);
+        };
+        redrawStill();
+      } else cancelIdle = whenIdle(() => (raf = requestAnimationFrame(draw)));
+
+      return () => {
+        cancelIdle();
+        cancelAnimationFrame(raf);
+        ro.disconnect();
+        io.disconnect();
+        window.removeEventListener("pointermove", onMove);
+        document.removeEventListener("pointerleave", onLeave);
+      };
+    };
     return () => {
-      cancelIdle();
-      cancelAnimationFrame(raf);
-      ro.disconnect();
-      io.disconnect();
-      window.removeEventListener("pointermove", onMove);
-      document.removeEventListener("pointerleave", onLeave);
+      cancelLink();
+      stop();
       gl.getExtension("WEBGL_lose_context")?.loseContext();
       canvas.remove();
     };

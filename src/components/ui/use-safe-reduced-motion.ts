@@ -1,16 +1,25 @@
 "use client";
 
-import { useReducedMotion } from "motion/react";
-import { useHydrated } from "@/lib/use-hydrated";
+import { useSyncExternalStore } from "react";
 
 /**
- * useReducedMotion() returns null on the server but true on the first client
- * render for reduced-motion users, so anything it picks during render (initial
- * states, styles, text) mismatches SSR. This version is false until hydration
- * has finished, then reports the real preference.
+ * The visitor's reduced-motion preference, safe for render output: false on
+ * the server and during hydration (so the first client render matches the
+ * server HTML), then the real preference. For everyone without the preference
+ * the value never changes, so this costs no re-render after hydration.
  */
+const QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribe(cb: () => void) {
+  const mq = window.matchMedia(QUERY);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+}
+
 export function useSafeReducedMotion() {
-  const reduce = useReducedMotion();
-  const hydrated = useHydrated();
-  return hydrated && !!reduce;
+  return useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(QUERY).matches,
+    () => false,
+  );
 }
