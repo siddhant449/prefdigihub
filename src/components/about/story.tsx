@@ -1,8 +1,9 @@
 "use client";
 
-import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
-import { useRef } from "react";
+import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "motion/react";
+import { useRef, useState } from "react";
 import { about } from "@/lib/about";
+import { cn } from "@/lib/utils";
 import { ChapterHead } from "@/components/ui/chapter-head";
 import { Photo } from "@/components/ui/photo";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
@@ -83,28 +84,56 @@ function tokens(story: string): Token[] {
 
 /**
  * One word of the story. Its ink rises from faint to full with the reading
- * progress; a marked word also gets a brand marker that sweeps in under its
- * lower half once the word has lit.
+ * progress. A marked word, once lit, pops toward the reader on its own: it
+ * tips up in 3D, swells, then settles a touch larger and lifted, while a brand
+ * marker sweeps under its lower half. Scrolling back lets it sink again.
  */
 function Word({ word, still, progress, range }: { word: Token; still: boolean; progress: MotionValue<number>; range: [number, number] }) {
   const opacity = useTransform(progress, range, [0.18, 1]);
-  const sweep = useTransform(progress, [Math.min(range[1], 0.94), Math.min(range[1] + 0.06, 1)], [0, 1]);
+  const at = Math.min(range[1], 0.97);
+  const [lit, setLit] = useState(false);
+  useMotionValueEvent(progress, "change", (v) => {
+    if (word.mark && !still) setLit(v >= at);
+  });
+  const on = still || lit;
+  const pop = [0.34, 1.56, 0.64, 1] as const;
   return (
     <>
       <motion.span style={still ? undefined : { opacity }}>
         {word.mark ? (
-          <span className="relative isolate inline-block">
-            <motion.span
-              aria-hidden
-              style={still ? undefined : { scaleX: sweep }}
-              className="absolute inset-x-[-0.06em] bottom-[0.04em] -z-10 h-[0.34em] origin-left -rotate-[0.6deg] rounded-[0.08em] bg-ice/80 night:bg-brand/70"
-            />
-            {word.text}
-          </span>
+          // side room so the settled, slightly larger word never touches its neighbours or its punctuation
+          <motion.span
+            className={cn("relative isolate mx-[0.1em] inline-block transition-colors duration-500", on && "text-(--color-brand) night:text-ice")}
+            style={{ transformOrigin: "50% 85%", transformPerspective: 700 }}
+            initial={false}
+            animate={
+              still
+                ? undefined
+                : on
+                  ? { scale: [1, 1.2, 1.05], rotateX: [0, -22, 0], y: ["0em", "-0.16em", "-0.04em"], textShadow: "0 0.14em 0.3em rgba(8,20,45,0.28)" }
+                  : { scale: 1, rotateX: 0, y: "0em", textShadow: "0 0em 0em rgba(8,20,45,0)" }
+            }
+            transition={{ duration: on ? 0.9 : 0.4, ease: on ? "easeOut" : "easeInOut", times: on ? [0, 0.45, 1] : undefined }}
+          >
+            {/* the marker spans the word only; punctuation rides along outside it */}
+            <span className="relative">
+              <motion.span
+                aria-hidden
+                initial={false}
+                animate={{ scaleX: on ? 1 : 0 }}
+                transition={{ duration: on ? 0.7 : 0.3, ease: on ? pop : "easeInOut", delay: on && !still ? 0.15 : 0 }}
+                className="absolute inset-x-[-0.06em] bottom-[0.04em] -z-10 h-[0.34em] origin-left -rotate-[0.6deg] rounded-[0.08em] bg-ice/80 night:bg-brand/70"
+              />
+              {word.text}
+            </span>
+            {word.tail}
+          </motion.span>
         ) : (
-          word.text
+          <>
+            {word.text}
+            {word.tail}
+          </>
         )}
-        {word.tail}
       </motion.span>{" "}
     </>
   );

@@ -24,9 +24,9 @@ const { sizes, regions, roi } = about.purposeVisual;
 const seg = (p: number, a: number, b: number) => Math.min(1, Math.max(0, (p - a) / (b - a)));
 
 /**
- * The figure beside each statement in "What drives us". `progress` (0..1) is
- * how far the reader has scrolled through that statement's stage, so each
- * figure draws as the page moves. All hairlines on navy, ice accents, no
+ * The figure beside each statement in "What drives us". `progress` (0..1)
+ * runs once on its own when the statement takes the stage (or once in view
+ * on phones), so the figure is always complete while it is read. All hairlines on navy, ice accents, no
  * filters. Decorative: the statement beside it carries the meaning.
  */
 export function PurposeVisual({ kind, progress, className }: { kind: PurposeKind; progress: MotionValue<number>; className?: string }) {
@@ -98,8 +98,7 @@ function SizeSquare({ i, n, s, progress }: { i: number; n: number; s: number; pr
       rx={10 + i * 5}
       fill="#a7e3f2"
       stroke={i === 0 ? "#a7e3f2" : "rgba(255,255,255,0.45)"}
-      strokeWidth={1.2}
-      vectorEffect="non-scaling-stroke"
+      strokeWidth={1.1}
       style={{ pathLength: draw, fillOpacity: fill }}
     />
   );

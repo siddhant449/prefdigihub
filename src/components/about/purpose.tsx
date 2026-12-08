@@ -1,7 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
-import { useRef, useState } from "react";
+import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useScroll } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import { about } from "@/lib/about";
 import { ChapterHead } from "@/components/ui/chapter-head";
 import { accent } from "@/components/ui/text/accent";
@@ -14,9 +14,9 @@ import { PurposeVisual, PurposeVisualInView, type PurposeKind } from "./purpose-
 
 /**
  * 03 Mission, vision, goal: the page's one navy chapter. On desktop it pins
- * for a few screens and the three statements take the stage one after another
+ * for about a screen per statement and the three statements take the stage one after another
  * (the index on the left tracks progress), each with its own figure on the
- * right that draws as the stage scrolls: business sizes for the mission, a
+ * right that draws itself once its statement arrives: business sizes for the mission, a
  * turning globe for the vision, the 3x return for the goal. Phones read them
  * stacked, each figure drawing once in view.
  */
@@ -32,9 +32,14 @@ export function AboutPurpose() {
   useMotionValueEvent(scrollYProgress, "change", (v) => setActive(Math.min(items.length - 1, Math.floor(v * items.length))));
 
   const cur = items[active];
-  const n = items.length;
-  // how far through the current statement's stage (0..1), for its figure
-  const local = useTransform(scrollYProgress, (v) => Math.min(1, Math.max(0, v * n - Math.min(n - 1, Math.floor(v * n)))));
+  // each figure draws itself in full once its statement takes the stage (not scrubbed by the scroll), so it is always complete while you read
+  const draw = useMotionValue(reduce ? 1 : 0);
+  useEffect(() => {
+    if (reduce) return;
+    draw.set(0);
+    const c = animate(draw, 1, { duration: 1.8, ease: [0.22, 1, 0.36, 1], delay: 0.5 });
+    return () => c.stop();
+  }, [active, reduce, draw]);
 
   return (
     <section ref={ref} data-surface="dark" className="relative bg-navy text-white">
@@ -45,7 +50,7 @@ export function AboutPurpose() {
       />
 
       {/* desktop: pinned stage */}
-      <div ref={pin} className="relative hidden lg:block" style={{ height: `${items.length * 100}svh` }}>
+      <div ref={pin} className="relative hidden lg:block" style={{ height: `${items.length * 130 + 40}svh` }}>
         <div className="sticky top-0 flex h-svh flex-col justify-center">
           <div className="container-x w-full">
             <ChapterHead index="03" label="What drives us" note="Mission · Vision · Goal" tone="dark" />
@@ -85,7 +90,7 @@ export function AboutPurpose() {
                     exit={reduce ? undefined : { opacity: 0, scale: 1.03 }}
                     transition={{ duration: 0.5, ease: ease.out }}
                   >
-                    <PurposeVisual kind={cur.key as PurposeKind} progress={local} />
+                    <PurposeVisual kind={cur.key as PurposeKind} progress={draw} />
                   </motion.div>
                 </AnimatePresence>
               </div>
