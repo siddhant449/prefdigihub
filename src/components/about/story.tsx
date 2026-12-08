@@ -25,7 +25,7 @@ export function AboutStory() {
   const ref = useRef<HTMLParagraphElement>(null);
   const reduce = useSafeReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 45%"] });
-  const words = about.story.split(" ");
+  const words = tokens(about.story);
 
   return (
     <section className="relative overflow-clip bg-mist py-[clamp(4rem,12svh,8rem)] text-ink">
@@ -37,13 +37,9 @@ export function AboutStory() {
           ref={ref}
           className="mt-[clamp(2rem,6svh,4rem)] max-w-[68rem] font-display text-[clamp(1.75rem,3.6vw,3.6rem)] leading-[1.12] font-medium tracking-[-0.035em]"
         >
-          {reduce
-            ? about.story
-            : words.map((w, i) => (
-                <Word key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>
-                  {w}
-                </Word>
-              ))}
+          {words.map((w, i) => (
+            <Word key={i} word={w} still={reduce} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} />
+          ))}
         </p>
 
         {/* working moments: an uneven collage, each photo with a small caption */}
@@ -63,11 +59,53 @@ export function AboutStory() {
   );
 }
 
-function Word({ children, progress, range }: { children: string; progress: MotionValue<number>; range: [number, number] }) {
+type Token = { text: string; mark: boolean; tail: string };
+
+/** Split the story into words; *phrases* stay whole and get a marker, trailing punctuation stays unmarked. */
+function tokens(story: string): Token[] {
+  const out: Token[] = [];
+  for (const part of story.split(/(\*[^*]+\*)/)) {
+    if (!part) continue;
+    if (part.startsWith("*")) {
+      out.push({ text: part.slice(1, -1).replace(/ /g, "\u00a0"), mark: true, tail: "" });
+      continue;
+    }
+    const lead = part.match(/^[^\s]+/)?.[0];
+    let rest = part;
+    if (lead && out.length) {
+      out[out.length - 1].tail += lead;
+      rest = part.slice(lead.length);
+    }
+    for (const w of rest.split(/\s+/)) if (w) out.push({ text: w, mark: false, tail: "" });
+  }
+  return out;
+}
+
+/**
+ * One word of the story. Its ink rises from faint to full with the reading
+ * progress; a marked word also gets a brand marker that sweeps in under its
+ * lower half once the word has lit.
+ */
+function Word({ word, still, progress, range }: { word: Token; still: boolean; progress: MotionValue<number>; range: [number, number] }) {
   const opacity = useTransform(progress, range, [0.18, 1]);
+  const sweep = useTransform(progress, [Math.min(range[1], 0.94), Math.min(range[1] + 0.06, 1)], [0, 1]);
   return (
     <>
-      <motion.span style={{ opacity }}>{children}</motion.span>{" "}
+      <motion.span style={still ? undefined : { opacity }}>
+        {word.mark ? (
+          <span className="relative isolate inline-block">
+            <motion.span
+              aria-hidden
+              style={still ? undefined : { scaleX: sweep }}
+              className="absolute inset-x-[-0.06em] bottom-[0.04em] -z-10 h-[0.34em] origin-left -rotate-[0.6deg] rounded-[0.08em] bg-ice/80 night:bg-brand/70"
+            />
+            {word.text}
+          </span>
+        ) : (
+          word.text
+        )}
+        {word.tail}
+      </motion.span>{" "}
     </>
   );
 }

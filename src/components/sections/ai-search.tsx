@@ -95,7 +95,7 @@ export function AiSearch() {
               ]}
               className="text-[clamp(2.25rem,min(4.6vw,8svh),5rem)] leading-[1] tracking-[-0.04em] text-white lg:col-span-7"
             />
-            <motion.div className="lg:col-span-5" {...fadeUp(0.15)}>
+            <motion.div className="relative z-10 lg:col-span-5" {...fadeUp(0.15)}>
               <p className="max-w-[44ch] text-[17px] leading-relaxed text-white/80 sm:text-lg">
                 People discover brands through search engines, AI platforms, real content, social media and review
                 websites. Your digital presence needs to make sense across every one of these experiences.
@@ -262,7 +262,8 @@ function Frame({ step, reduce }: { step: number; reduce: boolean }) {
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute top-1/2 left-1/2 hidden aspect-square w-[118%] -translate-x-1/2 -translate-y-1/2 lg:block"
+      // the rings overhang the chat and reach up into the copy above; fade their top so no line crosses the buttons
+      className="pointer-events-none absolute top-1/2 left-1/2 hidden aspect-square w-[118%] -translate-x-1/2 -translate-y-1/2 [mask-image:linear-gradient(to_bottom,transparent_3%,black_26%)] lg:block"
     >
       <motion.svg
         viewBox="0 0 200 200"
@@ -272,7 +273,8 @@ function Frame({ step, reduce }: { step: number; reduce: boolean }) {
         transition={spring}
       >
         <circle cx="100" cy="100" r="98" fill="none" stroke="rgba(167,227,242,0.22)" strokeWidth="0.35" />
-        <circle cx="100" cy="2" r="1.4" fill="#A7E3F2" />
+        {/* the marker rides the lower arc, beside the chat, never near the copy */}
+        <circle cx="100" cy="198" r="1.4" fill="#A7E3F2" />
         <circle cx="100" cy="100" r="74" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="0.3" strokeDasharray="1 2.2" />
       </motion.svg>
       <motion.svg

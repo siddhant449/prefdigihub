@@ -60,7 +60,9 @@ export function AboutValues() {
           <>
             <Rise>
               <p className="mt-[clamp(2.5rem,8svh,5rem)] font-display text-[clamp(2.75rem,6.4vw,7rem)] leading-[1.04] font-medium tracking-[-0.05em]">
-                {values.map((v, i) => (
+                {values.map((v, i) => {
+                  const punct = i < values.length - 1 ? "," : ".";
+                  return (
                   <span key={v.title}>
                     <button
                       type="button"
@@ -68,16 +70,34 @@ export function AboutValues() {
                       onMouseEnter={() => pick(i)}
                       onFocus={() => pick(i)}
                       onClick={() => pick(i)}
-                      className={cn(
-                        "relative cursor-default rounded-sm align-baseline transition-[color,opacity] duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] focus-visible:outline-offset-4",
-                        i === on ? "em-serif text-brand" : "text-ink/25 hover:text-ink/60",
-                      )}
+                      aria-label={v.title}
+                      className="group relative inline-grid cursor-default rounded-sm text-left align-baseline focus-visible:outline-offset-4"
                     >
-                      {v.title}
-                    </button>
-                    {i < values.length - 1 ? <span className="text-ink/25">, </span> : <span className="text-ink/25">.</span>}
+                      {/* both faces share one cell, so the word keeps the width of the wider face and the line never re-wraps when the active value changes */}
+                      <span
+                        aria-hidden
+                        className={cn(
+                          "[grid-area:1/1] transition-[opacity,color] duration-500 ease-[cubic-bezier(0.25,1,0.5,1)]",
+                          i === on ? "opacity-0" : "text-ink/25 group-hover:text-ink/60",
+                        )}
+                      >
+                        {v.title}
+                        <span className="text-ink/25">{punct}</span>
+                      </span>
+                      <span
+                        aria-hidden
+                        className={cn(
+                          "em-serif [grid-area:1/1] text-brand transition-opacity duration-500 ease-[cubic-bezier(0.25,1,0.5,1)]",
+                          i === on ? "opacity-100" : "opacity-0",
+                        )}
+                      >
+                        {v.title}
+                        <span className="font-display not-italic text-ink/25">{punct}</span>
+                      </span>
+                    </button>{" "}
                   </span>
-                ))}
+                  );
+                })}
               </p>
             </Rise>
 

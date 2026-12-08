@@ -15,7 +15,7 @@ export const about = {
   },
   /** read word by word as you scroll */
   story:
-    "We started with a simple belief: marketing should be measured by the growth it creates, not the noise it makes. Today we bring search, social, paid media, email and web together into one system, built around each client's goals and judged by real results.",
+    "We started with a simple belief: *marketing* should be measured by the growth it creates, not the noise it makes. Today we bring search, social, paid media, *email* and *web* together into one system, built around each client's goals and judged by *real results*.",
   stats: [
     { value: 97, suffix: "%", label: "Client growth rate", note: "Clients who grew with us" },
     { value: 22, suffix: "+", label: "Active projects", note: "Since June 2023" },
