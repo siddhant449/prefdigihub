@@ -1,18 +1,24 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { builtSlugs, serviceBySlug } from "@/lib/service-pages";
-import { ServicePageView } from "@/components/service/service-page";
+import { services, type ServiceKey } from "@/lib/content";
+import { servicePages, slugOf } from "@/lib/service-pages";
 import { SITE_URL } from "@/lib/site";
+import type { ServicePageProps } from "./pages/types";
 
-export function generateStaticParams() {
-  return builtSlugs().map((slug) => ({ slug }));
+/**
+ * Shared body of the seven service routes (app/(site)/services/<slug>). Each
+ * service has its own route file rather than one /services/[slug] catch-all,
+ * so every page's client bundle holds only that service's sections instead
+ * of all seven.
+ */
+function lookup(key: ServiceKey) {
+  const service = services.find((s) => s.key === key)!;
+  const page = servicePages[key]!;
+  return { service, page, slug: slugOf(key) };
 }
 
-export async function generateMetadata({ params }: PageProps<"/services/[slug]">): Promise<Metadata> {
-  const { slug } = await params;
-  const found = serviceBySlug(slug);
-  if (!found) return {};
-  const { meta } = found.page;
+export function serviceMetadata(key: ServiceKey): Metadata {
+  const { page, slug } = lookup(key);
+  const { meta } = page;
   return {
     title: meta.title,
     description: meta.description,
@@ -21,11 +27,8 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
   };
 }
 
-export default async function ServiceRoute({ params }: PageProps<"/services/[slug]">) {
-  const { slug } = await params;
-  const found = serviceBySlug(slug);
-  if (!found) notFound();
-  const { service, page } = found;
+export function ServiceRoute({ serviceKey, Page }: { serviceKey: ServiceKey; Page: (p: ServicePageProps) => React.JSX.Element }) {
+  const { service, page, slug } = lookup(serviceKey);
 
   // FAQ + service structured data for search and AI answers
   const jsonLd = {
@@ -53,7 +56,7 @@ export default async function ServiceRoute({ params }: PageProps<"/services/[slu
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <ServicePageView serviceKey={service.key} />
+      <Page service={service} page={page} />
     </>
   );
 }

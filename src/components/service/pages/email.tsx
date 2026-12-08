@@ -1,5 +1,5 @@
 import type { ServicePageProps } from "./types";
-import { ServiceSignature } from "../signature";
+import { EmailProgramsSignature } from "../signature/email-programs";
 import { ServiceProof } from "../proof";
 import { ServiceFaq } from "../faq";
 import { ServiceCta } from "../cta";
@@ -22,7 +22,7 @@ export function EmailPage({ service, page }: ServicePageProps) {
       <EmailHero service={service} page={page} />
       <EmailIntro service={service} page={page} />
       <EmailOfferings page={page} />
-      <ServiceSignature page={page} />
+      <EmailProgramsSignature page={page} />
       <EmailProcess page={page} />
       <EmailFocus page={page} />
       <EmailWhy page={page} />

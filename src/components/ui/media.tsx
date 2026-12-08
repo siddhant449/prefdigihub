@@ -1,31 +1,57 @@
 "use client";
 
 import { motion, useInView, useScroll, useTransform } from "motion/react";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { useCalmMotion } from "@/components/ui/use-calm-motion";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
+/** True once the page has finished loading and the main thread is idle, so a video never competes with fonts, scripts or the first paint. */
+function useAfterLoad() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let idle = 0;
+    const go = () => {
+      const ric = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 200));
+      idle = ric(() => setReady(true), { timeout: 1500 });
+    };
+    if (document.readyState === "complete") go();
+    else window.addEventListener("load", go, { once: true });
+    return () => {
+      window.removeEventListener("load", go);
+      if (idle) (window.cancelIdleCallback ?? window.clearTimeout)(idle);
+    };
+  }, []);
+  return ready;
+}
+
+/** The visitor's browser asked to save data: keep the poster, skip the video. */
+function saveData() {
+  return (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+}
+
 /**
  * A muted looping video that only plays while on screen, never for reduced
- * motion (the poster stays), and loads nothing until it is near the viewport.
+ * motion or when the browser asks to save data (the poster stays), and loads
+ * nothing until it is near the viewport and the page itself has loaded.
  */
 export function LoopVideo({ src, poster, className, label }: { src: string; poster: string; className?: string; label?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const near = useInView(ref, { margin: "300px 0px 300px 0px" });
   const visible = useInView(ref, { margin: "0px" });
   const reduce = useSafeReducedMotion();
+  const loaded = useAfterLoad();
 
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
-    if (near && !v.src) {
+    if (near && loaded && !reduce && !v.src && !saveData()) {
       v.src = src;
       v.load();
     }
     if (visible && !reduce && v.src) v.play().catch(() => {});
     else v.pause();
-  }, [near, visible, reduce, src]);
+  }, [near, visible, reduce, loaded, src]);
 
   return (
     <video

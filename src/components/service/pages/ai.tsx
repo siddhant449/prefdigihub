@@ -2,7 +2,7 @@ import type { ServicePageProps } from "./types";
 import { AiHero } from "../ai/hero";
 import { AiIntro } from "../ai/intro";
 import { AiOfferings } from "../ai/offerings";
-import { ServiceSignature } from "../signature";
+import { AiSurfacesSignature } from "../signature/ai-surfaces";
 import { AiProcess } from "../ai/process";
 import { AiFocus } from "../ai/focus";
 import { AiWhy } from "../ai/why";
@@ -22,7 +22,7 @@ export function AiPage({ service, page }: ServicePageProps) {
       <AiHero service={service} page={page} />
       <AiIntro service={service} page={page} />
       <AiOfferings service={service} page={page} />
-      <ServiceSignature page={page} />
+      <AiSurfacesSignature page={page} />
       <AiProcess service={service} page={page} />
       <AiFocus service={service} page={page} />
       <AiWhy service={service} page={page} />

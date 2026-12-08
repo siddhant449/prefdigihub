@@ -1,5 +1,5 @@
 import type { ServicePageProps } from "./types";
-import { ServiceSignature } from "../signature";
+import { LeadFunnelSignature } from "../signature/lead-funnel";
 import { ServiceProof } from "../proof";
 import { ServiceFaq } from "../faq";
 import { ServiceCta } from "../cta";
@@ -22,7 +22,7 @@ export function LeadsPage({ service, page }: ServicePageProps) {
       <LeadsHero service={service} page={page} />
       <LeadsIntro service={service} page={page} />
       <LeadsOfferings service={service} page={page} />
-      <ServiceSignature page={page} />
+      <LeadFunnelSignature page={page} />
       <LeadsFocus service={service} page={page} />
       <LeadsProcess service={service} page={page} />
       <LeadsWhy service={service} page={page} />

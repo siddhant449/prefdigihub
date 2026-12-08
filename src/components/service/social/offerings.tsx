@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "motion/react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
@@ -185,14 +186,15 @@ export function SocialOfferings({ page }: ServicePageProps) {
               transition={{ duration: 0.9, ease: [0.52, 0, 0, 1], delay: Math.min(i, 4) * 0.08 }}
               className="group relative h-[var(--tile-h)] w-[calc(var(--tile-h)*var(--w))] max-w-[84vw] min-w-[16rem] shrink-0 snap-start overflow-hidden rounded-[22px] bg-navy text-white"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              {/* cards are at most 34rem tall, so next/image serves a right-sized AVIF/WebP instead of the full file */}
+              <Image
                 src={ph.src}
                 alt=""
+                fill
                 draggable={false}
+                sizes="(min-width: 768px) 34rem, 84vw"
                 loading={i < 4 ? "eager" : "lazy"}
-                decoding="async"
-                className="absolute inset-0 size-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+                className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
                 style={{ objectPosition: ph.pos }}
               />
               {/* scrims: a light veil under the top labels, a deep one under the text */}

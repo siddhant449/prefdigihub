@@ -2,7 +2,7 @@ import type { ServicePageProps } from "./types";
 import { SeoHero } from "../seo/hero";
 import { SeoIntro } from "../seo/intro";
 import { SeoOfferings } from "../seo/offerings";
-import { ServiceSignature } from "../signature";
+import { SeoAiSignature } from "../signature/seo-ai";
 import { SeoProcess } from "../seo/process";
 import { SeoFocus } from "../seo/focus";
 import { SeoWhy } from "../seo/why";
@@ -22,7 +22,7 @@ export function SeoPage({ service, page }: ServicePageProps) {
       <SeoHero service={service} page={page} />
       <SeoIntro service={service} page={page} />
       <SeoOfferings page={page} />
-      <ServiceSignature page={page} />
+      <SeoAiSignature page={page} />
       <SeoProcess service={service} page={page} />
       <SeoFocus service={service} page={page} />
       <SeoWhy service={service} page={page} />

@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
-import { Instrument_Serif } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { SmoothScroll } from "@/components/providers/smooth-scroll";
 import { AuditModalProvider } from "@/components/providers/audit-modal";
 import { IntroProvider } from "@/components/providers/intro";
@@ -21,6 +19,11 @@ const general = localFont({
     { path: "../fonts/GeneralSans-600.woff2", weight: "600" },
   ],
 });
+
+// Geist for body copy and Geist Mono for micro-labels, latin subset only (the
+// geist package shipped the full variable files, ~70KB each).
+const sans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
+const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
 
 // Instrument Serif (OFL): editorial accent for emphasis words in headlines,
 // mixed into General Sans the way the reference studios pair grotesk + serif.
@@ -45,7 +48,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${general.variable} ${GeistSans.variable} ${GeistMono.variable} ${serif.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${general.variable} ${sans.variable} ${mono.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
         {/* Runs before first paint: night mode, so the page never flashes the wrong theme. */}
         <script dangerouslySetInnerHTML={{ __html: nightScript }} />

@@ -1,5 +1,5 @@
 import type { ServicePageProps } from "./types";
-import { ServiceSignature } from "../signature";
+import { PerformanceFlowSignature } from "../signature/performance-flow";
 import { ServiceProof } from "../proof";
 import { ServiceFaq } from "../faq";
 import { ServiceCta } from "../cta";
@@ -22,7 +22,7 @@ export function PerformancePage({ service, page }: ServicePageProps) {
       <PerformanceHero service={service} page={page} />
       <PerformanceIntro service={service} page={page} />
       <PerformanceOfferings service={service} page={page} />
-      <ServiceSignature page={page} />
+      <PerformanceFlowSignature page={page} />
       <PerformanceProcess service={service} page={page} />
       <PerformanceFocus service={service} page={page} />
       <PerformanceWhy service={service} page={page} />
