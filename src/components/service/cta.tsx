@@ -79,7 +79,7 @@ export function PageCta({
           {lines.map((l, i) => (
             <span key={l} className={cn("block", i % 2 === 1 && "text-right")}>
               <motion.span className="inline-block" style={calm ? undefined : { x: i % 2 === 0 ? xA : xB }}>
-                <span className="-mb-[0.28em] inline-block overflow-hidden pb-[0.28em] align-top">
+                <span className="-mx-[0.2em] -mb-[0.28em] inline-block overflow-hidden px-[0.2em] pb-[0.28em] align-top">
                   <motion.span
                     className="inline-block"
                     initial={reduce ? false : { y: "110%" }}

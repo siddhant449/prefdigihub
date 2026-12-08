@@ -55,7 +55,7 @@ export function WebHero({ service, page }: ServicePageProps) {
         <h1 className="mt-[clamp(2.25rem,8svh,5rem)] font-sans text-[clamp(2.6rem,min(10vw,15svh),10rem)] leading-[0.86] font-light tracking-[-0.045em] lg:leading-[0.76]">
           <span className="sr-only">{plain(hero.lines.join(" "))}</span>
           {hero.lines.map((l, i) => (
-            <motion.span key={l} aria-hidden className="block overflow-hidden pb-[0.28em] -mb-[0.28em]" style={calm ? undefined : { x: xs[i % xs.length] }}>
+            <motion.span key={l} aria-hidden className="-mx-[0.2em] block overflow-hidden px-[0.2em] pb-[0.28em] -mb-[0.28em]" style={calm ? undefined : { x: xs[i % xs.length] }}>
               <motion.span
                 className="block"
                 initial={reduce ? false : { y: 44, opacity: 0 }}

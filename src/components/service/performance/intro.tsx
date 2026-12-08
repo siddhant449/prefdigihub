@@ -42,7 +42,7 @@ export function PerformanceIntro({ page }: ServicePageProps) {
           </span>
           <span className="sr-only">{statement}</span>
           {words.map((w, i) => (
-            <span key={i} aria-hidden className="-mb-[0.28em] inline-block overflow-hidden pb-[0.28em] align-top">
+            <span key={i} aria-hidden className="-mx-[0.2em] -mb-[0.28em] inline-block overflow-hidden px-[0.2em] pb-[0.28em] align-top">
               <motion.span
                 className={i < plain(intro.lines.join(" ")).split(/\s+/).length ? "inline-block text-ink" : "inline-block text-ink/70"}
                 initial={reduce ? false : { y: "110%" }}

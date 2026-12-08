@@ -61,7 +61,7 @@ export function WordRise({
             return words.map((w, wi) => {
               const i = n++;
               return (
-                <span key={`${ci}-${wi}`} className="-mb-[0.28em] inline-block overflow-hidden pb-[0.28em] align-top">
+                <span key={`${ci}-${wi}`} className="-mx-[0.2em] -mb-[0.28em] inline-block overflow-hidden px-[0.2em] pb-[0.28em] align-top">
                   <motion.span
                     className={cn("inline-block", isAccent && accentClass)}
                     initial={reduce ? false : { y }}

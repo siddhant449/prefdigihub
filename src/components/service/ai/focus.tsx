@@ -192,7 +192,7 @@ export function AiFocus({ page }: ServicePageProps) {
                 <p className="em-serif text-[clamp(1.9rem,min(3.2vw,6.2svh),3.5rem)] leading-[1.1] text-ink">
                   {`“${cur.text}”`.split(" ").map((w, i) => (
                     <span key={i}>
-                      <span className="-mb-[0.2em] inline-block overflow-hidden pb-[0.2em] align-top">
+                      <span className="-mx-[0.2em] -mb-[0.2em] inline-block overflow-hidden px-[0.2em] pb-[0.2em] align-top">
                         <motion.span
                           className="inline-block"
                           initial={reduce ? false : { y: "105%" }}

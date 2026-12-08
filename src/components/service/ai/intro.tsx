@@ -96,7 +96,7 @@ function Line({ i, p, spread, children }: { i: number; p: MotionValue<number>; s
   const y = useTransform(p, [0.35, 1], [0, 6 * Math.pow(1.25, i) * 3]);
   return (
     <motion.span className="block" style={spread ? { y } : undefined}>
-      <span className="block overflow-hidden pb-[0.28em] -mb-[0.28em]">
+      <span className="-mx-[0.2em] block overflow-hidden px-[0.2em] pb-[0.28em] -mb-[0.28em]">
         <motion.span
           className={cn("block lg:whitespace-nowrap")}
           initial={reduce ? false : { y: "110%" }}

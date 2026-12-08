@@ -61,7 +61,7 @@ export function AboutTestimonials() {
                   {/* each word rises out of its own mask (Rejouice line rise), 0.025s apart */}
                   <span aria-hidden>
                     {`“${t.quote}”`.split(" ").map((w, k) => (
-                      <span key={k} className="-mb-[0.28em] inline-block overflow-hidden pr-[0.18em] pb-[0.28em] align-top">
+                      <span key={k} className="-mx-[0.2em] -mb-[0.28em] inline-block overflow-hidden px-[0.2em] pb-[0.28em] align-top">
                         <motion.span
                           className="inline-block"
                           initial={reduce ? false : { y: "110%" }}

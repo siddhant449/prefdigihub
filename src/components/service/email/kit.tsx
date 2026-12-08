@@ -69,7 +69,7 @@ export function Mask({
       ? { whileInView: to, viewport: { once: true, margin: "0px 0px -10% 0px" } }
       : { animate: play ? to : undefined };
   return (
-    <span className={cn("block overflow-hidden pb-[0.28em] -mb-[0.28em]", className)}>
+    <span className={cn("-mx-[0.2em] block overflow-hidden px-[0.2em] pb-[0.28em] -mb-[0.28em]", className)}>
       <motion.span
         className={cn("block", innerClassName)}
         initial={reduce ? false : { y: "110%" }}

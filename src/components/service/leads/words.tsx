@@ -46,7 +46,7 @@ export function WordRise({
     <>
       {list.map((t, i) => (
         <Fragment key={i}>
-          <span className="-mb-[0.28em] inline-block overflow-hidden pb-[0.28em] align-top">
+          <span className="-mx-[0.2em] -mb-[0.28em] inline-block overflow-hidden px-[0.2em] pb-[0.28em] align-top">
             <motion.span
               className={cn("inline-block", t.accent && accentClass)}
               initial={still ? false : { y: "110%" }}

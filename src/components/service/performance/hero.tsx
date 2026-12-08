@@ -67,7 +67,7 @@ export function PerformanceHero({ service, page }: ServicePageProps) {
               key={line}
               aria-hidden
               style={calm ? undefined : { x: i % 2 ? right : left }}
-              className={`-mb-[0.2em] block overflow-hidden pb-[0.2em] ${i % 2 ? "sm:text-right" : ""}`}
+              className={`-mx-[0.2em] -mb-[0.2em] block overflow-hidden px-[0.2em] pb-[0.2em] ${i % 2 ? "sm:text-right" : ""}`}
             >
               <motion.span
                 className="block"

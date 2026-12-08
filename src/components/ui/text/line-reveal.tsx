@@ -68,7 +68,7 @@ export function LineReveal({
             <motion.span
               key={li}
               aria-hidden
-              className="split-line block overflow-hidden pb-[0.4em] -mb-[0.4em]"
+              className="split-line -mx-[0.2em] block overflow-hidden px-[0.2em] pb-[0.4em] -mb-[0.4em]"
               style={lineStyles?.[li]}
             >
               <span
@@ -88,7 +88,7 @@ export function LineReveal({
     <Tag ref={ref} className={className}>
       {label && <span className="sr-only">{label}</span>}
       {lines.map((line, i) => (
-        <span key={i} aria-hidden={label ? true : undefined} className="block overflow-hidden pb-[0.4em] -mb-[0.4em]">
+        <span key={i} aria-hidden={label ? true : undefined} className="-mx-[0.2em] block overflow-hidden px-[0.2em] pb-[0.4em] -mb-[0.4em]">
           <motion.span
             className={cn("block will-change-transform", lineClassName)}
             initial={reduce ? false : { y: "160%" }}
@@ -114,7 +114,7 @@ function splitNode(node: ReactNode, counter: { i: number }): ReactNode {
         return (
           // each word is its own mask, so a line that wraps still hides every row;
           // padding deep enough, and on both sides, that serif italic descenders (g, y, p, j) never clip: the italic g swings left of its word
-          <span key={w} className="-mx-[0.14em] -mb-[0.4em] inline-block overflow-hidden px-[0.14em] pb-[0.4em] whitespace-nowrap">
+          <span key={w} className="-mx-[0.2em] -mb-[0.4em] inline-block overflow-hidden px-[0.2em] pb-[0.4em] whitespace-nowrap">
             {[...word].map((ch, c) => (
               <span key={c} className="split-char" style={{ "--i": Math.min(counter.i++, 36) } as CSSProperties}>
                 {ch}
