@@ -95,12 +95,15 @@ function warm({ src, srcset, sizes }: Asset, priority: "high" | "low") {
   img.onload = img.onerror = () => loading.delete(img);
 }
 
-/** Starts the current page's lazy images, top to bottom, at low priority. */
+/**
+ * Fetches the current page's lazy images, top to bottom, at low priority,
+ * through detached copies: the page's own <img> elements are left untouched
+ * (React may not have hydrated them yet) and find the file in the cache.
+ */
 function loadCurrentPage() {
   document.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((img) => {
     if (img.complete) return;
-    img.fetchPriority = "low";
-    img.loading = "eager";
+    warm({ src: img.getAttribute("src") ?? "", srcset: img.getAttribute("srcset") ?? "", sizes: img.getAttribute("sizes") ?? "" }, "low");
   });
 }
 

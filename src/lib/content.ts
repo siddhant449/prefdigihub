@@ -237,34 +237,34 @@ export const aiPillars = [
 /** The performance marketing journey, told as one customer's evening (home 04). */
 export const processSteps = [
   {
-    title: "The Need",
-    short: "A craving",
-    text: "He is craving delicious Chinese food and wants the best Chinese restaurant nearby.",
+    title: "Intent",
+    short: "The need",
+    text: "It is 7:42 pm and someone nearby wants great Chinese food. The demand already exists. What matters is which business they find first.",
   },
   {
-    title: "The Search",
-    short: "Sponsored results",
-    text: "He searches Google for \u201cbest Chinese food near me\u201d and the top three sponsored restaurant ads show him food he can almost taste.",
+    title: "Search",
+    short: "Sponsored ads",
+    text: "They search \u201cbest Chinese food near me\u201d. Three sponsored listings lead the page, each with a photo that sells the dish before the click.",
   },
   {
-    title: "The Discovery",
+    title: "Consideration",
     short: "Photos, reviews, menu",
-    text: "He explores the photos, reviews, menu and ratings, finds the perfect place and taps Call or Get Directions.",
+    text: "Photos, ratings, reviews and the menu build trust. One tap on Call or Directions turns interest into action.",
   },
   {
-    title: "The Visit",
-    short: "Directions to the door",
-    text: "Google Maps guides him to the restaurant. He arrives, opens the door and enjoys a delicious Chinese dinner.",
+    title: "Visit",
+    short: "Maps to the door",
+    text: "Google Maps guides them to the restaurant. The ad click becomes footsteps through the door and a full table.",
   },
   {
-    title: "The Win-Win",
-    short: "Customer and restaurant",
-    text: "The customer gets the food he loves, and the restaurant gets a new customer and more business.",
+    title: "Conversion",
+    short: "Both sides win",
+    text: "The customer finds a new favourite place. The restaurant gains a paying guest it can measure, trace and welcome back.",
   },
   {
-    title: "Our Role",
+    title: "Our role",
     short: "What we do",
-    text: "That is exactly what we do. We help businesses reach the right customers at the right time through digital marketing, paid advertising and every platform that matters.",
+    text: "This is what we build: your business in front of the right customer at the right moment, across Google, Maps and social, with every step measured back to revenue.",
   },
 ];
 

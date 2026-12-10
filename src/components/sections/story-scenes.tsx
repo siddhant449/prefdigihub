@@ -191,16 +191,16 @@ export function NeedScene({ still }: SceneProps) {
   const food = useCycle(CRAVINGS.length, 2.3, 1.3, still, 1);
   const smile = useAt(2.4, still);
   return (
-    <div className="absolute inset-0 bg-[radial-gradient(120%_85%_at_50%_0%,#FFE6CF_0%,#F8EEE4_42%,#EEF2F7_100%)]">
+    <div className="absolute inset-0 bg-[radial-gradient(120%_85%_at_50%_0%,#FFE6CF_0%,#F8EEE4_42%,#EEF2F7_100%)] night:bg-[radial-gradient(120%_85%_at_50%_0%,#3A2A24_0%,#1A1D2B_48%,#0E1629_100%)]">
       <Appear at={0.15} still={still} className="absolute top-[17%] left-[17%]">
         <span
           className={cn(
             mono,
             t12,
-            "flex items-center gap-[1.4cqw] rounded-full bg-white/80 px-[3cqw] py-[1.2cqw] text-[#0B1220] shadow-sm",
+            "flex items-center gap-[1.4cqw] rounded-full bg-white/80 px-[3cqw] py-[1.2cqw] text-[#0B1220] shadow-sm night:bg-white/10 night:text-[#EEF2F8]",
           )}
         >
-          <Moon className="size-[3.4cqw]" strokeWidth={2} style={{ color: BRAND }} />
+          <Moon strokeWidth={2} className="size-[3.4cqw] text-[#1F5FA6] night:text-[#A7E3F2]" />
           7:42 pm
         </span>
       </Appear>
@@ -242,9 +242,9 @@ export function NeedScene({ still }: SceneProps) {
       </Appear>
 
       <Appear at={2.6} still={still} className="absolute top-[53%] left-[56%] w-[34%] @max-xs:top-[48%] @max-xs:left-[54%] @max-xs:w-[40%]">
-        <p className={cn(mono, t12, "text-[#334155]")}>Craving</p>
-        <p className={cn(t20, "font-display leading-[1.05] font-medium tracking-[-0.02em] text-[#0B1220] @max-xs:text-[15px]")}>
-          the best <span className="em-serif" style={{ color: BRAND }}>Chinese food</span> nearby
+        <p className={cn(mono, t12, "text-[#334155] night:text-[#A9B4C6]")}>Craving</p>
+        <p className={cn(t20, "font-display leading-[1.05] font-medium tracking-[-0.02em] text-[#0B1220] night:text-[#EEF2F8] @max-xs:text-[15px]")}>
+          the best <span className="em-serif text-[#1F5FA6] night:text-[#8EBBEB]">Chinese food</span> nearby
         </p>
       </Appear>
 
@@ -355,9 +355,9 @@ export function SearchScene({ still }: SceneProps) {
   const results = useAt(2.25, still);
   const picked = useAt(5.1, still);
   return (
-    <div className="absolute inset-0 bg-[radial-gradient(110%_80%_at_50%_10%,#E4EEF9_0%,#F1F5FA_55%,#E7EDF4_100%)]">
+    <div className="absolute inset-0 bg-[radial-gradient(110%_80%_at_50%_10%,#E4EEF9_0%,#F1F5FA_55%,#E7EDF4_100%)] night:bg-[radial-gradient(110%_80%_at_50%_10%,#1A2A48_0%,#101A30_55%,#0B1222_100%)]">
       <Appear at={0} still={still} from={{ opacity: 0, y: "18%" }} dur={0.9} className="absolute top-[9%] left-[19%] h-[100%] w-[62%] @max-xs:top-[11%] @max-xs:left-[13%] @max-xs:w-[74%]">
-        <div className="relative size-full rounded-[7cqw] border-[1.3cqw] border-[#0B1220] bg-white px-[3.6cqw] pt-[6cqw] shadow-[0_30px_60px_-30px_rgba(6,22,63,0.55)]">
+        <div className="relative size-full rounded-[7cqw] border-[1.3cqw] border-[#0B1220] bg-white night:border-[#2A3A5C] px-[3.6cqw] pt-[6cqw] shadow-[0_30px_60px_-30px_rgba(6,22,63,0.55)]">
           <span className="absolute top-[1.6cqw] left-1/2 h-[2.2cqw] w-[14cqw] -translate-x-1/2 rounded-full bg-[#0B1220]" />
           {/* search bar */}
           <div className={cn(t12, "flex items-center gap-[1.6cqw] rounded-full border border-[#D5DCE6] bg-white px-[2.6cqw] py-[2.1cqw] text-[#0B1220] shadow-sm")}>
@@ -428,7 +428,7 @@ export function DiscoveryScene({ still }: SceneProps) {
   const showTab = useCycle(TABS.length, 2.2, 1.2, still, 1, false);
   const pressed = useAt(5.35, still);
   return (
-    <div className="absolute inset-0 bg-white">
+    <div className="absolute inset-0 bg-white night:bg-[#0E1629]">
       {/* the place itself */}
       <motion.div
         className="absolute inset-x-0 top-0 h-[47%] overflow-hidden"
@@ -455,9 +455,9 @@ export function DiscoveryScene({ still }: SceneProps) {
 
       {/* tabs */}
       <Appear at={0.8} still={still} from={{ opacity: 0 }} className="absolute top-[49.5%] right-[14%] left-[14%]">
-        <div className={cn(t13, "relative flex justify-between border-b border-[#E3E7ED] font-medium")}>
+        <div className={cn(t13, "relative flex justify-between border-b border-[#E3E7ED] font-medium night:border-white/10")}>
           {TABS.map((t, i) => (
-            <span key={t} className={cn("relative px-[1.5cqw] pb-[1.4cqw] transition-colors duration-300", showTab === i ? "text-[#1F5FA6]" : "text-[#334155]")}>
+            <span key={t} className={cn("relative px-[1.5cqw] pb-[1.4cqw] transition-colors duration-300", showTab === i ? "text-[#1F5FA6] night:text-[#8EBBEB]" : "text-[#334155] night:text-[#A9B4C6]")}>
               {t}
               {showTab === i && (
                 <motion.span layoutId="story-tab" className="absolute inset-x-0 -bottom-px h-[0.7cqw] rounded-full bg-[#1F5FA6]" transition={{ duration: 0.45, ease: EASE }} />
@@ -488,18 +488,18 @@ export function DiscoveryScene({ still }: SceneProps) {
               </div>
             )}
             {showTab === 1 && (
-              <div className="flex h-full items-start gap-[2.4cqw] rounded-[2.6cqw] bg-[#F5F6F8] p-[2.4cqw]">
+              <div className="flex h-full items-start gap-[2.4cqw] rounded-[2.6cqw] bg-[#F5F6F8] night:bg-white/5 p-[2.4cqw]">
                 <span className={cn(t12, "grid size-[8cqw] shrink-0 place-items-center rounded-full bg-[#1F5FA6] font-semibold text-white")}>MK</span>
                 <div className="min-w-0">
                   <Stars className={t12} />
-                  <p className={cn(t13, "leading-snug text-[#0B1220] @max-xs:line-clamp-2")}>Best dumplings in town. We come back every week.</p>
+                  <p className={cn(t13, "leading-snug text-[#0B1220] night:text-[#EEF2F8] @max-xs:line-clamp-2")}>Best dumplings in town. We come back every week.</p>
                 </div>
               </div>
             )}
             {showTab === 2 && (
-              <ul className={cn(t13, "flex h-full flex-col justify-between text-[#0B1220]")}>
+              <ul className={cn(t13, "flex h-full flex-col justify-between text-[#0B1220] night:text-[#EEF2F8]")}>
                 {["Xiao long bao", "Kung pao chicken", "Dan dan noodles"].map((d, i) => (
-                  <li key={d} className={cn("flex items-center justify-between border-b border-[#E3E7ED] pb-[0.8cqw] last:border-0", i === 2 && "@max-xs:hidden")}>
+                  <li key={d} className={cn("flex items-center justify-between border-b border-[#E3E7ED] pb-[0.8cqw] last:border-0 night:border-white/10", i === 2 && "@max-xs:hidden")}>
                     <span className="font-medium">{d}</span>
                     {i < 2 && <span className={cn(t12, "rounded-full bg-[#FDECEC] px-[1.8cqw] font-semibold")} style={{ color: LANTERN }}>Popular</span>}
                   </li>
@@ -512,7 +512,7 @@ export function DiscoveryScene({ still }: SceneProps) {
 
       {/* the decision */}
       <Appear at={4.4} still={still} className="absolute top-[80%] right-[19%] left-[19%] flex gap-[2.4cqw]">
-        <span className={cn(t13, "flex flex-1 items-center justify-center gap-[1.4cqw] rounded-full border border-[#1F5FA6] py-[2cqw] font-semibold text-[#1F5FA6]")}>
+        <span className={cn(t13, "flex flex-1 items-center justify-center gap-[1.4cqw] rounded-full border border-[#1F5FA6] py-[2cqw] font-semibold text-[#1F5FA6] night:border-[#8EBBEB] night:text-[#8EBBEB]")}>
           <Phone className="size-[3.4cqw]" strokeWidth={2.4} /> Call
         </span>
         <motion.span
@@ -559,7 +559,7 @@ export function VisitScene({ still }: SceneProps) {
   }, [p, still]);
 
   return (
-    <div className="absolute inset-0 overflow-hidden bg-[#E9EEF2]">
+    <div className="absolute inset-0 overflow-hidden bg-[#E9EEF2] night:bg-[#121B2E]">
       {/* map */}
       <motion.div
         className="absolute inset-0"
@@ -568,13 +568,13 @@ export function VisitScene({ still }: SceneProps) {
         transition={{ duration: still ? 0 : 0.9, ease: IN_OUT }}
       >
         <svg viewBox="0 0 100 100" className="absolute inset-0 size-full" aria-hidden>
-          <rect x={50} y={52} width={30} height={18} rx={2} fill="#D5EAD7" />
-          <path d="M0 18 C30 24 60 6 100 14 L100 4 L0 4 Z" fill="#CFE3F1" />
+          <rect x={50} y={52} width={30} height={18} rx={2} className="fill-[#D5EAD7] night:fill-[#17332F]" />
+          <path d="M0 18 C30 24 60 6 100 14 L100 4 L0 4 Z" className="fill-[#CFE3F1] night:fill-[#16304C]" />
           {["M0 64 H100", "M0 42 H100", "M22 0 V100", "M44 0 V100", "M68 0 V100", "M0 84 H100"].map((d) => (
-            <path key={d} d={d} stroke="#FFFFFF" strokeWidth={4.2} />
+            <path key={d} d={d} className="stroke-white night:stroke-[#24314B]" strokeWidth={4.2} />
           ))}
           {["M0 30 H100", "M10 0 V100", "M33 0 V100", "M56 0 V100", "M82 0 V100", "M0 74 H100"].map((d) => (
-            <path key={d} d={d} stroke="#FFFFFF" strokeOpacity={0.7} strokeWidth={1.6} />
+            <path key={d} d={d} className="stroke-white night:stroke-[#1D2840]" strokeOpacity={0.7} strokeWidth={1.6} />
           ))}
           <motion.path
             ref={route}
@@ -665,24 +665,24 @@ export function WinScene({ still }: SceneProps) {
   const bumped = useAt(2.7, still);
   const bars = [38, 52, 46, 60, 58];
   return (
-    <div className="absolute inset-0 bg-[linear-gradient(90deg,#FFF3E8_0%,#FFF3E8_50%,#EAF2FB_50%,#EAF2FB_100%)]">
+    <div className="absolute inset-0 bg-[linear-gradient(90deg,#FFF3E8_0%,#FFF3E8_50%,#EAF2FB_50%,#EAF2FB_100%)] night:bg-[linear-gradient(90deg,#2A211F_0%,#2A211F_50%,#14213A_50%,#14213A_100%)]">
       <Appear at={0.1} still={still} className="absolute top-[11%] w-full text-center">
-        <p className={cn(t20, "font-display font-medium tracking-[-0.02em] text-[#0B1220]")}>
-          Both sides <span className="em-serif" style={{ color: BRAND }}>win.</span>
+        <p className={cn(t20, "font-display font-medium tracking-[-0.02em] text-[#0B1220] night:text-[#EEF2F8]")}>
+          Both sides <span className="em-serif text-[#1F5FA6] night:text-[#8EBBEB]">win.</span>
         </p>
       </Appear>
       <motion.span
-        className="absolute top-[23%] bottom-[10%] left-1/2 w-px origin-top bg-[#0B1220]/15"
+        className="absolute top-[23%] bottom-[10%] left-1/2 w-px origin-top bg-[#0B1220]/15 night:bg-white/15"
         initial={still ? false : { scaleY: 0 }}
         animate={{ scaleY: 1 }}
         transition={{ delay: 0.3, duration: 0.8, ease: EASE }}
       />
-      <Appear at={0.9} still={still} spring from={{ scale: 0, opacity: 0 }} className={cn(t20, "absolute top-[46%] left-1/2 grid size-[9cqw] -translate-x-1/2 place-items-center rounded-full bg-[#0B1220] font-semibold text-white")}>
+      <Appear at={0.9} still={still} spring from={{ scale: 0, opacity: 0 }} className={cn(t20, "absolute top-[46%] left-1/2 grid size-[9cqw] -translate-x-1/2 place-items-center rounded-full bg-[#0B1220] night:bg-[#1F5FA6] font-semibold text-white")}>
         +
       </Appear>
 
       {/* the customer */}
-      <Appear at={0.5} still={still} className={cn(mono, t12, "absolute top-[24%] left-[11%] w-[38%] text-center text-[#334155]")}>
+      <Appear at={0.5} still={still} className={cn(mono, t12, "absolute top-[24%] left-[11%] w-[38%] text-center text-[#334155] night:text-[#A9B4C6]")}>
         <span className="@max-xs:hidden">The </span>Customer
       </Appear>
       <Appear at={0.7} still={still} spring from={{ scale: 0.6, opacity: 0 }} className="absolute top-[30%] left-[18%] aspect-square w-[24%]">
@@ -694,7 +694,7 @@ export function WinScene({ still }: SceneProps) {
       </Appear>
 
       {/* the restaurant */}
-      <Appear at={0.5} still={still} className={cn(mono, t12, "absolute top-[24%] left-[51%] w-[38%] text-center text-[#334155]")}>
+      <Appear at={0.5} still={still} className={cn(mono, t12, "absolute top-[24%] left-[51%] w-[38%] text-center text-[#334155] night:text-[#A9B4C6]")}>
         <span className="@max-xs:hidden">The </span>Restaurant
       </Appear>
       <Appear at={1.2} still={still} from={{ opacity: 0, x: 30 }} className="absolute top-[30%] left-[54%] w-[34%] rounded-[2.6cqw] bg-white p-[2.2cqw] shadow-sm @max-xs:left-[52%] @max-xs:w-[42%]">
@@ -704,8 +704,8 @@ export function WinScene({ still }: SceneProps) {
         <p className={cn(t12, "text-[#334155] @max-xs:hidden")}>Table 4 is seated</p>
       </Appear>
       <Appear at={2} still={still} className="absolute top-[50%] left-[56%] w-[30%]">
-        <p className={cn(t12, "text-[#334155]")}>This week</p>
-        <div className={cn(t20, "relative h-[1.15em] overflow-hidden font-display font-medium tracking-[-0.02em] text-[#0B1220] tabular-nums")}>
+        <p className={cn(t12, "text-[#334155] night:text-[#A9B4C6]")}>This week</p>
+        <div className={cn(t20, "relative h-[1.15em] overflow-hidden font-display font-medium tracking-[-0.02em] text-[#0B1220] night:text-[#EEF2F8] tabular-nums")}>
           <AnimatePresence initial={false}>
             <motion.span key={bumped ? 129 : 128} className="absolute inset-0" initial={{ y: "100%" }} animate={{ y: "0%" }} exit={{ y: "-100%" }} transition={{ duration: 0.45, ease: EASE }}>
               {bumped ? 129 : 128}
@@ -757,16 +757,16 @@ export function RoleScene({ still }: SceneProps) {
   }, [flowing, still]);
 
   return (
-    <div className="absolute inset-0 bg-[radial-gradient(100%_80%_at_50%_100%,#DDEBF8_0%,#F3F6FA_60%,#F7F8FA_100%)]">
+    <div className="absolute inset-0 bg-[radial-gradient(100%_80%_at_50%_100%,#DDEBF8_0%,#F3F6FA_60%,#F7F8FA_100%)] night:bg-[radial-gradient(100%_80%_at_50%_100%,#17325A_0%,#0F1A30_60%,#0B1222_100%)]">
       <Appear at={0} still={still} className="absolute top-[12%] left-1/2 flex -translate-x-1/2 items-center gap-[1.6cqw] whitespace-nowrap">
         <Image src="/brand/logo-mark-color.svg" alt="" width={24} height={24} className="h-[4.4cqw] w-auto" />
-        <span className={cn(mono, t12, "text-[#334155]")}>That is what we do</span>
+        <span className={cn(mono, t12, "text-[#334155] night:text-[#A9B4C6]")}>That is what we do</span>
       </Appear>
       <Appear at={0.25} still={still} className="absolute top-[20%] w-full text-center">
-        <p className={cn("text-[max(20px,6.4cqw)] font-display leading-[1] font-medium tracking-[-0.03em] text-[#0B1220]")}>
+        <p className={cn("text-[max(20px,6.4cqw)] font-display leading-[1] font-medium tracking-[-0.03em] text-[#0B1220] night:text-[#EEF2F8]")}>
           Right customer.
           <br />
-          <span className="em-serif" style={{ color: BRAND }}>Right time.</span>
+          <span className="em-serif text-[#1F5FA6] night:text-[#8EBBEB]">Right time.</span>
         </p>
       </Appear>
 
@@ -824,7 +824,7 @@ export function RoleScene({ still }: SceneProps) {
       {/* the business */}
       <Appear at={1.9} still={still} spring from={{ opacity: 0, scale: 0.5 }} className="absolute top-[74%] left-1/2 -translate-x-1/2 -translate-y-1/2">
         <motion.span
-          className="grid size-[11cqw] place-items-center rounded-full bg-[#06163F] text-white shadow-[0_12px_26px_-10px_rgba(6,22,63,0.7)]"
+          className="grid size-[11cqw] place-items-center rounded-full bg-[#06163F] text-white night:bg-[#1F5FA6] shadow-[0_12px_26px_-10px_rgba(6,22,63,0.7)]"
           animate={flowing && !still ? { scale: [1, 1.08, 1] } : undefined}
           transition={{ duration: 0.55, repeat: Infinity }}
         >
@@ -832,8 +832,8 @@ export function RoleScene({ still }: SceneProps) {
         </motion.span>
       </Appear>
       <Appear at={2.2} still={still} className="absolute top-[82%] w-full text-center">
-        <p className={cn(t13, "font-semibold text-[#0B1220] tabular-nums")}>
-          <span style={{ color: BRAND }}>+{count}</span> new customers
+        <p className={cn(t13, "font-semibold text-[#0B1220] night:text-[#EEF2F8] tabular-nums")}>
+          <span className="text-[#1F5FA6] night:text-[#8EBBEB]">+{count}</span> new customers
         </p>
       </Appear>
     </div>
