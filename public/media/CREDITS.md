@@ -40,3 +40,12 @@ Videos were trimmed, muted and re-encoded; photos resized to WebP.
 | leads-phone.webp (Lead Generation process: phone on a table, green screen replaced with a lit brand-blue screen (graded)) | https://www.pexels.com/photo/smartphone-with-green-screen-and-earbuds-beside-a-cup-of-coffee-on-wooden-table-7657604/ | Pexels contributor (see page) |
 | case-abc.webp (Aerial container port at golden hour (case study thumbnail, ABC Cargo & Courier)) | https://www.pexels.com/photo/seaport-during-golden-hour-3057960/ | Pexels contributor (see page) |
 | case-tesse.webp (Stacks of ceramic tiles on warehouse shelves (case study thumbnail, Tesse Materials & Sanitary)) | https://www.pexels.com/photo/7221417/ | Dimenshtein Olga |
+| story-xlb.webp (home story: xiao long bao in a steamer, sponsored ad 1) | https://www.pexels.com/photo/traditional-dumplings-on-steamer-15915267/ | Pexels contributor (see page) |
+| story-noodles.webp (home story: noodle bowl, sponsored ad 2) | https://www.pexels.com/photo/meal-with-chopsticks-in-bowl-17848654/ | caiozenline art |
+| story-sizzle.webp (home story: sizzling chicken, sponsored ad 3) | https://www.pexels.com/photo/a-delicious-chicken-dish-on-a-sizzling-plate-11170292/ | Pexels contributor (see page) |
+| story-restaurant.webp (home story: restaurant profile, red lanterns) | https://www.pexels.com/photo/people-sitting-in-a-restaurant-with-red-lanterns-23702209/ | Pexels contributor (see page) |
+| story-stirfry.webp (home story: profile photo, stir fry noodles) | https://www.pexels.com/photo/brown-chopsticks-on-brown-bowl-4060347/ | Lucas Guizo |
+| story-dumpling.webp (home story: profile photo, dumpling on chopsticks) | https://www.pexels.com/photo/close-up-photo-of-dumpling-on-chopsticks-8584426/ | Pexels contributor (see page) |
+| story-sweetsour.webp (home story: profile photo, sweet and sour bowl) | https://www.pexels.com/photo/close-up-photo-of-food-in-black-bowl-11161331/ | Pexels contributor (see page) |
+| story-interior.webp (home story: inside the restaurant, behind the opening door) | https://www.pexels.com/photo/stylish-asian-restaurant-interior-with-lanterns-30669257/ | Pexels contributor (see page) |
+| story-eating.webp (home story: enjoying the noodles) | https://www.pexels.com/photo/person-holding-a-bowl-of-noodles-8108073/ | MART PRODUCTION |

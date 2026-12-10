@@ -234,12 +234,38 @@ export const aiPillars = [
   { title: "Connect & Integration", text: "Accurate brand mentions, strong entities, better visibility." },
 ];
 
+/** The performance marketing journey, told as one customer's evening (home 04). */
 export const processSteps = [
-  { title: "Discover", text: "We understand your business, audience, competitors and current digital presence." },
-  { title: "Diagnose", text: "We identify visibility gaps, opportunities, issues and conversion barriers." },
-  { title: "Strategize", text: "We build a practical roadmap based on your goals and market." },
-  { title: "Execute", text: "We put the strategy into action across every relevant channel." },
-  { title: "Optimize", text: "We measure performance, learn from data and continuously improve." },
+  {
+    title: "The Need",
+    short: "A craving",
+    text: "He is craving delicious Chinese food and wants the best Chinese restaurant nearby.",
+  },
+  {
+    title: "The Search",
+    short: "Sponsored results",
+    text: "He searches Google for \u201cbest Chinese food near me\u201d and the top three sponsored restaurant ads show him food he can almost taste.",
+  },
+  {
+    title: "The Discovery",
+    short: "Photos, reviews, menu",
+    text: "He explores the photos, reviews, menu and ratings, finds the perfect place and taps Call or Get Directions.",
+  },
+  {
+    title: "The Visit",
+    short: "Directions to the door",
+    text: "Google Maps guides him to the restaurant. He arrives, opens the door and enjoys a delicious Chinese dinner.",
+  },
+  {
+    title: "The Win-Win",
+    short: "Customer and restaurant",
+    text: "The customer gets the food he loves, and the restaurant gets a new customer and more business.",
+  },
+  {
+    title: "Our Role",
+    short: "What we do",
+    text: "That is exactly what we do. We help businesses reach the right customers at the right time through digital marketing, paid advertising and every platform that matters.",
+  },
 ];
 
 export type CaseStat = {
