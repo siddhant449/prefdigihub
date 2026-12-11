@@ -130,7 +130,7 @@ export function AiSearch() {
           </div>
 
           {/* ---------------- sticky list + central object ---------------- */}
-          <div className="mt-[clamp(3.5rem,10svh,7rem)] grid items-start gap-12 lg:grid-cols-12 lg:gap-12 xl:gap-16">
+          <div className="mt-[clamp(3.5rem,10svh,7rem)] grid grid-cols-[minmax(0,1fr)] items-start gap-12 lg:grid-cols-12 lg:gap-12 xl:gap-16">
             {/* pillar list */}
             <motion.div className="lg:sticky lg:top-[calc(76px+clamp(1rem,4svh,2.5rem))] lg:col-span-5" {...fadeUp(0.1)}>
               <p className="mono-label flex justify-between border-b border-white/20 pb-3 text-ice">
@@ -227,8 +227,6 @@ export function AiSearch() {
             <motion.div
               id="ai-chat"
               className="relative lg:sticky lg:top-[calc(76px+clamp(0.75rem,3svh,2rem))] lg:col-span-7"
-              onPointerEnter={() => setHeld(true)}
-              onPointerLeave={() => setHeld(false)}
               initial={reduce ? false : { opacity: 0, y: 60 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: inViewMargin }}

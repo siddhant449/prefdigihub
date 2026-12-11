@@ -203,7 +203,8 @@ function ScrollStory() {
               <div className="lg:hidden">
                 <Caption active={active} timer={timer} />
               </div>
-              <div className="flex min-h-0 flex-1 items-center justify-center lg:col-span-7 lg:col-start-6 lg:row-start-1">
+              {/* phones: the dial takes the height left between the caption and the controls */}
+              <div className="flex min-h-0 flex-1 items-center justify-center max-lg:[container-type:size] lg:col-span-7 lg:col-start-6 lg:row-start-1">
                 <Dial pos={pos} active={active} timer={timer} still={false} />
               </div>
               <div className="lg:hidden">{controls}</div>
@@ -217,26 +218,41 @@ function ScrollStory() {
 
 /** Phones: the open chapter's label, title and text above the stage. */
 function Caption({ active, timer }: { active: number; timer: MotionValue<number> }) {
-  const step = processSteps[active];
   return (
-    <div className="relative min-h-[9.5rem] border-t border-line pt-3">
+    <div className="relative grid border-t border-line pt-3">
       <motion.span aria-hidden className="absolute -top-px left-0 h-[2px] w-full origin-left bg-brand" style={{ scaleX: timer }} />
+      {/* every step laid out unseen in the same cell: the caption keeps the height of the longest, so the dial below never jumps */}
+      {processSteps.map((_, i) => (
+        <div key={i} aria-hidden className="invisible [grid-area:1/1]">
+          <CaptionText i={i} />
+        </div>
+      ))}
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={active}
+          className="[grid-area:1/1]"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.35, ease: ease.out }}
         >
-          <p className="mono-label text-brand">
-            ({pad2(active + 1)}) {step.short}
-          </p>
-          <h3 className="mt-1.5 font-display text-[1.5rem] leading-tight font-medium tracking-[-0.02em] text-ink">{step.title}</h3>
-          <p className="mt-1.5 text-[15px] leading-relaxed text-slate">{step.text}</p>
+          <CaptionText i={active} />
         </motion.div>
       </AnimatePresence>
     </div>
+  );
+}
+
+function CaptionText({ i }: { i: number }) {
+  const step = processSteps[i];
+  return (
+    <>
+      <p className="mono-label text-brand">
+        ({pad2(i + 1)}) {step.short}
+      </p>
+      <h3 className="mt-1.5 font-display text-[1.5rem] leading-tight font-medium tracking-[-0.02em] text-ink">{step.title}</h3>
+      <p className="mt-1.5 text-[15px] leading-relaxed text-slate">{step.text}</p>
+    </>
   );
 }
 
@@ -302,20 +318,29 @@ function Ledger({
               </span>
               <span className="mono-label hidden text-right sm:block">{step.short}</span>
             </button>
-            {!on && <span className="sr-only">{step.text}</span>}
-            <AnimatePresence initial={false}>
-              {on && (
-                <motion.p
-                  className="overflow-hidden pl-[calc(3.25rem+0.75rem)] text-[clamp(14px,2svh,16px)] leading-relaxed text-slate"
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.5, ease: ease.out }}
-                >
-                  <span className="block min-h-[calc(3lh+clamp(0.5rem,1.4svh,0.9rem))] pb-[clamp(0.5rem,1.4svh,0.9rem)]">{step.text}</span>
-                </motion.p>
+            {/* the open row's text: a grid-rows transition (0fr to 1fr), so the row opening and the
+                row closing start on the same frame with the same curve. Every open row is as tall as
+                the longest step (all texts share one cell, the others unseen), so the two cancel out
+                and the column never jiggles. */}
+            <div
+              className={cn(
+                "grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
               )}
-            </AnimatePresence>
+            >
+              <div className="min-h-0 overflow-hidden">
+                <p className="pl-[calc(3.25rem+0.75rem)] text-[clamp(14px,2svh,16px)] leading-relaxed text-slate">
+                  <span className="grid pb-[clamp(0.5rem,1.4svh,0.9rem)]">
+                    {processSteps.map((s) => (
+                      <span key={s.title} aria-hidden className="invisible [grid-area:1/1]">
+                        {s.text}
+                      </span>
+                    ))}
+                    <span className="[grid-area:1/1]">{step.text}</span>
+                  </span>
+                </p>
+              </div>
+            </div>
           </li>
         );
       })}
@@ -350,7 +375,7 @@ function Dial({
 
   return (
     <div
-      className="relative aspect-square w-[min(calc(100vw-1rem),34rem,calc(100svh-23rem))] shrink-0 [--r:45%] lg:w-[min(100%,calc(100svh-13rem),44rem)] lg:[--r:40%]"
+      className="relative aspect-square w-[min(calc(100vw-1rem),34rem,calc(100cqh-0.5rem))] shrink-0 [--r:45%] lg:w-[min(100%,calc(100svh-13rem),44rem)] lg:[--r:40%]"
       role="img"
       aria-label={`Step ${active + 1} of ${N}, ${step.title}: ${step.text}`}
     >

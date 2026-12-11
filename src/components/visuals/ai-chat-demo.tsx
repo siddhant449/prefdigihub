@@ -26,6 +26,8 @@ const ENGINES = [
 type Seg = string | { mark: string } | { sup: number };
 type Script = { q: string; a: Seg[] };
 
+const BUBBLE = "max-w-[85%] justify-self-end rounded-[1.25rem] rounded-br-md bg-ink px-4 py-2.5 text-[15px] leading-snug text-on-ink";
+
 const SCRIPTS: Script[] = [
   {
     q: "How do I choose a freight forwarder for my first shipment?",
@@ -155,8 +157,18 @@ export function AiChatDemo({
       </div>
 
       {/* conversation (remounts on every pillar or engine change, so it re-asks and re-streams) */}
-      <div className="relative px-4 pt-5 pb-4 sm:px-6 lg:h-[clamp(22rem,56svh,30rem)] lg:overflow-hidden">
-        <Conversation key={`${pillar}-${engine}`} script={SCRIPTS[pillar]} pillar={pillar} engine={e} play={play} onDone={onDone} />
+      <div className="relative grid grid-cols-[minmax(0,1fr)] px-4 pt-5 pb-4 sm:px-6 lg:h-[clamp(22rem,56svh,30rem)] lg:overflow-hidden">
+        {/* phones and tablets size the card to its content: every finished exchange, laid out
+            unseen in the same cell, holds the height of the longest so the card never grows
+            or shrinks while an answer streams (desktop has a fixed height) */}
+        {SCRIPTS.map((s, i) => (
+          <div key={i} aria-hidden className="invisible [grid-area:1/1] lg:hidden">
+            <Conversation script={s} pillar={i} engine={ENGINES[0]} play={false} still />
+          </div>
+        ))}
+        <div className="[grid-area:1/1]">
+          <Conversation key={`${pillar}-${engine}`} script={SCRIPTS[pillar]} pillar={pillar} engine={e} play={play} onDone={onDone} />
+        </div>
       </div>
 
       {/* composer */}
@@ -178,12 +190,15 @@ function Conversation({
   engine,
   play,
   onDone,
+  still = false,
 }: {
   script: Script;
   pillar: number;
   engine: (typeof ENGINES)[number];
   play: boolean;
   onDone?: () => void;
+  /** the finished exchange, at rest (used unseen to reserve height) */
+  still?: boolean;
 }) {
   const reduce = useSafeReducedMotion();
   const hydrated = useHydrated();
@@ -193,7 +208,7 @@ function Conversation({
   const total = Q + W + 1;
   const [played, setStep] = useState(0);
   // reduced motion shows the finished exchange (after hydration, so SSR matches)
-  const step = hydrated && reduce ? total : played;
+  const step = still || (hydrated && reduce) ? total : played;
 
   useEffect(() => {
     if (!play || step >= total) return;
@@ -214,8 +229,15 @@ function Conversation({
   return (
     <div className="flex h-full flex-col gap-4">
       {/* the question */}
-      <div className="flex justify-end">
-        <p className="max-w-[85%] rounded-[1.25rem] rounded-br-md bg-ink px-4 py-2.5 text-[15px] leading-snug text-on-ink">
+      {/* the longest question, laid out unseen in the same cell, holds the row's height:
+          the bubble grows as it is typed without pushing anything below it */}
+      <div className="grid grid-cols-[minmax(0,1fr)]">
+        {SCRIPTS.map((s) => (
+          <p key={s.q} aria-hidden className={cn(BUBBLE, "invisible [grid-area:1/1]")}>
+            {s.q}
+          </p>
+        ))}
+        <p className={cn(BUBBLE, "self-start [grid-area:1/1]")}>
           <span className="sr-only">{script.q}</span>
           <span aria-hidden>
             {typed}

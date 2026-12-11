@@ -164,6 +164,9 @@ function Globe({ progress }: { progress: MotionValue<number> }) {
   const [lit, setLit] = useState<boolean[]>(() => regions.map(() => false));
   const litRef = useRef(lit);
   const spin = useRef(rad(-40));
+  // the globe only turns (and repaints) while it is on screen
+  const svg = useRef<SVGSVGElement>(null);
+  const onScreen = useInView(svg, { margin: "10% 0px" });
 
   const draw = useTransform(progress, (p) => seg(p, 0, 0.35));
   const grid = useTransform(progress, (p) => seg(p, 0.1, 0.45));
@@ -196,6 +199,7 @@ function Globe({ progress }: { progress: MotionValue<number> }) {
 
   // turn slowly on its own, and a little further with the scroll
   useAnimationFrame((_, delta) => {
+    if (!onScreen) return;
     if (!(calm || reduce)) spin.current += (delta / 1000) * rad(9);
     paint(spin.current + progress.get() * rad(70));
   });
@@ -205,7 +209,7 @@ function Globe({ progress }: { progress: MotionValue<number> }) {
 
   return (
     <>
-      <svg viewBox="0 0 400 400" className="absolute inset-0 size-full overflow-visible">
+      <svg ref={svg} viewBox="0 0 400 400" className="absolute inset-0 size-full overflow-visible">
         <defs>
           <radialGradient id="globe-shade" cx="38%" cy="32%" r="75%">
             <stop offset="0%" stopColor="rgba(167,227,242,0.16)" />

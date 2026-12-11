@@ -53,28 +53,40 @@ function assetsOf(route: string) {
   if (!found) {
     found = fetch(route, { credentials: "same-origin" })
       .then((r) => (r.ok ? r.text() : ""))
-      .then((html) => {
-        // the whole body: sections below the fold are streamed after <main> in
-        // hidden blocks that a script moves into place (DOMParser runs none)
-        const doc = new DOMParser().parseFromString(html, "text/html");
-        const list: Asset[] = [];
-        doc.body.querySelectorAll("img, video[poster]").forEach((el) => {
-          // the logos in the navbar and footer are already loaded
-          if (el.closest("header, nav, footer")) return;
-          if (el instanceof HTMLVideoElement) list.push({ src: el.getAttribute("poster")!, srcset: "", sizes: "" });
-          else if (el.getAttribute("src"))
-            list.push({
-              src: el.getAttribute("src")!,
-              srcset: el.getAttribute("srcset") ?? "",
-              sizes: el.getAttribute("sizes") ?? "",
-            });
-        });
-        return list;
-      })
+      .then(scanAssets)
       .catch(() => []);
     pageAssets.set(route, found);
   }
   return found;
+}
+
+const entities: Record<string, string> = { amp: "&", quot: '"', apos: "'", lt: "<", gt: ">", "#39": "'", "#x27": "'" };
+const decode = (v: string) => v.replace(/&(amp|quot|apos|lt|gt|#39|#x27);/g, (_, k: string) => entities[k]);
+const attr = (tag: string, name: string) => {
+  const m = tag.match(new RegExp(`\\s${name}="([^"]*)"`, "i"));
+  return m ? decode(m[1]) : "";
+};
+
+/**
+ * Finds the <img> and <video poster> tags in a page's HTML with a light text
+ * scan instead of building a whole document (DOMParser on a full page is a
+ * long main-thread task). The whole body counts: sections below the fold are
+ * streamed in hidden blocks after <main>. The navbar and footer logos are
+ * already loaded, so those blocks are skipped.
+ */
+function scanAssets(html: string): Asset[] {
+  const body = html.replace(/<(header|nav|footer)\b[\s\S]*?<\/\1>/g, "");
+  const list: Asset[] = [];
+  for (const [tag] of body.matchAll(/<(?:img|video)\b[^>]*>/g)) {
+    if (tag.startsWith("<video")) {
+      const poster = attr(tag, "poster");
+      if (poster) list.push({ src: poster, srcset: "", sizes: "" });
+    } else {
+      const src = attr(tag, "src");
+      if (src) list.push({ src, srcset: attr(tag, "srcset"), sizes: attr(tag, "sizes") });
+    }
+  }
+  return list;
 }
 
 // Detached images keep loading only while referenced; hold them until done.

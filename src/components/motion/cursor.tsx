@@ -40,6 +40,8 @@ export function Cursor() {
     const p = { x: -100, y: -100 };
     const r = { x: -100, y: -100 };
     let raf = 0;
+    let scrollRaf = 0;
+    let onPage = false;
     let last: Element | null = null;
 
     const read = (t: Element | null) => {
@@ -61,25 +63,39 @@ export function Cursor() {
       if (e.pointerType !== "mouse") return;
       p.x = e.clientX;
       p.y = e.clientY;
+      onPage = true;
       setAway(false);
       read(e.target as Element);
+      if (!raf) raf = requestAnimationFrame(tick);
     };
-    const onScroll = () => read(document.elementFromPoint(p.x, p.y));
-    const onLeave = () => setAway(true);
+    // what is under a resting pointer changes as the page scrolls: look once per
+    // frame (not per scroll event), and only while the pointer is on the page
+    const onScroll = () => {
+      if (!onPage || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(() => {
+        scrollRaf = 0;
+        read(document.elementFromPoint(p.x, p.y));
+      });
+    };
+    const onLeave = () => {
+      onPage = false;
+      setAway(true);
+    };
 
+    // eases toward the pointer, then rests until it moves again
     const tick = () => {
       r.x += (p.x - r.x) * 0.2;
       r.y += (p.y - r.y) * 0.2;
       if (ring.current) ring.current.style.transform = `translate3d(${r.x}px, ${r.y}px, 0)`;
-      raf = requestAnimationFrame(tick);
+      raf = Math.abs(p.x - r.x) + Math.abs(p.y - r.y) > 0.1 ? requestAnimationFrame(tick) : 0;
     };
-    raf = requestAnimationFrame(tick);
 
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("pointerleave", onLeave);
     return () => {
       cancelAnimationFrame(raf);
+      cancelAnimationFrame(scrollRaf);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("pointerleave", onLeave);
