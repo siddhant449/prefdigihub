@@ -1,12 +1,12 @@
 "use client";
 
 import { AnimatePresence, motion, useInView, useScroll, useTransform } from "motion/react";
-import { ArrowUpRight, ChevronDown, MessageCircle, Star } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Star } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { Button } from "@/components/ui/button";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-button";
 import { LineReveal } from "@/components/ui/text/line-reveal";
-import { useAudit } from "@/components/providers/audit-modal";
 import { useIntroReady } from "@/components/providers/intro";
 import { industries, whatsapp, type IndustryKey } from "@/lib/hero-data";
 import { dur, ease } from "@/lib/motion";
@@ -42,7 +42,6 @@ type Enquiry = { key: number; name: string; source: string; query: string };
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
-  const { open } = useAudit();
   const ready = useIntroReady();
   const reduce = useSafeReducedMotion();
 
@@ -136,21 +135,16 @@ export function Hero() {
                   animate={ready ? { opacity: 1, y: 0 } : undefined}
                   transition={{ duration: dur.md, ease: ease.out, delay: 1.15 }}
                 >
-                  <Button variant="light" onClick={() => open()} icon={<ArrowUpRight size={18} />}>
-                    Get a free growth audit
+                  <Button variant="light" href="#services" icon={<ArrowUpRight size={18} />}>
+                    Explore our services
                   </Button>
-                  <span className="hidden sm:contents">
-                    <Button variant="outline-light" href="#services">
-                      Explore our services
-                    </Button>
-                  </span>
                   <a
                     href={whatsapp.href}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-full px-3 py-3 text-[15px] font-medium text-white/90 underline decoration-white/35 underline-offset-[6px] transition-colors hover:text-ice hover:decoration-ice focus-visible:text-ice"
                   >
-                    <MessageCircle size={18} className="text-[#4ADE80]" />
+                    <WhatsAppIcon className="size-[18px] text-[#4ADE80]" />
                     Chat on WhatsApp
                   </a>
                 </motion.div>
@@ -158,7 +152,8 @@ export function Hero() {
             </div>
 
             <motion.div
-              className="hidden lg:block"
+              // leaves the corner to the floating WhatsApp button until the side margin is wide enough
+              className="hidden pr-12 lg:block min-[1820px]:pr-0"
               style={reduce ? undefined : { y: cardY, rotate: cardRotate }}
             >
               <BusinessCard ready={ready} />

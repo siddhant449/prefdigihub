@@ -114,13 +114,15 @@ export function CompareSerp() {
         </div>
       </div>
 
-      <p className="flex items-baseline gap-3 border-t border-line px-4 py-3 text-[15px] leading-snug text-slate sm:px-6">
-        <span className="mono-label shrink-0 text-ink">Before</span>
-        <span>
-          You are <span className="em-serif text-[1.15em] text-ink">one link among many.</span> The customer still has to
-          compare and choose.
-        </span>
-      </p>
+      <div className="border-t border-line">
+        {/* in the split, kept inside the part left of the handle at rest (38%) */}
+        <p className="flex items-baseline gap-3 px-4 py-3 text-[15px] leading-snug text-slate sm:max-w-[38%] sm:pr-2 sm:pl-6">
+          <span className="mono-label shrink-0 text-ink">Before</span>
+          <span>
+            You are <span className="em-serif text-[1.15em] text-ink">one link among many.</span> The customer has to choose.
+          </span>
+        </p>
+      </div>
     </div>
   );
 }

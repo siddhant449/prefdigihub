@@ -5,7 +5,7 @@ import { useRef, type ReactNode } from "react";
 import { useVelocitySkew } from "@/lib/scroll-velocity";
 import { cn } from "@/lib/utils";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
-import { useCalmMotion } from "@/components/ui/use-calm-motion";
+import { useCalmMotion, useCalmValue } from "@/components/ui/use-calm-motion";
 
 /** Moves its content at a different speed from the page (depth). */
 export function Parallax({
@@ -19,11 +19,12 @@ export function Parallax({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useCalmMotion(); // no parallax on small or touch screens
+  const calm = useCalmMotion(); // no parallax on small or touch screens
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [-speed * 180, speed * 180]);
+  const drift = useTransform(scrollYProgress, [0, 1], [-speed * 180, speed * 180]);
+  const y = useCalmValue(drift, 0, calm);
   return (
-    <motion.div ref={ref} className={className} style={reduce ? undefined : { y }}>
+    <motion.div ref={ref} className={className} style={{ y }}>
       {children}
     </motion.div>
   );
@@ -62,14 +63,16 @@ export function ClipReveal({
   zoom?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useCalmMotion(); // no clip/zoom scrubbing on small or touch screens
+  const calm = useCalmMotion(); // no clip/zoom scrubbing on small or touch screens: simply open
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 0.35"] });
   const i = useTransform(scrollYProgress, [0, 1], [inset, 0]);
-  const clip = useMotionTemplate`inset(${i}% ${i}% 0% ${i}% round ${radius}px)`;
-  const scale = useTransform(scrollYProgress, [0, 1], [zoom, 1]);
+  const opening = useMotionTemplate`inset(${i}% ${i}% 0% ${i}% round ${radius}px)`;
+  const settling = useTransform(scrollYProgress, [0, 1], [zoom, 1]);
+  const clipPath = useCalmValue(opening, `inset(0% 0% 0% 0% round ${radius}px)`, calm);
+  const scale = useCalmValue(settling, 1, calm);
   return (
-    <motion.div ref={ref} className={className} style={reduce ? undefined : { clipPath: clip }}>
-      <motion.div className={cn("h-full", innerClassName)} style={reduce ? undefined : { scale }}>
+    <motion.div ref={ref} className={className} style={{ clipPath }}>
+      <motion.div className={cn("h-full", innerClassName)} style={{ scale }}>
         {children}
       </motion.div>
     </motion.div>

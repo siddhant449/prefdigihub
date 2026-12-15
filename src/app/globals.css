@@ -231,6 +231,26 @@ html:not(.intro-seen):not(.intro-reveal) body > :not(.preloader) { visibility: h
   from { opacity: 0; }
 }
 
+/* brand mentions in the AI demos: a highlighter drawn across the name */
+@keyframes mark-sweep {
+  from { background-size: 0% 100%; }
+  to { background-size: 100% 100%; }
+}
+
+/* floating WhatsApp button: still for most of the cycle, then two rings and a nudge */
+@keyframes wa-ring {
+  0%, 62% { transform: scale(1); opacity: 0; }
+  64% { transform: scale(1); opacity: 0.55; }
+  92%, 100% { transform: scale(1.9); opacity: 0; }
+}
+@keyframes wa-nudge {
+  0%, 62%, 82%, 100% { transform: none; }
+  65% { transform: scale(1.1) rotate(-10deg); }
+  69% { transform: scale(1.1) rotate(9deg); }
+  73% { transform: scale(1.08) rotate(-6deg); }
+  77% { transform: scale(1.04) rotate(3deg); }
+}
+
 @keyframes scroll-cue {
   0% { transform: translateY(-100%); }
   100% { transform: translateY(200%); }

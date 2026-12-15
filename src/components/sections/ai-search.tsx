@@ -10,7 +10,7 @@ import {
 } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { aiPillars, askAi } from "@/lib/content";
+import { aiPillars } from "@/lib/content";
 import { dur, ease, inViewMargin } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { useAudit } from "@/components/providers/audit-modal";
@@ -100,31 +100,10 @@ export function AiSearch() {
                 People discover brands through search engines, AI platforms, real content, social media and review
                 websites. Your digital presence needs to make sense across every one of these experiences.
               </p>
-              <div className="mt-7 flex flex-col items-start gap-6">
+              <div className="mt-7">
                 <Button variant="light" onClick={() => open("AI Search Visibility")} icon={<ArrowUpRight size={18} />}>
                   Build my search visibility
                 </Button>
-                {/* proof in one click: ask the assistants themselves */}
-                <div>
-                  <p className="mono-label text-ice">Or ask an AI about us</p>
-                  <ul className="mt-3 flex flex-wrap gap-2">
-                    {askAi.engines.map((e) => (
-                      <li key={e.name}>
-                        <a
-                          href={e.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`Ask ${e.name} about Pref Digi Hub (opens in a new tab)`}
-                          className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/25 bg-white/[0.06] py-2 pr-3 pl-3.5 text-[15px] font-medium text-white transition-colors duration-300 hover:border-white hover:bg-surface hover:text-ink focus-visible:border-white focus-visible:bg-surface focus-visible:text-ink"
-                        >
-                          <span aria-hidden className="size-2 rounded-full" style={{ background: e.dot }} />
-                          {e.name}
-                          <ArrowUpRight size={15} aria-hidden className="opacity-60" />
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
               </div>
             </motion.div>
           </div>

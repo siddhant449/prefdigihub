@@ -48,10 +48,28 @@ export function AuditModalProvider({ children }: { children: ReactNode }) {
 const field =
   "w-full rounded-2xl border border-line bg-surface px-4 py-3 text-[16px] text-ink placeholder:text-slate/80 outline-none transition-colors hover:border-ink/30 focus:border-brand focus:ring-4 focus:ring-brand/10";
 
-function Field({ label, children, wide }: { label: string; children: ReactNode; wide?: boolean }) {
+function Field({
+  label,
+  children,
+  wide,
+  required,
+}: {
+  label: string;
+  children: ReactNode;
+  wide?: boolean;
+  /** shows the mark; the input itself carries the `required` attribute */
+  required?: boolean;
+}) {
   return (
     <label className={wide ? "block sm:col-span-2" : "block"}>
-      <span className="mb-1.5 block text-[14px] font-medium text-ink">{label}</span>
+      <span className="mb-1.5 block text-[14px] font-medium text-ink">
+        {label}
+        {required && (
+          <span aria-hidden className="ml-0.5 text-brand">
+            *
+          </span>
+        )}
+      </span>
       {children}
     </label>
   );
@@ -118,19 +136,39 @@ function AuditDialog({ service, onClose }: { service?: string; onClose: () => vo
                 Tell us a bit about your business and we&apos;ll send over a free, no obligation growth audit.
               </p>
               <div className="mt-7 grid gap-4 sm:grid-cols-2">
-                <Field label="Full name">
+                <Field label="Full name" required>
                   <input required name="name" placeholder="Your name" className={field} autoComplete="name" />
                 </Field>
-                <Field label="Email">
+                <Field label="Email" required>
                   <input required type="email" name="email" placeholder="you@company.com" className={field} autoComplete="email" />
                 </Field>
-                <Field label="Phone">
-                  <input name="phone" type="tel" placeholder="Phone with country code" className={field} autoComplete="tel" />
+                <Field label="Phone" required>
+                  <input
+                    required
+                    name="phone"
+                    type="tel"
+                    inputMode="tel"
+                    // a real number: 7 to 15 digits, with any spaces, brackets, dots or dashes
+                    pattern="\+?(?:[\s\(\).\-]*[0-9]){7,15}[\s\(\).\-]*"
+                    title="Enter a phone number with 7 to 15 digits"
+                    placeholder="Phone with country code"
+                    className={field}
+                    autoComplete="tel"
+                  />
                 </Field>
-                <Field label="Company or website">
-                  <input name="company" placeholder="yourbusiness.com" className={field} autoComplete="organization" />
+                <Field label="Company or website" required>
+                  <input
+                    required
+                    name="company"
+                    // at least one real character, so a lone space does not count
+                    pattern=".*\S.*"
+                    title="Enter your company name or website"
+                    placeholder="yourbusiness.com"
+                    className={field}
+                    autoComplete="organization"
+                  />
                 </Field>
-                <Field label="What are you looking for?" wide>
+                <Field label="What are you looking for?" wide required>
                   <span className="relative block">
                     <select name="service" defaultValue={service ?? ""} className={`${field} appearance-none pr-11`} required>
                       <option value="" disabled>

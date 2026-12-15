@@ -23,12 +23,15 @@ import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 /**
  * 06 Comparison (v2): a draggable before/after split. The traditional results
- * page sits on top, clipped to the left of the handle; the AI answer view sits
- * underneath. Drag anywhere on the stage (touch keeps vertical scrolling), or
+ * page sits on top, clipped to the left of the handle; the AI platforms sit
+ * underneath in a browser window that fills the space right of the handle and
+ * lays itself out again as it widens, like a window being resized. Drag anywhere on the stage (touch keeps vertical scrolling), or
  * focus the handle and use the arrow keys. On first view the handle sweeps
  * once as a hint.
  */
 const clamp = (v: number) => Math.min(100, Math.max(0, v));
+/** where the handle rests: the results list stays readable and the AI page gets the room it needs */
+const REST = 38;
 
 export function Comparison() {
   const reduce = useSafeReducedMotion();
@@ -59,7 +62,7 @@ export function Comparison() {
             viewport={{ once: true, margin: inViewMargin }}
             transition={{ duration: dur.md, ease: ease.out, delay: 0.1 }}
           >
-            Real examples across Google Search, Google AI Mode, ChatGPT, Gemini and Perplexity, showing where your
+            Real examples across Google Search, Google AI Overviews, ChatGPT, Gemini and Perplexity, showing where your
             brand appears and how it is discovered.
           </motion.p>
         </div>
@@ -85,8 +88,8 @@ function Split() {
   const reduce = useSafeReducedMotion();
   const stage = useRef<HTMLDivElement>(null);
   const seen = useInView(stage, { once: true, amount: 0.6 });
-  const pos = useMotionValue(50);
-  const [value, setValue] = useState(50);
+  const pos = useMotionValue(REST);
+  const [value, setValue] = useState(REST);
   const touched = useRef(false);
   const sweep = useRef<AnimationPlaybackControls | null>(null);
   const dragging = useRef(false);
@@ -97,13 +100,15 @@ function Split() {
   const right = useTransform(pos, (v) => 100 - v);
   const clip = useMotionTemplate`inset(0% ${right}% 0% 0%)`;
   const left = useMotionTemplate`${pos}%`;
+  // the AI window starts at the handle, but never gets narrower than a phone
+  const width = useMotionTemplate`max(21rem, ${right}%)`;
   const leftLabel = useTransform(pos, [6, 28], [0.25, 1]);
   const rightLabel = useTransform(pos, [72, 94], [1, 0.25]);
 
   // one hint sweep the first time the stage is properly in view
   useEffect(() => {
     if (!seen || reduce || touched.current) return;
-    sweep.current = animate(pos, [50, 28, 72, 50], {
+    sweep.current = animate(pos, [REST, 20, 62, REST], {
       duration: 2.8,
       times: [0, 0.32, 0.72, 1],
       ease: ["easeInOut", "easeInOut", "easeInOut"],
@@ -186,12 +191,12 @@ function Split() {
           onPointerMove={onMove}
           onPointerUp={onUp}
           onPointerCancel={onUp}
-          className="relative h-[34rem] touch-pan-y overflow-hidden rounded-[28px] border border-line bg-surface select-none sm:h-[36rem] lg:h-[clamp(26rem,min(62svh,44vw),40rem)]"
+          className="relative h-[34rem] touch-pan-y overflow-hidden rounded-[28px] border border-line bg-surface select-none sm:h-[36rem] lg:h-[clamp(28rem,min(68svh,46vw),42rem)]"
         >
           {/* after: AI answer view */}
-          <div className="absolute inset-0">
+          <motion.div className="absolute inset-y-0 right-0 [contain:strict]" style={{ width }}>
             <CompareAi />
-          </div>
+          </motion.div>
           {/* before: results page, clipped left of the handle */}
           <motion.div className="absolute inset-0" style={{ clipPath: clip }}>
             <CompareSerp />
@@ -199,7 +204,7 @@ function Split() {
 
           {/* handle */}
           <motion.div className="pointer-events-none absolute inset-y-0 z-10" style={{ left }}>
-            <span aria-hidden className="absolute inset-y-0 -left-px w-[2px] bg-surface shadow-[0_0_0_1px_rgba(11,18,32,0.12)]" />
+            <span aria-hidden className="absolute inset-y-0 -left-px w-[2px] bg-brand shadow-[0_0_24px_4px_rgba(6,22,63,0.22)]" />
             <div
               role="slider"
               tabIndex={0}
@@ -261,7 +266,7 @@ function PhoneCompare() {
         id="cmp-phone-panel"
         role="tabpanel"
         aria-labelledby={`cmp-tab-${view}`}
-        className="relative mt-3 h-[34rem] overflow-hidden rounded-[24px] border border-line bg-surface"
+        className="relative mt-3 h-[37rem] overflow-hidden rounded-[24px] border border-line bg-surface"
       >
         <AnimatePresence mode="wait" initial={false}>
           <motion.div

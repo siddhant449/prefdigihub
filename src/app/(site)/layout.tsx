@@ -5,12 +5,12 @@ import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { Grain } from "@/components/ui/atmosphere";
 
 /*
- * Shared chrome for every page: reading bar, navbar, footer and the phone
- * contact bar. The footer and contact bar are code-split (below the fold).
+ * Shared chrome for every page: reading bar, navbar, footer and quick
+ * contact (floating WhatsApp, phone bar). The footer and contacts are code-split (below the fold).
  */
 const Footer = dynamic(() => import("@/components/sections/footer").then((m) => m.Footer));
-const MobileContactBar = dynamic(() =>
-  import("@/components/ui/mobile-contact-bar").then((m) => m.MobileContactBar),
+const QuickContact = dynamic(() =>
+  import("@/components/ui/quick-contact").then((m) => m.QuickContact),
 );
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
@@ -24,7 +24,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
         <Footer />
       </Suspense>
       <Suspense>
-        <MobileContactBar />
+        <QuickContact />
       </Suspense>
     </>
   );
