@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useInView, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Glow } from "@/components/ui/atmosphere";
 import type { ServicePageProps } from "../pages/types";
@@ -178,11 +178,8 @@ export function AiHero({ service, page }: ServicePageProps) {
               <Button variant="light" icon={<ArrowUpRight size={18} />} onClick={() => open(service.title)}>
                 {hero.primary}
               </Button>
-              <Button variant="outline-light" href="#process" icon={<ArrowDown size={16} />}>
-                See the framework
-              </Button>
             </motion.div>
-            <motion.ul {...enter(0.55)} aria-label="Where you can show up" className="flex flex-wrap gap-x-5 gap-y-2 lg:col-span-3 lg:justify-end">
+            <motion.ul {...enter(0.55)} aria-label="Where you can show up" className="flex flex-wrap gap-x-5 gap-y-2 lg:col-span-3 lg:justify-end lg:pr-14">
               {hero.chips.map((c, i) => (
                 <Surface key={c} label={c} i={i} n={hero.chips.length} p={p} lit={!held} />
               ))}

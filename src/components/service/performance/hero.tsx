@@ -8,7 +8,6 @@ import { Glow } from "@/components/ui/atmosphere";
 import { useAudit } from "@/components/providers/audit-modal";
 import { useIntroReady } from "@/components/providers/intro";
 import { Button } from "@/components/ui/button";
-import { SmartLink } from "@/components/ui/smart-link";
 import { useCalmMotion } from "@/components/ui/use-calm-motion";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { dur, ease } from "@/lib/motion";
@@ -93,12 +92,6 @@ export function PerformanceHero({ service, page }: ServicePageProps) {
             <Button variant="primary" icon={<ArrowUpRight size={18} />} onClick={() => open(service.title)}>
               {hero.primary}
             </Button>
-            <SmartLink
-              href="#process"
-              className="relative text-[15px] font-medium text-ink underline decoration-line underline-offset-4 transition-colors after:absolute after:-inset-x-2 after:-inset-y-3 hover:decoration-ink focus-visible:decoration-ink"
-            >
-              See how we work
-            </SmartLink>
           </motion.div>
         </div>
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { ServicePageProps } from "../pages/types";
 import { useAudit } from "@/components/providers/audit-modal";
 import { useIntroReady } from "@/components/providers/intro";
@@ -101,9 +101,6 @@ export function LeadsHero({ service, page }: ServicePageProps) {
           <div className="flex flex-wrap items-start gap-3 lg:col-span-5">
             <Button variant="primary" icon={<ArrowUpRight size={18} />} onClick={() => open(service.title)}>
               {hero.primary}
-            </Button>
-            <Button variant="outline" href="#process" icon={<ArrowDown size={16} />}>
-              How it works
             </Button>
           </div>
           <div className="lg:col-span-6 lg:col-start-7">

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "motion/react";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useRef } from "react";
 import { useAudit } from "@/components/providers/audit-modal";
 import { useIntroReady } from "@/components/providers/intro";
@@ -98,9 +98,6 @@ export function EmailHero({ service, page }: ServicePageProps) {
             <motion.div {...enter(0.5)} className="mt-[clamp(1.5rem,4svh,2.25rem)] flex flex-wrap items-center gap-3">
               <Button variant="primary" icon={<ArrowUpRight size={18} />} onClick={() => open(service.title)}>
                 {hero.primary}
-              </Button>
-              <Button variant="outline" href="#process" icon={<ArrowDown size={16} />}>
-                See the process
               </Button>
             </motion.div>
           </div>

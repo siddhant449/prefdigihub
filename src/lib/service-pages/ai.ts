@@ -18,12 +18,7 @@ export const ai: ServicePage = {
     label: "Search is changing",
     lines: ["Search is no longer", "just *blue links*."],
     body: "People ask complete questions, compare options in conversation and let AI summarize the answer. Traditional search still matters; the opportunity is a foundation that supports both organic results and AI-powered discovery.",
-    points: [
-      { title: "Traditional search", text: "People enter keywords and explore ranked pages, maps and results." },
-      { title: "AI-assisted search", text: "Search experiences summarize information and surface the sources they trust." },
-      { title: "Conversational discovery", text: "People ask follow-up questions and evaluate brands through richer journeys." },
-      { title: "An evolution of SEO", text: "Not a replacement. The same foundations, adapted to how answers are now built." },
-    ],
+    points: [],
   },
   offerings: {
     label: "What we do",

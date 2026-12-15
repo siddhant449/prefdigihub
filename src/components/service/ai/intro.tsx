@@ -8,7 +8,7 @@ import { useCalmMotion } from "@/components/ui/use-calm-motion";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { inViewMargin } from "@/lib/motion";
 import { cn } from "@/lib/utils";
-import { Rise, pad2 } from "../parts";
+import { Rise } from "../parts";
 import { Glow } from "@/components/ui/atmosphere";
 import { LiveCard, Photo } from "@/components/ui/photo";
 
@@ -28,9 +28,8 @@ const PARAGRAPHS = [LINES.slice(0, 1), LINES.slice(1, 4), LINES.slice(4)].map((l
  * 01 AI intro, after Obys: the statement is the section. Each line rises out
  * of its mask, then as you scroll the lines drift apart like an opening
  * accordion (each one about 1.25 times further than the line above). The
- * four shifts sit as small notes in the right margin, under a photo of
- * someone asking their phone, with the AI answer naming Your Business looping
- * over it. Below lg the set lines would break into short leftovers, so the
+ * right margin holds a photo of someone asking their phone, with the AI answer
+ * naming Your Business looping over it. Below lg the set lines would break into short leftovers, so the
  * same words run on as three paragraphs.
  */
 export function AiIntro({ page }: ServicePageProps) {
@@ -60,14 +59,13 @@ export function AiIntro({ page }: ServicePageProps) {
           ))}
         </p>
 
-        <aside className="lg:col-span-4 lg:col-start-9">
+        <aside className="lg:col-span-4 lg:col-start-9 lg:self-center">
           <Photo
             src="/media/ai-ask.webp"
             alt="A woman asking her phone a question on a city street at night"
             ratio="4/3"
             position="72% 40%"
             sizes="(min-width: 1024px) 30vw, 100vw"
-            className="mb-8"
           >
             <LiveCard className="bottom-3 left-3 max-w-[17rem]">
               <span className="mono-label block text-[13px] text-brand">AI answer</span>
@@ -76,23 +74,6 @@ export function AiIntro({ page }: ServicePageProps) {
               </span>
             </LiveCard>
           </Photo>
-          <Rise>
-            <p className="mono-label text-slate">
-              <span className="text-brand">01</span>&nbsp;&nbsp;{intro.label}
-            </p>
-          </Rise>
-          <ol className="mt-6 flex flex-col gap-5">
-            {intro.points.map((pt, i) => (
-              <li key={pt.title}>
-                <Rise delay={0.2 + i * 0.08}>
-                  <p className="text-[14px] leading-relaxed">
-                    <span className="mono-label mr-2 text-[13px] text-brand">{pad2(i + 1)}</span>
-                    <span className="font-medium text-ink">{pt.title}.</span> <span className="text-slate">{pt.text}</span>
-                  </p>
-                </Rise>
-              </li>
-            ))}
-          </ol>
         </aside>
       </div>
     </section>
