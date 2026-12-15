@@ -10,11 +10,13 @@ import {
   useEffect,
   useId,
   useState,
+  type FormEvent,
   type ReactNode,
 } from "react";
-import { services } from "@/lib/content";
+import { contact, services } from "@/lib/content";
 import { ease } from "@/lib/motion";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-button";
 
 type Ctx = { open: (service?: string) => void };
 const AuditCtx = createContext<Ctx>({ open: () => {} });
@@ -75,10 +77,57 @@ function Field({
   );
 }
 
+/** The form as a WhatsApp message, so a failed send never costs anyone their typing. */
+const asWhatsApp = (d: Record<string, string>) =>
+  `https://wa.me/${contact.whatsapp.number}?text=${encodeURIComponent(
+    [
+      "Hi Pref Digi Hub, I'd like a free growth audit.",
+      "",
+      `Name: ${d.name}`,
+      `Email: ${d.email}`,
+      `Phone: ${d.phone}`,
+      `Company or website: ${d.company}`,
+      `Looking for: ${d.service}`,
+      ...(d.notes ? [`Notes: ${d.notes}`] : []),
+    ].join("\n"),
+  )}`;
+
+/** The message sits under the button, which can be past the bottom of the box on small screens. */
+const reveal = (el: HTMLElement | null) => {
+  el?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+};
+
 function AuditDialog({ service, onClose }: { service?: string; onClose: () => void }) {
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  /** set when a send fails: the WhatsApp link carrying the same details */
+  const [fallback, setFallback] = useState<string | null>(null);
   const id = useId();
   const reduce = useSafeReducedMotion();
+
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (sending) return;
+    const data = Object.fromEntries(
+      [...new FormData(e.currentTarget)].map(([k, v]) => [k, typeof v === "string" ? v.trim() : ""]),
+    );
+    setSending(true);
+    setFallback(null);
+    try {
+      const res = await fetch("/api/audit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+        signal: AbortSignal.timeout(15_000),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      setSent(true);
+    } catch {
+      setFallback(asWhatsApp(data));
+    } finally {
+      setSending(false);
+    }
+  };
 
   return (
     <motion.div
@@ -120,10 +169,7 @@ function AuditDialog({ service, onClose }: { service?: string; onClose: () => vo
               key="form"
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.3, ease: ease.out }}
-              onSubmit={(e) => {
-                e.preventDefault();
-                setSent(true);
-              }}
+              onSubmit={submit}
             >
               <p className="flex items-center gap-2 text-[15px] font-medium text-brand">
                 <span aria-hidden className="size-1.5 rounded-full bg-brand" />
@@ -187,13 +233,36 @@ function AuditDialog({ service, onClose }: { service?: string; onClose: () => vo
                   <textarea name="notes" rows={3} className={`${field} resize-none`} />
                 </Field>
               </div>
+              {/* people never see this one; bots fill it in */}
+              <input name="website_url" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
               <button
                 type="submit"
-                className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-brand px-6 py-4 text-[17px] font-medium text-white transition-colors hover:bg-ink focus-visible:bg-ink"
+                aria-disabled={sending}
+                className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-brand px-6 py-4 text-[17px] font-medium text-white transition-colors hover:bg-ink hover:text-on-ink focus-visible:bg-ink focus-visible:text-on-ink aria-disabled:cursor-progress"
               >
-                Get my free growth audit
-                <ArrowUpRight size={18} aria-hidden />
+                {sending ? "Sending your details" : "Get my free growth audit"}
+                {sending ? (
+                  <span aria-hidden className="size-[18px] animate-spin rounded-full border-2 border-current border-t-transparent" />
+                ) : (
+                  <ArrowUpRight size={18} aria-hidden />
+                )}
               </button>
+              <div role="alert">
+                {fallback && (
+                  <div ref={reveal} className="mt-4 scroll-mb-6 rounded-2xl border border-line bg-mist p-4 text-[16px] leading-relaxed text-ink">
+                    <p>We couldn&apos;t send that just now. Nothing is lost: send the same details on WhatsApp instead.</p>
+                    <a
+                      href={fallback}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex items-center gap-2 rounded-full border border-ink/25 bg-surface px-5 py-2.5 font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-on-ink focus-visible:border-ink focus-visible:bg-ink focus-visible:text-on-ink"
+                    >
+                      <WhatsAppIcon className="size-[18px]" />
+                      Send on WhatsApp
+                    </a>
+                  </div>
+                )}
+              </div>
             </motion.form>
           ) : (
             <motion.div
