@@ -30,7 +30,7 @@ export function SocialWhy({ page }: ServicePageProps) {
   const perCol = Math.ceil(why.items.length / cols.length);
 
   return (
-    <section ref={ref} className="relative overflow-hidden bg-mist py-[clamp(4rem,12svh,7.5rem)] text-ink">
+    <section ref={ref} className="relative overflow-hidden bg-mist py-[clamp(4rem,12svh,7.5rem)] max-md:py-12 text-ink">
       <Glow tone="ice" className="top-[4%] left-1/2 size-[64vw] -translate-x-1/2" />
       <Glow tone="brand" className="-bottom-[24vw] -right-[18vw] size-[46vw]" drift={60} />
       <div className="relative container-x">
@@ -44,10 +44,10 @@ export function SocialWhy({ page }: ServicePageProps) {
             ease={[0.16, 1, 0.3, 1]}
             className="mt-4 font-display text-[clamp(2.1rem,min(4.6vw,8svh),5rem)] leading-[1.02] font-medium tracking-[-0.04em]"
           />
-          <p className="mt-5 max-w-[30rem] text-[17px] leading-relaxed text-slate">{why.body}</p>
+          <p className="mt-5 max-w-[30rem] text-[17px] leading-relaxed max-md:text-[16px] text-slate">{why.body}</p>
         </div>
 
-        <div className="mt-[clamp(3rem,10svh,6rem)] grid gap-x-[clamp(1.5rem,4vw,4rem)] gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-[clamp(3rem,10svh,6rem)] max-md:mt-8 grid gap-x-[clamp(1.5rem,4vw,4rem)] gap-y-10 max-md:gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
           {cols.map((c, ci) => {
             const items = why.items.slice(ci * perCol, ci * perCol + perCol);
             return (
@@ -62,9 +62,9 @@ export function SocialWhy({ page }: ServicePageProps) {
                           as="h3"
                           lines={[it.title]}
                           stagger={0.03}
-                          className="font-display text-[clamp(1.5rem,2.3vw,2.25rem)] leading-[1.08] font-medium tracking-[-0.03em]"
+                          className="font-display text-[clamp(1.5rem,2.3vw,2.25rem)] max-md:text-[1.25rem] leading-[1.08] font-medium tracking-[-0.03em]"
                         />
-                        <p className="mt-3 max-w-[22rem] text-[15px] leading-relaxed text-slate">{it.text}</p>
+                        <p className="mt-3 max-md:mt-1 max-w-[22rem] text-[15px] leading-relaxed text-slate">{it.text}</p>
                       </div>
                     </li>
                   );
@@ -93,7 +93,7 @@ function Column({
 }) {
   const y = useCalmValue(useTransform(progress, [0, 1], [...drift]), 0, calm);
   return (
-    <motion.ol style={{ y }} className={cn("flex flex-col gap-[clamp(2.5rem,8svh,5rem)]", !calm && className)}>
+    <motion.ol style={{ y }} className={cn("flex flex-col gap-[clamp(2.5rem,8svh,5rem)] max-md:gap-5", !calm && className)}>
       {children}
     </motion.ol>
   );

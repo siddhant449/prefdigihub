@@ -25,7 +25,7 @@ const legal = ["Privacy Policy", "Terms & Conditions", "Cookie Policy"];
 
 // below lg the links get a 40px min height so they are comfortable tap targets
 const linkCls =
-  "text-[16px] leading-[1.4] text-white/85 transition-colors hover:text-ice focus-visible:text-ice max-lg:min-h-10 max-lg:items-center pointer-coarse:min-h-10 pointer-coarse:items-center";
+  "text-[16px] leading-[1.4] max-md:text-[15px] text-white/85 transition-colors hover:text-ice focus-visible:text-ice max-lg:min-h-10 max-lg:items-center pointer-coarse:min-h-10 pointer-coarse:items-center";
 
 function Column({ title, children, i = 0 }: { title: string; children: ReactNode; i?: number }) {
   return (
@@ -36,7 +36,7 @@ function Column({ title, children, i = 0 }: { title: string; children: ReactNode
       transition={{ duration: dur.md, ease: ease.out, delay: i * stagger.items }}
     >
       <h4 className="mono-label text-white/60">{title}</h4>
-      <div className="mt-5 flex flex-col items-start gap-3">{children}</div>
+      <div className="mt-5 flex flex-col items-start gap-3 max-md:mt-2 max-md:gap-0">{children}</div>
     </motion.div>
   );
 }
@@ -77,18 +77,18 @@ export function Footer() {
     <footer ref={ref} data-surface="dark" className="relative bg-navy text-white">
       {/* the panel: sits above the wordmark layer and slides off it like a curtain */}
       {/* full-bleed, square-edged (not another rounded panel); a hairline marks the curtain edge */}
-      <div className="relative z-10 border-b border-white/10 bg-navy-2 pt-[clamp(4rem,12svh,8rem)] pb-[clamp(2rem,5svh,3rem)] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)]">
+      <div className="relative z-10 border-b border-white/10 bg-navy-2 pt-[clamp(4rem,12svh,8rem)] pb-[clamp(2rem,5svh,3rem)] max-md:pt-10 max-md:pb-6 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)]">
       <div className="relative container-x">
         <FooterNewsletter />
 
         {/* link grid */}
-        <div className="mt-[clamp(3.5rem,9svh,6rem)] grid gap-12 border-t border-white/15 pt-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1.1fr_0.8fr_1.1fr_1fr] lg:gap-10">
+        <div className="mt-[clamp(3.5rem,9svh,6rem)] grid gap-12 border-t border-white/15 pt-12 max-md:mt-8 max-md:grid-cols-2 max-md:gap-x-4 max-md:gap-y-6 max-md:pt-7 sm:grid-cols-2 lg:grid-cols-[1.5fr_1.1fr_0.8fr_1.1fr_1fr] lg:gap-10">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: inViewMargin }}
             transition={{ duration: dur.md, ease: ease.out }}
-            className="flex flex-col items-start gap-5 sm:col-span-2 lg:col-span-1"
+            className="flex flex-col items-start gap-5 max-md:col-span-2 max-md:gap-2.5 sm:col-span-2 lg:col-span-1"
           >
             <SmartLink
               href="/#top"
@@ -97,7 +97,7 @@ export function Footer() {
             >
               <BrandLogo tone="white" height={34} />
             </SmartLink>
-            <p className="max-w-[34ch] text-[16px] leading-relaxed text-white/70">
+            <p className="max-w-[34ch] text-[16px] leading-relaxed text-white/70 max-md:max-w-none max-md:text-[15px]">
               We help businesses build stronger digital visibility, attract the right audience and turn attention
               into measurable growth.
             </p>
@@ -132,14 +132,14 @@ export function Footer() {
           </Column>
 
           <Column title="Worldwide" i={4}>
-            <p className="max-w-[30ch] text-[15px] leading-relaxed text-white/70">
+            <p className="max-w-[30ch] text-[15px] leading-relaxed text-white/70 max-md:pt-2 max-md:text-[14px]">
               Working with businesses globally: USA, UK, Europe, Middle East, Asia-Pacific and beyond.
             </p>
           </Column>
         </div>
 
         {/* ask AI about us */}
-        <div className="mt-14 flex flex-col gap-4 border-t border-white/15 pt-8 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-4 border-t border-white/15 pt-8 max-md:mt-6 max-md:gap-3 max-md:pt-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[15px] text-white/70">
             <span className="mono-label mr-2 text-white">Ask AI about us</span> See what the assistants say about Pref
             Digi Hub.
@@ -162,14 +162,14 @@ export function Footer() {
         </div>
 
         {/* bottom bar */}
-        <div className="mt-8 flex flex-col gap-6 border-t border-white/15 pt-8 text-[15px] text-white/70 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-6 border-t border-white/15 pt-8 text-[15px] text-white/70 max-sm:flex-row max-sm:flex-wrap max-sm:items-center max-sm:justify-between max-md:mt-5 max-md:gap-x-4 max-md:gap-y-2 max-md:pt-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="mono-label">© 2026 Pref Digi Hub</p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 max-sm:order-last max-sm:w-full max-sm:justify-between max-sm:gap-x-3 max-sm:gap-y-0">
             {legal.map((l) => (
               <RollLink
                 key={l}
                 href="#"
-                className="text-[15px] leading-[1.4] text-white/70 transition-colors hover:text-white focus-visible:text-white max-lg:min-h-10 max-lg:items-center pointer-coarse:min-h-10 pointer-coarse:items-center"
+                className="text-[15px] leading-[1.4] text-white/70 transition-colors max-sm:text-[14px] hover:text-white focus-visible:text-white max-lg:min-h-10 max-lg:items-center pointer-coarse:min-h-10 pointer-coarse:items-center"
               >
                 {l}
               </RollLink>

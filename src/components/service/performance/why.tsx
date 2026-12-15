@@ -33,10 +33,10 @@ export function PerformanceWhy({ page }: ServicePageProps) {
   const why = page.why;
   const reduce = useSafeReducedMotion();
   return (
-    <section className="relative overflow-hidden bg-surface py-[clamp(4rem,11svh,7rem)] text-ink">
+    <section className="relative overflow-hidden bg-surface py-[clamp(4rem,11svh,7rem)] max-md:py-12 text-ink">
       <Glow tone="ice" className="top-[10%] -right-[16vw] size-[54vw]" />
       <Glow tone="brand" className="-bottom-[18vw] left-[10vw] size-[40vw]" drift={50} />
-      <div className="relative container-x grid gap-y-10 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-[clamp(2rem,6svh,3.5rem)]">
+      <div className="relative container-x grid gap-y-10 max-md:gap-y-6 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-[clamp(2rem,6svh,3.5rem)]">
         <div className="lg:col-span-6 lg:row-start-1">
           <WordRise
             as="h2"
@@ -46,7 +46,7 @@ export function PerformanceWhy({ page }: ServicePageProps) {
             ease={[0.16, 1, 0.3, 1]}
             className="font-display text-[clamp(2.6rem,min(6vw,11svh),6.5rem)] leading-[0.95] font-medium tracking-[-0.045em]"
           />
-          <p className="mt-5 max-w-[26rem] text-[17px] leading-relaxed text-slate">{why.body}</p>
+          <p className="mt-5 max-w-[26rem] text-[17px] leading-relaxed max-md:text-[16px] text-slate">{why.body}</p>
         </div>
 
         {why.items.map((it, i) => (
@@ -62,7 +62,7 @@ export function PerformanceWhy({ page }: ServicePageProps) {
             className={cn("max-w-[26rem]", spots[i % spots.length])}
           >
             <h3 className="text-[13px] font-semibold tracking-[0.18em] text-brand uppercase">{it.title}</h3>
-            <p className="mt-3 font-display text-[clamp(1.15rem,1.55vw,1.4rem)] leading-[1.5] tracking-[-0.01em] text-ink/75">{it.text}</p>
+            <p className="mt-3 max-md:mt-1 max-md:text-[1rem] font-display text-[clamp(1.15rem,1.55vw,1.4rem)] leading-[1.5] tracking-[-0.01em] text-ink/75">{it.text}</p>
           </motion.article>
         ))}
 
@@ -72,7 +72,7 @@ export function PerformanceWhy({ page }: ServicePageProps) {
           ratio="4/3"
           position="60% 50%"
           sizes="(min-width: 1024px) 30vw, 100vw"
-          className="lg:col-span-4 lg:col-start-1 lg:row-start-3 lg:self-start"
+          className="max-md:aspect-[16/10]! lg:col-span-4 lg:col-start-1 lg:row-start-3 lg:self-start"
         >
           <LiveCard className="right-3 bottom-3">
             <span className="flex items-center gap-2.5">

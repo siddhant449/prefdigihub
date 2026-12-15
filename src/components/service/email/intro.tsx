@@ -29,7 +29,7 @@ export function EmailIntro({ service, page }: ServicePageProps) {
   ];
 
   return (
-    <section ref={ref} className="relative overflow-clip bg-surface py-[clamp(4.5rem,13svh,8.5rem)] text-ink">
+    <section ref={ref} className="relative overflow-clip bg-surface py-[clamp(4.5rem,13svh,8.5rem)] max-md:py-12 text-ink">
       <Glow tone="teal" className="top-[25%] -right-[20vw] size-[50vw]" />
       <div className="relative container-x">
         <div className="grid lg:grid-cols-12">
@@ -39,7 +39,7 @@ export function EmailIntro({ service, page }: ServicePageProps) {
           </Lift>
         </div>
 
-        <h2 className="mt-[clamp(1.75rem,5svh,3rem)] max-w-[68rem] font-display text-[clamp(2.25rem,4.7vw,4.75rem)] leading-[1.08] font-medium tracking-[-0.04em]">
+        <h2 className="mt-[clamp(1.75rem,5svh,3rem)] max-md:mt-6 max-w-[68rem] font-display text-[clamp(2.25rem,4.7vw,4.75rem)] leading-[1.08] font-medium tracking-[-0.04em]">
           {intro.lines.map((l, i) => (
             <Mask key={l} delay={0.08 * i} duration={1}>
               {accent(l, "em-serif text-brand")}
@@ -47,9 +47,9 @@ export function EmailIntro({ service, page }: ServicePageProps) {
           ))}
         </h2>
 
-        <div className="mt-[clamp(2.5rem,8svh,5rem)] grid gap-10 lg:grid-cols-12 lg:gap-x-8">
+        <div className="mt-[clamp(2.5rem,8svh,5rem)] max-md:mt-7 grid gap-10 max-md:gap-6 lg:grid-cols-12 lg:gap-x-8">
           <Lift className="lg:col-span-4">
-            <p className="max-w-[26rem] text-[17px] leading-relaxed text-slate">{intro.body}</p>
+            <p className="max-w-[26rem] text-[17px] leading-relaxed max-md:text-[16px] text-slate">{intro.body}</p>
           </Lift>
           <ol className="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:col-span-6 lg:col-start-7">
             {intro.points.map((p, i) => (

@@ -266,3 +266,38 @@ html:not(.intro-seen):not(.intro-reveal) body > :not(.preloader) { visibility: h
     scroll-behavior: auto !important;
   }
 }
+
+/* Phones: a stacked group of cards becomes one row to swipe, bleeding to the
+   screen edges with the next card peeking in. Unlayered on purpose: it has to
+   win over the grid utilities the same element uses from md up. */
+@media (max-width: 767.98px) {
+  .phone-rail {
+    display: flex;
+    flex-direction: row;
+    gap: 0.75rem;
+    margin-inline: calc(var(--container-pad) * -1);
+    padding: 0.25rem var(--container-pad);
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--container-pad);
+    scrollbar-width: none;
+  }
+  .phone-rail::-webkit-scrollbar { display: none; }
+  .phone-rail > * {
+    flex: 0 0 min(80%, 19rem);
+    scroll-snap-align: start;
+  }
+  /* the same row for a set of buttons, each as wide as its label */
+  .phone-chips {
+    display: flex;
+    gap: 0.5rem;
+    margin-inline: calc(var(--container-pad) * -1);
+    padding-inline: var(--container-pad);
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .phone-chips::-webkit-scrollbar { display: none; }
+  .phone-chips > * { flex: none; }
+}

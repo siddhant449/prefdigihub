@@ -54,7 +54,7 @@ export function AiFocus({ page }: ServicePageProps) {
       </div>
       {f.body && (
         <Rise delay={0.15} className="lg:col-span-4 lg:col-start-9">
-          <p className="text-[17px] leading-relaxed text-slate">{f.body}</p>
+          <p className="text-[17px] leading-relaxed max-md:text-[16px] text-slate">{f.body}</p>
         </Rise>
       )}
     </div>
@@ -62,19 +62,19 @@ export function AiFocus({ page }: ServicePageProps) {
 
   if (calm) {
     return (
-      <section className="relative overflow-clip bg-mist py-[clamp(4rem,11svh,7rem)] text-ink">
+      <section className="relative overflow-clip bg-mist py-[clamp(4rem,11svh,7rem)] max-md:py-12 text-ink">
         <Glow tone="ice" className="top-[10%] -right-[30vw] size-[90vw]" />
         <div className="relative container-x">
           {head}
-          <ol className="mt-10 border-t border-line">
+          <ol className="mt-10 border-t border-line max-md:mt-5 max-md:border-t-0 phone-rail">
             {f.items.map((it, i) => (
-              <li key={it.title} className="border-b border-line py-5">
+              <li key={it.title} className="border-b border-line py-5 max-md:rounded-[20px] max-md:border max-md:bg-surface max-md:p-5">
                 <Rise delay={0.04 * (i % 3)}>
                   <p className="flex items-baseline gap-3">
                     <span className="mono-label text-brand tabular-nums">{pad2(i + 1)}</span>
                     <span className="font-display text-[clamp(1.25rem,5vw,1.6rem)] leading-tight font-medium tracking-[-0.025em]">{it.title}</span>
                   </p>
-                  {it.text && <p className="em-serif mt-2 pl-[2.1rem] text-[clamp(1.15rem,4.6vw,1.4rem)] leading-snug text-slate">&ldquo;{it.text}&rdquo;</p>}
+                  {it.text && <p className="em-serif mt-2 pl-[2.1rem] max-md:mt-4 max-md:pl-0 max-md:text-[1.35rem] text-[clamp(1.15rem,4.6vw,1.4rem)] leading-snug text-slate">&ldquo;{it.text}&rdquo;</p>}
                 </Rise>
               </li>
             ))}
@@ -85,7 +85,7 @@ export function AiFocus({ page }: ServicePageProps) {
   }
 
   return (
-    <section ref={ref} className="relative overflow-clip bg-mist py-[clamp(4rem,11svh,7rem)] text-ink">
+    <section ref={ref} className="relative overflow-clip bg-mist py-[clamp(4rem,11svh,7rem)] max-md:py-12 text-ink">
       <Glow tone="ice" className="-top-[10vw] right-[-14vw] size-[56vw]" drift={60} />
       <Glow tone="brand" className="-bottom-[22vw] left-[18vw] size-[44vw]" drift={50} />
       <Columns count={12} className="opacity-60" />
@@ -93,7 +93,7 @@ export function AiFocus({ page }: ServicePageProps) {
       <div className="relative container-x">
         {head}
 
-        <div className="mt-[clamp(2.5rem,7svh,4.5rem)] grid grid-cols-12 gap-x-8">
+        <div className="mt-[clamp(2.5rem,7svh,4.5rem)] max-md:mt-7 grid grid-cols-12 gap-x-8">
           {/* the index */}
           <ol
             aria-label={`${f.label}: industries`}
@@ -186,7 +186,7 @@ export function AiFocus({ page }: ServicePageProps) {
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={active}
-                className="relative mt-[clamp(1.75rem,6svh,3.5rem)]"
+                className="relative mt-[clamp(1.75rem,6svh,3.5rem)] max-md:mt-6"
                 exit={reduce ? undefined : { opacity: 0, y: -14, transition: { duration: 0.3 } }}
               >
                 <p className="em-serif text-[clamp(1.9rem,min(3.2vw,6.2svh),3.5rem)] leading-[1.1] text-ink">

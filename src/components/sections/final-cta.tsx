@@ -37,8 +37,8 @@ export function FinalCta({ index = "07" }: { index?: string }) {
   return (
     // no panel here on purpose: after the framed hero, the boxed AI chapter and the
     // case cards, the close is pure type on the page (Signal-A / Bulletproof)
-    <section id="contact" ref={ref} className="relative bg-mist py-[clamp(5rem,14svh,10rem)] text-ink">
-      <div className="container-x flex flex-col gap-[clamp(2rem,6svh,3.5rem)]">
+    <section id="contact" ref={ref} className="relative bg-mist py-[clamp(5rem,14svh,10rem)] max-md:py-12 text-ink">
+      <div className="container-x flex flex-col gap-[clamp(2rem,6svh,3.5rem)] max-md:gap-7">
         <SectionHead index={index} label="Get started" note="Free search visibility check" />
 
         {/* editorial statement: staggered lines (left, right, indented), grotesk mixed with serif italic */}
@@ -59,13 +59,13 @@ export function FinalCta({ index = "07" }: { index?: string }) {
           ]}
         />
 
-        <div className="grid gap-8 border-t border-line pt-[clamp(1.75rem,5svh,3rem)] lg:grid-cols-12 lg:items-start lg:gap-10">
+        <div className="grid gap-8 max-md:gap-6 border-t border-line pt-[clamp(1.75rem,5svh,3rem)] lg:grid-cols-12 lg:items-start lg:gap-10">
           <motion.div {...rise(0.25)} className="lg:col-span-7">
             <VisibilityCheck />
           </motion.div>
 
           <div className="lg:col-span-4 lg:col-start-9">
-            <motion.p {...rise(0.35)} className="max-w-[42ch] text-[17px] leading-relaxed text-slate">
+            <motion.p {...rise(0.35)} className="max-w-[42ch] text-[17px] leading-relaxed max-md:text-[16px] text-slate">
               Find out how visible your business really is across Google, AI search, and the platforms influencing
               your next customer.
             </motion.p>

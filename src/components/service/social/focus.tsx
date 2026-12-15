@@ -32,7 +32,7 @@ export function SocialFocus({ page }: ServicePageProps) {
   const scenes = [ReachScene, EngageScene, TrafficScene, LeadScene];
 
   return (
-    <section aria-label={f.label} className="relative overflow-clip bg-surface py-[clamp(4rem,11svh,7rem)] text-ink">
+    <section aria-label={f.label} className="relative overflow-clip bg-surface py-[clamp(4rem,11svh,7rem)] max-md:py-12 text-ink">
       <Columns count={6} />
       <Glow tone="teal" className="-top-[16vw] -right-[18vw] size-[50vw]" />
       <div className="relative container-x">
@@ -45,10 +45,10 @@ export function SocialFocus({ page }: ServicePageProps) {
             ease={[0.16, 1, 0.3, 1]}
             className="font-display text-[clamp(2.75rem,min(6.4vw,11svh),7.5rem)] leading-[0.92] font-medium tracking-[-0.05em]"
           />
-          {f.body && <p className="max-w-[24rem] text-[17px] leading-relaxed text-slate">{f.body}</p>}
+          {f.body && <p className="max-w-[24rem] text-[17px] leading-relaxed max-md:text-[16px] text-slate">{f.body}</p>}
         </div>
 
-        <ul ref={row} className="mt-[clamp(2.5rem,7svh,4.5rem)] grid gap-[clamp(0.9rem,1.5vw,1.5rem)] sm:grid-cols-2 xl:grid-cols-4">
+        <ul ref={row} className="mt-[clamp(2.5rem,7svh,4.5rem)] max-md:mt-7 grid gap-[clamp(0.9rem,1.5vw,1.5rem)] sm:grid-cols-2 xl:grid-cols-4 phone-rail">
           {f.items.map((it, i) => {
             const Scene = scenes[i % scenes.length];
             return (
@@ -60,10 +60,10 @@ export function SocialFocus({ page }: ServicePageProps) {
                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.08 * i }}
                 className="flex flex-col rounded-[24px] border border-line bg-mist p-3"
               >
-                <div className="relative h-[clamp(10.5rem,24svh,13rem)] overflow-hidden rounded-[18px] border border-line bg-surface">
+                <div className="relative h-[clamp(10.5rem,24svh,13rem)] max-md:h-[10.5rem] overflow-hidden rounded-[18px] border border-line bg-surface">
                   <Scene play={play} />
                 </div>
-                <div className="px-3 pt-5 pb-3">
+                <div className="px-3 pt-5 pb-3 max-md:px-2 max-md:pt-4 max-md:pb-2">
                   <h3 className="font-display text-[clamp(1.4rem,1.8vw,1.9rem)] leading-[1.05] font-semibold tracking-[-0.04em]">{it.title}</h3>
                   <p className="mt-2.5 text-[15px] leading-relaxed text-slate">{it.text}</p>
                 </div>

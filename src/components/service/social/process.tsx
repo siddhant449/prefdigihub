@@ -57,7 +57,7 @@ export function SocialProcess({ page }: ServicePageProps) {
   };
 
   return (
-    <section id="process" className="relative scroll-mt-24 overflow-hidden bg-mist py-[clamp(4.5rem,13svh,8.5rem)] text-ink">
+    <section id="process" className="relative scroll-mt-24 overflow-hidden bg-mist py-[clamp(4.5rem,13svh,8.5rem)] max-md:py-12 text-ink">
       <Glow tone="brand" className="top-[20%] -left-[22vw] size-[52vw]" />
       <Glow tone="ice" className="-right-[18vw] -bottom-[16vw] size-[46vw]" drift={60} />
       <div className="relative container-x flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
@@ -70,13 +70,13 @@ export function SocialProcess({ page }: ServicePageProps) {
             className="mt-4 font-display text-[clamp(2.1rem,min(4.3vw,7.5svh),4.5rem)] leading-[1.05] font-medium tracking-[-0.03em]"
           />
         </div>
-        <p className="max-w-[24rem] text-[17px] leading-relaxed text-slate">{p.body}</p>
+        <p className="max-w-[24rem] text-[17px] leading-relaxed max-md:text-[16px] text-slate">{p.body}</p>
       </div>
 
-      <div className="relative container-x mt-[clamp(2.5rem,7svh,4.5rem)]">
+      <div className="relative container-x mt-[clamp(2.5rem,7svh,4.5rem)] max-md:mt-7">
         <ol
           ref={row}
-          className="grid gap-x-[clamp(1rem,1.8vw,1.75rem)] gap-y-10 sm:grid-cols-2 lg:grid-cols-6"
+          className="grid gap-x-[clamp(1rem,1.8vw,1.75rem)] gap-y-10 max-sm:grid-cols-2 max-sm:gap-y-6 sm:grid-cols-2 lg:grid-cols-6"
         >
           {p.steps.map((s, i) => (
             <Step
@@ -92,7 +92,7 @@ export function SocialProcess({ page }: ServicePageProps) {
           ))}
         </ol>
         {!still && (
-          <p className="mono-label mt-8 text-slate" aria-hidden>
+          <p className="mono-label mt-8 max-md:mt-6 text-slate" aria-hidden>
             {pad2(active + 1)} / {pad2(n)}
           </p>
         )}
@@ -140,10 +140,10 @@ function Step({
           )}
         </span>
 
-        <span className="mt-5 flex items-center justify-between">
+        <span className="mt-5 max-sm:mt-3 flex items-center justify-between">
           <span
             className={cn(
-              "em-serif text-[clamp(2.75rem,3.6vw,3.75rem)] leading-none transition-colors duration-500",
+              "em-serif text-[clamp(2.75rem,3.6vw,3.75rem)] max-sm:text-[2.1rem] leading-none transition-colors duration-500",
               on ? "text-brand" : "text-ink/35",
             )}
           >
@@ -152,7 +152,7 @@ function Step({
           <span
             aria-hidden
             className={cn(
-              "grid size-11 place-items-center rounded-full border transition-all duration-500",
+              "grid size-11 max-sm:size-9 place-items-center rounded-full border transition-all duration-500",
               on ? "scale-110 border-brand bg-brand text-white" : "border-line bg-surface text-slate",
             )}
           >
@@ -161,13 +161,13 @@ function Step({
         </span>
         <span
           className={cn(
-            "mt-4 block font-display text-[clamp(1.35rem,1.7vw,1.75rem)] leading-[1.08] font-medium tracking-[-0.03em] transition-colors duration-500",
+            "mt-4 max-sm:mt-2 max-sm:text-[1.2rem] block font-display text-[clamp(1.35rem,1.7vw,1.75rem)] leading-[1.08] font-medium tracking-[-0.03em] transition-colors duration-500",
             on ? "text-brand" : "text-ink",
           )}
         >
           {title}
         </span>
-        <span className="mt-2.5 block text-[15px] leading-relaxed text-slate group-focus-visible:text-ink">{text}</span>
+        <span className="mt-2.5 block text-[15px] max-sm:mt-1 max-sm:leading-snug leading-relaxed text-slate group-focus-visible:text-ink">{text}</span>
       </button>
     </li>
   );

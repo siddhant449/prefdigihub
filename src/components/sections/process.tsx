@@ -181,12 +181,12 @@ function ScrollStory() {
   return (
     <>
       {/* phones: the heading scrolls in above the pinned stage */}
-      <div className="container-x pt-[clamp(5rem,12svh,7rem)] pb-6 lg:hidden">
+      <div className="container-x pt-[clamp(5rem,12svh,7rem)] pb-6 max-md:pt-12 max-md:pb-2 lg:hidden">
         <SectionHead index="04" label="Process" note={NOTE} />
         <Head className="mt-6" />
       </div>
 
-      <div ref={wrap} className="relative h-[620vh]">
+      <div ref={wrap} className="relative h-[620vh] max-md:h-[380vh]">
         <div className="sticky top-0 flex h-svh flex-col overflow-hidden pt-[76px] max-lg:[@media(max-height:600px)]:pt-5">
           <div className="container-x flex min-h-0 flex-1 flex-col pt-4 max-lg:[@media(max-height:780px)]:pt-1 pb-[calc(5.75rem+env(safe-area-inset-bottom))] lg:pt-[clamp(0.75rem,2.4svh,1.75rem)] lg:pb-0">
             <div className="hidden lg:block">
@@ -277,12 +277,12 @@ function StillStory() {
   const full = useMotionValue(1);
   useEffect(() => pos.set(active), [active, pos]);
   return (
-    <div className="container-x py-[clamp(5rem,12svh,8rem)]">
+    <div className="container-x py-[clamp(5rem,12svh,8rem)] max-md:py-12">
       <SectionHead index="04" label="Process" note={NOTE} />
-      <div className="mt-8 grid grid-cols-[minmax(0,1fr)] items-center gap-x-10 gap-y-10 lg:grid-cols-12 xl:gap-x-14">
+      <div className="mt-8 max-md:mt-6 grid grid-cols-[minmax(0,1fr)] items-center gap-x-10 gap-y-10 max-md:gap-y-6 lg:grid-cols-12 xl:gap-x-14">
         <div className="lg:col-span-5">
           <Head />
-          <Ledger className="mt-8" active={active} timer={full} onOpen={setActive} />
+          <Ledger className="mt-8 max-md:mt-6" active={active} timer={full} onOpen={setActive} />
         </div>
         <div className="flex justify-center lg:col-span-7 lg:col-start-6">
           <Dial pos={pos} active={active} timer={full} still />

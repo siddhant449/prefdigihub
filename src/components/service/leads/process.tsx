@@ -80,7 +80,7 @@ function Held({ p }: { p: P }) {
         <Glow tone="ice" className="top-[15%] -right-[18vw] size-[52vw]" breathe={false} />
         <div className="relative container-x w-full">
           <Intro p={p} now={now} />
-          <div className="relative mt-[clamp(2rem,6svh,3.5rem)] h-px w-full bg-line">
+          <div className="relative mt-[clamp(2rem,6svh,3.5rem)] max-md:mt-7 h-px w-full bg-line">
             <motion.span aria-hidden className="absolute inset-0 origin-left bg-brand" style={{ scaleX: smooth }} />
           </div>
         </div>
@@ -88,7 +88,7 @@ function Held({ p }: { p: P }) {
           <motion.ol
             ref={row}
             style={{ x }}
-            className="mt-[clamp(1.75rem,5svh,3rem)] flex gap-[clamp(1.5rem,3vw,3rem)] overflow-visible"
+            className="mt-[clamp(1.75rem,5svh,3rem)] max-md:mt-6 flex gap-[clamp(1.5rem,3vw,3rem)] overflow-visible"
           >
             {p.steps.map((s, i) => (
               <li
@@ -121,24 +121,24 @@ function Held({ p }: { p: P }) {
 
 function Stacked({ p }: { p: P }) {
   return (
-    <section id="process" className="relative overflow-clip scroll-mt-20 bg-surface py-[clamp(4rem,12svh,8rem)] text-ink">
+    <section id="process" className="relative overflow-clip scroll-mt-20 bg-surface py-[clamp(4rem,12svh,8rem)] max-md:py-12 text-ink">
       <Glow tone="ice" className="top-[15%] -right-[18vw] size-[52vw]" />
       <div className="relative container-x">
         <Intro p={p} />
-        <ol className="mt-10">
+        <ol className="mt-10 max-md:mt-6">
           {p.steps.map((s, i) => (
-            <li key={s.title} className="grid grid-cols-[4.5rem_1fr] gap-x-4 border-t border-line py-6 last:border-b">
+            <li key={s.title} className="grid grid-cols-[4.5rem_1fr] gap-x-4 border-t border-line py-6 last:border-b max-md:grid-cols-[3rem_1fr] max-md:gap-x-3 max-md:py-4">
               <Rise>
-                <span className="em-serif block text-[3.5rem] leading-[0.85] text-brand">{pad2(i + 1)}</span>
+                <span className="em-serif block text-[3.5rem] leading-[0.85] text-brand max-md:text-[2.25rem]">{pad2(i + 1)}</span>
               </Rise>
               <Rise delay={0.08}>
-                <span className="block font-display text-[1.5rem] leading-[1.1] font-medium tracking-[-0.03em]">{s.title}</span>
-                <span className="mt-2 block text-[16px] leading-relaxed text-slate">{s.text}</span>
+                <span className="block font-display text-[1.5rem] max-md:text-[1.25rem] leading-[1.1] font-medium tracking-[-0.03em]">{s.title}</span>
+                <span className="mt-2 block text-[16px] leading-relaxed text-slate max-md:mt-1 max-md:text-[15px] max-md:leading-normal">{s.text}</span>
               </Rise>
             </li>
           ))}
         </ol>
-        <EnquiryPhoto className="mt-8 w-full max-w-[24rem]" />
+        <EnquiryPhoto className="mt-8 w-full max-w-[24rem] max-md:mt-6 max-md:aspect-[3/2]!" />
       </div>
     </section>
   );

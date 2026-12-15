@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useInView, useScroll, useTransform } from "motion/react";
-import { ArrowDown, ArrowUpRight, Search } from "lucide-react";
+import { ArrowUpRight, Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { ServicePageProps } from "../pages/types";
 import { useAudit } from "@/components/providers/audit-modal";
@@ -150,7 +150,7 @@ export function SeoHero({ service, page }: ServicePageProps) {
   });
 
   return (
-    <section ref={ref} id="top" className="relative overflow-hidden bg-mist pt-[clamp(6.5rem,15svh,9rem)] text-ink">
+    <section ref={ref} id="top" className="relative overflow-hidden bg-mist pt-[clamp(6.5rem,15svh,9rem)] max-md:pt-24 text-ink">
       <Glow tone="ice" className="-top-[18vw] -right-[12vw] size-[62vw]" />
       <Glow tone="brand" className="top-[20%] -left-[22vw] size-[48vw]" drift={60} />
 
@@ -227,7 +227,7 @@ export function SeoHero({ service, page }: ServicePageProps) {
           </motion.div>
         </motion.div>
 
-        <div className="relative mt-[clamp(1.75rem,5svh,3rem)] grid items-end gap-x-8 gap-y-6 pb-[clamp(2.5rem,7svh,4.5rem)] lg:grid-cols-12">
+        <div className="relative mt-[clamp(1.75rem,5svh,3rem)] max-md:mt-6 grid items-end gap-x-8 gap-y-6 pb-[clamp(2.5rem,7svh,4.5rem)] max-md:pb-9 lg:grid-cols-12">
           <Heading
             as="h1"
             play={ready}
@@ -241,9 +241,6 @@ export function SeoHero({ service, page }: ServicePageProps) {
             <motion.div {...enter(0.42)} className="mt-6 flex flex-wrap items-center gap-3">
               <Button variant="primary" icon={<ArrowUpRight size={18} />} onClick={() => open(service.title)}>
                 {hero.primary}
-              </Button>
-              <Button variant="outline" href="#process" icon={<ArrowDown size={16} />}>
-                See the process
               </Button>
             </motion.div>
           </div>

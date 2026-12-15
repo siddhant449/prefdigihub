@@ -21,7 +21,7 @@ export function SeoWhy({ page }: ServicePageProps) {
   const toggle = (i: number) => setOpen((o) => (o.includes(i) ? o.filter((x) => x !== i) : [...o, i]));
 
   return (
-    <section className="relative overflow-clip bg-surface py-[clamp(4rem,11svh,7rem)] text-ink">
+    <section className="relative overflow-clip bg-surface py-[clamp(4rem,11svh,7rem)] max-md:py-12 text-ink">
       <Glow tone="brand" className="-top-[10vw] -left-[24vw] size-[50vw]" />
       <Glow tone="ice" className="-right-[16vw] -bottom-[20vw] size-[44vw]" drift={60} />
       <div className="relative container-x">
@@ -38,7 +38,7 @@ export function SeoWhy({ page }: ServicePageProps) {
               alt="A neon Open sign glowing at night"
               ratio="4/5"
               sizes="(min-width: 1024px) 18rem, 1px"
-              className="mt-8 hidden w-[min(100%,17rem)] lg:block"
+              className="mt-8 max-md:mt-6 hidden w-[min(100%,17rem)] lg:block"
             />
           </div>
           <div className="lg:col-span-8 lg:col-start-5">
@@ -48,12 +48,12 @@ export function SeoWhy({ page }: ServicePageProps) {
               className="em-serif text-[clamp(2.6rem,5.4vw,5.75rem)] leading-[0.92] tracking-[-0.02em]"
             />
             <Rise delay={0.15}>
-              <p className="mt-6 max-w-[36rem] text-[17px] leading-relaxed text-slate">{why.body}</p>
+              <p className="mt-6 max-w-[36rem] text-[17px] leading-relaxed max-md:text-[16px] text-slate">{why.body}</p>
             </Rise>
           </div>
         </div>
 
-        <ul className="mt-[clamp(3rem,9svh,5.5rem)] grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-[clamp(3rem,9svh,5.5rem)] max-md:mt-8 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
           {why.items.map((it, i) => {
             const isOpen = open.includes(i);
             return (

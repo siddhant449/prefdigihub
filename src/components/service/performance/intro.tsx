@@ -25,7 +25,7 @@ export function PerformanceIntro({ page }: ServicePageProps) {
   const words = statement.split(/\s+/);
 
   return (
-    <section className="relative overflow-hidden bg-surface py-[clamp(4rem,11svh,7rem)] text-ink">
+    <section className="relative overflow-hidden bg-surface py-[clamp(4rem,11svh,7rem)] max-md:py-12 text-ink">
       <Glow tone="teal" className="-bottom-[20vw] -left-[14vw] size-[50vw]" />
       <div className="relative container-x">
         <p className="mono-label mb-5 text-brand sm:hidden">{intro.label}</p>
@@ -56,7 +56,7 @@ export function PerformanceIntro({ page }: ServicePageProps) {
           ))}
         </motion.p>
 
-        <ol className="mt-[clamp(2.5rem,7svh,4.5rem)] grid gap-x-10 gap-y-8 border-t border-line pt-[clamp(1.75rem,4svh,2.5rem)] sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-[clamp(2.5rem,7svh,4.5rem)] max-md:mt-7 grid gap-x-10 gap-y-8 border-t border-line pt-[clamp(1.75rem,4svh,2.5rem)] sm:grid-cols-2 lg:grid-cols-4">
           {intro.points.map((p, i) => (
             <motion.li
               key={p.title}

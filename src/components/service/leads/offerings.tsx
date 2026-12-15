@@ -3,8 +3,8 @@
 import { motion } from "motion/react";
 import type { ServicePageProps } from "../pages/types";
 import { Heading } from "../parts";
+import { PhoneList } from "../phone-list";
 import { inViewMargin } from "@/lib/motion";
-import { cn } from "@/lib/utils";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { Glow } from "@/components/ui/atmosphere";
 
@@ -22,7 +22,7 @@ export function LeadsOfferings({ page }: ServicePageProps) {
   const right = offerings.items.filter((_, i) => i % 2 === 1);
 
   return (
-    <section aria-label={offerings.label} className="relative overflow-clip bg-surface py-[clamp(4.5rem,13svh,8.5rem)] text-ink">
+    <section aria-label={offerings.label} className="relative overflow-clip bg-surface py-[clamp(4.5rem,13svh,8.5rem)] max-md:py-12 text-ink">
       <Glow tone="ice" className="top-[5%] -left-[20vw] size-[54vw]" />
       <Glow tone="brand" className="-bottom-[14vw] -right-[18vw] size-[46vw]" drift={60} />
       <div className="relative container-x">
@@ -34,7 +34,8 @@ export function LeadsOfferings({ page }: ServicePageProps) {
           <p className="max-w-[24rem] text-[16px] leading-relaxed text-slate lg:col-span-3 lg:justify-self-end">{offerings.body}</p>
         </div>
 
-        <div className="mt-[clamp(3rem,10svh,6rem)] grid gap-x-[clamp(2rem,4vw,4.5rem)] gap-y-[clamp(2.5rem,7svh,4.5rem)] max-md:flex max-md:flex-col md:grid-cols-2">
+        <PhoneList items={offerings.items} className="mt-6" />
+        <div className="mt-[clamp(3rem,10svh,6rem)] max-md:hidden grid gap-x-[clamp(2rem,4vw,4.5rem)] gap-y-[clamp(2.5rem,7svh,4.5rem)] md:grid-cols-2">
           <Column items={left} start={0} />
           <Column items={right} start={1} className="md:pt-[clamp(4rem,14svh,9rem)]" />
         </div>
@@ -53,7 +54,7 @@ function Column({
   className?: string;
 }) {
   return (
-    <ol className={cn("max-md:contents", className)} start={start + 1}>
+    <ol className={className} start={start + 1}>
       {items.map((it, k) => (
         <Block key={it.label} item={it} n={start + k * 2 + 1} last={k === items.length - 1} />
       ))}

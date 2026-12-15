@@ -143,7 +143,7 @@ export function AiHero({ service, page }: ServicePageProps) {
             maskImage: "radial-gradient(70% 60% at 50% 55%, #000 20%, transparent 75%)",
           }}
         />
-        <div className="container-x relative flex min-h-svh flex-col pt-[clamp(6.5rem,15svh,9rem)] pb-[clamp(1.5rem,5svh,3rem)] lg:h-svh lg:min-h-0">
+        <div className="container-x relative flex min-h-svh flex-col pt-[clamp(6.5rem,15svh,9rem)] max-md:pt-24 pb-[clamp(1.5rem,5svh,3rem)] lg:h-svh lg:min-h-0">
           <motion.div {...enter(0)}>
             <Crumbs title={service.title} tags={hero.tags} dark />
           </motion.div>

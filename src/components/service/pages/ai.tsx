@@ -6,7 +6,6 @@ import { AiSurfacesSignature } from "../signature/ai-surfaces";
 import { AiProcess } from "../ai/process";
 import { AiFocus } from "../ai/focus";
 import { AiWhy } from "../ai/why";
-import { ServiceProof } from "../proof";
 import { ServiceFaq } from "../faq";
 import { ServiceCta } from "../cta";
 
@@ -26,7 +25,6 @@ export function AiPage({ service, page }: ServicePageProps) {
       <AiProcess service={service} page={page} />
       <AiFocus service={service} page={page} />
       <AiWhy service={service} page={page} />
-      <ServiceProof page={page} />
       <ServiceFaq page={page} title={service.title} />
       <ServiceCta service={service} page={page} />
     </main>

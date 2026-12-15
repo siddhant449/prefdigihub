@@ -1,6 +1,5 @@
 import type { ServicePageProps } from "./types";
 import { WebChainSignature } from "../signature/web-chain";
-import { ServiceProof } from "../proof";
 import { ServiceFaq } from "../faq";
 import { ServiceCta } from "../cta";
 import { WebHero } from "../webdev/hero";
@@ -27,7 +26,6 @@ export function WebdevPage({ service, page }: ServicePageProps) {
       <WebProcess page={page} />
       <WebFocus page={page} />
       <WebWhy page={page} />
-      <ServiceProof page={page} />
       <ServiceFaq page={page} title={service.title} />
       <ServiceCta service={service} page={page} />
     </main>

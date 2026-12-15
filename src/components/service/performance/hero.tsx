@@ -51,7 +51,7 @@ export function PerformanceHero({ service, page }: ServicePageProps) {
   });
 
   return (
-    <section ref={ref} id="top" className="relative overflow-hidden bg-mist pt-[clamp(6.5rem,15svh,9rem)] pb-[clamp(3rem,8svh,5rem)] text-ink">
+    <section ref={ref} id="top" className="relative overflow-hidden bg-mist pt-[clamp(6.5rem,15svh,9rem)] max-md:pt-24 pb-[clamp(3rem,8svh,5rem)] max-md:pb-9 text-ink">
       <Glow tone="ice" className="-top-[22vw] -right-[10vw] size-[60vw]" />
       <Glow tone="brand" className="top-[30%] -left-[20vw] size-[46vw]" drift={60} />
       <div className="relative container-x">
@@ -60,7 +60,7 @@ export function PerformanceHero({ service, page }: ServicePageProps) {
           <p className="mono-label hidden text-slate md:block">{hero.tags.join("  ·  ")}</p>
         </motion.div>
 
-        <h1 className="mt-[clamp(2.5rem,9svh,5.5rem)] font-display text-[clamp(2.6rem,min(8.3vw,15svh),9.5rem)] leading-[0.82] font-bold tracking-[-0.05em] uppercase">
+        <h1 className="mt-[clamp(2.5rem,9svh,5.5rem)] max-md:mt-7 font-display text-[clamp(2.6rem,min(8.3vw,15svh),9.5rem)] leading-[0.82] font-bold tracking-[-0.05em] uppercase">
           <span className="sr-only">{hero.lines.join(" ").replace(/\*/g, "")}</span>
           {hero.lines.map((line, i) => (
             <motion.span
@@ -81,7 +81,7 @@ export function PerformanceHero({ service, page }: ServicePageProps) {
           ))}
         </h1>
 
-        <div className="mt-[clamp(2.5rem,8svh,4.5rem)] grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-[clamp(2.5rem,8svh,4.5rem)] max-md:mt-7 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
           {micro.map((m, i) => (
             <motion.div key={m.label} {...enter(0.45 + i * 0.08)}>
               <p className="mono-label text-brand">{m.label}</p>
@@ -104,7 +104,7 @@ export function PerformanceHero({ service, page }: ServicePageProps) {
 
         <motion.div
           {...enter(0.8)}
-          className="mt-[clamp(2.5rem,8svh,4.5rem)] h-[clamp(11rem,30svh,20rem)] overflow-hidden rounded-[22px] bg-navy"
+          className="mt-[clamp(2.5rem,8svh,4.5rem)] max-md:mt-7 h-[clamp(11rem,30svh,20rem)] overflow-hidden rounded-[22px] bg-navy"
         >
           <LoopVideo src="/media/perf-band.mp4" poster="/media/perf-band-poster.webp" />
         </motion.div>

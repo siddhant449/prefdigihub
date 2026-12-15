@@ -41,7 +41,7 @@ export function SocialHero({ service, page }: ServicePageProps) {
   });
 
   return (
-    <section ref={ref} id="top" className="relative overflow-clip bg-mist pt-[clamp(6.5rem,15svh,9rem)] pb-[clamp(2.5rem,6svh,4rem)] text-ink">
+    <section ref={ref} id="top" className="relative overflow-clip bg-mist pt-[clamp(6.5rem,15svh,9rem)] max-md:pt-24 pb-[clamp(2.5rem,6svh,4rem)] max-md:pb-9 text-ink">
       <Glow tone="ice" className="-top-[20vw] left-1/2 size-[72vw] -translate-x-1/2" />
       <Glow tone="brand" className="-bottom-[30vw] -left-[20vw] size-[50vw]" drift={60} />
       <div className="relative container-x">
@@ -50,7 +50,7 @@ export function SocialHero({ service, page }: ServicePageProps) {
           <p className="mono-label hidden text-slate md:block">{hero.tags.join("  ·  ")}</p>
         </motion.div>
 
-        <div className="mt-[clamp(1.75rem,6svh,4rem)] flex flex-col items-center text-center">
+        <div className="mt-[clamp(1.75rem,6svh,4rem)] max-md:mt-6 flex flex-col items-center text-center">
           <motion.p {...enter(0.1)} className="text-[clamp(1rem,1.25vw,1.15rem)] font-medium text-slate">
             {service.title}
           </motion.p>
@@ -87,7 +87,7 @@ export function SocialHero({ service, page }: ServicePageProps) {
         initial={reduce ? false : { opacity: 0, y: 40 }}
         animate={ready ? { opacity: 1, y: 0 } : undefined}
         transition={{ duration: dur.lg, ease: ease.out, delay: 0.9 }}
-        className="mt-[clamp(1.75rem,5svh,3.25rem)]"
+        className="mt-[clamp(1.75rem,5svh,3.25rem)] max-md:mt-6"
       >
         <motion.div
           style={{ clipPath: clip }}

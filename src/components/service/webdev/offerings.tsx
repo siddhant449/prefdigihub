@@ -24,7 +24,7 @@ export function WebOfferings({ page }: { page: ServicePage }) {
   const reduce = useSafeReducedMotion();
 
   return (
-    <section className="relative overflow-clip bg-mist py-[clamp(4.5rem,13svh,8.5rem)] text-ink">
+    <section className="relative overflow-clip bg-mist py-[clamp(4.5rem,13svh,8.5rem)] max-md:py-12 text-ink">
       <Glow tone="brand" className="top-[15%] -right-[22vw] size-[52vw]" />
       <div className="relative container-x">
         <h2 className="max-w-[78rem] font-display text-[clamp(2.4rem,5.6vw,6rem)] leading-[1] font-medium tracking-[-0.05em]">
@@ -35,12 +35,12 @@ export function WebOfferings({ page }: { page: ServicePage }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.9, ease: expo, delay: 0.15 }}
-          className="mt-6 max-w-[34rem] text-[17px] leading-relaxed text-slate lg:ml-[calc(100%/3)]"
+          className="mt-6 max-w-[34rem] text-[17px] leading-relaxed max-md:text-[16px] text-slate lg:ml-[calc(100%/3)]"
         >
           {offerings.body}
         </motion.p>
 
-        <ul className="mt-[clamp(2.5rem,8svh,5rem)] border-b border-line">
+        <ul className="mt-[clamp(2.5rem,8svh,5rem)] max-md:mt-7 border-b border-line">
           {offerings.items.map((it, i) => (
             <Row
               key={it.label}
@@ -100,12 +100,12 @@ function Row({
           aria-expanded={open}
           aria-controls={id}
           onClick={onToggle}
-          className="group grid w-full grid-cols-[2.25rem_1fr_auto] items-center gap-x-4 py-[clamp(1rem,2.6svh,1.5rem)] text-left md:grid-cols-[3rem_minmax(0,1fr)_minmax(0,22rem)_auto] md:gap-x-8"
+          className="group grid w-full grid-cols-[2.25rem_1fr_auto] items-center gap-x-4 py-[clamp(1rem,2.6svh,1.5rem)] max-md:min-h-[3.25rem] max-md:gap-x-2 max-md:py-2 text-left md:grid-cols-[3rem_minmax(0,1fr)_minmax(0,22rem)_auto] md:gap-x-8"
         >
           <span className="mono-label text-slate">{pad2(i + 1)}</span>
           <span
             className={cn(
-              "font-display text-[clamp(1.6rem,3vw,2.9rem)] leading-[1.05] font-medium tracking-[-0.04em] transition-[color,transform] duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:translate-x-2 group-hover:text-brand group-focus-visible:translate-x-2 group-focus-visible:text-brand",
+              "font-display text-[clamp(1.6rem,3vw,2.9rem)] max-md:text-[1.25rem] leading-[1.05] font-medium tracking-[-0.04em] transition-[color,transform] duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:translate-x-2 group-hover:text-brand group-focus-visible:translate-x-2 group-focus-visible:text-brand",
               open ? "text-brand" : dim ? "text-ink/55" : "text-ink",
             )}
           >
@@ -115,7 +115,7 @@ function Row({
           <span
             aria-hidden
             className={cn(
-              "grid size-10 place-items-center rounded-full border transition-[transform,background-color,border-color,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+              "grid size-10 max-md:size-8 place-items-center rounded-full border transition-[transform,background-color,border-color,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
               open ? "rotate-45 border-ink bg-ink text-on-ink" : "border-line text-ink group-hover:border-ink group-focus-visible:border-ink",
             )}
           >
@@ -134,9 +134,9 @@ function Row({
         )}
       >
         <div className="overflow-hidden">
-          <div className="grid gap-2 pb-7 pl-[calc(2.25rem+1rem)] md:pl-[calc(3rem+2rem)]">
+          <div className="grid gap-2 pb-7 pl-[calc(2.25rem+1rem)] max-md:pb-4 max-md:pl-[2.75rem] md:pl-[calc(3rem+2rem)]">
             <p className="font-display text-[clamp(1.1rem,1.4vw,1.3rem)] font-medium tracking-[-0.02em] text-ink md:hidden">{title}</p>
-            <p className="max-w-[40rem] text-[17px] leading-relaxed text-slate">{text}</p>
+            <p className="max-w-[40rem] text-[17px] leading-relaxed max-md:text-[16px] text-slate">{text}</p>
           </div>
         </div>
       </div>

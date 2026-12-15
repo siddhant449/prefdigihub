@@ -27,7 +27,7 @@ export function LeadsFocus({ page }: ServicePageProps) {
   if (!f) return null;
 
   return (
-    <section aria-label={f.label} className="relative overflow-hidden bg-mist py-[clamp(4.5rem,13svh,8.5rem)] text-ink">
+    <section aria-label={f.label} className="relative overflow-hidden bg-mist py-[clamp(4.5rem,13svh,8.5rem)] max-md:py-12 text-ink">
       <Glow tone="ice" className="top-[10%] left-1/2 size-[64vw] -translate-x-1/2" drift={60} />
       <div className="relative container-x flex flex-col items-center text-center">
         <Rise>
@@ -36,7 +36,7 @@ export function LeadsFocus({ page }: ServicePageProps) {
         <Heading lines={f.lines} className="mt-5 text-[clamp(2.25rem,min(5vw,9svh),5.5rem)] leading-[0.98]" />
         {f.body && (
           <Rise delay={0.15}>
-            <p className="mx-auto mt-6 max-w-[34rem] text-[17px] leading-relaxed text-slate">{f.body}</p>
+            <p className="mx-auto mt-6 max-w-[34rem] text-[17px] leading-relaxed max-md:text-[16px] text-slate">{f.body}</p>
           </Rise>
         )}
 
@@ -51,7 +51,7 @@ function Chips({ items, calm }: { items: { title: string; text: string }[]; calm
   const ref = useRef<HTMLUListElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -20% 0px" });
   return (
-    <ul ref={ref} className="mt-[clamp(2.5rem,8svh,4.5rem)] flex max-w-[72rem] flex-wrap justify-center gap-3">
+    <ul ref={ref} className="mt-[clamp(2.5rem,8svh,4.5rem)] max-md:mt-7 flex max-w-[72rem] flex-wrap justify-center gap-3 max-md:gap-2">
       {items.map((it, i) => {
         const from = scatter(i);
         return (
@@ -64,8 +64,8 @@ function Chips({ items, calm }: { items: { title: string; text: string }[]; calm
               calm ? { duration: 0.5, delay: i * 0.04 } : { type: "spring", stiffness: 120, damping: 16, mass: 0.9, delay: i * 0.05 }
             }
           >
-            <span className="group/pill flex max-w-full flex-wrap items-baseline justify-center gap-x-3 gap-y-1 rounded-[1.75rem] border border-line bg-surface px-6 py-3.5 text-left transition-colors duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] hover:border-ink hover:bg-ink hover:text-on-ink">
-              <span className="font-display text-[clamp(1.15rem,1.6vw,1.5rem)] leading-none font-medium tracking-[-0.025em]">{it.title}</span>
+            <span className="group/pill flex max-w-full flex-wrap items-baseline justify-center gap-x-3 gap-y-1 rounded-[1.75rem] border border-line bg-surface px-6 py-3.5 max-md:px-4 max-md:py-2.5 text-left transition-colors duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] hover:border-ink hover:bg-ink hover:text-on-ink">
+              <span className="font-display text-[clamp(1.15rem,1.6vw,1.5rem)] max-md:text-[1rem] leading-none font-medium tracking-[-0.025em]">{it.title}</span>
               <span className="text-[14px] text-slate transition-colors duration-300 group-hover/pill:text-on-ink/80">{it.text}</span>
             </span>
           </motion.li>

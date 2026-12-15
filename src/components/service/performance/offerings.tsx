@@ -7,6 +7,7 @@ import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { inViewMargin } from "@/lib/motion";
 import { Columns, Glow } from "@/components/ui/atmosphere";
 import { pad2 } from "../parts";
+import { PhoneList } from "../phone-list";
 import { WordRise } from "../social/kit";
 
 /**
@@ -23,7 +24,7 @@ export function PerformanceOfferings({ service, page }: ServicePageProps) {
   const reduce = useSafeReducedMotion();
 
   return (
-    <section aria-label={offerings.label} className="relative overflow-hidden bg-mist py-[clamp(4rem,11svh,7rem)] text-ink">
+    <section aria-label={offerings.label} className="relative overflow-hidden bg-mist py-[clamp(4rem,11svh,7rem)] max-md:py-12 text-ink">
       <Columns />
       <Glow tone="ice" className="-top-[10vw] -right-[18vw] size-[56vw]" />
       <div className="relative container-x">
@@ -38,7 +39,8 @@ export function PerformanceOfferings({ service, page }: ServicePageProps) {
         />
 
         {/* one row per capability on the 12 columns: number and name, the promise, the ask */}
-        <ul className="mt-[clamp(2.5rem,7svh,4.5rem)]">
+        <PhoneList items={offerings.items} onAsk={() => open(service.title)} className="mt-6" />
+        <ul className="mt-[clamp(2.5rem,7svh,4.5rem)] max-md:hidden">
           {offerings.items.map((it, i) => (
             <li
               key={it.label}

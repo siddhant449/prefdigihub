@@ -52,19 +52,19 @@ export function SocialEngineSignature({ page }: { page: ServicePage }) {
   }, [inView, calm, picked, formats.length]);
 
   return (
-    <section ref={ref} data-surface="dark" className="relative overflow-hidden bg-navy py-[clamp(4.5rem,13svh,8.5rem)] text-white">
+    <section ref={ref} data-surface="dark" className="relative overflow-hidden bg-navy py-[clamp(4.5rem,13svh,8.5rem)] max-md:py-12 text-white">
       <div className="container-x relative">
         <ChapterHead index="03" label={sig.label} note={`${formats.length} formats, one idea`} tone="dark" />
 
-        <div className="mt-[clamp(2rem,6svh,4rem)] grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+        <div className="mt-[clamp(2rem,6svh,4rem)] max-md:mt-7 grid gap-12 max-md:gap-6 grid-cols-[minmax(0,1fr)] lg:grid-cols-12 lg:items-center lg:gap-16">
           <div className="lg:col-span-5">
             <Heading lines={sig.lines} accentClass="em-serif text-ice" className="text-[clamp(2.4rem,min(4.6vw,8svh),5rem)]" />
             <Rise delay={0.15}>
-              <p className="mt-6 max-w-[30rem] text-[17px] leading-relaxed text-white/75">{sig.body}</p>
+              <p className="mt-6 max-w-[30rem] text-[17px] leading-relaxed max-md:text-[16px] text-white/75">{sig.body}</p>
             </Rise>
 
             <Rise delay={0.2}>
-              <ul className="mt-8 border-b border-white/15" aria-label="Formats">
+              <ul className="mt-8 max-md:mt-6 border-b border-white/15 max-md:border-b-0 phone-chips" aria-label="Formats">
                 {formats.map((f, i) => {
                   const active = i === on;
                   return (
@@ -78,6 +78,8 @@ export function SocialEngineSignature({ page }: { page: ServicePage }) {
                         }}
                         className={cn(
                           "flex w-full items-center justify-between gap-4 border-t border-white/15 py-3 text-left transition-colors duration-300",
+                          "max-md:min-h-11 max-md:rounded-full max-md:border max-md:px-4 max-md:py-1.5 max-md:whitespace-nowrap",
+                          active ? "max-md:border-ice max-md:bg-white/10" : "max-md:border-white/20",
                           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ice",
                           active ? "text-white" : "text-white/55 hover:text-white",
                         )}
@@ -101,14 +103,14 @@ export function SocialEngineSignature({ page }: { page: ServicePage }) {
           </div>
 
           <Rise delay={0.1} y={28} className="lg:col-span-7">
-            <div ref={stage} aria-hidden className="relative mx-auto aspect-square w-full max-w-[min(32rem,64svh)]">
+            <div ref={stage} aria-hidden className="relative mx-auto aspect-square w-full max-w-[min(32rem,64svh)] max-md:max-w-[19rem]">
               <Frame format={formats[on] ?? ""} />
             </div>
           </Rise>
         </div>
 
         {/* plan once → repurpose */}
-        <ol className="mt-[clamp(3rem,9svh,5.5rem)] grid gap-x-6 gap-y-8 border-t border-white/20 pt-8 sm:grid-cols-2 lg:grid-cols-5" aria-label="How the engine runs">
+        <ol className="mt-[clamp(3rem,9svh,5.5rem)] max-md:mt-8 grid gap-x-6 gap-y-8 border-t border-white/20 pt-8 max-sm:grid-cols-2 max-sm:gap-x-4 max-sm:gap-y-5 max-sm:pt-5 sm:grid-cols-2 lg:grid-cols-5" aria-label="How the engine runs">
           {sig.items.map((it, i) => (
             <li key={it.title}>
               <Rise delay={0.07 * i}>
@@ -116,8 +118,8 @@ export function SocialEngineSignature({ page }: { page: ServicePage }) {
                   <span className="mono-label text-ice">{pad2(i + 1)}</span>
                   {i < sig.items.length - 1 && <ArrowRight aria-hidden size={16} className="hidden text-white/40 lg:block" />}
                 </span>
-                <h3 className="mt-3 font-display text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.1] font-medium tracking-[-0.03em]">{it.title}</h3>
-                <p className="mt-2 max-w-[18rem] text-[15px] leading-relaxed text-white/70">{it.text}</p>
+                <h3 className="mt-3 max-sm:mt-1 max-sm:text-[1.2rem] font-display text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.1] font-medium tracking-[-0.03em]">{it.title}</h3>
+                <p className="mt-2 max-w-[18rem] text-[15px] leading-relaxed text-white/70 max-sm:mt-1 max-sm:leading-snug">{it.text}</p>
               </Rise>
             </li>
           ))}

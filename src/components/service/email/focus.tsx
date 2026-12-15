@@ -34,7 +34,7 @@ export function EmailFocus({ page }: { page: ServicePage }) {
   const scenes = [ClickScene, ConversionScene, DeliveryScene, ListScene];
 
   return (
-    <section className="relative overflow-hidden bg-surface py-[clamp(4.5rem,13svh,8.5rem)] text-ink">
+    <section className="relative overflow-hidden bg-surface py-[clamp(4.5rem,13svh,8.5rem)] max-md:py-12 text-ink">
       <Glow tone="ice" className="top-[35%] -right-[18vw] size-[52vw]" />
       <Glow tone="brand" className="-bottom-[22vw] -left-[20vw] size-[44vw]" drift={50} />
       <div className="relative container-x">
@@ -56,7 +56,7 @@ export function EmailFocus({ page }: { page: ServicePage }) {
           )}
         </div>
 
-        <ul ref={row} className="mt-[clamp(2.25rem,6svh,4rem)] grid gap-[clamp(0.9rem,1.5vw,1.5rem)] sm:grid-cols-2 lg:grid-cols-4">
+        <ul ref={row} className="mt-[clamp(2.25rem,6svh,4rem)] max-md:mt-7 grid gap-[clamp(0.9rem,1.5vw,1.5rem)] sm:grid-cols-2 lg:grid-cols-4 phone-rail">
           {f.items.map((it, i) => {
             const Scene = scenes[i % scenes.length];
             return (
@@ -68,10 +68,10 @@ export function EmailFocus({ page }: { page: ServicePage }) {
                 transition={{ duration: 0.7, ease: expo, delay: 0.08 * i }}
                 className="flex flex-col rounded-[24px] border border-line bg-mist p-3"
               >
-                <div className="relative h-[clamp(10.5rem,24svh,13rem)] overflow-hidden rounded-[18px] border border-line bg-surface">
+                <div className="relative h-[clamp(10.5rem,24svh,13rem)] max-md:h-[10.5rem] overflow-hidden rounded-[18px] border border-line bg-surface">
                   <Scene play={play} />
                 </div>
-                <div className="px-3 pt-5 pb-3">
+                <div className="px-3 pt-5 pb-3 max-md:px-2 max-md:pt-4 max-md:pb-2">
                   <p className="flex items-baseline gap-3">
                     <span className="mono-label text-[13px] text-brand tabular-nums">{pad2(i + 1)}</span>
                     <span className="font-display text-[clamp(1.4rem,1.8vw,1.9rem)] leading-[1.05] font-medium tracking-[-0.035em]">{it.title}</span>

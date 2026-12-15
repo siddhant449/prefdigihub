@@ -80,16 +80,16 @@ export function SiteBuild() {
   const phase: Phase = still ? "content" : loop;
 
   return (
-    <section aria-label="A website, built in front of you" className="relative overflow-clip bg-mist pb-[clamp(4rem,11svh,7rem)] text-ink">
+    <section aria-label="A website, built in front of you" className="relative overflow-clip bg-mist pb-[clamp(4rem,11svh,7rem)] max-md:pb-12 text-ink">
       <Glow tone="ice" className="-right-[14vw] top-[10%] size-[52vw]" />
       <Glow tone="brand" className="-bottom-[22vw] -left-[18vw] size-[44vw]" drift={50} />
-      <div className="relative container-x grid items-center gap-x-10 gap-y-10 lg:grid-cols-12">
+      <div className="relative container-x grid items-center gap-x-10 gap-y-10 max-md:gap-y-6 lg:grid-cols-12">
         <div className="lg:col-span-4 xl:col-span-3">
           <p className="mono-label text-slate">Watch one come together</p>
           <h2 className="mt-4 font-display text-[clamp(1.75rem,2.6vw,2.6rem)] leading-[1.05] font-medium tracking-[-0.035em]">
             Every page we ship does <span className="em-serif text-brand">four jobs</span>.
           </h2>
-          <ul className="mt-8 flex flex-col">
+          <ul className="mt-8 max-md:mt-6 flex flex-col">
             {PROMISES.map((p) => {
               const on = still || (p.phases as readonly Phase[]).includes(phase);
               return (

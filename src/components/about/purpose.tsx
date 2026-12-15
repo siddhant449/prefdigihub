@@ -54,7 +54,7 @@ export function AboutPurpose() {
         <div className="sticky top-0 flex h-svh flex-col justify-center">
           <div className="container-x w-full">
             <ChapterHead index="03" label="What drives us" note="Mission · Vision · Goal" tone="dark" />
-            <div className="mt-[clamp(2rem,6svh,4rem)] grid grid-cols-12 items-center gap-x-10">
+            <div className="mt-[clamp(2rem,6svh,4rem)] max-md:mt-7 grid grid-cols-12 items-center gap-x-10">
               <ol className="col-span-2 flex flex-col gap-4 self-start" aria-label="Mission, vision and goal">
                 {items.map((it, i) => (
                   <li key={it.key} className="flex items-center gap-4">
@@ -100,17 +100,17 @@ export function AboutPurpose() {
       </div>
 
       {/* phones and tablets: stacked */}
-      <div className="container-x relative py-[clamp(4rem,12svh,7rem)] lg:hidden">
+      <div className="container-x relative py-[clamp(4rem,12svh,7rem)] max-md:py-12 lg:hidden">
         <ChapterHead index="03" label="What drives us" note="Mission · Vision · Goal" tone="dark" />
-        <div className="mt-10 flex flex-col gap-12">
+        <div className="mt-10 flex flex-col gap-12 max-md:mt-6 max-md:gap-8">
           {items.map((it, i) => (
-            <Rise key={it.key} delay={0.05 * i} className="border-t border-white/20 pt-6">
+            <Rise key={it.key} delay={0.05 * i} className="border-t border-white/20 pt-6 max-md:pt-4">
               <p className="mono-label text-ice">({it.key})</p>
-              <h3 className="mt-3 font-display text-[clamp(2rem,8vw,3.25rem)] leading-[1.02] font-medium tracking-[-0.045em]">
+              <h3 className="mt-3 max-md:mt-2 max-md:text-[1.75rem] font-display text-[clamp(2rem,8vw,3.25rem)] leading-[1.02] font-medium tracking-[-0.045em]">
                 {accent(it.lead, "em-serif text-ice")}
               </h3>
               <p className="mt-4 text-[16px] leading-relaxed text-white/75">{it.text}</p>
-              <PurposeVisualInView kind={it.key as PurposeKind} className={cn("mx-auto mt-8 w-full max-w-[22rem]", it.key === "Vision" && "mb-16")} />
+              <PurposeVisualInView kind={it.key as PurposeKind} className={cn("mx-auto mt-8 w-full max-w-[22rem] max-md:mt-5 max-md:max-w-[19rem]", it.key === "Vision" && "mb-16")} />
             </Rise>
           ))}
         </div>

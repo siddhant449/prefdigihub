@@ -19,7 +19,7 @@ export function SocialIntro({ page }: ServicePageProps) {
   const { intro } = page;
   const items = [{ title: plain(intro.lines.join(" ")), text: intro.body }, ...intro.points];
   return (
-    <section className="relative overflow-clip bg-surface py-[clamp(4rem,12svh,7.5rem)] text-ink">
+    <section className="relative overflow-clip bg-surface py-[clamp(4rem,12svh,7.5rem)] max-md:py-12 text-ink">
       <Glow tone="ice" className="-top-[18vw] -left-[20vw] size-[56vw]" />
       <Glow tone="brand" className="-right-[22vw] -bottom-[20vw] size-[46vw]" drift={60} />
       <div className="relative container-x grid gap-y-8 lg:grid-cols-12 lg:gap-x-10">
@@ -30,7 +30,7 @@ export function SocialIntro({ page }: ServicePageProps) {
             <h2 className="em-serif mt-3 text-[clamp(2.6rem,4.8vw,5rem)] leading-[0.95] tracking-[-0.02em] text-ink">{intro.label}</h2>
           </div>
         </div>
-        <ol className="flex flex-col gap-[clamp(1.75rem,5svh,3rem)] lg:col-span-7">
+        <ol className="flex flex-col gap-[clamp(1.75rem,5svh,3rem)] max-md:gap-6 lg:col-span-7">
           {items.map((it, i) => (
             <Item key={it.title} index={i} title={it.title} text={it.text} />
           ))}

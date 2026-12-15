@@ -39,14 +39,14 @@ export function AboutValues() {
   const cur = values[on];
 
   return (
-    <section ref={ref} className="relative overflow-clip bg-mist py-[clamp(4rem,11svh,7rem)] text-ink">
+    <section ref={ref} className="relative overflow-clip bg-mist py-[clamp(4rem,11svh,7rem)] max-md:py-12 text-ink">
       <Columns />
       <Glow tone="brand" className="top-[10%] -right-[22vw] size-[50vw]" />
       <div className="relative container-x">
         <ChapterHead index="04" label="Our values" note="How we behave" />
 
         {calm ? (
-          <ul className="mt-10">
+          <ul className="mt-10 max-md:mt-6">
             {values.map((v) => (
               <li key={v.title} className="border-t border-line py-5 last:border-b">
                 <Rise>
@@ -59,7 +59,7 @@ export function AboutValues() {
         ) : (
           <>
             <Rise>
-              <p className="mt-[clamp(2.5rem,8svh,5rem)] font-display text-[clamp(2.75rem,6.4vw,7rem)] leading-[1.04] font-medium tracking-[-0.05em]">
+              <p className="mt-[clamp(2.5rem,8svh,5rem)] max-md:mt-7 font-display text-[clamp(2.75rem,6.4vw,7rem)] leading-[1.04] font-medium tracking-[-0.05em]">
                 {values.map((v, i) => {
                   const punct = i < values.length - 1 ? "," : ".";
                   return (
@@ -102,7 +102,7 @@ export function AboutValues() {
             </Rise>
 
             {/* the meaning of the value in front; rises in, the previous one rises out */}
-            <div className="mt-[clamp(2rem,6svh,3.5rem)] grid gap-6 border-t border-line pt-6 md:grid-cols-12" aria-live="polite">
+            <div className="mt-[clamp(2rem,6svh,3.5rem)] max-md:mt-7 grid gap-6 border-t border-line pt-6 md:grid-cols-12" aria-live="polite">
               <p className="mono-label text-slate md:col-span-3">
                 {String(on + 1).padStart(2, "0")} of {String(values.length).padStart(2, "0")}
               </p>

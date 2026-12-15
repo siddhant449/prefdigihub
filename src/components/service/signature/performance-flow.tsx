@@ -45,18 +45,18 @@ export function PerformanceFlowSignature({ page }: { page: ServicePage }) {
   const poly = `0,${TOP0} ${W},${TOP1} ${W},${240 - TOP1} 0,${240 - TOP0}`;
 
   return (
-    <section ref={ref} data-surface="dark" className="relative overflow-hidden bg-navy py-[clamp(4.5rem,13svh,8.5rem)] text-white">
+    <section ref={ref} data-surface="dark" className="relative overflow-hidden bg-navy py-[clamp(4.5rem,13svh,8.5rem)] max-md:py-12 text-white">
       <div className="container-x relative">
         <ChapterHead index="03" label={sig.label} note={`${n} stages, one loop`} tone="dark" />
 
-        <div className="mt-[clamp(2rem,6svh,4rem)] grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div className="mt-[clamp(2rem,6svh,4rem)] max-md:mt-7 grid gap-8 max-md:gap-6 lg:grid-cols-12 lg:items-end">
           <Heading lines={sig.lines} accentClass="em-serif text-ice" className="text-[clamp(2.4rem,min(4.6vw,8svh),5rem)] lg:col-span-7" />
           <Rise delay={0.15} className="lg:col-span-5 lg:justify-self-end">
-            <p className="max-w-[28rem] text-[17px] leading-relaxed text-white/75">{sig.body}</p>
+            <p className="max-w-[28rem] text-[17px] leading-relaxed max-md:text-[16px] text-white/75">{sig.body}</p>
           </Rise>
         </div>
 
-        <div ref={track} className="mt-[clamp(3rem,9svh,5.5rem)]">
+        <div ref={track} className="mt-[clamp(3rem,9svh,5.5rem)] max-md:mt-8">
           {/* stage numbers + titles over each segment */}
           <ol className="grid grid-cols-5 gap-3" aria-label="From spend to outcomes">
             {stages.map((s, i) => (
@@ -113,16 +113,16 @@ export function PerformanceFlowSignature({ page }: { page: ServicePage }) {
           </motion.div>
 
           {/* what each stage means */}
-          <ol className="mt-[clamp(2rem,6svh,3.5rem)] grid gap-6 sm:grid-cols-2 lg:grid-cols-5 lg:gap-3">
+          <ol className="mt-[clamp(2rem,6svh,3.5rem)] max-md:mt-7 grid gap-6 max-sm:grid-cols-2 max-sm:gap-x-4 max-sm:gap-y-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-3">
             {stages.map((s, i) => (
-              <li key={s.title} className="border-t border-white/15 pt-4 lg:border-t-0 lg:pt-0">
+              <li key={s.title} className="border-t border-white/15 pt-4 max-sm:pt-3 max-sm:last:odd:col-span-2 lg:border-t-0 lg:pt-0">
                 <Rise delay={0.06 * i}>
                   <span className="mono-label text-ice">{sig.tokens?.[i] ?? pad2(i + 1)}</span>
                   <h3 className="mt-2 font-display text-[1.25rem] leading-[1.15] font-medium tracking-[-0.02em] lg:hidden">
                     <span className="mr-2 text-white/55">{pad2(i + 1)}</span>
                     {s.title}
                   </h3>
-                  <p className="mt-2 max-w-[16rem] text-[15px] leading-relaxed text-white/70">{s.text}</p>
+                  <p className="mt-2 max-w-[16rem] text-[15px] leading-relaxed text-white/70 max-sm:mt-1 max-sm:leading-snug">{s.text}</p>
                 </Rise>
               </li>
             ))}

@@ -97,7 +97,6 @@ export const ai: ServicePage = {
       { title: "Iterative by design", text: "Search keeps changing. We review, learn and refine on a steady cycle." },
     ],
   },
-  proof: "abc",
   faqs: [
     { q: "What is AI Search Visibility?", a: "It's the practice of making your business, website, services and expertise easier to discover, understand and reference across AI-powered search experiences. It combines technical SEO, useful content, entity optimization, authority and monitoring." },
     { q: "Is AI Search Visibility a replacement for SEO?", a: "No. It's an evolution of SEO. It extends the focus to AI-powered discovery while still relying on technical accessibility, relevant content, authority and a strong user experience." },

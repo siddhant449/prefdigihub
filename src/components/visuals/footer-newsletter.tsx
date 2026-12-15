@@ -10,16 +10,16 @@ export function FooterNewsletter() {
   const id = useId();
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-end">
+    <div className="grid gap-8 max-md:gap-5 lg:grid-cols-[1.1fr_1fr] lg:items-end">
       <div>
         <p className="mono-label text-white/60">(Newsletter) Monthly, no spam</p>
-        <h3 className="mt-4 max-w-[20ch] text-[clamp(1.75rem,3vw,2.75rem)] leading-[1.05] tracking-[-0.035em] text-white">
+        <h3 className="mt-4 max-w-[20ch] text-[clamp(1.75rem,3vw,2.75rem)] max-md:mt-3 max-md:max-w-none max-md:text-[1.5rem] leading-[1.05] tracking-[-0.035em] text-white">
           Get <span className="em-serif text-ice">growth insights</span>
           <span className="block text-white/60">and the occasional audit offer, straight to your inbox.</span>
         </h3>
       </div>
 
-      <div className="relative h-[64px]">
+      <div className="relative h-[64px] max-md:h-14">
         <AnimatePresence mode="wait" initial={false}>
           {!sent ? (
             <motion.form

@@ -17,10 +17,10 @@ export function LeadsWhy({ page }: ServicePageProps) {
   const reduce = useSafeReducedMotion();
 
   return (
-    <section aria-label={why.label} className="relative overflow-clip bg-mist py-[clamp(4.5rem,13svh,8.5rem)] text-ink">
+    <section aria-label={why.label} className="relative overflow-clip bg-mist py-[clamp(4.5rem,13svh,8.5rem)] max-md:py-12 text-ink">
       <Columns />
       <Glow tone="teal" className="top-[20%] -left-[18vw] size-[48vw]" />
-      <div className="relative container-x grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <div className="relative container-x grid gap-10 max-md:gap-6 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-[clamp(6rem,16svh,9rem)]">
             <p className="mono-label text-ink">{why.label}</p>
@@ -31,7 +31,7 @@ export function LeadsWhy({ page }: ServicePageProps) {
           </div>
         </div>
 
-        <ol className="flex flex-col gap-[clamp(2rem,5.5svh,3.25rem)] lg:col-span-6 lg:col-start-7">
+        <ol className="flex flex-col gap-[clamp(2rem,5.5svh,3.25rem)] max-md:gap-4 lg:col-span-6 lg:col-start-7">
           {why.items.map((it) => (
             <motion.li
               key={it.title}
@@ -39,7 +39,7 @@ export function LeadsWhy({ page }: ServicePageProps) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "0px 0px -10% 0px" }}
               transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display text-[clamp(1.5rem,1.85vw,1.9rem)] leading-[1.3] tracking-[-0.03em]"
+              className="font-display text-[clamp(1.5rem,1.85vw,1.9rem)] max-md:text-[1.125rem] leading-[1.3] tracking-[-0.03em]"
             >
               <span className="block text-ink/55">{it.title}</span>
               <span className="block text-ink">{it.text}</span>

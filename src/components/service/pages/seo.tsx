@@ -6,7 +6,6 @@ import { SeoAiSignature } from "../signature/seo-ai";
 import { SeoProcess } from "../seo/process";
 import { SeoFocus } from "../seo/focus";
 import { SeoWhy } from "../seo/why";
-import { ServiceProof } from "../proof";
 import { ServiceFaq } from "../faq";
 import { ServiceCta } from "../cta";
 
@@ -26,7 +25,6 @@ export function SeoPage({ service, page }: ServicePageProps) {
       <SeoProcess service={service} page={page} />
       <SeoFocus service={service} page={page} />
       <SeoWhy service={service} page={page} />
-      <ServiceProof page={page} />
       <ServiceFaq page={page} title={service.title} />
       <ServiceCta service={service} page={page} />
     </main>

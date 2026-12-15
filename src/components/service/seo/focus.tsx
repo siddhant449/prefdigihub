@@ -32,7 +32,7 @@ export function SeoFocus({ page }: ServicePageProps) {
   const scenes = [RankScene, ClickScene, LeadScene, GrowthScene];
 
   return (
-    <section className="relative overflow-clip bg-mist py-[clamp(4rem,11svh,7rem)] text-ink">
+    <section className="relative overflow-clip bg-mist py-[clamp(4rem,11svh,7rem)] max-md:py-12 text-ink">
       <Glow tone="ice" className="top-[18%] left-1/2 size-[70vw] -translate-x-1/2" drift={60} />
       <Glow tone="brand" className="-bottom-[30vw] -left-[20vw] size-[46vw]" drift={40} breathe={false} />
       <div className="relative container-x">
@@ -45,12 +45,12 @@ export function SeoFocus({ page }: ServicePageProps) {
           <Heading lines={f.lines} className="mt-5 text-[clamp(2rem,min(3.6vw,6.5svh),3.9rem)] leading-[1.05] tracking-[-0.035em]" />
           {f.body && (
             <Rise delay={0.15}>
-              <p className="mx-auto mt-5 max-w-[36rem] text-[17px] leading-relaxed text-slate">{f.body}</p>
+              <p className="mx-auto mt-5 max-w-[36rem] text-[17px] leading-relaxed max-md:text-[16px] text-slate">{f.body}</p>
             </Rise>
           )}
         </div>
 
-        <ul ref={row} className="mt-[clamp(2.5rem,7svh,4.5rem)] grid gap-[clamp(0.9rem,1.5vw,1.5rem)] sm:grid-cols-2 xl:grid-cols-4">
+        <ul ref={row} className="mt-[clamp(2.5rem,7svh,4.5rem)] max-md:mt-7 grid gap-[clamp(0.9rem,1.5vw,1.5rem)] sm:grid-cols-2 xl:grid-cols-4 phone-rail">
           {f.items.map((it, i) => {
             const Scene = scenes[i % scenes.length];
             return (
@@ -62,10 +62,10 @@ export function SeoFocus({ page }: ServicePageProps) {
                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.08 * i }}
                 className="flex flex-col rounded-[24px] border border-line bg-surface p-3"
               >
-                <div className="relative h-[clamp(10.5rem,24svh,13rem)] overflow-hidden rounded-[18px] border border-line bg-mist">
+                <div className="relative h-[clamp(10.5rem,24svh,13rem)] max-md:h-[10.5rem] overflow-hidden rounded-[18px] border border-line bg-mist">
                   <Scene play={play} />
                 </div>
-                <div className="px-3 pt-5 pb-3">
+                <div className="px-3 pt-5 pb-3 max-md:px-2 max-md:pt-4 max-md:pb-2">
                   <p className="flex items-baseline gap-3">
                     <span className="mono-label text-[13px] text-brand tabular-nums">{pad2(i + 1)}</span>
                     <span className="font-display text-[clamp(1.4rem,1.8vw,1.9rem)] leading-[1.05] font-medium tracking-[-0.035em]">{it.title}</span>

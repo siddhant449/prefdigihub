@@ -18,7 +18,7 @@ import { Glow } from "@/components/ui/atmosphere";
 export function EmailProcess({ page }: { page: ServicePage }) {
   const p = page.process;
   return (
-    <section id="process" className="relative overflow-clip scroll-mt-24 bg-mist py-[clamp(4.5rem,13svh,8.5rem)] text-ink">
+    <section id="process" className="relative overflow-clip scroll-mt-24 bg-mist py-[clamp(4.5rem,13svh,8.5rem)] max-md:py-12 text-ink">
       <Glow tone="ice" className="top-[4vw] -left-[16vw] size-[54vw]" />
       <Glow tone="teal" className="-bottom-[20vw] right-[6vw] size-[40vw]" drift={50} />
       <div className="relative container-x">
@@ -36,11 +36,11 @@ export function EmailProcess({ page }: { page: ServicePage }) {
             </h2>
           </div>
           <Rise delay={0.2} className="lg:col-span-4 lg:col-start-9">
-            <p className="max-w-[34rem] text-[17px] leading-relaxed text-slate">{p.body}</p>
+            <p className="max-w-[34rem] text-[17px] leading-relaxed max-md:text-[16px] text-slate">{p.body}</p>
           </Rise>
         </div>
 
-        <ol className="mt-[clamp(3rem,9svh,5.5rem)] grid gap-x-6 gap-y-2 md:grid-cols-3 md:gap-y-8 lg:grid-cols-5">
+        <ol className="mt-[clamp(3rem,9svh,5.5rem)] max-md:mt-8 grid gap-x-6 gap-y-2 max-md:grid-cols-2 max-md:gap-x-4 max-md:gap-y-1 md:grid-cols-3 md:gap-y-8 lg:grid-cols-5">
           {p.steps.map((s, i) => (
             <Step key={s.title} i={i} title={s.title} text={s.text} />
           ))}
@@ -53,7 +53,7 @@ export function EmailProcess({ page }: { page: ServicePage }) {
 function Step({ i, title, text }: { i: number; title: string; text: string }) {
   const reduce = useSafeReducedMotion();
   return (
-    <li className="group relative pt-3 pb-5">
+    <li className="group relative pt-3 pb-5 max-md:pb-3 max-md:last:odd:col-span-2">
       <motion.span
         aria-hidden
         className="absolute inset-x-0 top-0 block h-px origin-left bg-ink/25"
@@ -66,7 +66,7 @@ function Step({ i, title, text }: { i: number; title: string; text: string }) {
       <h3>
         <Mask
           delay={0.12 + 0.08 * i}
-          className="mt-3"
+          className="mt-3 max-md:mt-1.5"
           innerClassName="font-serif text-[clamp(1.6rem,2.1vw,2.1rem)] leading-[1.05] font-normal tracking-[-0.01em] transition-colors duration-300 group-hover:text-brand"
         >
           {title}
@@ -77,7 +77,7 @@ function Step({ i, title, text }: { i: number; title: string; text: string }) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "0px 0px -10% 0px" }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.25 + 0.08 * i }}
-        className="mt-3 max-w-[24rem] text-[15px] leading-relaxed text-slate"
+        className="mt-3 max-w-[24rem] text-[15px] leading-relaxed text-slate max-md:mt-1.5 max-md:leading-snug"
       >
         {text}
       </motion.p>

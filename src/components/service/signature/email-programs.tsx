@@ -96,16 +96,16 @@ export function EmailProgramsSignature({ page }: { page: ServicePage }) {
   const calm = useCalmMotion();
 
   return (
-    <section className="relative overflow-clip bg-mist py-[clamp(4.5rem,13svh,8.5rem)] text-ink">
+    <section className="relative overflow-clip bg-mist py-[clamp(4.5rem,13svh,8.5rem)] max-md:py-12 text-ink">
       <Glow tone="brand" className="top-[30%] -right-[24vw] size-[58vw]" />
       <Glow tone="ice" className="bottom-[4vw] -left-[18vw] size-[44vw]" drift={50} />
       <div className="relative container-x">
         <ChapterHead index="03" label={sig.label} note={`${sig.items.length} programs`} />
 
-        <div className="mt-[clamp(2rem,6svh,4rem)] grid gap-6 lg:grid-cols-12 lg:items-end">
+        <div className="mt-[clamp(2rem,6svh,4rem)] max-md:mt-7 grid gap-6 lg:grid-cols-12 lg:items-end">
           <Heading lines={sig.lines} className="lg:col-span-7" />
           <Rise delay={0.2} className="lg:col-span-4 lg:col-start-9">
-            <p className="max-w-[26rem] text-[17px] leading-relaxed text-slate">{sig.body}</p>
+            <p className="max-w-[26rem] text-[17px] leading-relaxed max-md:text-[16px] text-slate">{sig.body}</p>
           </Rise>
         </div>
 
@@ -169,7 +169,7 @@ function Stage({ sig }: { sig: Sig }) {
   return (
     <div
       ref={wrap}
-      className="mt-[clamp(2.5rem,7svh,4.5rem)] grid gap-10 lg:grid-cols-12 lg:items-start"
+      className="mt-[clamp(2.5rem,7svh,4.5rem)] max-md:mt-7 grid gap-10 max-md:gap-6 lg:grid-cols-12 lg:items-start"
     >
       <ol className="flex flex-col lg:col-span-5" aria-label={`${sig.label}: choose one`}>
         {sig.items.slice(0, n).map((it, i) => {
@@ -399,25 +399,25 @@ function Sequence({ seq, outcome, beat, reduce }: { seq: Seq; outcome: string; b
 function Stacked({ sig }: { sig: Sig }) {
   const n = Math.min(sig.items.length, SEQUENCES.length);
   return (
-    <ol className="mt-10 flex flex-col">
+    <ol className="mt-10 flex flex-col max-md:mt-6 phone-rail">
       {sig.items.slice(0, n).map((it, i) => {
         const seq = SEQUENCES[i];
         return (
-          <li key={it.title} className="border-t border-line py-7 last:border-b">
+          <li key={it.title} className="border-t border-line py-7 last:border-b max-md:rounded-[20px] max-md:border max-md:bg-surface max-md:p-4">
             <Rise>
               <p className="flex items-baseline gap-3">
                 <span className="mono-label text-brand tabular-nums">{pad2(i + 1)}</span>
                 <span className="font-display text-[clamp(1.4rem,6vw,1.75rem)] leading-[1.1] font-medium tracking-[-0.03em]">{it.title}</span>
               </p>
-              <p className="mt-2 text-[16px] leading-relaxed text-slate">{it.text}</p>
+              <p className="mt-2 text-[16px] leading-relaxed text-slate max-md:min-h-[4.2rem] max-md:text-[15px] max-md:leading-normal">{it.text}</p>
               <p className="mono-label mt-4 flex items-center gap-1.5 text-brand">
                 <Zap size={13} strokeWidth={2.2} aria-hidden />
                 {seq.trigger}
               </p>
               <ul className="mt-3 flex flex-col gap-2">
                 {seq.mails.map((m) => (
-                  <li key={m.subject} className="flex items-baseline gap-3 rounded-[14px] bg-surface px-4 py-3">
-                    <span className="mono-label w-[4.5rem] shrink-0 text-slate">{m.day}</span>
+                  <li key={m.subject} className="flex items-baseline gap-3 rounded-[14px] bg-surface px-4 py-3 max-md:bg-mist max-md:px-3 max-md:py-2.5">
+                    <span className="mono-label w-[4.5rem] shrink-0 text-slate max-md:w-12">{m.day}</span>
                     <span className="text-[15px] font-semibold text-ink">{m.subject}</span>
                   </li>
                 ))}

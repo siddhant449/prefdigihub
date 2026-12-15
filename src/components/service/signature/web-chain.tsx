@@ -37,20 +37,20 @@ export function WebChainSignature({ page }: { page: ServicePage }) {
 
   return (
     <section ref={ref} data-surface="dark" className="relative bg-navy text-white">
-      <div className="container-x relative pt-[clamp(4.5rem,13svh,8.5rem)]">
+      <div className="container-x relative pt-[clamp(4.5rem,13svh,8.5rem)] max-md:pt-12">
         <ChapterHead index="03" label={sig.label} note={`One system, ${n === 6 ? "six" : n} connections`} tone="dark" />
-        <div className="mt-[clamp(2rem,6svh,4rem)] grid gap-6 lg:grid-cols-12 lg:items-end">
+        <div className="mt-[clamp(2rem,6svh,4rem)] max-md:mt-7 grid gap-6 lg:grid-cols-12 lg:items-end">
           <Heading lines={sig.lines} accentClass="em-serif text-ice" className="lg:col-span-7" />
           <Rise delay={0.2} className="lg:col-span-4 lg:col-start-9">
-            <p className="max-w-[26rem] text-[17px] leading-relaxed text-white/75">{sig.body}</p>
+            <p className="max-w-[26rem] text-[17px] leading-relaxed max-md:text-[16px] text-white/75">{sig.body}</p>
           </Rise>
         </div>
       </div>
 
       {hub && (calm ? <CalmSystem hub={hub} links={links} /> : <HeldSystem hub={hub} links={links} />)}
 
-      <div className="container-x pb-[clamp(4.5rem,13svh,8.5rem)]">
-        <div className="mt-[clamp(3.5rem,11svh,6.5rem)] grid gap-8 lg:grid-cols-12">
+      <div className="container-x pb-[clamp(4.5rem,13svh,8.5rem)] max-md:pb-12">
+        <div className="mt-[clamp(3.5rem,11svh,6.5rem)] max-md:mt-8 grid gap-8 max-md:gap-6 lg:grid-cols-12">
           <Rise className="lg:col-span-4">
             <span className="mono-label text-ice">After launch</span>
             <h3 className="mt-3 max-w-[22rem] font-display text-[clamp(1.6rem,2.4vw,2.25rem)] leading-[1.1] font-medium tracking-[-0.03em]">
@@ -60,7 +60,7 @@ export function WebChainSignature({ page }: { page: ServicePage }) {
           <ul className="lg:col-span-7 lg:col-start-6">
             {sig.items.map((it, i) => (
               <li key={it.title} className="border-t border-white/15 last:border-b">
-                <Rise delay={0.05 * i} className="grid gap-1 py-4 sm:grid-cols-[minmax(11rem,15rem)_1fr] sm:items-baseline sm:gap-6">
+                <Rise delay={0.05 * i} className="grid gap-1 py-4 max-sm:gap-0 max-sm:py-3 sm:grid-cols-[minmax(11rem,15rem)_1fr] sm:items-baseline sm:gap-6">
                   <span className="font-display text-[18px] font-medium tracking-[-0.01em]">{it.title}</span>
                   <span className="text-[15px] leading-relaxed text-white/75">{it.text}</span>
                 </Rise>
@@ -79,7 +79,7 @@ function Hub({ hub, dotRef, still }: { hub: { name: string; text: string }; dotR
     <div>
       <p className="mono-label text-ice">The hub</p>
       <div className="mt-4 flex items-center gap-[clamp(1rem,2vw,1.75rem)]">
-        <p className="em-serif text-[clamp(3.25rem,6.6vw,6.75rem)] leading-[0.9] text-white">{hub.name}</p>
+        <p className="em-serif text-[clamp(3.25rem,6.6vw,6.75rem)] max-md:text-[2.5rem] leading-[0.9] text-white">{hub.name}</p>
         <span ref={dotRef} aria-hidden className="relative grid size-3 shrink-0 place-items-center">
           {!still && (
             <motion.span
@@ -240,20 +240,20 @@ function Row({
 /** Phones, touch and reduced motion: the hub over a fully lit list joined by one rule. */
 function CalmSystem({ hub, links }: { hub: { name: string; text: string }; links: { name: string; text: string }[] }) {
   return (
-    <div className="container-x mt-[clamp(2.5rem,7svh,4rem)]">
+    <div className="container-x mt-[clamp(2.5rem,7svh,4rem)] max-md:mt-7">
       <Rise>
         <Hub hub={hub} still />
       </Rise>
-      <ol aria-label="What the website connects to" className="relative mt-8 border-l border-white/20 pl-6">
+      <ol aria-label="What the website connects to" className="relative mt-8 border-l border-white/20 pl-6 max-md:mt-5">
         {links.map((l, i) => (
-          <li key={l.name} className="relative py-3.5">
-            <span aria-hidden className={cn("absolute top-[1.45rem] -left-[calc(1.5rem+4px)] size-[7px] rounded-full", i === links.length - 1 ? "bg-ice" : "bg-white/70")} />
+          <li key={l.name} className="relative py-3.5 max-md:py-2">
+            <span aria-hidden className={cn("absolute top-[1.45rem] max-md:top-[1.05rem] -left-[calc(1.5rem+4px)] size-[7px] rounded-full", i === links.length - 1 ? "bg-ice" : "bg-white/70")} />
             <Rise delay={0.04 * i}>
-              <p className="mono-label text-white/55">{pad2(i + 1)}</p>
-              <p className={cn("mt-1 text-[clamp(1.6rem,7vw,2.1rem)] leading-[1.05]", i === links.length - 1 ? "em-serif text-ice" : "font-display font-medium tracking-[-0.035em]")}>
+              <p className="mono-label text-white/55 max-md:hidden">{pad2(i + 1)}</p>
+              <p className={cn("mt-1 max-md:mt-0 max-md:text-[1.35rem] text-[clamp(1.6rem,7vw,2.1rem)] leading-[1.05]", i === links.length - 1 ? "em-serif text-ice" : "font-display font-medium tracking-[-0.035em]")}>
                 {l.name}
               </p>
-              {l.text && <p className="mt-1.5 max-w-[30rem] text-[15px] leading-relaxed text-white/72">{l.text}</p>}
+              {l.text && <p className="mt-1.5 max-md:mt-0.5 max-md:leading-snug max-w-[30rem] text-[15px] leading-relaxed text-white/72">{l.text}</p>}
             </Rise>
           </li>
         ))}

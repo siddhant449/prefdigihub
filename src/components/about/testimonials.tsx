@@ -36,7 +36,7 @@ export function AboutTestimonials() {
       ref={ref}
       aria-roledescription="carousel"
       aria-label="What clients say"
-      className="relative overflow-clip bg-surface py-[clamp(4rem,11svh,7rem)] text-ink"
+      className="relative overflow-clip bg-surface py-[clamp(4rem,11svh,7rem)] max-md:py-12 text-ink"
     >
       <Glow tone="ice" className="-top-[20vw] -left-[18vw] size-[56vw]" />
       <Glow
@@ -50,7 +50,7 @@ export function AboutTestimonials() {
           label="In their words"
           note={`${list.length} clients`}
         />
-        <div className="mt-[clamp(2rem,6svh,4rem)] grid gap-10 lg:grid-cols-12">
+        <div className="mt-[clamp(2rem,6svh,4rem)] max-md:mt-7 grid gap-10 max-md:gap-6 lg:grid-cols-12">
           <div
             className="relative min-h-[clamp(13rem,30svh,18rem)] lg:col-span-10"
             aria-live="polite"
@@ -96,7 +96,7 @@ export function AboutTestimonials() {
         </div>
 
         {/* the timer: a full-width rule that fills while the quote is shown */}
-        <div aria-hidden className="relative mt-8 h-px w-full bg-line">
+        <div aria-hidden className="relative mt-8 max-md:mt-6 h-px w-full bg-line">
           {inView && !reduce && (
             <motion.span
               key={i}

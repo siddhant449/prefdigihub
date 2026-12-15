@@ -80,11 +80,11 @@ export function AiSearch() {
           backgroundSize: "28px 28px, auto, auto",
         }}
       >
-        <div className="relative container-x py-[clamp(4rem,12svh,9rem)]">
+        <div className="relative container-x py-[clamp(4rem,12svh,9rem)] max-md:py-12">
           <SectionHead tone="dark" index="03" label="AI search visibility" note="Six pillars, one answer" />
 
           {/* ---------------- the argument ---------------- */}
-          <div className="mt-[clamp(2rem,6svh,4rem)] grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
+          <div className="mt-[clamp(2rem,6svh,4rem)] max-md:mt-7 grid gap-10 max-md:gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
             <LineReveal
               lines={[
                 "AI search is changing",
@@ -96,7 +96,7 @@ export function AiSearch() {
               className="text-[clamp(2.25rem,min(4.6vw,8svh),5rem)] leading-[1] tracking-[-0.04em] text-white lg:col-span-7"
             />
             <motion.div className="relative z-10 lg:col-span-5" {...fadeUp(0.15)}>
-              <p className="max-w-[44ch] text-[17px] leading-relaxed text-white/80 sm:text-lg">
+              <p className="max-w-[44ch] text-[17px] leading-relaxed max-md:text-[16px] text-white/80 sm:text-lg">
                 People discover brands through search engines, AI platforms, real content, social media and review
                 websites. Your digital presence needs to make sense across every one of these experiences.
               </p>
@@ -109,7 +109,7 @@ export function AiSearch() {
           </div>
 
           {/* ---------------- sticky list + central object ---------------- */}
-          <div className="mt-[clamp(3.5rem,10svh,7rem)] grid grid-cols-[minmax(0,1fr)] items-start gap-12 lg:grid-cols-12 lg:gap-12 xl:gap-16">
+          <div className="mt-[clamp(3.5rem,10svh,7rem)] max-md:mt-8 grid grid-cols-[minmax(0,1fr)] items-start gap-12 max-md:gap-6 lg:grid-cols-12 lg:gap-12 xl:gap-16">
             {/* pillar list */}
             <motion.div className="lg:sticky lg:top-[calc(76px+clamp(1rem,4svh,2.5rem))] lg:col-span-5" {...fadeUp(0.1)}>
               <p className="mono-label flex justify-between gap-4 border-b border-white/20 pb-3 text-ice max-[385px]:tracking-normal">
@@ -217,9 +217,9 @@ export function AiSearch() {
           </div>
 
           {/* closing statement: words appear, then the key phrase settles into ice serif */}
-          <div className="mt-[clamp(5rem,16svh,10rem)]">
+          <div className="mt-[clamp(5rem,16svh,10rem)] max-md:mt-8">
             <SectionHead tone="dark" label="Our approach" />
-            <Statement className="mt-8 max-w-[62rem] font-display text-[clamp(1.75rem,3.2vw,3.25rem)] leading-[1.1] font-medium tracking-[-0.03em] text-white" />
+            <Statement className="mt-8 max-md:mt-6 max-w-[62rem] font-display text-[clamp(1.75rem,3.2vw,3.25rem)] leading-[1.1] font-medium tracking-[-0.03em] text-white" />
           </div>
         </div>
       </div>

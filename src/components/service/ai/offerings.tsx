@@ -6,6 +6,7 @@ import type { ServicePageProps } from "../pages/types";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { inViewMargin } from "@/lib/motion";
 import { Heading, Rise, pad2 } from "../parts";
+import { PhoneList } from "../phone-list";
 import { Columns, Glow } from "@/components/ui/atmosphere";
 
 /** What each capability covers, as short list items (condensed from the page's offering texts). */
@@ -30,7 +31,7 @@ export function AiOfferings({ page }: ServicePageProps) {
   const { offerings } = page;
   const reduce = useSafeReducedMotion();
   return (
-    <section id="offerings" className="relative scroll-mt-24 overflow-clip bg-surface py-[clamp(4rem,11svh,7rem)] text-ink">
+    <section id="offerings" className="relative scroll-mt-24 overflow-clip bg-surface py-[clamp(4rem,11svh,7rem)] max-md:py-12 text-ink">
       <Columns count={4} />
       <Glow tone="ice" className="-top-[18vw] -right-[16vw] size-[52vw]" />
       <div className="relative container-x">
@@ -54,7 +55,8 @@ export function AiOfferings({ page }: ServicePageProps) {
           </Rise>
         </div>
 
-        <ul className="mt-[clamp(3rem,9svh,5.5rem)] grid gap-x-8 gap-y-[clamp(2.5rem,6svh,3.5rem)] sm:grid-cols-2 lg:grid-cols-4">
+        <PhoneList items={offerings.items.map((it) => ({ label: it.label, text: it.title, covers: COVERS[it.label] }))} className="mt-6" />
+        <ul className="mt-[clamp(3rem,9svh,5.5rem)] grid gap-x-8 gap-y-[clamp(2.5rem,6svh,3.5rem)] max-md:hidden sm:grid-cols-2 lg:grid-cols-4">
           {offerings.items.map((it, i) => {
             const covers = COVERS[it.label] ?? [it.title];
             return (

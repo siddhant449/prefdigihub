@@ -29,14 +29,14 @@ export function AboutStory() {
   const words = tokens(about.story);
 
   return (
-    <section className="relative overflow-clip bg-mist py-[clamp(4rem,12svh,8rem)] text-ink">
+    <section className="relative overflow-clip bg-mist py-[clamp(4rem,12svh,8rem)] max-md:py-12 text-ink">
       <Glow tone="teal" className="top-[8%] -right-[20vw] size-[46vw]" />
       <Glow tone="ice" className="-bottom-[16vw] -left-[16vw] size-[44vw]" drift={70} />
       <div className="relative container-x">
         <ChapterHead index="01" label="Our story" note="Why we exist" />
         <p
           ref={ref}
-          className="mt-[clamp(2rem,6svh,4rem)] max-w-[68rem] font-display text-[clamp(1.75rem,3.6vw,3.6rem)] leading-[1.12] font-medium tracking-[-0.035em]"
+          className="mt-[clamp(2rem,6svh,4rem)] max-md:mt-7 max-w-[68rem] font-display text-[clamp(1.75rem,3.6vw,3.6rem)] leading-[1.12] font-medium tracking-[-0.035em]"
         >
           {words.map((w, i) => (
             <Word key={i} word={w} still={reduce} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} />
@@ -44,7 +44,7 @@ export function AboutStory() {
         </p>
 
         {/* working moments: an uneven collage, each photo with a small caption */}
-        <ul className="mt-[clamp(3rem,10svh,6rem)] grid grid-cols-2 gap-x-[clamp(0.75rem,2vw,1.75rem)] gap-y-[clamp(1.25rem,3svh,2rem)] md:grid-cols-12 md:items-start">
+        <ul className="mt-[clamp(3rem,10svh,6rem)] max-md:mt-8 grid grid-cols-2 gap-x-[clamp(0.75rem,2vw,1.75rem)] gap-y-[clamp(1.25rem,3svh,2rem)] md:grid-cols-12 md:items-start">
           {moments.map((m, i) => (
             <li key={m.src} className={m.cell}>
               <Photo src={m.src} alt={m.alt} ratio={m.ratio} sizes={m.sizes} position={m.position} />

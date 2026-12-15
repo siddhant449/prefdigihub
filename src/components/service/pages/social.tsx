@@ -1,6 +1,5 @@
 import type { ServicePageProps } from "./types";
 import { SocialEngineSignature } from "../signature/social-engine";
-import { ServiceProof } from "../proof";
 import { ServiceFaq } from "../faq";
 import { ServiceCta } from "../cta";
 import { SocialHero } from "../social/hero";
@@ -26,7 +25,6 @@ export function SocialPage({ service, page }: ServicePageProps) {
       <SocialProcess service={service} page={page} />
       <SocialFocus service={service} page={page} />
       <SocialWhy service={service} page={page} />
-      <ServiceProof page={page} />
       <ServiceFaq page={page} title={service.title} />
       <ServiceCta service={service} page={page} />
     </main>

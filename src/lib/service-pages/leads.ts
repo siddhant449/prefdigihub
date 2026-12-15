@@ -115,7 +115,6 @@ export const leads: ServicePage = {
       { title: "Continuous optimization", text: "Targeting, creative and budget improved as the data comes in." },
     ],
   },
-  proof: "tesse",
   faqs: [
     { q: "How does your lead generation service work?", a: "We start with strategy and audience research, build the campaign structure, landing pages and tracking, launch on the right channels, then optimize based on performance and sales feedback." },
     { q: "Which platforms do you use?", a: "Depending on your audience and goals, Google Ads, Meta Ads and LinkedIn Ads, supported by landing pages and conversion tracking." },

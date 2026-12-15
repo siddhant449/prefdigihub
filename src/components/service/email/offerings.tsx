@@ -6,6 +6,7 @@ import type { ServicePage } from "@/lib/service-pages";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { cn } from "@/lib/utils";
 import { Heading, Rise } from "../parts";
+import { PhoneList } from "../phone-list";
 import { expo } from "./kit";
 import { Glow } from "@/components/ui/atmosphere";
 
@@ -18,10 +19,10 @@ import { Glow } from "@/components/ui/atmosphere";
 export function EmailOfferings({ page }: { page: ServicePage }) {
   const { offerings } = page;
   return (
-    <section className="relative overflow-clip bg-mist py-[clamp(4.5rem,13svh,8.5rem)] text-ink">
+    <section className="relative overflow-clip bg-mist py-[clamp(4.5rem,13svh,8.5rem)] max-md:py-12 text-ink">
       <Glow tone="ice" className="top-[8%] -left-[22vw] size-[56vw]" />
       <Glow tone="brand" className="bottom-[4vw] -right-[16vw] size-[44vw]" drift={60} />
-      <div className="relative container-x grid gap-12 lg:grid-cols-12 lg:gap-x-8">
+      <div className="relative container-x grid gap-12 max-md:gap-6 lg:grid-cols-12 lg:gap-x-8">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-[clamp(6rem,16svh,9rem)]">
             <p className="mono-label text-slate">{offerings.label}</p>
@@ -32,7 +33,8 @@ export function EmailOfferings({ page }: { page: ServicePage }) {
           </div>
         </div>
 
-        <ul className="flex flex-col gap-[clamp(2rem,6svh,3.25rem)] lg:col-span-7 lg:col-start-6">
+        <PhoneList items={offerings.items.map(({ label, text }) => ({ label, text }))} />
+        <ul className="flex flex-col gap-[clamp(2rem,6svh,3.25rem)] max-md:hidden lg:col-span-7 lg:col-start-6">
           {offerings.items.map((it) => (
             <Entry key={it.label} label={it.label} text={it.text} />
           ))}

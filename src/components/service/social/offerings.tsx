@@ -128,7 +128,7 @@ export function SocialOfferings({ page }: ServicePageProps) {
   };
 
   return (
-    <section aria-label={offerings.label} className="relative overflow-clip bg-mist py-[clamp(4rem,11svh,7rem)] text-ink">
+    <section aria-label={offerings.label} className="relative overflow-clip bg-mist py-[clamp(4rem,11svh,7rem)] max-md:py-12 text-ink">
       <Glow tone="ice" className="-top-[14vw] -right-[18vw] size-[52vw]" />
       <Glow tone="brand" className="-bottom-[22vw] -left-[18vw] size-[46vw]" drift={50} />
 
@@ -168,7 +168,7 @@ export function SocialOfferings({ page }: ServicePageProps) {
         onPointerUp={onUp}
         onPointerCancel={onUp}
         className={cn(
-          "relative mt-[clamp(1.75rem,5svh,3rem)] flex gap-[clamp(0.9rem,1.6vw,1.5rem)] overflow-x-auto px-[var(--container-pad)] pb-2 [--tile-h:clamp(23rem,55svh,34rem)] [scroll-padding-inline:var(--container-pad)] [scrollbar-width:none] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand [&::-webkit-scrollbar]:hidden",
+          "relative mt-[clamp(1.75rem,5svh,3rem)] max-md:mt-6 flex gap-[clamp(0.9rem,1.6vw,1.5rem)] overflow-x-auto px-[var(--container-pad)] pb-2 [--tile-h:clamp(23rem,55svh,34rem)] [scroll-padding-inline:var(--container-pad)] [scrollbar-width:none] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand [&::-webkit-scrollbar]:hidden",
           dragging ? "cursor-grabbing snap-none select-none" : "snap-x snap-mandatory md:cursor-grab",
         )}
       >

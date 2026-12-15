@@ -93,7 +93,6 @@ export const performance: ServicePage = {
       { title: "Clear communication", text: "Priorities and recommendations you can act on with confidence." },
     ],
   },
-  proof: "tesse",
   faqs: [
     { q: "What is performance marketing?", a: "A measurable approach to digital advertising focused on outcomes such as leads, sales, revenue and customer acquisition. It uses tracking, testing and optimization to connect ad activity with business results." },
     { q: "Do you manage Google Ads and Meta Ads?", a: "Yes. That includes campaign planning and setup, audience and keyword strategy, creative testing, budget optimization and performance reporting." },

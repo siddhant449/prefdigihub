@@ -32,7 +32,7 @@ export function LeadsIntro({ page }: ServicePageProps) {
   const n = words.length;
 
   return (
-    <section aria-labelledby="leads-intro-label" className="relative overflow-clip bg-mist py-[clamp(4rem,12svh,8rem)] text-ink">
+    <section aria-labelledby="leads-intro-label" className="relative overflow-clip bg-mist py-[clamp(4rem,12svh,8rem)] max-md:py-12 text-ink">
       <Glow tone="teal" className="top-[20%] -right-[22vw] size-[52vw]" />
       <div className="relative container-x grid gap-y-8 lg:grid-cols-12 lg:gap-x-12">
         <p id="leads-intro-label" className="flex items-baseline gap-3 lg:col-span-2">
@@ -87,7 +87,7 @@ export function LeadsIntro({ page }: ServicePageProps) {
 
           <ol
             aria-label="Notes"
-            className="mt-[clamp(2.5rem,8svh,5rem)] grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:ml-auto lg:w-[min(100%,44rem)]"
+            className="mt-[clamp(2.5rem,8svh,5rem)] max-md:mt-7 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:ml-auto lg:w-[min(100%,44rem)]"
           >
             {intro.points.map((p, i) => (
               <motion.li

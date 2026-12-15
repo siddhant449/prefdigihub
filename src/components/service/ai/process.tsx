@@ -105,12 +105,12 @@ export function AiProcess({ page }: ServicePageProps) {
   });
 
   return (
-    <section id="process" className="relative scroll-mt-24 overflow-clip bg-surface py-[clamp(4.5rem,13svh,8.5rem)] text-ink [--rise:clamp(3.5rem,9svh,6rem)]">
+    <section id="process" className="relative scroll-mt-24 overflow-clip bg-surface py-[clamp(4.5rem,13svh,8.5rem)] max-md:py-12 text-ink [--rise:clamp(3.5rem,9svh,6rem)]">
       {/* fields along the staircase: low left where it starts, high right where it ends */}
       <Glow tone="ice" className="-bottom-[20vw] -left-[18vw] size-[50vw]" />
       <Glow tone="brand" className="-top-[16vw] -right-[18vw] size-[46vw]" drift={70} />
       <div className="relative container-x">
-        <div ref={grid} className={cn("relative grid gap-y-10", !calm && "lg:grid-cols-6 lg:gap-x-6")}>
+        <div ref={grid} className={cn("relative grid gap-y-10 max-md:gap-y-6", !calm && "lg:grid-cols-6 lg:gap-x-6")}>
           {/* heading: top left, over the lowest steps */}
           <div className={cn(!calm && "lg:col-span-3 lg:col-start-1 lg:row-start-1 lg:self-start")}>
             <Rise>
@@ -150,7 +150,7 @@ export function AiProcess({ page }: ServicePageProps) {
             </svg>
           )}
 
-          <ol className={cn("flex flex-col gap-8", !calm && "lg:contents")}>
+          <ol className={cn("flex flex-col gap-8 max-md:gap-3.5", !calm && "lg:contents")}>
             {p.steps.map((s, i) => (
               <Step
                 key={s.title}

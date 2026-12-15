@@ -37,12 +37,12 @@ export function Comparison() {
   const reduce = useSafeReducedMotion();
 
   return (
-    <section id="comparison" className="relative scroll-mt-24 bg-mist py-[clamp(5rem,14svh,10rem)] text-ink">
+    <section id="comparison" className="relative scroll-mt-24 bg-mist py-[clamp(5rem,14svh,10rem)] max-md:py-12 text-ink">
       <div className="container-x">
         <SectionHead index="06" label="The difference" note="Illustrative example" />
 
         {/* header */}
-        <div className="mt-[clamp(2rem,5svh,3.5rem)] grid gap-6 lg:grid-cols-12 lg:items-end">
+        <div className="mt-[clamp(2rem,5svh,3.5rem)] max-md:mt-7 grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <LineReveal
               className="text-[clamp(2.25rem,min(4.6vw,8svh),5rem)] leading-[1.02] tracking-[-0.04em]"
@@ -56,7 +56,7 @@ export function Comparison() {
             />
           </div>
           <motion.p
-            className="max-w-[26rem] text-[17px] leading-relaxed text-slate lg:col-span-4 lg:justify-self-end"
+            className="max-w-[26rem] text-[17px] leading-relaxed max-md:text-[16px] text-slate lg:col-span-4 lg:justify-self-end"
             initial={reduce ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: inViewMargin }}
@@ -72,7 +72,7 @@ export function Comparison() {
 
         <LineReveal
           as="p"
-          className="mt-[clamp(3rem,9svh,6rem)] font-display text-[clamp(1.375rem,2vw,2rem)] leading-tight font-medium tracking-[-0.02em]"
+          className="mt-[clamp(3rem,9svh,6rem)] max-md:mt-8 font-display text-[clamp(1.375rem,2vw,2rem)] leading-tight font-medium tracking-[-0.02em]"
           lines={[
             <>
               Real search experiences. Real visibility. <span className="em-serif text-brand">Measurable results.</span>
@@ -168,7 +168,7 @@ function Split() {
   };
 
   return (
-    <div className="mt-[clamp(2.5rem,7svh,5rem)] hidden sm:block">
+    <div className="mt-[clamp(2.5rem,7svh,5rem)] max-md:mt-7 hidden sm:block">
       {/* side labels: pinned to each side, fading as the handle covers them */}
       <div className="mb-3 flex items-end justify-between gap-4">
         <motion.p style={reduce ? undefined : { opacity: leftLabel }} className="flex items-baseline gap-2.5">
@@ -241,7 +241,7 @@ function PhoneCompare() {
     { key: "ai" as const, label: "AI search" },
   ];
   return (
-    <div className="mt-8 sm:hidden">
+    <div className="mt-8 max-md:mt-6 sm:hidden">
       <div role="tablist" aria-label="Compare search experiences" className="grid grid-cols-2 gap-1 rounded-full border border-line bg-surface p-1">
         {tabs.map((t) => (
           <button

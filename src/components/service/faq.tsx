@@ -22,14 +22,14 @@ export function ServiceFaq({ page, title }: { page: ServicePage; title: string }
   return (
     <section
       aria-label={`${title} questions`}
-      className="relative overflow-hidden bg-surface pt-[clamp(4.5rem,13svh,8.5rem)] pb-[clamp(3rem,8svh,5rem)] text-ink"
+      className="relative overflow-hidden bg-surface pt-[clamp(4.5rem,13svh,8.5rem)] max-md:pt-12 pb-[clamp(3rem,8svh,5rem)] max-md:pb-9 text-ink"
     >
       <Glow tone="ice" className="-top-[16vw] -right-[14vw] size-[52vw]" />
       <div className="relative container-x">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div className="grid gap-8 max-md:gap-6 lg:grid-cols-12 lg:items-end">
           <Heading
             lines={["Clear answers", "before you *start*"]}
-            className="text-[clamp(2.75rem,min(7.2vw,12svh),7.75rem)] leading-[0.95] tracking-[-0.05em] lg:col-span-8"
+            className="text-[clamp(2.75rem,min(7.2vw,12svh),7.75rem)] max-md:text-[2.25rem] leading-[0.95] tracking-[-0.05em] lg:col-span-8"
           />
           <Rise delay={0.15} className="lg:col-span-4 lg:justify-self-end">
             <p className="max-w-[20rem] text-[16px] leading-relaxed text-slate">Something else on your mind? Talk to a person, not a form.</p>
@@ -44,7 +44,7 @@ export function ServiceFaq({ page, title }: { page: ServicePage; title: string }
           </Rise>
         </div>
 
-        <ul className="mt-[clamp(2.5rem,8svh,5rem)] border-b border-line">
+        <ul className="mt-[clamp(2.5rem,8svh,5rem)] max-md:mt-7 border-b border-line">
           {page.faqs.map((f, i) => (
             <FaqItem
               key={f.q}
@@ -91,16 +91,16 @@ function FaqItem({
           aria-expanded={open}
           aria-controls={id}
           onClick={onToggle}
-          className="group grid w-full grid-cols-[clamp(2.75rem,5vw,5rem)_1fr_auto] items-baseline gap-x-[clamp(0.75rem,2vw,2rem)] py-[clamp(1.25rem,3.2svh,2rem)] text-left"
+          className="group grid w-full grid-cols-[clamp(2.75rem,5vw,5rem)_1fr_auto] items-baseline gap-x-[clamp(0.75rem,2vw,2rem)] py-[clamp(1.25rem,3.2svh,2rem)] max-md:grid-cols-[2rem_1fr_auto] max-md:items-center max-md:gap-x-2 max-md:py-3 text-left"
         >
-          <span className="em-serif text-[clamp(1.75rem,2.6vw,2.6rem)] leading-none text-brand">{pad2(n)}</span>
-          <span className="font-display text-[clamp(1.5rem,2.3vw,2.35rem)] leading-[1.12] font-medium tracking-[-0.035em] transition-colors duration-300 group-hover:text-brand group-focus-visible:text-brand">
+          <span className="em-serif text-[clamp(1.75rem,2.6vw,2.6rem)] max-md:text-[1.35rem] leading-none text-brand">{pad2(n)}</span>
+          <span className="font-display text-[clamp(1.5rem,2.3vw,2.35rem)] max-md:text-[1.125rem] max-md:tracking-[-0.02em] leading-[1.12] max-md:leading-tight font-medium tracking-[-0.035em] transition-colors duration-300 group-hover:text-brand group-focus-visible:text-brand">
             {q}
           </span>
           <span
             aria-hidden
             className={cn(
-              "grid size-11 translate-y-[0.15em] place-items-center self-start rounded-full border transition-[transform,background-color,border-color,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+              "grid size-11 translate-y-[0.15em] max-md:size-8 max-md:translate-y-0 max-md:self-center place-items-center self-start rounded-full border transition-[transform,background-color,border-color,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
               open ? "rotate-45 border-ink bg-ink text-on-ink" : "border-line text-ink group-hover:border-ink",
             )}
           >
@@ -119,7 +119,7 @@ function FaqItem({
         )}
       >
         <div className="overflow-hidden">
-          <p className="max-w-[48rem] pb-[clamp(1.5rem,4svh,2.25rem)] pl-[calc(clamp(2.75rem,5vw,5rem)+clamp(0.75rem,2vw,2rem))] text-[17px] leading-relaxed text-slate sm:pr-14">
+          <p className="max-w-[48rem] pb-[clamp(1.5rem,4svh,2.25rem)] pl-[calc(clamp(2.75rem,5vw,5rem)+clamp(0.75rem,2vw,2rem))] max-md:pb-4 max-md:pl-10 text-[17px] leading-relaxed max-md:text-[16px] text-slate sm:pr-14">
             {a}
           </p>
         </div>

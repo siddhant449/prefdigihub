@@ -39,7 +39,7 @@ export function LeadsHero({ service, page }: ServicePageProps) {
   });
 
   return (
-    <section id="top" className="relative overflow-clip bg-mist pt-[clamp(6.5rem,15svh,9rem)] pb-[clamp(3rem,9svh,5.5rem)] text-ink">
+    <section id="top" className="relative overflow-clip bg-mist pt-[clamp(6.5rem,15svh,9rem)] max-md:pt-24 pb-[clamp(3rem,9svh,5.5rem)] max-md:pb-9 text-ink">
       <Glow tone="ice" className="-top-[20vw] -right-[8vw] size-[58vw]" />
       <Glow tone="brand" className="top-[35%] -left-[24vw] size-[48vw]" drift={60} />
       <div className="relative container-x">
@@ -63,7 +63,7 @@ export function LeadsHero({ service, page }: ServicePageProps) {
           </ol>
         </motion.nav>
 
-        <div className="relative mt-[clamp(2rem,7svh,4.5rem)]">
+        <div className="relative mt-[clamp(2rem,7svh,4.5rem)] max-md:mt-7">
           {/* the indent: tags stacked where the first line would start */}
           <motion.ul
             {...fade(0.15)}
@@ -96,7 +96,7 @@ export function LeadsHero({ service, page }: ServicePageProps) {
 
         <motion.div
           {...fade(0.55)}
-          className="mt-[clamp(2rem,6.5svh,4rem)] grid gap-7 border-t border-line pt-6 lg:grid-cols-12 lg:gap-12"
+          className="mt-[clamp(2rem,6.5svh,4rem)] max-md:mt-7 grid gap-7 border-t border-line pt-6 lg:grid-cols-12 lg:gap-12"
         >
           <div className="flex flex-wrap items-start gap-3 lg:col-span-5">
             <Button variant="primary" icon={<ArrowUpRight size={18} />} onClick={() => open(service.title)}>

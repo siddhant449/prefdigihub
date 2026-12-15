@@ -25,7 +25,8 @@ export type ServicePage = {
     label: string;
     lines: string[];
     body: string;
-    items: { label: string; title: string; text: string }[];
+    /** points: what the service covers, shown in its panel */
+    items: { label: string; title: string; text: string; points?: Point[] }[];
   };
   /** the one module unique to this service */
   signature: {
@@ -42,8 +43,6 @@ export type ServicePage = {
   /** optional: who it's for (industries), or what we measure */
   focus?: { label: string; lines: string[]; body?: string; kind: "industries" | "measures"; items: Point[] };
   why: { label: string; lines: string[]; body: string; items: Point[] };
-  /** a real case study (content.ts caseStudies key) when one fits */
-  proof?: "abc" | "tesse";
   faqs: { q: string; a: string }[];
   cta: { lines: string[]; body: string; primary: string; secondary: string };
 };

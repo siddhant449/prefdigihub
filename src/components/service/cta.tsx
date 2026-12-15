@@ -59,7 +59,7 @@ export function PageCta({
     <section
       id="contact"
       ref={ref}
-      className="relative overflow-hidden bg-mist pt-[clamp(3.5rem,10svh,6.5rem)] pb-[clamp(4.5rem,13svh,8.5rem)] text-ink"
+      className="relative overflow-hidden bg-mist pt-[clamp(3.5rem,10svh,6.5rem)] max-md:pt-12 pb-[clamp(4.5rem,13svh,8.5rem)] max-md:pb-12 text-ink"
     >
       {/* the close glows: a pale field behind the second line, the logo blue under the actions */}
       <Glow tone="ice" className="top-[8%] -right-[16vw] size-[64vw]" drift={110} />
@@ -75,7 +75,7 @@ export function PageCta({
           </p>
         </Rise>
 
-        <h2 className="mt-[clamp(2rem,6svh,3.5rem)] font-display leading-[0.98] font-medium tracking-[-0.05em]" style={{ fontSize: size }}>
+        <h2 className="mt-[clamp(2rem,6svh,3.5rem)] max-md:mt-7 font-display leading-[0.98] font-medium tracking-[-0.05em]" style={{ fontSize: size }}>
           {lines.map((l, i) => (
             <span key={l} className={cn("block", i % 2 === 1 && "text-right")}>
               <motion.span className="inline-block" style={{ x: i % 2 === 0 ? xA : xB }}>
@@ -99,9 +99,9 @@ export function PageCta({
           ))}
         </h2>
 
-        <div className="mt-[clamp(2.5rem,7svh,4.5rem)] grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div className="mt-[clamp(2.5rem,7svh,4.5rem)] max-md:mt-7 grid gap-8 max-md:gap-6 lg:grid-cols-12 lg:items-end">
           <Rise delay={0.15} className="lg:col-span-5">
-            <p className="max-w-[32rem] text-[17px] leading-relaxed text-slate">{body}</p>
+            <p className="max-w-[32rem] text-[17px] leading-relaxed max-md:text-[16px] text-slate">{body}</p>
           </Rise>
           <Rise delay={0.25} className="flex flex-wrap items-center gap-x-7 gap-y-4 lg:col-span-7 lg:justify-end">
             <Button variant="dark" icon={<ArrowUpRight size={18} />} onClick={() => open(topic)}>

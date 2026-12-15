@@ -31,7 +31,7 @@ export function WebFocus({ page }: { page: ServicePage }) {
   ];
 
   return (
-    <section className="relative overflow-clip bg-surface py-[clamp(4.5rem,13svh,8.5rem)] text-ink">
+    <section className="relative overflow-clip bg-surface py-[clamp(4.5rem,13svh,8.5rem)] max-md:py-12 text-ink">
       <Glow tone="ice" className="-top-[16vw] left-1/2 size-[60vw] -translate-x-1/2" drift={60} />
       <div className="relative container-x">
         <div className="mx-auto max-w-[52rem] text-center">
@@ -46,7 +46,7 @@ export function WebFocus({ page }: { page: ServicePage }) {
           {f.body && <p className="mx-auto mt-5 max-w-[32rem] text-[16px] leading-relaxed text-slate">{f.body}</p>}
         </div>
 
-        <div className="mt-[clamp(2.5rem,7svh,4.5rem)] grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-[clamp(2.5rem,7svh,4.5rem)] max-md:mt-7 grid gap-x-8 gap-y-12 max-sm:grid-cols-2 max-sm:gap-x-4 max-sm:gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
           {columns.map((col, c) => (
             <div key={col.label}>
               <motion.p
@@ -58,7 +58,7 @@ export function WebFocus({ page }: { page: ServicePage }) {
               >
                 {col.label}
               </motion.p>
-              <ul className="mt-5 border-b border-line">
+              <ul className="mt-5 border-b border-line max-sm:mt-3">
                 {col.items.map((it, i) => (
                   <motion.li
                     key={it.title}
@@ -66,10 +66,10 @@ export function WebFocus({ page }: { page: ServicePage }) {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "0px 0px -5% 0px" }}
                     transition={{ duration: 0.7, ease: expo, delay: 0.12 * c + 0.04 * i }}
-                    className="border-t border-line py-3 font-display text-[clamp(1.05rem,1.35vw,1.25rem)] leading-[1.25] font-medium tracking-[-0.02em] text-ink transition-[color,transform] duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] hover:translate-x-1 hover:text-brand"
+                    className="border-t border-line py-3 max-sm:py-2 max-sm:text-[15px] font-display text-[clamp(1.05rem,1.35vw,1.25rem)] leading-[1.25] font-medium tracking-[-0.02em] text-ink transition-[color,transform] duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] hover:translate-x-1 hover:text-brand"
                   >
                     {it.title}
-                    {it.note && <span className="mt-1 block font-sans text-[14px] leading-snug font-normal tracking-normal text-slate">{it.note}</span>}
+                    {it.note && <span className="mt-1 max-sm:mt-0.5 max-sm:text-[13px] block font-sans text-[14px] leading-snug font-normal tracking-normal text-slate">{it.note}</span>}
                   </motion.li>
                 ))}
               </ul>

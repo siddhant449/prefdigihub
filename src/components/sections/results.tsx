@@ -40,16 +40,16 @@ export function Results() {
   const reduce = useSafeReducedMotion();
 
   return (
-    <section id="results" className="relative scroll-mt-24 bg-mist py-[clamp(5rem,14svh,10rem)] text-ink">
+    <section id="results" className="relative scroll-mt-24 bg-mist py-[clamp(5rem,14svh,10rem)] max-md:pt-4 max-md:pb-12 text-ink">
       <div className="container-x">
         <SectionHead index="05" label="Case studies" note="Real numbers only" />
-        <div className="mt-[clamp(2rem,6svh,4rem)] grid gap-6 lg:grid-cols-12 lg:items-end">
+        <div className="mt-[clamp(2rem,6svh,4rem)] max-md:mt-7 grid gap-6 lg:grid-cols-12 lg:items-end">
           <LineReveal
             className="text-[clamp(2.25rem,min(4.6vw,8svh),5rem)] leading-[1.02] tracking-[-0.04em] lg:col-span-8"
             lines={["We focus on what", "matters most:", <span key="3" className="em-serif text-brand">business outcomes</span>]}
           />
           <motion.p
-            className="max-w-[24rem] text-[17px] leading-relaxed text-slate lg:col-span-4 lg:justify-self-end"
+            className="max-w-[24rem] text-[17px] leading-relaxed max-md:text-[16px] text-slate lg:col-span-4 lg:justify-self-end"
             initial={reduce ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: inViewMargin }}
@@ -109,7 +109,7 @@ function CaseSlider({ reduce }: { reduce: boolean }) {
 
   return (
     <motion.div
-      className="mt-[clamp(2.5rem,7svh,5rem)]"
+      className="mt-[clamp(2.5rem,7svh,5rem)] max-md:mt-7"
       initial={reduce ? false : { opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: inViewMargin }}
@@ -199,7 +199,7 @@ function CaseSlide({ study, index, total }: { study: CaseStudy; index: number; t
     >
       <Backdrop navy={navy} />
 
-      <div className="relative grid gap-[clamp(1.5rem,4svh,2.5rem)] lg:grid-cols-12 lg:gap-10">
+      <div className="relative grid gap-[clamp(1.5rem,4svh,2.5rem)] max-md:gap-6 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
           <div className={cn("flex flex-wrap items-baseline gap-x-3 gap-y-1", navy ? "text-ice" : "text-slate")}>
             <span className={cn("mono-label", navy ? "text-white" : "text-ink")}>(Case {pad(index + 1)})</span>
@@ -240,7 +240,7 @@ function CaseSlide({ study, index, total }: { study: CaseStudy; index: number; t
       {metrics.length > 0 && (
         <dl
           className={cn(
-            "relative mt-[clamp(1.75rem,5svh,3rem)] grid grid-cols-2 border-t sm:grid-cols-3 lg:grid-cols-5",
+            "relative mt-[clamp(1.75rem,5svh,3rem)] max-md:mt-6 grid grid-cols-2 border-t sm:grid-cols-3 lg:grid-cols-5",
             navy ? "border-white/15" : "border-line",
           )}
         >
@@ -255,7 +255,7 @@ function CaseSlide({ study, index, total }: { study: CaseStudy; index: number; t
         </dl>
       )}
 
-      <div className="relative mt-[clamp(1.75rem,5svh,2.5rem)]">
+      <div className="relative mt-[clamp(1.75rem,5svh,2.5rem)] max-md:mt-6">
         <StoryActions study={study} navy={navy} />
       </div>
     </article>

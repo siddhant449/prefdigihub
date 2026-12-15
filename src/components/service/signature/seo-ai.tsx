@@ -22,7 +22,7 @@ export function SeoAiSignature({ page }: { page: ServicePage }) {
   useDarkZone(ref);
 
   return (
-    <section ref={ref} data-surface="dark" className="relative overflow-hidden bg-navy py-[clamp(4.5rem,13svh,8.5rem)] text-white">
+    <section ref={ref} data-surface="dark" className="relative overflow-hidden bg-navy py-[clamp(4.5rem,13svh,8.5rem)] max-md:py-12 text-white">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
@@ -35,14 +35,14 @@ export function SeoAiSignature({ page }: { page: ServicePage }) {
       <div className="container-x relative">
         <ChapterHead index="03" label={sig.label} note="Google and AI search" tone="dark" />
 
-        <div className="mt-[clamp(2rem,6svh,4rem)] grid gap-12 lg:grid-cols-12 lg:items-center">
+        <div className="mt-[clamp(2rem,6svh,4rem)] max-md:mt-7 grid gap-12 max-md:gap-6 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6">
             <Heading lines={sig.lines} accentClass="em-serif text-ice" className="text-[clamp(2.1rem,min(4vw,7.5svh),4.5rem)]" />
             <Rise delay={0.15}>
-              <p className="mt-6 max-w-[34rem] text-[17px] leading-relaxed text-white/75">{sig.body}</p>
+              <p className="mt-6 max-w-[34rem] text-[17px] leading-relaxed max-md:text-[16px] text-white/75">{sig.body}</p>
             </Rise>
             {sig.link && (
-              <Rise delay={0.25} className="mt-8">
+              <Rise delay={0.25} className="mt-8 max-md:mt-6">
                 <Button variant="light" href={sig.link.href} icon={<ArrowUpRight size={18} />}>
                   {sig.link.label}
                 </Button>
@@ -54,15 +54,15 @@ export function SeoAiSignature({ page }: { page: ServicePage }) {
           </Rise>
         </div>
 
-        <ol className="mt-[clamp(3rem,9svh,5.5rem)] grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-[clamp(3rem,9svh,5.5rem)] max-md:mt-8 grid gap-x-8 gap-y-8 max-sm:grid-cols-2 max-sm:gap-x-4 max-sm:gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
           {sig.items.map((it, i) => (
-            <li key={it.title} className="border-t border-white/20 pt-5">
+            <li key={it.title} className="border-t border-white/20 pt-5 max-sm:pt-3">
               <Rise delay={0.08 * i}>
                 <span className="mono-label text-ice">{pad2(i + 1)}</span>
-                <h3 className="mt-3 font-display text-[clamp(1.25rem,1.6vw,1.5rem)] leading-[1.15] font-medium tracking-[-0.02em]">
+                <h3 className="mt-3 max-sm:mt-1 max-sm:text-[1.125rem] font-display text-[clamp(1.25rem,1.6vw,1.5rem)] leading-[1.15] font-medium tracking-[-0.02em]">
                   {it.title}
                 </h3>
-                <p className="mt-2.5 text-[15px] leading-relaxed text-white/75">{it.text}</p>
+                <p className="mt-2.5 text-[15px] leading-relaxed text-white/75 max-sm:mt-1 max-sm:leading-snug">{it.text}</p>
               </Rise>
             </li>
           ))}
@@ -96,11 +96,11 @@ function Surfaces({ surfaces }: { surfaces: string[] }) {
         return (
           <li
             key={name}
-            className="relative grid items-baseline gap-x-6 gap-y-1 border-t border-white/15 py-[clamp(0.9rem,2.4svh,1.4rem)] last:border-b sm:grid-cols-[minmax(0,1fr)_auto]"
+            className="relative grid items-baseline gap-x-6 gap-y-1 border-t border-white/15 py-[clamp(0.9rem,2.4svh,1.4rem)] max-md:py-3 last:border-b sm:grid-cols-[minmax(0,1fr)_auto]"
           >
             <span
               className={cn(
-                "font-display text-[clamp(1.75rem,3.1vw,3rem)] leading-none font-medium tracking-[-0.04em] transition-colors duration-700",
+                "font-display text-[clamp(1.75rem,3.1vw,3rem)] max-md:text-[1.5rem] leading-none font-medium tracking-[-0.04em] transition-colors duration-700",
                 lit ? "text-white" : "text-white/40",
               )}
             >

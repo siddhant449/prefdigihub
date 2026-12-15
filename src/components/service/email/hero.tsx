@@ -42,7 +42,7 @@ export function EmailHero({ service, page }: ServicePageProps) {
   });
 
   return (
-    <section ref={ref} id="top" className="relative overflow-hidden bg-mist pt-[clamp(6.5rem,15svh,9rem)] pb-[clamp(3.5rem,10svh,6.5rem)] text-ink">
+    <section ref={ref} id="top" className="relative overflow-hidden bg-mist pt-[clamp(6.5rem,15svh,9rem)] max-md:pt-24 pb-[clamp(3.5rem,10svh,6.5rem)] max-md:pb-12 text-ink">
       <Glow tone="ice" className="-top-[20vw] right-[4vw] size-[58vw]" />
       <Glow tone="brand" className="bottom-[-18vw] -left-[18vw] size-[44vw]" drift={60} />
       <div className="relative container-x">
@@ -50,7 +50,7 @@ export function EmailHero({ service, page }: ServicePageProps) {
           <Crumbs title={service.title} tags={hero.tags} />
         </motion.div>
 
-        <div className="relative mt-[clamp(2rem,7svh,4.5rem)]">
+        <div className="relative mt-[clamp(2rem,7svh,4.5rem)] max-md:mt-7">
           <motion.div style={calm ? undefined : { y: titleY }}>
             <Heading
               as="h1"
@@ -80,7 +80,7 @@ export function EmailHero({ service, page }: ServicePageProps) {
 
         <motion.div
           style={calm ? undefined : { y: bodyY }}
-          className="mt-[clamp(2rem,6svh,3.75rem)] grid gap-8 lg:grid-cols-12 lg:gap-x-8"
+          className="mt-[clamp(2rem,6svh,3.75rem)] max-md:mt-7 grid gap-8 lg:grid-cols-12 lg:gap-x-8"
         >
           <motion.ul {...enter(0.5)} aria-label={`${service.title} covers`} className="order-2 flex flex-wrap gap-x-5 gap-y-1.5 lg:order-1 lg:col-span-3 lg:flex-col">
             <li className="mono-label w-full text-slate">Covers</li>

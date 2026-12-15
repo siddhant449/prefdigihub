@@ -41,13 +41,13 @@ export function Clients() {
   const half = Array.from({ length: REPEAT }, () => clients).flat();
 
   return (
-    <section aria-label="Clients" className="relative bg-mist pt-[clamp(3rem,9svh,6rem)] pb-[clamp(1rem,3svh,2rem)] text-ink">
+    <section aria-label="Clients" className="relative bg-mist pt-[clamp(3rem,9svh,6rem)] max-md:pt-9 pb-[clamp(1rem,3svh,2rem)] text-ink">
       <div className="container-x">
         <SectionHead label="Trusted by growing businesses" note={`${clients.length} brands, many sectors`} />
       </div>
 
       <motion.div
-        className="mt-[clamp(1.75rem,5svh,3rem)]"
+        className="mt-[clamp(1.75rem,5svh,3rem)] max-md:mt-6"
         initial={reduce ? false : { opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: inViewMargin }}

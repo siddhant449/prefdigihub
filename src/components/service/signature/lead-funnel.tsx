@@ -37,18 +37,18 @@ export function LeadFunnelSignature({ page }: { page: ServicePage }) {
   const last = sig.items.length - 1;
 
   return (
-    <section ref={ref} data-surface="dark" className="relative overflow-hidden bg-navy py-[clamp(4.5rem,13svh,8.5rem)] text-white">
+    <section ref={ref} data-surface="dark" className="relative overflow-hidden bg-navy py-[clamp(4.5rem,13svh,8.5rem)] max-md:py-12 text-white">
       <div className="container-x relative">
         <ChapterHead index="03" label={sig.label} note={`${sig.items.length} stages`} tone="dark" />
 
-        <div className="mt-[clamp(2rem,6svh,4rem)] grid gap-6 lg:grid-cols-12 lg:items-end">
+        <div className="mt-[clamp(2rem,6svh,4rem)] max-md:mt-7 grid gap-6 lg:grid-cols-12 lg:items-end">
           <Heading lines={sig.lines} accentClass="em-serif text-ice" className="lg:col-span-7" />
           <Rise delay={0.2} className="lg:col-span-4 lg:col-start-9">
-            <p className="max-w-[26rem] text-[17px] leading-relaxed text-white/75">{sig.body}</p>
+            <p className="max-w-[26rem] text-[17px] leading-relaxed max-md:text-[16px] text-white/75">{sig.body}</p>
           </Rise>
         </div>
 
-        <ol aria-label="Funnel stages" className="mt-[clamp(3rem,9svh,5.5rem)] flex flex-col items-center gap-[5px]">
+        <ol aria-label="Funnel stages" className="mt-[clamp(3rem,9svh,5.5rem)] max-md:mt-8 flex flex-col items-center gap-[5px]">
           {sig.items.map((it, i) => {
             const spout = i === last;
             const style = {
@@ -80,17 +80,17 @@ export function LeadFunnelSignature({ page }: { page: ServicePage }) {
         </ol>
 
         {sig.tokens && sig.tokens.length > 0 && (
-          <div className="mt-[clamp(3.5rem,11svh,6.5rem)] grid gap-8 lg:grid-cols-12">
+          <div className="mt-[clamp(3.5rem,11svh,6.5rem)] max-md:mt-8 grid gap-8 max-md:gap-6 lg:grid-cols-12">
             <Rise className="lg:col-span-4">
               <span className="mono-label text-ice">What&apos;s included</span>
               <h3 className="mt-3 max-w-[22rem] font-display text-[clamp(1.6rem,2.4vw,2.25rem)] leading-[1.1] font-medium tracking-[-0.03em]">
                 Combined around your business model and goals.
               </h3>
             </Rise>
-            <ul className="grid gap-x-8 sm:grid-cols-2 lg:col-span-8 lg:col-start-5 xl:grid-cols-3">
+            <ul className="grid gap-x-8 max-sm:grid-cols-2 max-sm:gap-x-4 sm:grid-cols-2 lg:col-span-8 lg:col-start-5 xl:grid-cols-3">
               {sig.tokens.map((t, i) => (
                 <li key={t} className="border-t border-white/15">
-                  <Rise delay={0.03 * i} className="flex items-center gap-3 py-3.5 text-[16px] text-white/85">
+                  <Rise delay={0.03 * i} className="flex items-center gap-3 py-3.5 text-[16px] text-white/85 max-sm:min-h-[3.25rem] max-sm:gap-2 max-sm:py-2 max-sm:text-[14px] max-sm:leading-tight">
                     <Check aria-hidden size={16} strokeWidth={2.4} className="shrink-0 text-ice" />
                     {t}
                   </Rise>

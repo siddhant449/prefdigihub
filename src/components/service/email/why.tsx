@@ -23,7 +23,7 @@ export function EmailWhy({ page }: { page: ServicePage }) {
 
   return (
     <section className="relative bg-surface text-white">
-      <div ref={ref} data-surface="dark" className="relative rounded-t-[clamp(1.75rem,3vw,2.75rem)] bg-navy pt-[clamp(4.5rem,13svh,8.5rem)] pb-[clamp(4rem,12svh,8rem)]">
+      <div ref={ref} data-surface="dark" className="relative rounded-t-[clamp(1.75rem,3vw,2.75rem)] bg-navy pt-[clamp(4.5rem,13svh,8.5rem)] max-md:pt-12 pb-[clamp(4rem,12svh,8rem)] max-md:pb-12">
         <div className="container-x">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-x-8">
             <div className="lg:col-span-7">
@@ -47,7 +47,7 @@ export function EmailWhy({ page }: { page: ServicePage }) {
             </motion.p>
           </div>
 
-          <ul className="mt-[clamp(3rem,9svh,5.5rem)] border-b border-white/15">
+          <ul className="mt-[clamp(3rem,9svh,5.5rem)] max-md:mt-8 border-b border-white/15">
             {why.items.map((it, i) => (
               <motion.li
                 key={it.title}
@@ -55,11 +55,11 @@ export function EmailWhy({ page }: { page: ServicePage }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "0px 0px -8% 0px" }}
                 transition={{ duration: 0.8, ease: expo, delay: 0.05 * i }}
-                className="group grid grid-cols-[2.75rem_1fr] items-start gap-x-5 gap-y-3 border-t border-white/15 py-[clamp(1.5rem,4svh,2.5rem)] md:grid-cols-[3.25rem_minmax(0,14rem)_1fr] lg:grid-cols-12 lg:gap-x-8"
+                className="group grid grid-cols-[2.75rem_1fr] items-start gap-x-5 gap-y-3 border-t border-white/15 py-[clamp(1.5rem,4svh,2.5rem)] max-md:gap-x-3 max-md:gap-y-0 max-md:py-4 md:grid-cols-[3.25rem_minmax(0,14rem)_1fr] lg:grid-cols-12 lg:gap-x-8"
               >
-                <Glyph i={i} className="size-10 text-white/80 transition-colors duration-300 group-hover:text-ice lg:col-span-1" />
-                <h3 className="mono-label pt-2 text-white md:text-right lg:col-span-4">{it.title}</h3>
-                <p className="col-span-2 max-w-[34rem] text-[clamp(1.05rem,1.45vw,1.35rem)] leading-[1.4] text-white/80 transition-colors duration-300 group-hover:text-white md:col-span-1 lg:col-span-6 lg:col-start-7">
+                <Glyph i={i} className="size-10 max-md:row-span-2 max-md:size-9 text-white/80 transition-colors duration-300 group-hover:text-ice lg:col-span-1" />
+                <h3 className="mono-label pt-2 max-md:pt-0 text-white md:text-right lg:col-span-4">{it.title}</h3>
+                <p className="col-span-2 max-md:col-span-1 max-md:col-start-2 max-md:mt-1 max-md:text-[15px] max-w-[34rem] text-[clamp(1.05rem,1.45vw,1.35rem)] leading-[1.4] text-white/80 transition-colors duration-300 group-hover:text-white md:col-span-1 lg:col-span-6 lg:col-start-7">
                   {it.text}
                 </p>
               </motion.li>

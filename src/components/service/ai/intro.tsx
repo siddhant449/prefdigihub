@@ -40,10 +40,10 @@ export function AiIntro({ page }: ServicePageProps) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
 
   return (
-    <section ref={ref} className="relative overflow-clip bg-mist py-[clamp(4rem,12svh,7.5rem)] text-ink">
+    <section ref={ref} className="relative overflow-clip bg-mist py-[clamp(4rem,12svh,7.5rem)] max-md:py-12 text-ink">
       <Glow tone="brand" className="-top-[22vw] -left-[18vw] size-[56vw]" />
       <Glow tone="ice" className="top-[30%] -right-[20vw] size-[46vw]" drift={70} />
-      <div className="relative container-x grid gap-12 lg:grid-cols-12">
+      <div className="relative container-x grid gap-12 max-md:gap-6 lg:grid-cols-12">
         <h2 className="sr-only">{intro.label}</h2>
         <div className="flex flex-col gap-[0.6em] font-display text-[clamp(1.6rem,2.9vw,3rem)] leading-[1.18] font-medium tracking-[-0.03em] text-pretty lg:hidden">
           {PARAGRAPHS.map((t) => (

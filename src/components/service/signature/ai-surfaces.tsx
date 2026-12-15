@@ -20,20 +20,20 @@ export function AiSurfacesSignature({ page }: { page: ServicePage }) {
   const last = sig.items.length - 1;
 
   return (
-    <section className="relative bg-mist py-[clamp(4.5rem,13svh,8.5rem)] text-ink">
+    <section className="relative bg-mist py-[clamp(4.5rem,13svh,8.5rem)] max-md:py-12 text-ink">
       <div className="container-x">
         <ChapterHead index="03" label={sig.label} note="SEO + AEO + GEO" />
 
-        <div className="mt-[clamp(2rem,6svh,4rem)] grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div className="mt-[clamp(2rem,6svh,4rem)] max-md:mt-7 grid gap-8 max-md:gap-6 lg:grid-cols-12 lg:items-end">
           <Heading lines={sig.lines} className="lg:col-span-7" />
           <div className="lg:col-span-5 lg:justify-self-end">
             <Rise delay={0.15}>
-              <p className="max-w-[28rem] text-[17px] leading-relaxed text-slate">{sig.body}</p>
+              <p className="max-w-[28rem] text-[17px] leading-relaxed max-md:text-[16px] text-slate">{sig.body}</p>
             </Rise>
           </div>
         </div>
 
-        <ol className="mt-[clamp(3rem,9svh,5.5rem)]" aria-label="How the approaches add up">
+        <ol className="mt-[clamp(3rem,9svh,5.5rem)] max-md:mt-8" aria-label="How the approaches add up">
           {sig.items.map((it, i) => {
             const [abbr, ...rest] = it.title.split(": ");
             const expansion = rest.join(": ");
@@ -52,7 +52,7 @@ export function AiSurfacesSignature({ page }: { page: ServicePage }) {
                 <Rise
                   delay={0.07 * i}
                   className={cn(
-                    "grid grid-cols-[2rem_1fr] items-baseline gap-x-4 gap-y-2 py-[clamp(1.25rem,3.2svh,2rem)] sm:grid-cols-[3rem_1fr]",
+                    "grid grid-cols-[2rem_1fr] items-baseline gap-x-4 gap-y-2 max-md:gap-x-2 max-md:gap-y-1 max-md:py-3.5 py-[clamp(1.25rem,3.2svh,2rem)] sm:grid-cols-[3rem_1fr]",
                     "lg:grid-cols-[3.5rem_minmax(0,4.2fr)_minmax(0,3fr)_minmax(0,4.8fr)] lg:gap-x-8",
                   )}
                 >
@@ -63,8 +63,8 @@ export function AiSurfacesSignature({ page }: { page: ServicePage }) {
                     className={cn(
                       "col-start-2 font-display leading-[0.95] font-medium tracking-[-0.045em] transition-colors duration-300 lg:col-start-auto",
                       result
-                        ? "text-[clamp(2rem,3.8vw,3.75rem)]"
-                        : "text-[clamp(2.5rem,5vw,4.75rem)] text-ink group-hover:text-brand",
+                        ? "text-[clamp(2rem,3.8vw,3.75rem)] max-md:text-[1.75rem]"
+                        : "text-[clamp(2.5rem,5vw,4.75rem)] max-md:text-[1.75rem] text-ink group-hover:text-brand",
                     )}
                   >
                     {result ? <span className="em-serif text-brand">{abbr}</span> : abbr}
@@ -80,7 +80,7 @@ export function AiSurfacesSignature({ page }: { page: ServicePage }) {
         </ol>
 
         {(sig.tokens?.length || sig.link) && (
-          <div className="mt-[clamp(2.5rem,7svh,4.5rem)] grid gap-8 border-t border-line pt-8 lg:grid-cols-12 lg:items-center">
+          <div className="mt-[clamp(2.5rem,7svh,4.5rem)] max-md:mt-7 grid gap-8 max-md:gap-6 border-t border-line pt-8 lg:grid-cols-12 lg:items-center">
             {sig.tokens && (
               <Rise className="lg:col-span-9">
                 <p className="mono-label text-slate">Where it shows up</p>

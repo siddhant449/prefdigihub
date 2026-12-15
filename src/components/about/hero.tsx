@@ -36,7 +36,7 @@ export function AboutHero() {
   });
 
   return (
-    <section id="top" className="relative overflow-hidden bg-mist pt-[clamp(6.5rem,15svh,9rem)] pb-[clamp(2.5rem,7svh,4.5rem)] text-ink">
+    <section id="top" className="relative overflow-hidden bg-mist pt-[clamp(6.5rem,15svh,9rem)] max-md:pt-24 pb-[clamp(2.5rem,7svh,4.5rem)] max-md:pb-9 text-ink">
       <Glow tone="ice" className="-top-[22vw] -right-[14vw] size-[64vw]" />
       <Glow tone="brand" className="-bottom-[26vw] -left-[18vw] size-[50vw]" drift={60} />
       <Columns />
@@ -58,7 +58,7 @@ export function AboutHero() {
           <p className="hidden sm:block">Digital growth partner · Working globally</p>
         </motion.div>
 
-        <div className="mt-[clamp(2.5rem,8svh,5rem)] grid items-end gap-10 md:grid-cols-12">
+        <div className="mt-[clamp(2.5rem,8svh,5rem)] max-md:mt-7 grid items-end gap-10 md:grid-cols-12">
           <div className="md:col-span-8">
             <motion.p {...enter(0.05)} className="mono-label text-brand">
               ({hero.label})
@@ -95,7 +95,7 @@ export function AboutHero() {
           </dl>
         </div>
 
-        <div className="mt-[clamp(2rem,6svh,3.5rem)] grid gap-6 border-t border-line pt-5 md:grid-cols-12">
+        <div className="mt-[clamp(2rem,6svh,3.5rem)] max-md:mt-7 grid gap-6 border-t border-line pt-5 md:grid-cols-12">
           <motion.p {...enter(0.4)} className="max-w-[34rem] text-[clamp(1.05rem,1.3vw,1.25rem)] leading-relaxed text-slate md:col-span-6">
             {hero.sub}
           </motion.p>
