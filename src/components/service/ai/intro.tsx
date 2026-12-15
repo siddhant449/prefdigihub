@@ -96,17 +96,21 @@ function Line({ i, p, spread, children }: { i: number; p: MotionValue<number>; s
   const y = useTransform(p, [0.35, 1], [0, 6 * Math.pow(1.25, i) * 3]);
   return (
     <motion.span className="block" style={spread ? { y } : undefined}>
-      <span className="-mx-[0.2em] block overflow-hidden px-[0.2em] pb-[0.28em] -mb-[0.28em]">
+      {/* in view is read on the mask: a wrapped line pushed fully below it never intersects */}
+      <motion.span
+        className="-mx-[0.2em] block overflow-hidden px-[0.2em] pb-[0.28em] -mb-[0.28em]"
+        initial={reduce ? false : "hidden"}
+        whileInView="shown"
+        viewport={{ once: true, margin: inViewMargin }}
+      >
         <motion.span
           className={cn("block lg:whitespace-nowrap")}
-          initial={reduce ? false : { y: "110%" }}
-          whileInView={{ y: "0%" }}
-          viewport={{ once: true, margin: inViewMargin }}
+          variants={{ hidden: { y: "110%" }, shown: { y: "0%" } }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: i * 0.06 }}
         >
           {children}
         </motion.span>
-      </span>
+      </motion.span>
     </motion.span>
   );
 }

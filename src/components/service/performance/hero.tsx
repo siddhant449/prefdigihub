@@ -95,7 +95,7 @@ export function PerformanceHero({ service, page }: ServicePageProps) {
             </Button>
             <SmartLink
               href="#process"
-              className="text-[15px] font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-ink focus-visible:decoration-ink"
+              className="relative text-[15px] font-medium text-ink underline decoration-line underline-offset-4 transition-colors after:absolute after:-inset-x-2 after:-inset-y-3 hover:decoration-ink focus-visible:decoration-ink"
             >
               See how we work
             </SmartLink>

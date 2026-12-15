@@ -297,7 +297,7 @@ function Stream({ tokens }: { tokens: Token[] }) {
     const t = tokens[i];
     if ("sup" in t) {
       out.push(
-        <sup key={i} className="ml-0.5 rounded bg-brand/10 px-1 text-[11px] font-semibold text-brand">
+        <sup key={i} className="ml-0.5 rounded bg-brand/10 px-1 text-[12px] font-semibold text-brand">
           {t.sup}
         </sup>,
       );
@@ -370,7 +370,7 @@ function Extra({ pillar }: { pillar: number }) {
             >
               <span
                 className={cn(
-                  "grid size-5 place-items-center rounded-full text-[11px] font-semibold",
+                  "grid size-5 place-items-center rounded-full text-[12px] font-semibold",
                   i === 0 ? "bg-surface text-brand" : "bg-mist text-ink",
                 )}
               >

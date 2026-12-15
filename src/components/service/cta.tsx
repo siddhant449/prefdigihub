@@ -79,17 +79,21 @@ export function PageCta({
           {lines.map((l, i) => (
             <span key={l} className={cn("block", i % 2 === 1 && "text-right")}>
               <motion.span className="inline-block" style={calm ? undefined : { x: i % 2 === 0 ? xA : xB }}>
-                <span className="-mx-[0.2em] -mb-[0.28em] inline-block overflow-hidden px-[0.2em] pb-[0.28em] align-top">
+                {/* in view is read on the mask: a wrapped line pushed fully below it never intersects */}
+                <motion.span
+                  className="-mx-[0.2em] -mb-[0.28em] inline-block overflow-hidden px-[0.2em] pb-[0.28em] align-top"
+                  initial={reduce ? false : "hidden"}
+                  whileInView="shown"
+                  viewport={{ once: true, margin: "0px 0px -4% 0px" }}
+                >
                   <motion.span
                     className="inline-block"
-                    initial={reduce ? false : { y: "110%" }}
-                    whileInView={{ y: "0%" }}
-                    viewport={{ once: true, margin: "0px 0px -4% 0px" }}
+                    variants={{ hidden: { y: "110%" }, shown: { y: "0%" } }}
                     transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: i * 0.08 }}
                   >
                     {accent(l)}
                   </motion.span>
-                </span>
+                </motion.span>
               </motion.span>
             </span>
           ))}
@@ -103,7 +107,7 @@ export function PageCta({
             <Button variant="dark" icon={<ArrowUpRight size={18} />} onClick={() => open(topic)}>
               {primary}
             </Button>
-            <SmartLink href={contact.phoneHref} className="group inline-flex items-center gap-2.5 text-[16px] font-medium text-ink">
+            <SmartLink href={contact.phoneHref} className="group relative inline-flex items-center gap-2.5 text-[16px] font-medium text-ink after:absolute after:-inset-x-2 after:-inset-y-2.5">
               <Phone size={16} aria-hidden />
               <span className="relative">
                 {secondary}

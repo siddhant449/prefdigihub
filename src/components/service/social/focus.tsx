@@ -104,7 +104,7 @@ const fadeTag = (play: boolean, at: number) =>
 
 /** the account avatar used across the scenes */
 function Avatar({ className }: { className?: string }) {
-  return <span className={cn("grid size-6 shrink-0 place-items-center rounded-full bg-brand text-[11px] font-semibold text-white", className)}>Y</span>;
+  return <span className={cn("grid size-6 shrink-0 place-items-center rounded-full bg-brand text-[12px] font-semibold text-white", className)}>Y</span>;
 }
 
 /* 01 Reach: the feed moves, your post lands in front of the right people */
@@ -120,7 +120,7 @@ function ReachScene({ play }: SceneProps) {
             return (
               <div key={k} className={cn("rounded-[9px] border p-2", mine ? "border-brand/40 bg-surface" : "border-line bg-surface/60")}>
                 <div className="flex items-center gap-1.5">
-                  {mine ? <Avatar className="size-5 text-[10px]" /> : <span className="size-5 rounded-full bg-line" />}
+                  {mine ? <Avatar className="size-5 text-[12px]" /> : <span className="size-5 rounded-full bg-line" />}
                   <span className={cn("text-[12px]", mine ? "font-semibold text-ink" : "text-slate")}>{mine ? "@yourbusiness" : "@account"}</span>
                 </div>
                 <div className={cn("mt-1.5 h-9 rounded-[6px]", mine ? "bg-gradient-to-br from-brand to-[#3b9cbb]" : "bg-line")} />
@@ -156,7 +156,7 @@ function EngageScene({ play }: SceneProps) {
     <div className="absolute inset-0 p-4">
       <div className="rounded-[12px] border border-line bg-mist p-2.5">
         <div className="flex items-center gap-1.5">
-          <Avatar className="size-5 text-[10px]" />
+          <Avatar className="size-5 text-[12px]" />
           <span className="text-[12px] font-semibold">@yourbusiness</span>
         </div>
         <div className="mt-2 h-[4.25rem] rounded-[8px] bg-gradient-to-br from-[#a7e3f2] to-brand/70" />
@@ -211,7 +211,7 @@ function TrafficScene({ play }: SceneProps) {
         </div>
         <div className="flex items-center gap-2 px-2.5 py-2">
           <span className="h-1.5 w-1/2 rounded-full bg-ink/20" />
-          <span className="ml-auto rounded-full bg-brand px-2 py-0.5 text-[11px] font-medium text-white">Shop</span>
+          <span className="ml-auto rounded-full bg-brand px-2 py-0.5 text-[12px] font-medium text-white">Shop</span>
         </div>
       </motion.div>
     </div>

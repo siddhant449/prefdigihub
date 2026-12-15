@@ -74,7 +74,7 @@ export function LeadsIntro({ page }: ServicePageProps) {
                   onFocus={() => setActive(i)}
                   onBlur={() => setActive(null)}
                   className={cn(
-                    "ml-0.5 inline-grid size-[max(1.45rem,1.05em)] -translate-y-[0.5em] place-items-center rounded-full align-baseline font-mono text-[max(13px,0.42em)] leading-none transition-colors duration-[250ms]",
+                    "relative ml-0.5 inline-grid size-[max(1.45rem,1.05em)] -translate-y-[0.5em] place-items-center after:absolute after:-inset-1.5 after:rounded-full rounded-full align-baseline font-mono text-[max(13px,0.42em)] leading-none transition-colors duration-[250ms]",
                     active === i ? "bg-brand text-white" : "bg-transparent text-brand ring-1 ring-brand/40",
                   )}
                 >

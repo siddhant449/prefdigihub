@@ -41,7 +41,7 @@ export function AiOfferings({ page }: ServicePageProps) {
         <div className="mt-6 grid gap-6 lg:grid-cols-12">
           <Rise delay={0.15} className="lg:col-span-4 lg:col-start-8">
             <p className="text-[16px] leading-relaxed text-slate">{offerings.body}</p>
-            <a href="#process" className="group mt-4 inline-flex items-center gap-2 text-[15px] font-semibold text-ink">
+            <a href="#process" className="group relative mt-4 inline-flex items-center gap-2 text-[15px] font-semibold text-ink after:absolute after:-inset-x-2 after:-inset-y-3">
               <span className="relative">
                 See how we work
                 <span

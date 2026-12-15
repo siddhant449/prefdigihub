@@ -43,6 +43,8 @@ export function Crumbs({ title, tags, className }: { title: string; tags?: strin
   );
 }
 
+const RISE = { hidden: { y: "110%" }, shown: { y: "0%" } };
+
 /**
  * Masked rise: the content slides up from below its own clip (0.28em of mask
  * padding so descenders never cut). Plays on view, or when `play` turns true.
@@ -63,21 +65,21 @@ export function Mask({
   innerClassName?: string;
 }) {
   const reduce = useSafeReducedMotion();
-  const to = { y: "0%" };
+  // the trigger sits on the mask, not on the risen text: a multi-line block pushed 110% down is
+  // fully clipped by its mask, and a clipped element never counts as in view (phones wrap more lines)
   const trigger =
     play === undefined
-      ? { whileInView: to, viewport: { once: true, margin: "0px 0px -10% 0px" } }
-      : { animate: play ? to : undefined };
+      ? { whileInView: "shown", viewport: { once: true, margin: "0px 0px -10% 0px" } }
+      : { animate: play ? "shown" : undefined };
   return (
-    <span className={cn("-mx-[0.2em] block overflow-hidden px-[0.2em] pb-[0.28em] -mb-[0.28em]", className)}>
-      <motion.span
-        className={cn("block", innerClassName)}
-        initial={reduce ? false : { y: "110%" }}
-        {...trigger}
-        transition={{ duration, ease: expo, delay }}
-      >
+    <motion.span
+      className={cn("-mx-[0.2em] block overflow-hidden px-[0.2em] pb-[0.28em] -mb-[0.28em]", className)}
+      initial={reduce ? false : "hidden"}
+      {...trigger}
+    >
+      <motion.span className={cn("block", innerClassName)} variants={RISE} transition={{ duration, ease: expo, delay }}>
         {children}
       </motion.span>
-    </span>
+    </motion.span>
   );
 }

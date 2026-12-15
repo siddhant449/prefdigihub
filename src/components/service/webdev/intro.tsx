@@ -68,7 +68,7 @@ export function WebIntro({ page }: { page: ServicePage }) {
                     className={cn("transition-colors duration-300", hot === i ? "text-brand" : "text-ink")}
                   >
                     {p.title}
-                    <sup className="ml-0.5 align-super font-mono text-[0.42em] font-medium tracking-normal text-brand">{i + 1}</sup>
+                    <sup className="ml-0.5 align-super font-mono text-[max(12px,0.42em)] font-medium tracking-normal text-brand">{i + 1}</sup>
                   </span>
                   {i < n - 2 ? <span className="text-slate">, </span> : i === n - 2 ? <span className="text-slate"> and </span> : <span className="text-slate">.</span>}
                 </span>

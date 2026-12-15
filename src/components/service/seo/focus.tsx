@@ -114,7 +114,7 @@ function Result({ rank, site, mine }: { rank?: ReactNode; site: string; mine?: b
       )}
     >
       {rank}
-      <span className={cn("grid size-5 shrink-0 place-items-center rounded-full text-[11px] font-semibold", mine ? "bg-brand text-white" : "bg-line text-slate")}>
+      <span className={cn("grid size-5 shrink-0 place-items-center rounded-full text-[12px] font-semibold", mine ? "bg-brand text-white" : "bg-line text-slate")}>
         {site[0].toUpperCase()}
       </span>
       <span className="truncate">{site}</span>

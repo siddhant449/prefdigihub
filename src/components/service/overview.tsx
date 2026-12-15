@@ -115,7 +115,7 @@ export function ServicesChapters() {
                 <Rise delay={0.14}>
                   <SmartLink
                     href={href}
-                    className="group mt-6 inline-flex items-center gap-2.5 text-[15px] font-semibold text-ink transition-colors duration-300 hover:text-brand focus-visible:text-brand"
+                    className="group relative mt-6 inline-flex items-center gap-2.5 text-[15px] font-semibold text-ink after:absolute after:-inset-x-2 after:-inset-y-3 transition-colors duration-300 hover:text-brand focus-visible:text-brand"
                   >
                     Explore {s.title}
                     <ArrowUpRight size={17} aria-hidden className="transition-transform duration-300 group-hover:rotate-45 group-focus-visible:rotate-45" />
@@ -136,7 +136,7 @@ type Scene = { src: string; alt: string; position?: string; card: ReactNode };
 function Site({ host }: { host: string }) {
   return (
     <span className="flex items-center gap-2">
-      <span aria-hidden className="grid size-5 place-items-center rounded-full bg-brand text-[11px] font-semibold text-white">
+      <span aria-hidden className="grid size-5 place-items-center rounded-full bg-brand text-[12px] font-semibold text-white">
         Y
       </span>
       <span className="mono-label text-[12px] text-slate">{host}</span>
@@ -182,7 +182,7 @@ const SCENES: Partial<Record<ServiceKey, Scene>> = {
     card: (
       <span>
         <span className="flex items-center gap-2">
-          <span aria-hidden className="grid size-6 place-items-center rounded-full bg-brand text-[11px] font-semibold text-white">
+          <span aria-hidden className="grid size-6 place-items-center rounded-full bg-brand text-[12px] font-semibold text-white">
             Y
           </span>
           <span className="font-semibold">@yourbusiness</span>

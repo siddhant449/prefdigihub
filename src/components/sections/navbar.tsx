@@ -347,7 +347,7 @@ export function Navbar() {
             transition={{ duration: 0.7, ease: easeOutExpo }}
             data-lenis-prevent
           >
-            <div className="flex-1 overflow-y-auto">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
               <div className="flex items-baseline justify-between">
                 <p className="text-[15px] font-semibold text-ink/60">Services</p>
                 <SmartLink
