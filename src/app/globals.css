@@ -101,7 +101,27 @@ html.lenis, html.lenis body { height: auto; }
 .lenis [data-lenis-prevent] { overscroll-behavior: contain; }
 .lenis.lenis-smooth iframe { pointer-events: none; }
 
+/* AI services film: the grey veil over a scene is wiped away left to right, with a soft edge */
+@property --film-sweep {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@keyframes film-clock { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes film-push { from { transform: scale(1.07); } to { transform: scale(1); } }
+
 @layer utilities {
+  .film-veil {
+    --film-sweep: 0%;
+    mask-image: linear-gradient(100deg, transparent calc(var(--film-sweep) - 24%), #000 var(--film-sweep));
+  }
+  .film-veil-off {
+    --film-sweep: 126%;
+    transition: --film-sweep 1.5s cubic-bezier(0.6, 0, 0.3, 1) 1.9s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .film-veil { display: none; }
+  }
   .container-x {
     width: 100%;
     max-width: var(--container-max);
