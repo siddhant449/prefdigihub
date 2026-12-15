@@ -8,7 +8,6 @@ import { ChapterHead } from "@/components/ui/chapter-head";
 import { cn } from "@/lib/utils";
 import { ease } from "@/lib/motion";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
-import { pad2 } from "@/components/service/parts";
 import { Glow } from "@/components/ui/atmosphere";
 
 /**
@@ -46,7 +45,6 @@ export function AboutTestimonials() {
       />
       <div className="relative container-x">
         <ChapterHead
-          index="05"
           label="In their words"
           note={`${list.length} clients`}
         />
@@ -109,8 +107,8 @@ export function AboutTestimonials() {
         </div>
         <div className="flex items-center justify-between gap-6 pt-5">
           <span className="mono-label text-ink tabular-nums">
-            {pad2(i + 1)}{" "}
-            <span className="text-slate">/ {pad2(list.length)}</span>
+            {i + 1}{" "}
+            <span className="text-slate">/ {list.length}</span>
           </span>
           <div className="flex items-center gap-2">
             {[

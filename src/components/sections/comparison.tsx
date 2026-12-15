@@ -39,7 +39,7 @@ export function Comparison() {
   return (
     <section id="comparison" className="relative scroll-mt-24 bg-mist py-[clamp(5rem,14svh,10rem)] max-md:py-12 text-ink">
       <div className="container-x">
-        <SectionHead index="06" label="The difference" note="Illustrative example" />
+        <SectionHead label="The difference" note="Illustrative example" />
 
         {/* header */}
         <div className="mt-[clamp(2rem,5svh,3.5rem)] max-md:mt-7 grid gap-6 lg:grid-cols-12 lg:items-end">
@@ -56,7 +56,7 @@ export function Comparison() {
             />
           </div>
           <motion.p
-            className="max-w-[26rem] text-[17px] leading-relaxed max-md:text-[16px] text-slate lg:col-span-4 lg:justify-self-end"
+            className="max-w-[26rem] text-[18px] leading-relaxed max-md:text-[16px] text-slate lg:col-span-4 lg:justify-self-end"
             initial={reduce ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: inViewMargin }}
@@ -172,7 +172,6 @@ function Split() {
       {/* side labels: pinned to each side, fading as the handle covers them */}
       <div className="mb-3 flex items-end justify-between gap-4">
         <motion.p style={reduce ? undefined : { opacity: leftLabel }} className="flex items-baseline gap-2.5">
-          <span className="mono-label text-slate">(01)</span>
           <span className="font-display text-[clamp(1.125rem,1.6vw,1.5rem)] leading-tight font-medium tracking-[-0.02em] text-ink">
             Traditional search
           </span>
@@ -180,7 +179,6 @@ function Split() {
         <span className="mono-label hidden text-slate md:inline">Drag to compare</span>
         <motion.p style={reduce ? undefined : { opacity: rightLabel }} className="flex items-baseline gap-2.5 text-right">
           <span className="em-serif text-[clamp(1.25rem,1.8vw,1.75rem)] leading-tight text-brand">AI search visibility</span>
-          <span className="mono-label text-slate">(02)</span>
         </motion.p>
       </div>
 
@@ -254,8 +252,8 @@ function PhoneCompare() {
             onClick={() => setView(t.key)}
             className={
               view === t.key
-                ? "min-h-11 rounded-full bg-ink px-3 text-[15px] font-medium text-on-ink transition-colors"
-                : "min-h-11 rounded-full px-3 text-[15px] font-medium text-slate transition-colors hover:text-ink focus-visible:text-ink"
+                ? "min-h-11 rounded-full bg-ink px-3 text-[16px] font-medium text-on-ink transition-colors"
+                : "min-h-11 rounded-full px-3 text-[16px] font-medium text-slate transition-colors hover:text-ink focus-visible:text-ink"
             }
           >
             {t.label}

@@ -84,7 +84,7 @@ export function PerformanceHero({ service, page }: ServicePageProps) {
           {micro.map((m, i) => (
             <motion.div key={m.label} {...enter(0.45 + i * 0.08)}>
               <p className="mono-label text-brand">{m.label}</p>
-              <p className="mt-2.5 max-w-[22rem] text-[15px] leading-relaxed text-slate">{m.text}</p>
+              <p className="mt-2.5 max-w-[22rem] text-[16px] leading-relaxed text-slate">{m.text}</p>
             </motion.div>
           ))}
           <motion.div {...enter(0.7)} className="flex flex-col items-start gap-3 lg:items-end">

@@ -8,7 +8,6 @@ import type { ServicePageProps } from "../pages/types";
 import { Glow } from "@/components/ui/atmosphere";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { cn } from "@/lib/utils";
-import { pad2 } from "../parts";
 import { WordRise } from "./kit";
 
 /** Each card takes a social format's shape; the row alternates them. */
@@ -42,7 +41,8 @@ const photos = [
 ] as const;
 
 /**
- * Social offerings: a row the reader controls. Every offering is a photo card
+ * Social offerings. On computers: every card at once, four across in three
+ * even rows. On phones and tablets: a row the reader controls. Every offering is a photo card
  * shaped like a social format (9:16, 4:5, 1:1) with its name and promise on a
  * dark scrim. Nothing is tied to the page scroll, so the text is readable at
  * any scroll speed: the row swipes or drags with snap points, the arrows step
@@ -58,6 +58,8 @@ export function SocialOfferings({ page }: ServicePageProps) {
   const [edges, setEdges] = useState({ start: true, end: false });
   const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
   const [dragging, setDragging] = useState(false);
+  // the grid on computers has nothing to scroll
+  const [fits, setFits] = useState(false);
   const n = offerings.items.length;
 
   const cards = useCallback(() => [...(row.current?.querySelectorAll<HTMLElement>("[data-card]") ?? [])], []);
@@ -78,6 +80,7 @@ export function SocialOfferings({ page }: ServicePageProps) {
     setAt(i);
     setProgress(max > 0 ? left / max : 0);
     setEdges({ start: left <= 4, end: left >= max - 4 });
+    setFits(max <= 4);
   }, [cards]);
 
   useEffect(() => {
@@ -104,7 +107,7 @@ export function SocialOfferings({ page }: ServicePageProps) {
 
   // mouse drag (touch and trackpads scroll natively)
   const onDown = (e: ReactPointerEvent<HTMLUListElement>) => {
-    if (e.pointerType !== "mouse" || e.button !== 0 || !row.current) return;
+    if (fits || e.pointerType !== "mouse" || e.button !== 0 || !row.current) return;
     drag.current = { x: e.clientX, left: row.current.scrollLeft, moved: false };
   };
   const onMove = (e: ReactPointerEvent<HTMLUListElement>) => {
@@ -142,10 +145,10 @@ export function SocialOfferings({ page }: ServicePageProps) {
           className="font-display text-[clamp(2.1rem,min(4.2vw,7.5svh),4.5rem)] leading-[1.02] font-medium tracking-[-0.04em]"
         />
         <div className="flex flex-col items-start gap-4 sm:items-end">
-          <p className="max-w-[22rem] text-[16px] leading-relaxed text-slate sm:text-right">{offerings.body}</p>
-          <div className="flex items-center gap-4">
+          <p className="max-w-[22rem] text-[17px] leading-relaxed text-slate sm:text-right">{offerings.body}</p>
+          <div className="flex items-center gap-4 laptop:hidden">
             <p className="mono-label text-ink tabular-nums" aria-live="polite">
-              {pad2(at + 1)} / {pad2(n)}
+              {at + 1} / {n}
             </p>
             <div className="flex gap-2">
               <StepButton label="Previous offering" disabled={edges.start} onClick={() => step(-1)}>
@@ -161,15 +164,16 @@ export function SocialOfferings({ page }: ServicePageProps) {
 
       <ul
         ref={row}
-        tabIndex={0}
-        aria-label={`${offerings.label}: ${n} offerings, scroll sideways`}
+        tabIndex={fits ? undefined : 0}
+        aria-label={`${offerings.label}: ${n} offerings${fits ? "" : ", scroll sideways"}`}
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}
         onPointerCancel={onUp}
         className={cn(
           "relative mt-[clamp(1.75rem,5svh,3rem)] max-md:mt-6 flex gap-[clamp(0.9rem,1.6vw,1.5rem)] overflow-x-auto px-[var(--container-pad)] pb-2 [--tile-h:clamp(23rem,55svh,34rem)] [scroll-padding-inline:var(--container-pad)] [scrollbar-width:none] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand [&::-webkit-scrollbar]:hidden",
-          dragging ? "cursor-grabbing snap-none select-none" : "snap-x snap-mandatory md:cursor-grab",
+          "laptop:grid laptop:auto-rows-fr laptop:grid-cols-4 laptop:overflow-visible laptop:px-[max(var(--container-pad),calc((100%-var(--container-max))/2+var(--container-pad)))] laptop:pb-0",
+          dragging ? "cursor-grabbing snap-none select-none" : "snap-x snap-mandatory md:cursor-grab laptop:cursor-auto laptop:snap-none",
         )}
       >
         {offerings.items.map((it, i) => {
@@ -183,8 +187,8 @@ export function SocialOfferings({ page }: ServicePageProps) {
               initial={reduce ? false : { clipPath: "inset(100% 0% 0% 0% round 22px)" }}
               whileInView={{ clipPath: "inset(0% 0% 0% 0% round 22px)" }}
               viewport={{ once: true, margin: "0px 0px -8% 0px" }}
-              transition={{ duration: 0.9, ease: [0.52, 0, 0, 1], delay: Math.min(i, 4) * 0.08 }}
-              className="group relative h-[var(--tile-h)] w-[calc(var(--tile-h)*var(--w))] max-w-[84vw] min-w-[16rem] shrink-0 snap-start overflow-hidden rounded-[22px] bg-navy text-white"
+              transition={{ duration: 0.9, ease: [0.52, 0, 0, 1], delay: (i % 4) * 0.08 }}
+              className="group relative h-[var(--tile-h)] w-[calc(var(--tile-h)*var(--w))] max-w-[84vw] min-w-[16rem] shrink-0 snap-start overflow-hidden rounded-[22px] bg-navy text-white laptop:h-auto laptop:min-h-[clamp(19rem,44svh,25rem)] laptop:w-auto laptop:max-w-none laptop:min-w-0"
             >
               {/* cards are at most 34rem tall, so next/image serves a right-sized AVIF/WebP instead of the full file */}
               <Image
@@ -201,14 +205,14 @@ export function SocialOfferings({ page }: ServicePageProps) {
               <div aria-hidden className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/55 to-transparent" />
               <div aria-hidden className="absolute inset-x-0 bottom-0 h-[72%] bg-gradient-to-t from-[#060d1f] via-[#060d1f]/80 to-transparent" />
 
-              <div className="relative flex h-full flex-col justify-between p-[clamp(1.1rem,1.6vw,1.6rem)]">
-                <div className="mono-label flex items-baseline justify-between gap-4 text-white/90">
-                  <span className="tabular-nums">{pad2(i + 1)}</span>
-                  <span className="rounded-full bg-black/45 px-2.5 py-1">{s.ratio}</span>
+              <div className="relative flex h-full flex-col justify-between gap-16 p-[clamp(1.1rem,1.6vw,1.6rem)]">
+                <div className="mono-label flex items-baseline justify-end text-white/90">
+                  {/* the format belongs to the shaped cards; in the even grid it would be wrong */}
+                  <span className="rounded-full bg-black/45 px-2.5 py-1 laptop:hidden">{s.ratio}</span>
                 </div>
                 <div>
                   <h3 className="font-display text-[clamp(1.35rem,1.75vw,1.7rem)] leading-[1.08] font-medium tracking-[-0.03em]">{it.label}</h3>
-                  <p className="mt-2 text-[15px] leading-snug text-white/85">{it.text}</p>
+                  <p className="mt-2 text-[16px] leading-snug text-white/85">{it.text}</p>
                 </div>
               </div>
             </motion.li>
@@ -216,7 +220,7 @@ export function SocialOfferings({ page }: ServicePageProps) {
         })}
       </ul>
 
-      <div className="relative container-x mt-[clamp(1.25rem,3svh,2rem)]">
+      <div className="relative container-x mt-[clamp(1.25rem,3svh,2rem)] laptop:hidden">
         <div aria-hidden className="h-px w-full bg-line">
           <div
             className="h-px w-full origin-left bg-ink transition-transform duration-300 ease-out"

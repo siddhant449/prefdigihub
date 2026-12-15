@@ -17,7 +17,7 @@ export function AboutStats() {
       <Glow tone="ice" className="-right-[14vw] -bottom-[24vw] size-[52vw]" />
       <Glow tone="brand" className="-top-[18vw] -left-[16vw] size-[40vw]" drift={50} />
       <div className="relative container-x">
-        <ChapterHead index="02" label="By the numbers" note="Published results" />
+        <ChapterHead label="By the numbers" note="Published results" />
         <dl className="mt-[clamp(2rem,6svh,3.5rem)] max-md:mt-7 grid gap-y-10 max-md:gap-y-6 md:grid-cols-3">
           {about.stats.map((s, i) => (
             <Rise

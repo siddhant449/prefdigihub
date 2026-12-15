@@ -8,7 +8,7 @@ import { ChapterHead } from "@/components/ui/chapter-head";
 import { useCalmMotion } from "@/components/ui/use-calm-motion";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { cn } from "@/lib/utils";
-import { Heading, Rise, pad2 } from "../parts";
+import { Heading, Rise } from "../parts";
 import { Glow } from "@/components/ui/atmosphere";
 
 /**
@@ -100,12 +100,12 @@ export function EmailProgramsSignature({ page }: { page: ServicePage }) {
       <Glow tone="brand" className="top-[30%] -right-[24vw] size-[58vw]" />
       <Glow tone="ice" className="bottom-[4vw] -left-[18vw] size-[44vw]" drift={50} />
       <div className="relative container-x">
-        <ChapterHead index="03" label={sig.label} note={`${sig.items.length} programs`} />
+        <ChapterHead label={sig.label} note={`${sig.items.length} programs`} />
 
         <div className="mt-[clamp(2rem,6svh,4rem)] max-md:mt-7 grid gap-6 lg:grid-cols-12 lg:items-end">
           <Heading lines={sig.lines} className="lg:col-span-7" />
           <Rise delay={0.2} className="lg:col-span-4 lg:col-start-9">
-            <p className="max-w-[26rem] text-[17px] leading-relaxed max-md:text-[16px] text-slate">{sig.body}</p>
+            <p className="max-w-[26rem] text-[18px] leading-relaxed max-md:text-[16px] text-slate">{sig.body}</p>
           </Rise>
         </div>
 
@@ -205,7 +205,7 @@ function Stage({ sig }: { sig: Sig }) {
                         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                         className="block overflow-hidden"
                       >
-                        <span className="block max-w-[26rem] pt-2 text-[16px] leading-relaxed text-slate">{it.text}</span>
+                        <span className="block max-w-[26rem] pt-2 text-[17px] leading-relaxed text-slate">{it.text}</span>
                       </motion.span>
                     )}
                   </AnimatePresence>
@@ -249,7 +249,7 @@ function Ring({ on, progress, paused, index }: { on: boolean; progress: MotionVa
         )}
         {on && paused && <circle cx="20" cy="20" r="18" fill="none" strokeWidth="1.75" className="stroke-brand" />}
       </svg>
-      <span className={cn("mono-label tabular-nums transition-colors duration-300", on ? "text-brand" : "text-slate")}>{pad2(index + 1)}</span>
+      <span className={cn("mono-label tabular-nums transition-colors duration-300", on ? "text-brand" : "text-slate")}>{index + 1}</span>
     </span>
   );
 }
@@ -344,16 +344,16 @@ function Sequence({ seq, outcome, beat, reduce }: { seq: Seq; outcome: string; b
                   isIn ? "border-line bg-mist" : "border-transparent bg-mist/60",
                 )}
               >
-                <span aria-hidden className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-full bg-brand font-display text-[14px] font-semibold text-white">
+                <span aria-hidden className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-full bg-brand font-display text-[15px] font-semibold text-white">
                   Y
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-baseline justify-between gap-x-3">
-                    <span className="text-[14px] font-semibold text-ink">Your Business</span>
+                    <span className="text-[15px] font-semibold text-ink">Your Business</span>
                     <span className="mono-label text-slate">{m.day}</span>
                   </span>
-                  <span className="mt-1 block truncate text-[16px] font-semibold tracking-[-0.01em] text-ink">{m.subject}</span>
-                  <span className="mt-0.5 block truncate text-[15px] text-slate">{m.preview}</span>
+                  <span className="mt-1 block truncate text-[17px] font-semibold tracking-[-0.01em] text-ink">{m.subject}</span>
+                  <span className="mt-0.5 block truncate text-[16px] text-slate">{m.preview}</span>
                 </span>
                 <span
                   className={cn(
@@ -406,10 +406,9 @@ function Stacked({ sig }: { sig: Sig }) {
           <li key={it.title} className="border-t border-line py-7 last:border-b max-md:rounded-[20px] max-md:border max-md:bg-surface max-md:p-4">
             <Rise>
               <p className="flex items-baseline gap-3">
-                <span className="mono-label text-brand tabular-nums">{pad2(i + 1)}</span>
                 <span className="font-display text-[clamp(1.4rem,6vw,1.75rem)] leading-[1.1] font-medium tracking-[-0.03em]">{it.title}</span>
               </p>
-              <p className="mt-2 text-[16px] leading-relaxed text-slate max-md:min-h-[4.2rem] max-md:text-[15px] max-md:leading-normal">{it.text}</p>
+              <p className="mt-2 text-[17px] leading-relaxed text-slate max-md:min-h-[4.2rem] max-md:text-[16px] max-md:leading-normal">{it.text}</p>
               <p className="mono-label mt-4 flex items-center gap-1.5 text-brand">
                 <Zap size={13} strokeWidth={2.2} aria-hidden />
                 {seq.trigger}
@@ -418,11 +417,11 @@ function Stacked({ sig }: { sig: Sig }) {
                 {seq.mails.map((m) => (
                   <li key={m.subject} className="flex items-baseline gap-3 rounded-[14px] bg-surface px-4 py-3 max-md:bg-mist max-md:px-3 max-md:py-2.5">
                     <span className="mono-label w-[4.5rem] shrink-0 text-slate max-md:w-12">{m.day}</span>
-                    <span className="text-[15px] font-semibold text-ink">{m.subject}</span>
+                    <span className="text-[16px] font-semibold text-ink">{m.subject}</span>
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 text-[16px] text-ink">
+              <p className="mt-3 text-[17px] text-ink">
                 <span className="em-serif text-[1.2em] text-brand">{outcomeWord(sig, i)}</span>
                 <span className="text-slate">, {seq.outcome.toLowerCase()}</span>
               </p>

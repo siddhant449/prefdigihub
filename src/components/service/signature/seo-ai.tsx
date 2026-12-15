@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { useDarkZone } from "@/lib/page-theme";
 import { cn } from "@/lib/utils";
 import { useCalmMotion } from "@/components/ui/use-calm-motion";
-import { Heading, Rise, pad2 } from "../parts";
+import { Heading, Rise } from "../parts";
 
 /**
  * SEO signature: the one navy chapter of the page. Four search surfaces in
@@ -33,13 +33,13 @@ export function SeoAiSignature({ page }: { page: ServicePage }) {
         }}
       />
       <div className="container-x relative">
-        <ChapterHead index="03" label={sig.label} note="Google and AI search" tone="dark" />
+        <ChapterHead label={sig.label} note="Google and AI search" tone="dark" />
 
         <div className="mt-[clamp(2rem,6svh,4rem)] max-md:mt-7 grid gap-12 max-md:gap-6 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6">
             <Heading lines={sig.lines} accentClass="em-serif text-ice" className="text-[clamp(2.1rem,min(4vw,7.5svh),4.5rem)]" />
             <Rise delay={0.15}>
-              <p className="mt-6 max-w-[34rem] text-[17px] leading-relaxed max-md:text-[16px] text-white/75">{sig.body}</p>
+              <p className="mt-6 max-w-[34rem] text-[18px] leading-relaxed max-md:text-[16px] text-white/75">{sig.body}</p>
             </Rise>
             {sig.link && (
               <Rise delay={0.25} className="mt-8 max-md:mt-6">
@@ -58,11 +58,10 @@ export function SeoAiSignature({ page }: { page: ServicePage }) {
           {sig.items.map((it, i) => (
             <li key={it.title} className="border-t border-white/20 pt-5 max-sm:pt-3">
               <Rise delay={0.08 * i}>
-                <span className="mono-label text-ice">{pad2(i + 1)}</span>
-                <h3 className="mt-3 max-sm:mt-1 max-sm:text-[1.125rem] font-display text-[clamp(1.25rem,1.6vw,1.5rem)] leading-[1.15] font-medium tracking-[-0.02em]">
+                <h3 className="max-sm:text-[1.125rem] font-display text-[clamp(1.25rem,1.6vw,1.5rem)] leading-[1.15] font-medium tracking-[-0.02em]">
                   {it.title}
                 </h3>
-                <p className="mt-2.5 text-[15px] leading-relaxed text-white/75 max-sm:mt-1 max-sm:leading-snug">{it.text}</p>
+                <p className="mt-2.5 text-[16px] leading-relaxed text-white/75 max-sm:mt-1 max-sm:leading-snug">{it.text}</p>
               </Rise>
             </li>
           ))}
@@ -101,7 +100,7 @@ function Surfaces({ surfaces }: { surfaces: string[] }) {
             <span
               className={cn(
                 "font-display text-[clamp(1.75rem,3.1vw,3rem)] max-md:text-[1.5rem] leading-none font-medium tracking-[-0.04em] transition-colors duration-700",
-                lit ? "text-white" : "text-white/40",
+                lit ? "text-white" : "text-white/65",
               )}
             >
               {name}
@@ -109,7 +108,7 @@ function Surfaces({ surfaces }: { surfaces: string[] }) {
             <span
               className={cn(
                 "mono-label transition-[color,transform] duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] sm:text-right",
-                lit ? "translate-x-0 text-ice" : "translate-x-1 text-white/55",
+                lit ? "translate-x-0 text-ice" : "translate-x-1 text-white/75",
               )}
             >
               {how}

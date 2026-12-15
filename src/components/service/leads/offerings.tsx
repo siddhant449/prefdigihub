@@ -31,7 +31,7 @@ export function LeadsOfferings({ page }: ServicePageProps) {
             lines={offerings.lines}
             className="text-[clamp(2.75rem,min(7vw,12svh),7.5rem)] leading-[0.95] tracking-[-0.05em] lg:col-span-9"
           />
-          <p className="max-w-[24rem] text-[16px] leading-relaxed text-slate lg:col-span-3 lg:justify-self-end">{offerings.body}</p>
+          <p className="max-w-[24rem] text-[17px] leading-relaxed text-slate lg:col-span-3 lg:justify-self-end">{offerings.body}</p>
         </div>
 
         <PhoneList items={offerings.items} className="mt-6" />
@@ -81,9 +81,6 @@ function Block({ item, n, last }: { item: ServicePageProps["page"]["offerings"][
         >
           {item.label}
         </motion.h3>
-        <span aria-hidden className="font-mono text-[13px] text-slate">
-          {String(n).padStart(2, "0")}
-        </span>
       </div>
       <motion.span
         aria-hidden
@@ -103,7 +100,7 @@ function Block({ item, n, last }: { item: ServicePageProps["page"]["offerings"][
       <motion.p
         variants={{ hidden: { opacity: 0 }, shown: { opacity: 1 } }}
         transition={{ duration: 0.6, delay: 0.4 }}
-        className="mt-3 max-w-[32rem] text-[15px] leading-relaxed text-slate"
+        className="mt-3 max-w-[32rem] text-[16px] leading-relaxed text-slate"
       >
         {item.text}
       </motion.p>

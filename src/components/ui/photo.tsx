@@ -112,7 +112,7 @@ export function LiveCard({
     };
   }, [still, inView, hold, delay]);
 
-  const card = "rounded-[14px] border border-line bg-surface/95 px-3.5 py-2.5 text-[13px] leading-snug text-ink shadow-[0_12px_32px_-12px_rgba(11,18,32,0.35)]";
+  const card = "rounded-[14px] border border-line bg-surface/95 px-3.5 py-2.5 text-[14px] leading-snug text-ink shadow-[0_12px_32px_-12px_rgba(11,18,32,0.35)]";
 
   return (
     <div ref={ref} className={cn("absolute", className)}>

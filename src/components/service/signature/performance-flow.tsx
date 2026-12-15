@@ -8,7 +8,7 @@ import { ChapterHead } from "@/components/ui/chapter-head";
 import { useDarkZone } from "@/lib/page-theme";
 import { cn } from "@/lib/utils";
 import { useCalmMotion } from "@/components/ui/use-calm-motion";
-import { Heading, Rise, pad2 } from "../parts";
+import { Heading, Rise } from "../parts";
 
 /**
  * Performance signature, the page's navy chapter: spend followed to outcome.
@@ -47,12 +47,12 @@ export function PerformanceFlowSignature({ page }: { page: ServicePage }) {
   return (
     <section ref={ref} data-surface="dark" className="relative overflow-hidden bg-navy py-[clamp(4.5rem,13svh,8.5rem)] max-md:py-12 text-white">
       <div className="container-x relative">
-        <ChapterHead index="03" label={sig.label} note={`${n} stages, one loop`} tone="dark" />
+        <ChapterHead label={sig.label} note={`${n} stages, one loop`} tone="dark" />
 
         <div className="mt-[clamp(2rem,6svh,4rem)] max-md:mt-7 grid gap-8 max-md:gap-6 lg:grid-cols-12 lg:items-end">
           <Heading lines={sig.lines} accentClass="em-serif text-ice" className="text-[clamp(2.4rem,min(4.6vw,8svh),5rem)] lg:col-span-7" />
           <Rise delay={0.15} className="lg:col-span-5 lg:justify-self-end">
-            <p className="max-w-[28rem] text-[17px] leading-relaxed max-md:text-[16px] text-white/75">{sig.body}</p>
+            <p className="max-w-[28rem] text-[18px] leading-relaxed max-md:text-[16px] text-white/75">{sig.body}</p>
           </Rise>
         </div>
 
@@ -60,8 +60,8 @@ export function PerformanceFlowSignature({ page }: { page: ServicePage }) {
           {/* stage numbers + titles over each segment */}
           <ol className="grid grid-cols-5 gap-3" aria-label="From spend to outcomes">
             {stages.map((s, i) => (
-              <li key={s.title} className={cn("transition-colors duration-500", i < lit ? "text-white" : "text-white/45")}>
-                <span className={cn("mono-label transition-colors duration-500", i < lit ? "text-ice" : "text-white/55")}>{pad2(i + 1)}</span>
+              <li key={s.title} className={cn("transition-colors duration-500", i < lit ? "text-white" : "text-white/70")}>
+                <span className={cn("mono-label transition-colors duration-500", i < lit ? "text-ice" : "text-white/75")}>{i + 1}</span>
                 <h3 className="mt-2 hidden font-display text-[clamp(1.25rem,1.9vw,1.75rem)] leading-[1.1] font-medium tracking-[-0.03em] lg:block">
                   {s.title}
                 </h3>
@@ -117,12 +117,12 @@ export function PerformanceFlowSignature({ page }: { page: ServicePage }) {
             {stages.map((s, i) => (
               <li key={s.title} className="border-t border-white/15 pt-4 max-sm:pt-3 max-sm:last:odd:col-span-2 lg:border-t-0 lg:pt-0">
                 <Rise delay={0.06 * i}>
-                  <span className="mono-label text-ice">{sig.tokens?.[i] ?? pad2(i + 1)}</span>
+                  <span className="mono-label text-ice">{sig.tokens?.[i] ?? i + 1}</span>
                   <h3 className="mt-2 font-display text-[1.25rem] leading-[1.15] font-medium tracking-[-0.02em] lg:hidden">
-                    <span className="mr-2 text-white/55">{pad2(i + 1)}</span>
+                    <span className="mr-2 text-white/75">{i + 1}</span>
                     {s.title}
                   </h3>
-                  <p className="mt-2 max-w-[16rem] text-[15px] leading-relaxed text-white/70 max-sm:mt-1 max-sm:leading-snug">{s.text}</p>
+                  <p className="mt-2 max-w-[16rem] text-[16px] leading-relaxed text-white/70 max-sm:mt-1 max-sm:leading-snug">{s.text}</p>
                 </Rise>
               </li>
             ))}

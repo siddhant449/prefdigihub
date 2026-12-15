@@ -7,7 +7,6 @@ import { useCalmMotion, useCalmValue } from "@/components/ui/use-calm-motion";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { accent } from "@/components/ui/text/accent";
 import { cn } from "@/lib/utils";
-import { pad2 } from "../parts";
 import { Mask } from "../email/kit";
 import { Columns, Glow } from "@/components/ui/atmosphere";
 
@@ -56,7 +55,7 @@ export function WebProcess({ page }: { page: ServicePage }) {
                 </Mask>
               ))}
             </h2>
-            <p className="mt-5 max-w-[24rem] text-[16px] leading-relaxed text-slate">{p.body}</p>
+            <p className="mt-5 max-w-[24rem] text-[17px] leading-relaxed text-slate">{p.body}</p>
           </div>
           <ol className="contents">
           {p.steps.map((s, i) => (
@@ -72,16 +71,15 @@ export function WebProcess({ page }: { page: ServicePage }) {
               }}
             >
               <p className="flex items-baseline gap-3 max-md:hidden">
-                <span className="em-serif text-[clamp(2.5rem,3.6vw,3.5rem)] leading-none text-brand">{pad2(i + 1)}</span>
-                <span className="mono-label text-slate">Step {i + 1}</span>
+                <span className="em-serif text-[clamp(2.5rem,3.6vw,3.5rem)] leading-none text-brand">{i + 1}</span>
               </p>
               <h3 className="mt-4 font-display text-[clamp(1.4rem,1.9vw,1.85rem)] leading-[1.1] font-medium tracking-[-0.03em] max-md:mt-0 max-md:text-[1.25rem]">
                 <span aria-hidden className="em-serif absolute top-0 left-0 text-[2rem] leading-[0.8] text-brand md:hidden">
-                  {pad2(i + 1)}
+                  {i + 1}
                 </span>
                 {s.title}
               </h3>
-              <p className="mt-3 max-md:mt-1 max-md:max-w-none max-md:text-[15px] max-w-[22rem] text-[clamp(1rem,1.2vw,1.15rem)] leading-[1.55] text-slate">{s.text}</p>
+              <p className="mt-3 max-md:mt-1 max-md:max-w-none max-md:text-[16px] max-w-[22rem] text-[clamp(1rem,1.2vw,1.15rem)] leading-[1.55] text-slate">{s.text}</p>
             </motion.li>
           ))}
           </ol>

@@ -64,4 +64,3 @@ export function DrawLine({ className, delay = 0 }: { className?: string; delay?:
   );
 }
 
-export const pad2 = (n: number) => String(n).padStart(2, "0");

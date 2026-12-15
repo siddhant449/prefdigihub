@@ -2,6 +2,8 @@
 
 /* night: variant for the few hand-tuned colours (html.night, outside dark surfaces) */
 @custom-variant night (&:where(.night *):not(:where([data-surface="dark"] *, .keep-light *)));
+/* a computer, not a tablet: wide enough and driven by a mouse or trackpad (covers narrow or zoomed laptop windows) */
+@custom-variant laptop (@media ((min-width: 860px) and (hover: hover) and (pointer: fine)) or (min-width: 1280px));
 
 /*
   Pref Digi Hub v2: "Clear Signal"  (spec: docs/v2-design.md)
@@ -134,13 +136,17 @@ html.lenis, html.lenis body { height: auto; }
     font-weight: 400;
     letter-spacing: -0.02em;
   }
-  /* Micro-labels: "(01) Services", data, captions */
+  /* Micro-labels: section names, data, captions */
   .mono-label {
     font-family: var(--font-mono);
     font-size: 14px;
     font-weight: 500;
     letter-spacing: 0.05em;
     text-transform: uppercase;
+  }
+  /* big monitors sit further away */
+  @media (min-width: 1600px) {
+    .mono-label { font-size: 15px; }
   }
   .no-scrollbar { scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }

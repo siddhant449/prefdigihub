@@ -2,26 +2,23 @@
 
 import { motion, useInView } from "motion/react";
 import { useRef, type ReactNode } from "react";
-import { Scramble } from "@/components/motion/scramble";
 import { cn } from "@/lib/utils";
 import { useHydrated } from "@/lib/use-hydrated";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 /**
  * v3 section head (Signal-A / Polpharma ledger style):
- *   (02) SERVICES ........................................ SEVEN DISCIPLINES
+ *   SERVICES ............................................. SEVEN DISCIPLINES
  *   ───────────────────────────────────────────────────────────────────────── (rule draws in)
- * Mono micro-labels, the index decodes on view, the hairline draws with
+ * Mono micro-labels without chapter numbers; the hairline draws with
  * clip-path (1s, power3.out) when it reaches 85% of the viewport.
  */
 export function SectionHead({
-  index,
   label,
   note,
   tone = "light",
   className,
 }: {
-  index?: string;
   label: string;
   note?: ReactNode;
   tone?: "light" | "dark";
@@ -36,14 +33,7 @@ export function SectionHead({
   return (
     <div ref={ref} className={cn("relative", className)}>
       <div className={cn("mono-label flex items-baseline justify-between gap-6 pb-3", dark ? "text-ice" : "text-slate")}>
-        <span className="flex items-baseline gap-3">
-          {index && (
-            <span className={dark ? "text-white" : "text-ink"}>
-              (<Scramble text={index} trigger="view" duration={600} />)
-            </span>
-          )}
-          <span>{label}</span>
-        </span>
+        <span>{label}</span>
         {note && <span className="hidden text-right sm:block">{note}</span>}
       </div>
       <motion.div

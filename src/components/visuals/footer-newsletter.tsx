@@ -12,10 +12,10 @@ export function FooterNewsletter() {
   return (
     <div className="grid gap-8 max-md:gap-5 lg:grid-cols-[1.1fr_1fr] lg:items-end">
       <div>
-        <p className="mono-label text-white/60">(Newsletter) Monthly, no spam</p>
+        <p className="mono-label text-white/75">Monthly newsletter, no spam</p>
         <h3 className="mt-4 max-w-[20ch] text-[clamp(1.75rem,3vw,2.75rem)] max-md:mt-3 max-md:max-w-none max-md:text-[1.5rem] leading-[1.05] tracking-[-0.035em] text-white">
           Get <span className="em-serif text-ice">growth insights</span>
-          <span className="block text-white/60">and the occasional audit offer, straight to your inbox.</span>
+          <span className="block text-white/75">and the occasional audit offer, straight to your inbox.</span>
         </h3>
       </div>
 
@@ -41,7 +41,7 @@ export function FooterNewsletter() {
                 required
                 autoComplete="email"
                 placeholder="you@company.com"
-                className="min-w-0 flex-1 self-stretch bg-transparent text-[16px] text-white outline-none placeholder:text-white/60"
+                className="min-w-0 flex-1 self-stretch bg-transparent text-[16px] text-white outline-none placeholder:text-white/75"
               />
               <button
                 type="submit"

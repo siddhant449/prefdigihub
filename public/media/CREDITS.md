@@ -49,3 +49,10 @@ Videos were trimmed, muted and re-encoded; photos resized to WebP.
 | story-sweetsour.webp (home story: profile photo, sweet and sour bowl) | https://www.pexels.com/photo/close-up-photo-of-food-in-black-bowl-11161331/ | Pexels contributor (see page) |
 | story-interior.webp (home story: inside the restaurant, behind the opening door) | https://www.pexels.com/photo/stylish-asian-restaurant-interior-with-lanterns-30669257/ | Pexels contributor (see page) |
 | story-eating.webp (home story: enjoying the noodles) | https://www.pexels.com/photo/person-holding-a-bowl-of-noodles-8108073/ | MART PRODUCTION |
+| engine-reel.mp4, engine-short.mp4 and posters (Social content engine: filling dumplings, steamers; two crossfaded loops from one clip, 540x960) | https://www.pexels.com/video/people-making-dumplings-7361168/ | Angela Roma |
+| engine-chef.webp (Social content engine: LinkedIn post) | https://www.pexels.com/photo/photo-of-a-chef-in-a-restaurant-kitchen-with-bamboo-steamers-on-a-table-8093541/ | Pexels contributor (see page) |
+| engine-plate.webp (Social content engine: Story) | https://www.pexels.com/photo/a-person-holding-a-chopsticks-while-preparing-food-on-ceramic-plate-8093861/ | Pexels contributor (see page) |
+| engine-fold.webp (Social content engine: the idea, carousel cover) | https://www.pexels.com/photo/hands-forming-dough-for-dumplings-8093299/ | Pexels contributor (see page) |
+| engine-dough.webp (Social content engine: carousel slide 2) | https://www.pexels.com/photo/hands-forming-dough-for-dumplings-8093581/ | Pexels contributor (see page) |
+| engine-fill.webp (Social content engine: carousel slide 3) | https://www.pexels.com/photo/chef-making-a-dumpling-8093623/ | Pexels contributor (see page) |
+| engine-steam.webp (Social content engine: carousel slide 4) | https://www.pexels.com/photo/steamed-dim-sum-dumplings-in-bamboo-basket-32393812/ | Pexels contributor (see page) |

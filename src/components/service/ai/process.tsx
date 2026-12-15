@@ -6,7 +6,7 @@ import type { ServicePageProps } from "../pages/types";
 import { useCalmMotion } from "@/components/ui/use-calm-motion";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { cn } from "@/lib/utils";
-import { Heading, Rise, pad2 } from "../parts";
+import { Heading, Rise } from "../parts";
 import { Glow } from "@/components/ui/atmosphere";
 
 /** seconds for the signal to climb the whole stair once */
@@ -115,12 +115,12 @@ export function AiProcess({ page }: ServicePageProps) {
           <div className={cn(!calm && "lg:col-span-3 lg:col-start-1 lg:row-start-1 lg:self-start")}>
             <Rise>
               <p className="mono-label text-slate">
-                <span className="text-brand">04</span>&nbsp;&nbsp;{p.label}
+                {p.label}
               </p>
             </Rise>
             <Heading lines={p.lines} className="mt-5 text-[clamp(2rem,min(3.4vw,6.5svh),3.6rem)] leading-[1.04] tracking-[-0.035em]" />
             <Rise delay={0.15}>
-              <p className="mt-4 max-w-[26rem] text-[16px] leading-relaxed text-slate">{p.body}</p>
+              <p className="mt-4 max-w-[26rem] text-[17px] leading-relaxed text-slate">{p.body}</p>
             </Rise>
           </div>
 
@@ -195,7 +195,7 @@ function Step({
     >
       <Rise delay={0.06 * i} className={cn("pt-5", !stair && "border-t border-ink/20", stair && "max-lg:border-t max-lg:border-ink/20 lg:pr-2 lg:pl-4")}>
         <p className="flex items-baseline gap-3">
-          <span className="mono-label text-[13px] text-brand tabular-nums">{pad2(i + 1)}</span>
+          <span className="mono-label text-brand tabular-nums">{i + 1}</span>
           <span
             className={cn(
               "font-display text-[clamp(1.35rem,1.9vw,2.1rem)] leading-[1.08] font-medium tracking-[-0.03em] transition-colors duration-500",
@@ -205,7 +205,7 @@ function Step({
             {title}
           </span>
         </p>
-        <p className="mt-2.5 text-[15px] leading-relaxed text-slate">{text}</p>
+        <p className="mt-2.5 text-[16px] leading-relaxed text-slate">{text}</p>
       </Rise>
     </li>
   );

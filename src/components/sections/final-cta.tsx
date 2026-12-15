@@ -31,7 +31,7 @@ const rise = (delay: number) => ({
   transition: { duration: dur.md, ease: ease.out, delay },
 });
 
-export function FinalCta({ index = "07" }: { index?: string }) {
+export function FinalCta() {
   const ref = useRef<HTMLElement>(null);
 
   return (
@@ -39,7 +39,7 @@ export function FinalCta({ index = "07" }: { index?: string }) {
     // case cards, the close is pure type on the page (Signal-A / Bulletproof)
     <section id="contact" ref={ref} className="relative bg-mist py-[clamp(5rem,14svh,10rem)] max-md:py-12 text-ink">
       <div className="container-x flex flex-col gap-[clamp(2rem,6svh,3.5rem)] max-md:gap-7">
-        <SectionHead index={index} label="Get started" note="Free search visibility check" />
+        <SectionHead label="Get started" note="Free search visibility check" />
 
         {/* editorial statement: staggered lines (left, right, indented), grotesk mixed with serif italic */}
         <LineReveal
@@ -65,7 +65,7 @@ export function FinalCta({ index = "07" }: { index?: string }) {
           </motion.div>
 
           <div className="lg:col-span-4 lg:col-start-9">
-            <motion.p {...rise(0.35)} className="max-w-[42ch] text-[17px] leading-relaxed max-md:text-[16px] text-slate">
+            <motion.p {...rise(0.35)} className="max-w-[42ch] text-[18px] leading-relaxed max-md:text-[16px] text-slate">
               Find out how visible your business really is across Google, AI search, and the platforms influencing
               your next customer.
             </motion.p>
@@ -158,7 +158,7 @@ function VisibilityCheck() {
           <ArrowRight size={22} />
         </button>
       </form>
-      <p id={hintId} aria-live="polite" className="mt-2 min-h-[1.25rem] pl-6 text-[14px] text-brand">
+      <p id={hintId} aria-live="polite" className="mt-2 min-h-[1.25rem] pl-6 text-[15px] text-brand">
         {hint}
       </p>
 
@@ -173,7 +173,7 @@ function VisibilityCheck() {
             transition={{ duration: 0.5, ease: ease.out }}
             aria-live="polite"
           >
-            <p className="flex min-w-0 items-baseline gap-3 text-[15px] text-slate">
+            <p className="flex min-w-0 items-baseline gap-3 text-[16px] text-slate">
               <span className="mono-label shrink-0 text-brand">Quick look</span>
               <span className="truncate font-semibold text-ink">&ldquo;{query}&rdquo;</span>
             </p>
@@ -196,7 +196,7 @@ function VisibilityCheck() {
                       )}
                       {p.name}
                     </span>
-                    <span className="truncate text-right text-[14px] text-slate">{ok ? p.ready : "Scanning"}</span>
+                    <span className="truncate text-right text-[15px] text-slate">{ok ? p.ready : "Scanning"}</span>
                   </li>
                 );
               })}
@@ -207,7 +207,7 @@ function VisibilityCheck() {
                 phase === "done" ? "opacity-100" : "pointer-events-none opacity-0",
               )}
             >
-              <p className="text-[15px] text-ink">A quick scan can&rsquo;t tell you enough. Let&rsquo;s check this properly.</p>
+              <p className="text-[16px] text-ink">A quick scan can&rsquo;t tell you enough. Let&rsquo;s check this properly.</p>
               <div className="flex flex-wrap items-center gap-2">
                 <Button
                   variant="dark"
@@ -221,7 +221,7 @@ function VisibilityCheck() {
                   type="button"
                   onClick={reset}
                   tabIndex={phase === "done" ? 0 : -1}
-                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[14px] text-slate underline decoration-ink/30 underline-offset-4 transition-colors hover:text-brand focus-visible:text-brand"
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[15px] text-slate underline decoration-ink/30 underline-offset-4 transition-colors hover:text-brand focus-visible:text-brand"
                 >
                   <RotateCcw size={14} aria-hidden />
                   Check another
@@ -237,7 +237,7 @@ function VisibilityCheck() {
           <Button variant="dark" onClick={() => open()} icon={<ArrowUpRight size={18} />}>
             Check my search visibility
           </Button>
-          <span className="text-[14px] text-slate">or type your business name above</span>
+          <span className="text-[15px] text-slate">or type your business name above</span>
         </div>
       )}
     </div>

@@ -120,9 +120,9 @@ export function ParticleMark({
       const lowPower = small || (navigator.hardwareConcurrency ?? 8) <= 4;
       // no GPU (software GL): treat like reduced motion, a still assembled mark
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches || isSoftwareGL(gl);
-      // phones: noticeably fewer dots (calmer, lighter); tablets: a little fewer
+      // phones: noticeably fewer dots (calmer, lighter); tablets: the mark is large there, so close to desktop
       const phone = window.matchMedia("(max-width: 639px)").matches;
-      const home = sampleMark(phone ? 11 : lowPower ? 9 : 6.5);
+      const home = sampleMark(phone ? 11 : small ? 7.5 : lowPower ? 9 : 6.5);
       const n = home.length / 2;
       const seeds = new Float32Array(n * 3);
       for (let i = 0; i < seeds.length; i++) seeds[i] = Math.random();
@@ -153,9 +153,27 @@ export function ParticleMark({
         gl.viewport(0, 0, canvas.width, canvas.height);
         const wide = W >= 1024;
         // desktop: upper right, clear of the headline (bottom left) and above the card
-        const size = wide ? Math.min(H * 0.46, W * 0.28) : Math.min(W * 0.52, H * 0.24);
-        const cx = wide ? W * 0.7 : W * 0.5;
-        const cy = wide ? H * 0.3 : H * 0.22;
+        let size = wide ? Math.min(H * 0.46, W * 0.28) : Math.min(W * 0.52, H * 0.24);
+        let cx = wide ? W * 0.7 : W * 0.5;
+        let cy = wide ? H * 0.3 : H * 0.22;
+        if (!wide) {
+          // the room between the section label and the headline decides the size
+          const frame = el.closest<HTMLElement>(".hero-frame");
+          const h1 = frame?.querySelector<HTMLElement>("h1") ?? null;
+          let top = 0;
+          for (let e = h1; e && e !== frame; e = e.offsetParent as HTMLElement | null) top += e.offsetTop;
+          const start = W >= 620 ? 84 : 60;
+          const room = top - start;
+          if (h1 && W >= 620 && room > 160) {
+            size = Math.min(W * 0.62, room * 0.84);
+            cy = start + room * 0.48;
+          } else if (h1 && W < 620 && room < size * 0.95) {
+            // short phones: beside the headline's short lines, never behind the words
+            size = W * 0.27;
+            cx = W * 0.8;
+            cy = top + h1.offsetHeight * 0.27;
+          }
+        }
         gl.uniform2f(uRes, W * dpr, H * dpr);
         gl.uniform2f(uCenter, cx * dpr, cy * dpr);
         gl.uniform1f(uSize, size * dpr);

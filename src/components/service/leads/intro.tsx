@@ -36,7 +36,6 @@ export function LeadsIntro({ page }: ServicePageProps) {
       <Glow tone="teal" className="top-[20%] -right-[22vw] size-[52vw]" />
       <div className="relative container-x grid gap-y-8 lg:grid-cols-12 lg:gap-x-12">
         <p id="leads-intro-label" className="flex items-baseline gap-3 lg:col-span-2">
-          <span className="em-serif text-[clamp(2.25rem,3vw,3rem)] leading-none text-brand">01</span>
           <span className="mono-label text-ink">{intro.label}</span>
         </p>
 
@@ -46,7 +45,7 @@ export function LeadsIntro({ page }: ServicePageProps) {
               <motion.span
                 key={i}
                 className={cn("inline", t.accent && "em-serif text-brand")}
-                initial={reduce ? false : { opacity: 0.12 }}
+                initial={reduce ? false : { opacity: 0.35 }}
                 animate={shown ? { opacity: 1 } : undefined}
                 transition={{ duration: 0.6, ease: "easeOut", delay: reduce ? 0 : i * 0.018 }}
               >
@@ -58,7 +57,7 @@ export function LeadsIntro({ page }: ServicePageProps) {
               <motion.span
                 key={p.title}
                 className="inline"
-                initial={reduce ? false : { opacity: 0.12 }}
+                initial={reduce ? false : { opacity: 0.35 }}
                 animate={shown ? { opacity: 1 } : undefined}
                 transition={{ duration: 0.6, ease: "easeOut", delay: reduce ? 0 : (n + i) * 0.018 }}
               >
@@ -100,15 +99,15 @@ export function LeadsIntro({ page }: ServicePageProps) {
               >
                 <span
                   aria-hidden
-                  className={cn("font-mono text-[14px] leading-[1.6] transition-colors duration-[250ms]", active === i ? "text-brand" : "text-slate")}
+                  className={cn("font-mono text-[15px] leading-[1.6] transition-colors duration-[250ms]", active === i ? "text-brand" : "text-slate")}
                 >
                   {i + 1}
                 </span>
                 <span>
-                  <span className={cn("block text-[16px] font-semibold transition-colors duration-[250ms]", active === i ? "text-brand" : "text-ink")}>
+                  <span className={cn("block text-[17px] font-semibold transition-colors duration-[250ms]", active === i ? "text-brand" : "text-ink")}>
                     {plain(p.title)}
                   </span>
-                  <span className="mt-1 block text-[15px] leading-relaxed text-slate">{p.text}</span>
+                  <span className="mt-1 block text-[16px] leading-relaxed text-slate">{p.text}</span>
                 </span>
               </motion.li>
             ))}

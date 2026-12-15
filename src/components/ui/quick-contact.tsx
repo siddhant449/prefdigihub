@@ -57,14 +57,14 @@ export function QuickContact() {
                 href={contact.whatsapp.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 rounded-2xl bg-brand py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-navy focus-visible:bg-navy active:bg-navy"
+                className="flex items-center justify-center gap-2 rounded-2xl bg-brand py-3.5 text-[16px] font-semibold text-white transition-colors hover:bg-navy focus-visible:bg-navy active:bg-navy"
               >
                 <WhatsAppIcon className="size-[18px]" />
                 WhatsApp
               </a>
               <a
                 href={contact.phoneHref}
-                className="flex items-center justify-center gap-2 rounded-2xl bg-ink py-3.5 text-[15px] font-semibold text-on-ink transition-colors hover:bg-brand focus-visible:bg-brand active:bg-brand"
+                className="flex items-center justify-center gap-2 rounded-2xl bg-ink py-3.5 text-[16px] font-semibold text-on-ink transition-colors hover:bg-brand focus-visible:bg-brand active:bg-brand"
               >
                 <Phone size={18} aria-hidden />
                 Call

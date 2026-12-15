@@ -57,7 +57,7 @@ export const social: ServicePage = {
       { title: "Learn", text: "Read what resonated, and why." },
       { title: "Repurpose", text: "Carry the winners into new formats and paid distribution." },
     ],
-    tokens: ["LinkedIn post", "Instagram Reel", "Instagram carousel", "Story", "Website article", "YouTube Short", "Facebook post"],
+    tokens: ["LinkedIn post", "Instagram Reel", "Instagram Story", "Instagram carousel", "YouTube Short"],
   },
   process: {
     label: "Our process",

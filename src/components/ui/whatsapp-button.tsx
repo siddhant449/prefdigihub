@@ -50,7 +50,7 @@ export function WhatsAppButton({ hiddenOnPhones }: { hiddenOnPhones: boolean }) 
         {/* name, on hover and keyboard focus */}
         <span
           aria-hidden
-          className="pointer-events-none absolute right-full mr-3 hidden translate-x-2 rounded-full bg-ink px-4 py-2 text-[14px] font-medium whitespace-nowrap text-on-ink opacity-0 shadow-[var(--shadow-soft)] transition-[translate,opacity] duration-300 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 lg:block"
+          className="pointer-events-none absolute right-full mr-3 hidden translate-x-2 rounded-full bg-ink px-4 py-2 text-[15px] font-medium whitespace-nowrap text-on-ink opacity-0 shadow-[var(--shadow-soft)] transition-[translate,opacity] duration-300 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 lg:block"
         >
           Chat on WhatsApp
         </span>

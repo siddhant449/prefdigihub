@@ -3,7 +3,6 @@
 import { Plus } from "lucide-react";
 import { useId, useState } from "react";
 import { cn } from "@/lib/utils";
-import { pad2 } from "./parts";
 
 export type PhoneListItem = { label: string; title?: string; text?: string; covers?: string[] };
 
@@ -27,9 +26,8 @@ export function PhoneList({ items, onAsk, className }: { items: PhoneListItem[];
                 aria-expanded={on}
                 aria-controls={`${id}-${i}`}
                 onClick={() => setOpen(on ? -1 : i)}
-                className="grid min-h-[3.25rem] w-full grid-cols-[1.75rem_1fr_auto] items-center gap-2 py-2 text-left"
+                className="grid min-h-[3.25rem] w-full grid-cols-[1fr_auto] items-center gap-2 py-2 text-left"
               >
-                <span className={cn("mono-label tabular-nums transition-colors duration-300", on ? "text-brand" : "text-slate")}>{pad2(i + 1)}</span>
                 <span className={cn("font-display text-[1.1875rem] leading-[1.15] font-medium tracking-[-0.025em] transition-colors duration-300", on ? "text-brand" : "text-ink")}>
                   {it.label}
                 </span>
@@ -55,20 +53,20 @@ export function PhoneList({ items, onAsk, className }: { items: PhoneListItem[];
               )}
             >
               <div className="min-h-0 overflow-hidden">
-                <div className="pb-4 pl-9">
-                  {it.title && <p className="text-[16px] leading-snug font-medium text-ink">{it.title}</p>}
-                  {it.text && <p className={cn("text-[15px] leading-normal text-slate", it.title && "mt-1")}>{it.text}</p>}
+                <div className="pb-4">
+                  {it.title && <p className="text-[17px] leading-snug font-medium text-ink">{it.title}</p>}
+                  {it.text && <p className={cn("text-[16px] leading-normal text-slate", it.title && "mt-1")}>{it.text}</p>}
                   {it.covers && (
                     <ul className="mt-2.5 flex flex-wrap gap-1.5">
                       {it.covers.map((c) => (
-                        <li key={c} className="rounded-full border border-line bg-mist px-2.5 py-1 text-[13px] text-ink">
+                        <li key={c} className="rounded-full border border-line bg-mist px-2.5 py-1 text-[14px] text-ink">
                           {c}
                         </li>
                       ))}
                     </ul>
                   )}
                   {onAsk && (
-                    <button type="button" onClick={onAsk} className="mt-2 inline-flex min-h-10 items-center text-[15px] font-medium text-brand underline underline-offset-4">
+                    <button type="button" onClick={onAsk} className="mt-2 inline-flex min-h-10 items-center text-[16px] font-medium text-brand underline underline-offset-4">
                       Ask about this<span className="sr-only">: {it.label}</span>
                     </button>
                   )}

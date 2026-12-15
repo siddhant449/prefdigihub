@@ -46,7 +46,7 @@ export function AuditModalProvider({ children }: { children: ReactNode }) {
 }
 
 const field =
-  "w-full rounded-2xl border border-line bg-surface px-4 py-3 text-[16px] text-ink placeholder:text-slate/80 outline-none transition-colors hover:border-ink/30 focus:border-brand focus:ring-4 focus:ring-brand/10";
+  "w-full rounded-2xl border border-line bg-surface px-4 py-3 text-[17px] text-ink placeholder:text-slate/80 outline-none transition-colors hover:border-ink/30 focus:border-brand focus:ring-4 focus:ring-brand/10";
 
 function Field({
   label,
@@ -62,7 +62,7 @@ function Field({
 }) {
   return (
     <label className={wide ? "block sm:col-span-2" : "block"}>
-      <span className="mb-1.5 block text-[14px] font-medium text-ink">
+      <span className="mb-1.5 block text-[15px] font-medium text-ink">
         {label}
         {required && (
           <span aria-hidden className="ml-0.5 text-brand">
@@ -125,14 +125,14 @@ function AuditDialog({ service, onClose }: { service?: string; onClose: () => vo
                 setSent(true);
               }}
             >
-              <p className="flex items-center gap-2 text-[14px] font-medium text-brand">
+              <p className="flex items-center gap-2 text-[15px] font-medium text-brand">
                 <span aria-hidden className="size-1.5 rounded-full bg-brand" />
                 Free growth audit
               </p>
               <h3 id={`${id}-title`} className="mt-3 pr-12 text-[clamp(1.75rem,3vw,2.25rem)] leading-[1.05] tracking-[-0.03em]">
                 Let&apos;s find your quickest wins
               </h3>
-              <p className="mt-3 max-w-md text-[16px] leading-relaxed text-slate">
+              <p className="mt-3 max-w-md text-[17px] leading-relaxed text-slate">
                 Tell us a bit about your business and we&apos;ll send over a free, no obligation growth audit.
               </p>
               <div className="mt-7 grid gap-4 sm:grid-cols-2">
@@ -189,7 +189,7 @@ function AuditDialog({ service, onClose }: { service?: string; onClose: () => vo
               </div>
               <button
                 type="submit"
-                className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-brand px-6 py-4 text-[16px] font-medium text-white transition-colors hover:bg-ink focus-visible:bg-ink"
+                className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-brand px-6 py-4 text-[17px] font-medium text-white transition-colors hover:bg-ink focus-visible:bg-ink"
               >
                 Get my free growth audit
                 <ArrowUpRight size={18} aria-hidden />
@@ -213,12 +213,12 @@ function AuditDialog({ service, onClose }: { service?: string; onClose: () => vo
                 <Check size={36} strokeWidth={2.5} />
               </motion.div>
               <h3 className="mt-8 text-[clamp(1.75rem,3vw,2.25rem)] tracking-[-0.03em]">You&apos;re all set</h3>
-              <p className="mx-auto mt-3 max-w-sm text-[16px] leading-relaxed text-slate">
+              <p className="mx-auto mt-3 max-w-sm text-[17px] leading-relaxed text-slate">
                 We&apos;ve received your details and will send your free growth audit shortly.
               </p>
               <button
                 onClick={onClose}
-                className="mt-8 rounded-full border border-ink/20 px-6 py-3 text-[15px] font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-on-ink focus-visible:border-ink focus-visible:bg-ink focus-visible:text-on-ink"
+                className="mt-8 rounded-full border border-ink/20 px-6 py-3 text-[16px] font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-on-ink focus-visible:border-ink focus-visible:bg-ink focus-visible:text-on-ink"
               >
                 Back to the site
               </button>

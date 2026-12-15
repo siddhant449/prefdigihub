@@ -5,7 +5,6 @@ import { useRef } from "react";
 import { useCalmMotion, useCalmValue } from "@/components/ui/use-calm-motion";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { accent } from "@/components/ui/text/accent";
-import { pad2 } from "../parts";
 import type { ServicePageProps } from "../pages/types";
 import { Mask, expo } from "./kit";
 import { Glow } from "@/components/ui/atmosphere";
@@ -49,7 +48,7 @@ export function EmailIntro({ service, page }: ServicePageProps) {
 
         <div className="mt-[clamp(2.5rem,8svh,5rem)] max-md:mt-7 grid gap-10 max-md:gap-6 lg:grid-cols-12 lg:gap-x-8">
           <Lift className="lg:col-span-4">
-            <p className="max-w-[26rem] text-[17px] leading-relaxed max-md:text-[16px] text-slate">{intro.body}</p>
+            <p className="max-w-[26rem] text-[18px] leading-relaxed max-md:text-[16px] text-slate">{intro.body}</p>
           </Lift>
           <ol className="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:col-span-6 lg:col-start-7">
             {intro.points.map((p, i) => (
@@ -83,10 +82,9 @@ function Point({ i, y, title, text }: { i: number; y: MotionValue<number>; title
     <motion.li style={{ y }}>
       <Lift delay={0.1 * i}>
         <h3 className="flex items-baseline gap-3 font-display text-[clamp(1.2rem,1.45vw,1.4rem)] leading-[1.2] font-medium tracking-[-0.02em]">
-          <span className="mono-label text-brand">{pad2(i + 1)}</span>
           {title}
         </h3>
-        <p className="mt-2.5 text-[15px] leading-relaxed text-slate">{text}</p>
+        <p className="mt-2.5 text-[16px] leading-relaxed text-slate">{text}</p>
       </Lift>
     </motion.li>
   );

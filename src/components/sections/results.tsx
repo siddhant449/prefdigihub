@@ -16,10 +16,10 @@ import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 /**
  * 05 Case studies as a horizontal slider: exactly one full-width case card in
  * view at a time, swipe/drag on touch and trackpads (native scroll-snap),
- * previous/next buttons and a "01 / 02" counter. Replaces the long pinned
+ * previous/next buttons and a "1 / 2" counter. Replaces the long pinned
  * vertical stories so the page stays calm and short.
  *
- * Each card: case label + sector, client, headline, short story, the meta
+ * Each card: sector, client, headline, short story, the meta
  * ledger, every real metric as a large counted number, and the two actions.
  * Client rule: a metric with `value: null` is never shown. Some values are
  * flagged `placeholder` in content.ts until the client confirms them.
@@ -34,22 +34,21 @@ const metricsOf = (c: CaseStudy): Metric[] =>
     .map((s) => ({ label: s.label, value: s.value, prefix: s.prefix ?? "", suffix: s.suffix ?? "", decimals: s.decimals ?? 0 }));
 
 const isNavy = (c: CaseStudy) => c.theme === "cobalt";
-const pad = (n: number) => String(n).padStart(2, "0");
 
 export function Results() {
   const reduce = useSafeReducedMotion();
 
   return (
-    <section id="results" className="relative scroll-mt-24 bg-mist py-[clamp(5rem,14svh,10rem)] max-md:pt-4 max-md:pb-12 text-ink">
+    <section id="results" className="relative scroll-mt-24 bg-mist py-[clamp(5rem,14svh,10rem)] max-lg:py-14 max-md:pt-4 max-md:pb-12 text-ink">
       <div className="container-x">
-        <SectionHead index="05" label="Case studies" note="Real numbers only" />
+        <SectionHead label="Case studies" note="Real numbers only" />
         <div className="mt-[clamp(2rem,6svh,4rem)] max-md:mt-7 grid gap-6 lg:grid-cols-12 lg:items-end">
           <LineReveal
             className="text-[clamp(2.25rem,min(4.6vw,8svh),5rem)] leading-[1.02] tracking-[-0.04em] lg:col-span-8"
             lines={["We focus on what", "matters most:", <span key="3" className="em-serif text-brand">business outcomes</span>]}
           />
           <motion.p
-            className="max-w-[24rem] text-[17px] leading-relaxed max-md:text-[16px] text-slate lg:col-span-4 lg:justify-self-end"
+            className="max-w-[24rem] text-[18px] leading-relaxed max-md:text-[16px] text-slate lg:col-span-4 lg:justify-self-end"
             initial={reduce ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: inViewMargin }}
@@ -109,7 +108,7 @@ function CaseSlider({ reduce }: { reduce: boolean }) {
 
   return (
     <motion.div
-      className="mt-[clamp(2.5rem,7svh,5rem)] max-md:mt-7"
+      className="mt-[clamp(2.5rem,7svh,5rem)] max-lg:mt-7 max-md:mt-5"
       initial={reduce ? false : { opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: inViewMargin }}
@@ -128,10 +127,10 @@ function CaseSlider({ reduce }: { reduce: boolean }) {
       </div>
 
       {/* controls: counter + progress, previous / next */}
-      <div className="mt-6 flex items-center justify-between gap-6">
+      <div className="mt-6 max-lg:mt-4 flex items-center justify-between gap-6">
         <div className="flex items-center gap-4">
           <span className="mono-label text-ink tabular-nums" aria-live="polite">
-            {pad(active + 1)} <span className="text-slate">/ {pad(total)}</span>
+            {active + 1} <span className="text-slate">/ {total}</span>
           </span>
           <span className="flex gap-1.5" aria-hidden>
             {caseStudies.map((c, i) => (
@@ -193,44 +192,41 @@ function CaseSlide({ study, index, total }: { study: CaseStudy; index: number; t
       aria-label={`${index + 1} of ${total}: ${study.client}`}
       data-surface={navy ? "dark" : undefined}
       className={cn(
-        "relative w-full shrink-0 basis-full snap-start snap-always overflow-hidden rounded-[28px] p-[clamp(1.5rem,3.2vw,3rem)]",
+        "relative w-full shrink-0 basis-full snap-start snap-always overflow-hidden rounded-[28px] p-[clamp(1.5rem,3.2vw,3rem)] max-md:rounded-[22px] max-md:p-5",
         navy ? "bg-navy text-white" : "border border-line bg-surface text-ink",
       )}
     >
       <Backdrop navy={navy} />
 
-      <div className="relative grid gap-[clamp(1.5rem,4svh,2.5rem)] max-md:gap-6 lg:grid-cols-12 lg:gap-10">
+      <div className="relative grid gap-[clamp(1.5rem,4svh,2.5rem)] max-lg:gap-4 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
           <div className={cn("flex flex-wrap items-baseline gap-x-3 gap-y-1", navy ? "text-ice" : "text-slate")}>
-            <span className={cn("mono-label", navy ? "text-white" : "text-ink")}>(Case {pad(index + 1)})</span>
-            <span className="em-serif text-[clamp(1.05rem,1.6vw,1.35rem)] leading-tight">{study.sector}</span>
+            <span className="text-[clamp(1rem,1.25vw,1.15rem)] leading-tight font-medium">{study.sector}</span>
           </div>
-          <h3 className="mt-3 text-[clamp(2rem,3.6vw,3.75rem)] leading-[0.98] tracking-[-0.04em]">{study.client}</h3>
+          <h3 className="mt-3 max-lg:mt-2 max-md:text-[1.75rem] text-[clamp(2rem,3.6vw,3.75rem)] leading-[0.98] tracking-[-0.04em]">{study.client}</h3>
           <p
             className={cn(
-              "mt-3 max-w-[40rem] text-[clamp(1.05rem,1.3vw,1.25rem)] leading-snug",
+              "mt-3 max-w-[40rem] text-[clamp(1.05rem,1.3vw,1.25rem)] leading-snug max-lg:mt-2 max-md:text-[16px]",
               navy ? "text-white/85" : "text-slate",
             )}
           >
             {headline}: <span className={cn("font-medium", navy ? "text-ice" : "text-brand")}>{study.highlight}</span>.
           </p>
-          <p className={cn("mt-3 max-w-[40rem] text-[15px] leading-relaxed", navy ? "text-white/75" : "text-slate")}>
-            {study.text}
-          </p>
+          <StoryText text={study.text} navy={navy} />
         </div>
 
-        {/* ledger: mono headers, hairline rows */}
-        <dl className={cn("self-start border-b lg:col-span-5", navy ? "border-white/15" : "border-line")}>
+        {/* ledger: mono headers, hairline rows; below lg a compact block, four across or two by two */}
+        <dl className={cn("self-start border-b max-lg:grid max-lg:grid-cols-2 max-lg:gap-x-4 max-lg:gap-y-2.5 max-lg:border-t max-lg:border-b-0 max-lg:pt-3 sm:max-lg:grid-cols-4 lg:col-span-5", navy ? "border-white/15" : "border-line")}>
           {study.meta.map((row) => (
             <div
               key={row.k}
               className={cn(
-                "grid grid-cols-[minmax(7rem,38%)_1fr] items-baseline gap-4 border-t py-2.5",
+                "lg:grid lg:grid-cols-[minmax(7rem,38%)_1fr] lg:items-baseline lg:gap-4 lg:border-t lg:py-2.5",
                 navy ? "border-white/15" : "border-line",
               )}
             >
               <dt className={cn("mono-label", navy ? "text-ice" : "text-slate")}>{row.k}</dt>
-              <dd className="text-[15px] leading-snug font-medium">{row.v}</dd>
+              <dd className="text-[16px] leading-snug font-medium max-lg:mt-0.5 max-md:text-[15px]">{row.v}</dd>
             </div>
           ))}
         </dl>
@@ -240,14 +236,14 @@ function CaseSlide({ study, index, total }: { study: CaseStudy; index: number; t
       {metrics.length > 0 && (
         <dl
           className={cn(
-            "relative mt-[clamp(1.75rem,5svh,3rem)] max-md:mt-6 grid grid-cols-2 border-t sm:grid-cols-3 lg:grid-cols-5",
+            "relative mt-[clamp(1.75rem,5svh,3rem)] grid grid-cols-5 border-t max-lg:mt-4 max-sm:grid-cols-[auto_auto_auto] max-sm:justify-between max-sm:gap-x-2",
             navy ? "border-white/15" : "border-line",
           )}
         >
           {metrics.map((m) => (
-            <div key={m.label} className="pt-4 pr-4">
-              <dt className={cn("mono-label", navy ? "text-ice" : "text-slate")}>{m.label}</dt>
-              <dd className="mt-1 font-display text-[clamp(1.9rem,3vw,3.25rem)] leading-none whitespace-nowrap font-medium tracking-[-0.04em]">
+            <div key={m.label} className="pt-4 pr-4 max-lg:pt-3 max-lg:pr-0">
+              <dt className={cn("mono-label max-sm:text-[13px] max-sm:tracking-normal", navy ? "text-ice" : "text-slate")}>{m.label}</dt>
+              <dd className="mt-1 font-display text-[clamp(1.9rem,3vw,3.25rem)] max-lg:text-[1.65rem] max-sm:text-[1.35rem] leading-none whitespace-nowrap font-medium tracking-[-0.04em]">
                 <StaticValue metric={m} />
               </dd>
             </div>
@@ -255,7 +251,7 @@ function CaseSlide({ study, index, total }: { study: CaseStudy; index: number; t
         </dl>
       )}
 
-      <div className="relative mt-[clamp(1.75rem,5svh,2.5rem)] max-md:mt-6">
+      <div className="relative mt-[clamp(1.75rem,5svh,2.5rem)] max-lg:mt-5">
         <StoryActions study={study} navy={navy} />
       </div>
     </article>
@@ -280,14 +276,33 @@ function Backdrop({ navy }: { navy: boolean }) {
 function StoryActions({ study, navy }: { study: CaseStudy; navy: boolean }) {
   const { open } = useAudit();
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      <Button href="#" variant={navy ? "light" : "primary"} icon={<ArrowUpRight size={18} />}>
+    <div className="flex flex-wrap items-center md:gap-3">
+      {/* phones keep the one action that leads somewhere: there is no full case study page yet */}
+      <Button href="#" variant={navy ? "light" : "primary"} icon={<ArrowUpRight size={18} />} className="max-md:hidden">
         View full case study
         <span className="sr-only">: {study.client}</span>
       </Button>
       <Button variant={navy ? "outline-light" : "outline"} onClick={() => open()}>
         Start a project like this
       </Button>
+    </div>
+  );
+}
+
+/** the story; phones show its first two lines and open the rest on tap */
+function StoryText({ text, navy }: { text: string; navy: boolean }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="mt-3 max-w-[40rem] text-[16px] max-lg:mt-2">
+      <p className={cn("leading-relaxed max-md:leading-snug", !open && "max-md:line-clamp-2", navy ? "text-white/75" : "text-slate")}>{text}</p>
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+        className={cn("relative mt-1 font-medium underline underline-offset-4 after:absolute after:-inset-x-3 after:-inset-y-2.5 md:hidden", navy ? "text-ice" : "text-brand")}
+      >
+        {open ? "Read less" : "Read more"}
+      </button>
     </div>
   );
 }

@@ -39,7 +39,7 @@ const Brand = ({ note }: { note: string }) => (
     <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[#1F5FA6] font-display text-[13px] font-semibold text-white">Y</span>
     <span className="min-w-0 leading-tight">
       <span className="block truncate text-[13px] font-semibold">Your Business</span>
-      <span className="block text-[12px] text-[#4A5A70]">{note}</span>
+      <span className="block text-[13px] text-[#4A5A70]">{note}</span>
     </span>
   </span>
 );
@@ -52,11 +52,11 @@ function Plan({ still }: P) {
     <div className={cn(sheet, "w-full max-w-[21rem] p-4")}>
       <div className="flex items-center justify-between gap-3">
         <span className="text-[14px] font-semibold">Content plan</span>
-        <motion.span {...rise(still, 0.35, 6)} className="rounded-full bg-[#DDF3EA] px-2.5 py-1 text-[12px] font-semibold text-[#0F6A4B]">
+        <motion.span {...rise(still, 0.35, 6)} className="rounded-full bg-[#DDF3EA] px-2.5 py-1 text-[13px] font-semibold text-[#0F6A4B]">
           Goal: more bookings
         </motion.span>
       </div>
-      <div className="mt-3 grid grid-cols-5 gap-1.5 text-center text-[12px] text-[#4A5A70]">
+      <div className="mt-3 grid grid-cols-5 gap-1.5 text-center text-[13px] text-[#4A5A70]">
         {["Mon", "Tue", "Wed", "Thu", "Fri"].map((d) => (
           <span key={d}>{d}</span>
         ))}
@@ -89,7 +89,7 @@ function Create({ still }: P) {
           <Shot name="stirfry" className="absolute inset-0" />
         </motion.span>
         <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 to-transparent" />
-        <span className="absolute top-2.5 left-2.5 rounded-full bg-black/55 px-2 py-0.5 text-[12px] font-medium text-white">Reel</span>
+        <span className="absolute top-2.5 left-2.5 rounded-full bg-black/55 px-2 py-0.5 text-[13px] font-medium text-white">Reel</span>
         <motion.span {...pop(still, 2.1)} className="absolute inset-0 m-auto grid size-11 place-items-center rounded-full bg-white/95 text-[#0B1220]">
           <Play size={18} className="ml-0.5 fill-current" />
         </motion.span>
@@ -148,7 +148,7 @@ function Reach({ still }: P) {
           </motion.span>
         ))}
         <motion.div {...rise(still, 0.95)} className={cn(sheet, "p-3")}>
-          <span className="block text-[12px] text-[#4A5A70]">People reached</span>
+          <span className="block text-[13px] text-[#4A5A70]">People reached</span>
           <span className="block font-display text-[1.5rem] leading-tight font-semibold tracking-[-0.03em] text-[#1F5FA6]">
             <Count to={18600} still={still} />
           </span>
@@ -178,7 +178,7 @@ function Community({ still }: P) {
           <span className="block font-semibold">Your Business</span>
           Yes, until 11 pm. Shall we save you a table?
         </span>
-        <motion.span {...pop(still, 2.2)} className="absolute -bottom-3 left-4 flex items-center gap-1.5 rounded-full bg-white py-1 pr-2.5 pl-2 text-[12px] font-semibold text-[#0B1220] shadow-[0_8px_18px_-8px_rgba(6,22,63,0.6)]">
+        <motion.span {...pop(still, 2.2)} className="absolute -bottom-3 left-4 flex items-center gap-1.5 rounded-full bg-white py-1 pr-2.5 pl-2 text-[13px] font-semibold text-[#0B1220] shadow-[0_8px_18px_-8px_rgba(6,22,63,0.6)]">
           <Heart size={14} className="fill-[#E8406F] text-[#E8406F]" /> 24
         </motion.span>
       </motion.div>
@@ -202,7 +202,7 @@ function Results({ still }: P) {
     <div className={cn(sheet, "w-full max-w-[21rem] p-4")}>
       <div className="flex h-7 items-center justify-between gap-3">
         <span className="text-[14px] font-semibold">Posts this month</span>
-        <motion.span {...rise(still, 1.6, 6)} className="flex items-center gap-1.5 rounded-full bg-[#CDEFF8] px-2.5 py-1 text-[12px] font-semibold text-[#174E8C]">
+        <motion.span {...rise(still, 1.6, 6)} className="flex items-center gap-1.5 rounded-full bg-[#CDEFF8] px-2.5 py-1 text-[13px] font-semibold text-[#174E8C]">
           <Trophy size={13} strokeWidth={2.25} /> Make more of this
         </motion.span>
       </div>
@@ -261,7 +261,7 @@ const MINIS = [
       ))}
     </span>
     <span className="mt-2.5 block font-display text-[1.25rem] leading-none font-semibold tracking-[-0.03em] text-[#1F5FA6]">18,600</span>
-    <span className="mt-1 block text-[12px] text-[#4A5A70]">people reached</span>
+    <span className="mt-1 block text-[13px] text-[#4A5A70]">people reached</span>
   </div>,
   <div key="community" className="keep-light w-[8rem] space-y-2 text-[13px] leading-snug font-medium">
     <span className={cn(mini, "block w-fit rounded-bl-[4px] px-3 py-2")}>Open Sunday?</span>

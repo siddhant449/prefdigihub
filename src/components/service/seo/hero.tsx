@@ -235,7 +235,7 @@ export function SeoHero({ service, page }: ServicePageProps) {
             className="text-[clamp(2.1rem,min(3.6vw,6.2svh),4rem)] leading-[1] tracking-[-0.045em] lg:col-span-7"
           />
           <div className="lg:col-span-5 lg:col-start-8">
-            <motion.p {...enter(0.3)} className="max-w-[28rem] text-[16px] leading-relaxed text-slate">
+            <motion.p {...enter(0.3)} className="max-w-[28rem] text-[17px] leading-relaxed text-slate">
               {hero.sub}
             </motion.p>
             <motion.div {...enter(0.42)} className="mt-6 flex flex-wrap items-center gap-3">
@@ -280,13 +280,13 @@ function ResultRow({
       <span className={cn("mono-label w-5 shrink-0 tabular-nums", first ? "text-brand" : "text-slate/70")}>{rank}</span>
       <span
         className={cn(
-          "grid size-[clamp(1.4rem,2vw,1.9rem)] shrink-0 place-items-center rounded-full font-display text-[13px] font-semibold uppercase",
+          "grid size-[clamp(1.4rem,2vw,1.9rem)] shrink-0 place-items-center rounded-full font-display text-[14px] font-semibold uppercase",
           you ? "bg-brand text-white" : "bg-mist text-slate",
         )}
       >
         {r.site[0]}
       </span>
-      <span className="hidden w-[clamp(10rem,16vw,15rem)] shrink-0 truncate font-mono text-[13px] text-slate md:block">{r.site}</span>
+      <span className="hidden w-[clamp(10rem,16vw,15rem)] shrink-0 truncate font-mono text-[14px] text-slate md:block">{r.site}</span>
       <span
         className={cn(
           "min-w-0 truncate font-display text-[clamp(1.05rem,min(1.9vw,3.4svh),1.75rem)] tracking-[-0.02em]",

@@ -5,12 +5,12 @@ import { useId, useState } from "react";
 import type { ServicePage } from "@/lib/service-pages";
 import { cn } from "@/lib/utils";
 import { Glow } from "@/components/ui/atmosphere";
-import { Heading, pad2 } from "./parts";
+import { Heading } from "./parts";
 
 /**
  * FAQ (all service pages): opens with the heading alone at display size,
- * then a full-width numbered accordion
- * (Hello Monday / Cuberto). Questions are large, numbered in serif; an answer
+ * then a full-width accordion
+ * (Hello Monday / Cuberto). Questions are large; an answer
  * opens with grid rows 0fr to 1fr (0.5s, .16,1,.3,1), its "+" turns 45deg,
  * and the other questions step back to 55% while one is open.
  */
@@ -33,7 +33,6 @@ export function ServiceFaq({ page, title }: { page: ServicePage; title: string }
           {page.faqs.map((f, i) => (
             <FaqItem
               key={f.q}
-              n={i + 1}
               q={f.q}
               a={f.a}
               open={open === i}
@@ -48,14 +47,12 @@ export function ServiceFaq({ page, title }: { page: ServicePage; title: string }
 }
 
 function FaqItem({
-  n,
   q,
   a,
   open,
   dim,
   onToggle,
 }: {
-  n: number;
   q: string;
   a: string;
   open: boolean;
@@ -76,16 +73,15 @@ function FaqItem({
           aria-expanded={open}
           aria-controls={id}
           onClick={onToggle}
-          className="group grid w-full grid-cols-[clamp(2.75rem,5vw,5rem)_1fr_auto] items-baseline gap-x-[clamp(0.75rem,2vw,2rem)] py-[clamp(1.25rem,3.2svh,2rem)] max-md:grid-cols-[2rem_1fr_auto] max-md:items-center max-md:gap-x-2 max-md:py-3 text-left"
+          className="group grid w-full grid-cols-[1fr_auto] items-center gap-x-[clamp(0.75rem,2vw,2rem)] py-[clamp(1.25rem,3.2svh,2rem)] max-md:gap-x-2 max-md:py-3 text-left"
         >
-          <span className="em-serif text-[clamp(1.75rem,2.6vw,2.6rem)] max-md:text-[1.35rem] leading-none text-brand">{pad2(n)}</span>
           <span className="font-display text-[clamp(1.5rem,2.3vw,2.35rem)] max-md:text-[1.125rem] max-md:tracking-[-0.02em] leading-[1.12] max-md:leading-tight font-medium tracking-[-0.035em] transition-colors duration-300 group-hover:text-brand group-focus-visible:text-brand">
             {q}
           </span>
           <span
             aria-hidden
             className={cn(
-              "grid size-11 translate-y-[0.15em] max-md:size-8 max-md:translate-y-0 max-md:self-center place-items-center self-start rounded-full border transition-[transform,background-color,border-color,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+              "grid size-11 max-md:size-8 place-items-center rounded-full border transition-[transform,background-color,border-color,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
               open ? "rotate-45 border-ink bg-ink text-on-ink" : "border-line text-ink group-hover:border-ink",
             )}
           >
@@ -104,7 +100,7 @@ function FaqItem({
         )}
       >
         <div className="overflow-hidden">
-          <p className="max-w-[48rem] pb-[clamp(1.5rem,4svh,2.25rem)] pl-[calc(clamp(2.75rem,5vw,5rem)+clamp(0.75rem,2vw,2rem))] max-md:pb-4 max-md:pl-10 text-[17px] leading-relaxed max-md:text-[16px] text-slate sm:pr-14">
+          <p className="max-w-[48rem] pb-[clamp(1.5rem,4svh,2.25rem)] max-md:pb-4 text-[18px] leading-relaxed max-md:text-[16px] text-slate sm:pr-14">
             {a}
           </p>
         </div>

@@ -97,7 +97,7 @@ export function PageCta({
 
         <div className="mt-[clamp(2.5rem,7svh,4.5rem)] max-md:mt-7 grid gap-8 max-md:gap-6 lg:grid-cols-12 lg:items-end">
           <Rise delay={0.15} className="lg:col-span-5">
-            <p className="max-w-[32rem] text-[17px] leading-relaxed max-md:text-[16px] text-slate">{body}</p>
+            <p className="max-w-[32rem] text-[18px] leading-relaxed max-md:text-[16px] text-slate">{body}</p>
           </Rise>
           <Rise delay={0.25} className="flex flex-wrap items-center gap-x-7 gap-y-4 lg:col-span-7 lg:justify-end">
             <Button variant="dark" icon={<ArrowUpRight size={18} />} onClick={() => open(topic)}>

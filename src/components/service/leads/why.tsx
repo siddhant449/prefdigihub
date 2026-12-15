@@ -27,7 +27,7 @@ export function LeadsWhy({ page }: ServicePageProps) {
             <p className="mt-6 max-w-[30rem] font-display text-[clamp(2.1rem,3.6vw,3.75rem)] leading-[1.02] font-medium tracking-[-0.04em]">
               {accent(why.lines.join(" "))}
             </p>
-            <p className="mt-4 max-w-[24rem] text-[16px] leading-relaxed text-slate">{why.body}</p>
+            <p className="mt-4 max-w-[24rem] text-[17px] leading-relaxed text-slate">{why.body}</p>
           </div>
         </div>
 
@@ -41,7 +41,7 @@ export function LeadsWhy({ page }: ServicePageProps) {
               transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
               className="font-display text-[clamp(1.5rem,1.85vw,1.9rem)] max-md:text-[1.125rem] leading-[1.3] tracking-[-0.03em]"
             >
-              <span className="block text-ink/55">{it.title}</span>
+              <span className="block text-ink/70">{it.title}</span>
               <span className="block text-ink">{it.text}</span>
             </motion.li>
           ))}

@@ -28,7 +28,7 @@ export function EmailOfferings({ page }: { page: ServicePage }) {
             <p className="mono-label text-slate">{offerings.label}</p>
             <Heading lines={offerings.lines} className="mt-5 text-[clamp(2rem,min(3.4vw,6.5svh),3.6rem)] leading-[1.02]" />
             <Rise delay={0.15}>
-              <p className="mt-5 max-w-[24rem] text-[16px] leading-relaxed text-slate">{offerings.body}</p>
+              <p className="mt-5 max-w-[24rem] text-[17px] leading-relaxed text-slate">{offerings.body}</p>
             </Rise>
           </div>
         </div>
@@ -57,7 +57,7 @@ function Entry({ label, text }: { label: string; text: string }) {
       transition={{ duration: 1, ease: expo }}
       className="font-display text-[clamp(1.3rem,1.85vw,1.75rem)] leading-[1.3] font-medium tracking-[-0.03em]"
     >
-      <h3 className={cn("transition-colors duration-500", lit ? "text-brand" : "text-ink/60")}>{label}</h3>
+      <h3 className={cn("transition-colors duration-500", lit ? "text-brand" : "text-ink/70")}>{label}</h3>
       <p className="text-ink">{text}</p>
     </motion.li>
   );

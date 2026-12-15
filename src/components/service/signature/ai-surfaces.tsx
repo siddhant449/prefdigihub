@@ -22,13 +22,13 @@ export function AiSurfacesSignature({ page }: { page: ServicePage }) {
   return (
     <section className="relative bg-mist py-[clamp(4.5rem,13svh,8.5rem)] max-md:py-12 text-ink">
       <div className="container-x">
-        <ChapterHead index="03" label={sig.label} note="SEO + AEO + GEO" />
+        <ChapterHead label={sig.label} note="SEO + AEO + GEO" />
 
         <div className="mt-[clamp(2rem,6svh,4rem)] max-md:mt-7 grid gap-8 max-md:gap-6 lg:grid-cols-12 lg:items-end">
           <Heading lines={sig.lines} className="lg:col-span-7" />
           <div className="lg:col-span-5 lg:justify-self-end">
             <Rise delay={0.15}>
-              <p className="max-w-[28rem] text-[17px] leading-relaxed max-md:text-[16px] text-slate">{sig.body}</p>
+              <p className="max-w-[28rem] text-[18px] leading-relaxed max-md:text-[16px] text-slate">{sig.body}</p>
             </Rise>
           </div>
         </div>
@@ -70,7 +70,7 @@ export function AiSurfacesSignature({ page }: { page: ServicePage }) {
                     {result ? <span className="em-serif text-brand">{abbr}</span> : abbr}
                   </span>
                   <span className="mono-label col-start-2 text-slate lg:col-start-auto">{expansion}</span>
-                  <p className="col-start-2 max-w-[30rem] text-[15px] leading-relaxed text-slate transition-colors duration-300 group-hover:text-ink lg:col-start-auto lg:text-[16px]">
+                  <p className="col-start-2 max-w-[30rem] text-[16px] leading-relaxed text-slate transition-colors duration-300 group-hover:text-ink lg:col-start-auto lg:text-[17px]">
                     {it.text}
                   </p>
                 </Rise>

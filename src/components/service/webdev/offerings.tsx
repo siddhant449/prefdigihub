@@ -7,7 +7,6 @@ import type { ServicePage } from "@/lib/service-pages";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { accent } from "@/components/ui/text/accent";
 import { cn } from "@/lib/utils";
-import { pad2 } from "../parts";
 import { Mask, draw, expo } from "../email/kit";
 import { Glow } from "@/components/ui/atmosphere";
 
@@ -35,7 +34,7 @@ export function WebOfferings({ page }: { page: ServicePage }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.9, ease: expo, delay: 0.15 }}
-          className="mt-6 max-w-[34rem] text-[17px] leading-relaxed max-md:text-[16px] text-slate lg:ml-[calc(100%/3)]"
+          className="mt-6 max-w-[34rem] text-[18px] leading-relaxed max-md:text-[16px] text-slate lg:ml-[calc(100%/3)]"
         >
           {offerings.body}
         </motion.p>
@@ -100,18 +99,17 @@ function Row({
           aria-expanded={open}
           aria-controls={id}
           onClick={onToggle}
-          className="group grid w-full grid-cols-[2.25rem_1fr_auto] items-center gap-x-4 py-[clamp(1rem,2.6svh,1.5rem)] max-md:min-h-[3.25rem] max-md:gap-x-2 max-md:py-2 text-left md:grid-cols-[3rem_minmax(0,1fr)_minmax(0,22rem)_auto] md:gap-x-8"
+          className="group grid w-full grid-cols-[1fr_auto] items-center gap-x-4 py-[clamp(1rem,2.6svh,1.5rem)] max-md:min-h-[3.25rem] max-md:gap-x-2 max-md:py-2 text-left md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)_auto] md:gap-x-8"
         >
-          <span className="mono-label text-slate">{pad2(i + 1)}</span>
           <span
             className={cn(
               "font-display text-[clamp(1.6rem,3vw,2.9rem)] max-md:text-[1.25rem] leading-[1.05] font-medium tracking-[-0.04em] transition-[color,transform] duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:translate-x-2 group-hover:text-brand group-focus-visible:translate-x-2 group-focus-visible:text-brand",
-              open ? "text-brand" : dim ? "text-ink/55" : "text-ink",
+              open ? "text-brand" : dim ? "text-ink/70" : "text-ink",
             )}
           >
             {label}
           </span>
-          <span className="hidden text-[16px] leading-snug text-slate md:block">{title}</span>
+          <span className="hidden text-[17px] leading-snug text-slate md:block">{title}</span>
           <span
             aria-hidden
             className={cn(
@@ -134,9 +132,9 @@ function Row({
         )}
       >
         <div className="overflow-hidden">
-          <div className="grid gap-2 pb-7 pl-[calc(2.25rem+1rem)] max-md:pb-4 max-md:pl-[2.75rem] md:pl-[calc(3rem+2rem)]">
+          <div className="grid gap-2 pb-7 max-md:pb-4">
             <p className="font-display text-[clamp(1.1rem,1.4vw,1.3rem)] font-medium tracking-[-0.02em] text-ink md:hidden">{title}</p>
-            <p className="max-w-[40rem] text-[17px] leading-relaxed max-md:text-[16px] text-slate">{text}</p>
+            <p className="max-w-[40rem] text-[18px] leading-relaxed max-md:text-[16px] text-slate">{text}</p>
           </div>
         </div>
       </div>

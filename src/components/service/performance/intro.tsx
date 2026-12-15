@@ -7,7 +7,6 @@ import { Glow } from "@/components/ui/atmosphere";
 import { plain } from "@/components/ui/text/accent";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { inViewMargin } from "@/lib/motion";
-import { pad2 } from "../parts";
 
 /**
  * Performance intro (Rejouice tagline recipe): one large statement whose first
@@ -64,12 +63,10 @@ export function PerformanceIntro({ page }: ServicePageProps) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: inViewMargin }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.3 + i * 0.08 }}
-              className="grid grid-cols-[2.25rem_1fr] gap-x-2"
             >
-              <span className="mono-label pt-1 text-brand">({pad2(i + 1)})</span>
               <div>
-                <h3 className="text-[17px] font-semibold tracking-[-0.01em]">{p.title}</h3>
-                <p className="mt-1.5 text-[15px] leading-relaxed text-slate">{p.text}</p>
+                <h3 className="text-[18px] font-semibold tracking-[-0.01em]">{p.title}</h3>
+                <p className="mt-1.5 text-[16px] leading-relaxed text-slate">{p.text}</p>
               </div>
             </motion.li>
           ))}

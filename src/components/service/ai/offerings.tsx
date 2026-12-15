@@ -6,7 +6,7 @@ import { useId, useRef, useState } from "react";
 import type { ServicePageProps } from "../pages/types";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { cn } from "@/lib/utils";
-import { Heading, Rise, pad2 } from "../parts";
+import { Heading, Rise } from "../parts";
 import { Glow } from "@/components/ui/atmosphere";
 import { CapabilityScene } from "./capability-scenes";
 
@@ -51,7 +51,7 @@ export function AiOfferings({ page }: ServicePageProps) {
             className="text-[clamp(2.1rem,min(4.6vw,8.5svh),5.25rem)] leading-[0.92] font-semibold tracking-[-0.045em] uppercase lg:col-span-8"
           />
           <Rise delay={0.15} className="lg:col-span-4 lg:pb-1.5">
-            <p className="max-w-[30rem] text-[17px] leading-relaxed text-slate max-md:text-[16px]">{offerings.body}</p>
+            <p className="max-w-[30rem] text-[18px] leading-relaxed text-slate max-md:text-[16px]">{offerings.body}</p>
           </Rise>
         </div>
 
@@ -116,10 +116,10 @@ function Card({
             open ? "[clip-path:circle(150%_at_calc(100%_-_1.75rem)_100%)]" : "[clip-path:circle(0%_at_calc(100%_-_1.75rem)_100%)]",
           )}
         >
-          <p className="text-[13px] text-ice">What it includes</p>
+          <p className="text-[14px] text-ice">What it includes</p>
           <ul className="mt-2.5 space-y-2">
             {covers.map((c) => (
-              <li key={c} className="flex items-center gap-2.5 text-[15px] leading-tight">
+              <li key={c} className="flex items-center gap-2.5 text-[16px] leading-tight">
                 <Check size={15} strokeWidth={2.5} aria-hidden className="shrink-0 text-ice" />
                 {c}
               </li>
@@ -131,10 +131,9 @@ function Card({
       <div className="flex flex-1 items-start gap-3 pt-4 pr-1 pb-3 pl-2.5">
         <div className="min-w-0 flex-1">
           <h3 className="font-display text-[1.3rem] leading-[1.12] font-medium tracking-[-0.03em] text-balance">
-            <span className="mono-label mr-2.5 align-[0.12em] text-[13px] tracking-normal text-brand tabular-nums">{pad2(i + 1)}</span>
             <Words text={label} />
           </h3>
-          <p className="mt-2 text-[15px] leading-snug text-slate">
+          <p className="mt-2 text-[16px] leading-snug text-slate">
             <Words text={line} />
           </p>
         </div>

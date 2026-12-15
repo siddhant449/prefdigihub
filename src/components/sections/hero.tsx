@@ -95,7 +95,7 @@ export function Hero() {
               animate={ready ? { opacity: 1, y: 0 } : undefined}
               transition={{ duration: dur.md, ease: ease.out, delay: 0.9 }}
             >
-              <span className="text-white">(01)</span> Digital growth agency
+              Digital growth agency
             </motion.span>
           </div>
 
@@ -142,7 +142,7 @@ export function Hero() {
                     href={whatsapp.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full px-3 py-3 text-[15px] font-medium text-white/90 underline decoration-white/35 underline-offset-[6px] transition-colors hover:text-ice hover:decoration-ice focus-visible:text-ice"
+                    className="inline-flex items-center gap-2 rounded-full px-3 py-3 text-[16px] font-medium text-white/90 underline decoration-white/35 underline-offset-[6px] transition-colors hover:text-ice hover:decoration-ice focus-visible:text-ice"
                   >
                     <WhatsAppIcon className="size-[18px] text-[#4ADE80]" />
                     Chat on WhatsApp
@@ -209,7 +209,7 @@ function BusinessCard({ ready }: { ready: boolean }) {
           <AnimatePresence mode="wait" initial={false}>
             <motion.p
               key={industry}
-              className="font-display text-[17px] leading-tight font-semibold"
+              className="font-display text-[18px] leading-tight font-semibold"
               initial={{ y: 8, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: -8, opacity: 0 }}
@@ -218,7 +218,7 @@ function BusinessCard({ ready }: { ready: boolean }) {
               {industries[industry].business}
             </motion.p>
           </AnimatePresence>
-          <p className="mt-1 flex items-center gap-1 text-[14px] text-slate">
+          <p className="mt-1 flex items-center gap-1 text-[15px] text-slate">
             <Star size={14} className="fill-[#F5B83D] text-[#F5B83D]" />
             4.9 rating, open now
           </p>
@@ -238,7 +238,7 @@ function BusinessCard({ ready }: { ready: boolean }) {
               </motion.span>
             </AnimatePresence>
           </div>
-          <p className="mt-1 text-[14px] text-slate">
+          <p className="mt-1 text-[15px] text-slate">
             enquiries this month <span className="font-semibold text-[#15835E]">+38%</span>
           </p>
         </div>
@@ -249,7 +249,7 @@ function BusinessCard({ ready }: { ready: boolean }) {
         <select
           value={industry}
           onChange={(e) => pickIndustry(e.target.value as IndustryKey)}
-          className="h-11 w-full cursor-pointer appearance-none rounded-full border border-line bg-mist pr-10 pl-4 text-[15px] font-medium text-ink transition-colors hover:border-ink/30 focus-visible:border-brand focus-visible:outline-none"
+          className="h-11 w-full cursor-pointer appearance-none rounded-full border border-line bg-mist pr-10 pl-4 text-[16px] font-medium text-ink transition-colors hover:border-ink/30 focus-visible:border-brand focus-visible:outline-none"
         >
           {(Object.keys(industries) as IndustryKey[]).map((k) => (
             <option key={k} value={k}>
@@ -272,19 +272,19 @@ function BusinessCard({ ready }: { ready: boolean }) {
               transition={{ type: "spring", stiffness: 380, damping: 32 }}
               className="rounded-2xl border border-line bg-surface px-4 py-3"
             >
-              <div className="flex items-center justify-between gap-3 text-[14px] text-slate">
+              <div className="flex items-center justify-between gap-3 text-[15px] text-slate">
                 <span className="flex items-center gap-1.5">
                   <span className="size-2 rounded-full" style={{ background: SOURCE_DOT[f.source] }} />
                   <span className="font-semibold text-ink">{f.name}</span> on {f.source}
                 </span>
                 <span>just now</span>
               </div>
-              <p className="mt-1 text-[15px] leading-snug font-medium">{f.query}</p>
+              <p className="mt-1 text-[16px] leading-snug font-medium">{f.query}</p>
             </motion.li>
           ))}
         </AnimatePresence>
       </ul>
-      <p className="mt-3 text-[14px] text-slate">Illustrative example</p>
+      <p className="mt-3 text-[15px] text-slate">Illustrative example</p>
     </motion.div>
   );
 }

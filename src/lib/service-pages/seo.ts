@@ -21,7 +21,7 @@ export const seo: ServicePage = {
     points: [
       { title: "Understand real search intent", text: "We start with what your customers actually search for, not the keywords you assume matter." },
       { title: "Make it technically sound", text: "Mobile friendly, structured data and clean technical SEO, so your site is easy to crawl and index." },
-      { title: "Build trust and credibility", text: "Reviews, authority signals and E-E-A-T, so people and search engines trust what you offer." },
+      { title: "Build trust and credibility", text: "Reviews, authority signals and E‑E‑A‑T, so people and search engines trust what you offer." },
       { title: "Be visible across Google and AI", text: "From classic results to AI Overviews and AI Mode, your business gets found." },
     ],
   },
@@ -152,7 +152,7 @@ export const seo: ServicePage = {
         ],
       },
       {
-        label: "E-E-A-T",
+        label: "E‑E‑A‑T",
         title: "More trustworthy to people and search engines.",
         text: "Experience, expertise, authority and trust signals: credible content, author information, sources and business transparency.",
         points: [

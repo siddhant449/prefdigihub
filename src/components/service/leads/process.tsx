@@ -3,7 +3,7 @@
 import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { ServicePageProps } from "../pages/types";
-import { Heading, Rise, pad2 } from "../parts";
+import { Heading, Rise } from "../parts";
 import { cn } from "@/lib/utils";
 import { useCalmMotion } from "@/components/ui/use-calm-motion";
 import { Glow } from "@/components/ui/atmosphere";
@@ -35,10 +35,10 @@ function Intro({ p, now }: { p: P; now?: number }) {
         <Heading lines={p.lines} className="mt-4 text-[clamp(2.1rem,min(4.2vw,7.5svh),4.4rem)]" />
       </div>
       <div className="max-w-[22rem]">
-        <p className="text-[16px] leading-relaxed text-slate">{p.body}</p>
+        <p className="text-[17px] leading-relaxed text-slate">{p.body}</p>
         {now !== undefined && (
           <p className="mono-label mt-4 text-ink" aria-hidden>
-            {pad2(now)} <span className="text-slate">/ {pad2(p.steps.length)}</span>
+            {now} <span className="text-slate">/ {p.steps.length}</span>
           </p>
         )}
       </div>
@@ -98,12 +98,12 @@ function Held({ p }: { p: P }) {
                   i + 1 <= now ? "border-brand" : "border-line",
                 )}
               >
-                <span className="em-serif block text-[clamp(5.5rem,11vw,11rem)] leading-[0.8] text-brand">{pad2(i + 1)}</span>
+                <span className="em-serif block text-[clamp(5.5rem,11vw,11rem)] leading-[0.8] text-brand">{i + 1}</span>
                 <span>
                   <span className="block font-display text-[clamp(1.6rem,2.4vw,2.4rem)] leading-[1.05] font-medium tracking-[-0.035em]">
                     {s.title}
                   </span>
-                  <span className="mt-3 block max-w-[24rem] text-[16px] leading-relaxed text-slate">{s.text}</span>
+                  <span className="mt-3 block max-w-[24rem] text-[17px] leading-relaxed text-slate">{s.text}</span>
                 </span>
               </li>
             ))}
@@ -129,11 +129,11 @@ function Stacked({ p }: { p: P }) {
           {p.steps.map((s, i) => (
             <li key={s.title} className="grid grid-cols-[4.5rem_1fr] gap-x-4 border-t border-line py-6 last:border-b max-md:grid-cols-[3rem_1fr] max-md:gap-x-3 max-md:py-4">
               <Rise>
-                <span className="em-serif block text-[3.5rem] leading-[0.85] text-brand max-md:text-[2.25rem]">{pad2(i + 1)}</span>
+                <span className="em-serif block text-[3.5rem] leading-[0.85] text-brand max-md:text-[2.25rem]">{i + 1}</span>
               </Rise>
               <Rise delay={0.08}>
                 <span className="block font-display text-[1.5rem] max-md:text-[1.25rem] leading-[1.1] font-medium tracking-[-0.03em]">{s.title}</span>
-                <span className="mt-2 block text-[16px] leading-relaxed text-slate max-md:mt-1 max-md:text-[15px] max-md:leading-normal">{s.text}</span>
+                <span className="mt-2 block text-[17px] leading-relaxed text-slate max-md:mt-1 max-md:text-[16px] max-md:leading-normal">{s.text}</span>
               </Rise>
             </li>
           ))}

@@ -6,7 +6,6 @@ import { Glow } from "@/components/ui/atmosphere";
 import { accent } from "@/components/ui/text/accent";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { inViewMargin } from "@/lib/motion";
-import { pad2 } from "../parts";
 
 /**
  * Performance process (Darkroom changelog recipe): a small serif heading with
@@ -31,7 +30,7 @@ export function PerformanceProcess({ page }: ServicePageProps) {
           </h2>
           <div className="md:col-span-4 md:col-start-9">
             <p className="mono-label text-brand">{p.label}</p>
-            <p className="mt-3 text-[17px] leading-relaxed max-md:text-[16px] text-slate">{p.body}</p>
+            <p className="mt-3 text-[18px] leading-relaxed max-md:text-[16px] text-slate">{p.body}</p>
           </div>
         </div>
 
@@ -45,9 +44,9 @@ export function PerformanceProcess({ page }: ServicePageProps) {
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.04 * i }}
               className="group grid gap-x-8 gap-y-1 border-t border-line px-3 max-md:px-0 max-md:py-3 py-[clamp(1rem,2.6svh,1.4rem)] transition-colors duration-200 hover:bg-brand hover:text-white md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_minmax(0,2fr)] md:items-baseline"
             >
-              <span className="mono-label text-brand transition-colors duration-200 group-hover:text-white">Stage {pad2(i + 1)}</span>
+              <span className="mono-label text-brand transition-colors duration-200 group-hover:text-white">Stage {i + 1}</span>
               <span className="font-display text-[clamp(1.2rem,1.6vw,1.5rem)] font-medium tracking-[-0.02em]">{s.title}</span>
-              <span className="text-[16px] leading-relaxed text-slate transition-colors duration-200 group-hover:text-white/90">{s.text}</span>
+              <span className="text-[17px] leading-relaxed text-slate transition-colors duration-200 group-hover:text-white/90">{s.text}</span>
             </motion.li>
           ))}
         </ol>

@@ -51,7 +51,7 @@ type P = { play: Play };
 function Crawl({ play }: P) {
   return (
     <div className={cn(sheet, "relative w-full max-w-[14.5rem] overflow-hidden")}>
-      <p className="flex items-center gap-1.5 border-b border-[#E6EDF3] px-3 py-1.5 text-[12px] text-[#4A5A70]">
+      <p className="flex items-center gap-1.5 border-b border-[#E6EDF3] px-3 py-1.5 text-[13px] text-[#4A5A70]">
         <span className="size-2 rounded-full bg-[#DCE5ED]" />
         <span className="size-2 rounded-full bg-[#DCE5ED]" />
         <span className="ml-1">yourbusiness.com</span>
@@ -112,7 +112,7 @@ function Entity({ play }: P) {
         <You className="size-9" />
         <span className="min-w-0 flex-1">
           <span className="block text-[14px] leading-tight font-semibold">Your Business</span>
-          <span className="block text-[12px] text-[#4A5A70]">Details confirmed</span>
+          <span className="block text-[13px] text-[#4A5A70]">Details confirmed</span>
         </span>
         <motion.span className="text-[#1F5FA6]" {...loop(play, { scale: [0, 0, 1.25, 1, 1, 0] }, [0, 0.36, 0.43, 0.48, 0.95, 1])}>
           <BadgeCheck size={20} strokeWidth={2} />
@@ -160,7 +160,7 @@ function Cited({ play }: P) {
         </span>
         <span className="mt-2.5 block text-[13px] font-semibold">Your Business</span>
         <Bar w="92%" className="mt-2 h-1.5" />
-        <motion.span className="mt-2.5 flex w-fit items-center gap-1 rounded-full bg-[#1F5FA6] py-1 pr-2.5 pl-2 text-[12px] font-semibold text-white" {...pop(play, 0.18, 6)}>
+        <motion.span className="mt-2.5 flex w-fit items-center gap-1 rounded-full bg-[#1F5FA6] py-1 pr-2.5 pl-2 text-[13px] font-semibold text-white" {...pop(play, 0.18, 6)}>
           <Check size={13} strokeWidth={3} /> Cited
         </motion.span>
       </motion.div>
@@ -201,7 +201,7 @@ function Local({ play }: P) {
         <You />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[13px] leading-tight font-semibold">Your Business</span>
-          <span className="block text-[12px] text-[#15835E]">Open now, nearby</span>
+          <span className="block text-[13px] text-[#15835E]">Open now, nearby</span>
         </span>
         <ArrowUpRight size={16} className="text-[#1F5FA6]" />
       </motion.div>
@@ -224,7 +224,7 @@ function Monitor({ play }: P) {
         <li key={key} className="flex items-center gap-2.5 py-2 text-[13px] font-medium">
           <PlatformMark platform={key} className="size-4 shrink-0" />
           <span className="flex-1 truncate">{name}</span>
-          <motion.span className="flex items-center gap-1 text-[12px] font-semibold text-[#15835E]" {...pop(play, 0.04 + i * 0.11, 0)}>
+          <motion.span className="flex items-center gap-1 text-[13px] font-semibold text-[#15835E]" {...pop(play, 0.04 + i * 0.11, 0)}>
             <Check size={13} strokeWidth={3} /> Named
           </motion.span>
         </li>
@@ -238,7 +238,7 @@ function Refresh({ play }: P) {
   return (
     <div className={cn(sheet, "w-full max-w-[13.5rem] p-3.5")}>
       <div className="flex items-center justify-between">
-        <span className="relative h-6 flex-1 text-[12px] font-semibold">
+        <span className="relative h-6 flex-1 text-[13px] font-semibold">
           <motion.span
             className="absolute left-0 rounded-full bg-[#F3E9DA] px-2.5 py-1 leading-4 text-[#80561A]"
             {...loop(play, { opacity: [1, 1, 0, 0, 1] }, [0, 0.16, 0.22, 0.96, 1])}

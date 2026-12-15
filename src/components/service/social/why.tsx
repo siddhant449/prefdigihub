@@ -5,7 +5,6 @@ import { useRef } from "react";
 import type { ServicePageProps } from "../pages/types";
 import { useCalmMotion, useCalmValue } from "@/components/ui/use-calm-motion";
 import { cn } from "@/lib/utils";
-import { pad2 } from "../parts";
 import { WordRise } from "./kit";
 import { Glow } from "@/components/ui/atmosphere";
 
@@ -44,7 +43,7 @@ export function SocialWhy({ page }: ServicePageProps) {
             ease={[0.16, 1, 0.3, 1]}
             className="mt-4 font-display text-[clamp(2.1rem,min(4.6vw,8svh),5rem)] leading-[1.02] font-medium tracking-[-0.04em]"
           />
-          <p className="mt-5 max-w-[30rem] text-[17px] leading-relaxed max-md:text-[16px] text-slate">{why.body}</p>
+          <p className="mt-5 max-w-[30rem] text-[18px] leading-relaxed max-md:text-[16px] text-slate">{why.body}</p>
         </div>
 
         <div className="mt-[clamp(3rem,10svh,6rem)] max-md:mt-8 grid gap-x-[clamp(1.5rem,4vw,4rem)] gap-y-10 max-md:gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -52,23 +51,17 @@ export function SocialWhy({ page }: ServicePageProps) {
             const items = why.items.slice(ci * perCol, ci * perCol + perCol);
             return (
               <Column key={ci} progress={scrollYProgress} drift={c.drift} calm={calm} className={c.step}>
-                {items.map((it, k) => {
-                  const i = ci * perCol + k;
-                  return (
-                    <li key={it.title} className="grid grid-cols-[2.5rem_1fr] gap-x-3">
-                      <span className="mono-label pt-[0.45em] text-brand">{pad2(i + 1)}</span>
-                      <div>
-                        <WordRise
-                          as="h3"
-                          lines={[it.title]}
-                          stagger={0.03}
-                          className="font-display text-[clamp(1.5rem,2.3vw,2.25rem)] max-md:text-[1.25rem] leading-[1.08] font-medium tracking-[-0.03em]"
-                        />
-                        <p className="mt-3 max-md:mt-1 max-w-[22rem] text-[15px] leading-relaxed text-slate">{it.text}</p>
-                      </div>
-                    </li>
-                  );
-                })}
+                {items.map((it) => (
+                  <li key={it.title}>
+                    <WordRise
+                      as="h3"
+                      lines={[it.title]}
+                      stagger={0.03}
+                      className="font-display text-[clamp(1.5rem,2.3vw,2.25rem)] max-md:text-[1.25rem] leading-[1.08] font-medium tracking-[-0.03em]"
+                    />
+                    <p className="mt-3 max-md:mt-1 max-w-[22rem] text-[16px] leading-relaxed text-slate">{it.text}</p>
+                  </li>
+                ))}
               </Column>
             );
           })}

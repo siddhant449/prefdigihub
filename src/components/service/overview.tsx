@@ -11,7 +11,7 @@ import { useIntroReady } from "@/components/providers/intro";
 import { SmartLink } from "@/components/ui/smart-link";
 import { dur, ease } from "@/lib/motion";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
-import { Heading, Rise, pad2 } from "./parts";
+import { Heading, Rise } from "./parts";
 import { Columns, Glow } from "@/components/ui/atmosphere";
 import { LiveCard, Photo } from "@/components/ui/photo";
 
@@ -60,10 +60,9 @@ export function ServicesHero() {
         </div>
 
         <motion.ol {...enter(0.5)} className="mt-[clamp(2rem,6svh,3.5rem)] max-md:mt-7 flex flex-wrap gap-x-6 gap-y-2 max-md:gap-x-4 max-md:gap-y-0 max-md:pt-2 border-t border-line pt-4">
-          {services.map((s, i) => (
+          {services.map((s) => (
             <li key={s.key}>
               <a href={`#svc-${s.key}`} className="mono-label inline-flex min-h-10 items-center gap-2 text-ink transition-colors hover:text-brand focus-visible:text-brand">
-                <span className="text-slate">{pad2(i + 1)}</span>
                 {s.title}
               </a>
             </li>
@@ -99,7 +98,6 @@ export function ServicesChapters() {
                 {SCENES[s.key] && <ChapterPhoto scene={SCENES[s.key]!} />}
                 <Rise>
                   <p className="mono-label mt-[clamp(1.5rem,3.5svh,2.25rem)] max-md:mt-4 flex items-baseline gap-3 text-slate">
-                    <span className="text-brand">{pad2(i + 1)}</span>
                     {s.tag}
                   </p>
                 </Rise>
@@ -109,13 +107,13 @@ export function ServicesChapters() {
                       {s.title}
                       <span aria-hidden className="absolute -bottom-0.5 left-0 h-[2px] w-full origin-left scale-x-0 bg-brand transition-transform duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover/n:scale-x-100 group-focus-visible/n:scale-x-100" />
                     </SmartLink>{" "}
-                    <span className="text-ink/45">{plain(promise)}</span>
+                    <span className="text-ink/65">{plain(promise)}</span>
                   </h2>
                 </Rise>
                 <Rise delay={0.14}>
                   <SmartLink
                     href={href}
-                    className="group relative mt-6 max-md:mt-3 inline-flex items-center gap-2.5 text-[15px] font-semibold text-ink after:absolute after:-inset-x-2 after:-inset-y-3 transition-colors duration-300 hover:text-brand focus-visible:text-brand"
+                    className="group relative mt-6 max-md:mt-3 inline-flex items-center gap-2.5 text-[16px] font-semibold text-ink after:absolute after:-inset-x-2 after:-inset-y-3 transition-colors duration-300 hover:text-brand focus-visible:text-brand"
                   >
                     Explore {s.title}
                     <ArrowUpRight size={17} aria-hidden className="transition-transform duration-300 group-hover:rotate-45 group-focus-visible:rotate-45" />
@@ -136,10 +134,10 @@ type Scene = { src: string; alt: string; position?: string; card: ReactNode };
 function Site({ host }: { host: string }) {
   return (
     <span className="flex items-center gap-2">
-      <span aria-hidden className="grid size-5 place-items-center rounded-full bg-brand text-[12px] font-semibold text-white">
+      <span aria-hidden className="grid size-5 place-items-center rounded-full bg-brand text-[14px] font-semibold text-white">
         Y
       </span>
-      <span className="mono-label text-[12px] text-slate">{host}</span>
+      <span className="mono-label text-slate">{host}</span>
     </span>
   );
 }
@@ -167,7 +165,7 @@ const SCENES: Partial<Record<ServiceKey, Scene>> = {
       <span className="flex items-start gap-3">
         <Sparkles size={15} strokeWidth={2} aria-hidden className="mt-0.5 shrink-0 text-brand" />
         <span>
-          <span className="mono-label block text-[12px] text-slate">Answer</span>
+          <span className="mono-label block text-slate">Answer</span>
           <span className="mt-1 block">
             A good fit is <span className="font-semibold text-brand">Your Business</span>, known for clear pricing.
           </span>
@@ -182,7 +180,7 @@ const SCENES: Partial<Record<ServiceKey, Scene>> = {
     card: (
       <span>
         <span className="flex items-center gap-2">
-          <span aria-hidden className="grid size-6 place-items-center rounded-full bg-brand text-[12px] font-semibold text-white">
+          <span aria-hidden className="grid size-6 place-items-center rounded-full bg-brand text-[14px] font-semibold text-white">
             Y
           </span>
           <span className="font-semibold">@yourbusiness</span>
@@ -231,11 +229,11 @@ const SCENES: Partial<Record<ServiceKey, Scene>> = {
           <span aria-hidden className="size-2 rounded-full bg-line" />
           <span aria-hidden className="size-2 rounded-full bg-line" />
           <span aria-hidden className="size-2 rounded-full bg-line" />
-          <span className="mono-label ml-2 text-[12px] text-slate">yourbusiness.com</span>
+          <span className="mono-label ml-2 text-slate">yourbusiness.com</span>
         </span>
         <span className="mt-2 flex items-center justify-between gap-3">
           <span className="font-semibold">Ready when you are</span>
-          <span className="rounded-full bg-brand px-2.5 py-1 text-[12px] font-medium text-white">Get a quote</span>
+          <span className="rounded-full bg-brand px-2.5 py-1 text-[14px] font-medium text-white">Get a quote</span>
         </span>
       </span>
     ),

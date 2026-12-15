@@ -4,7 +4,7 @@ import { Plus } from "lucide-react";
 import { useState } from "react";
 import type { ServicePageProps } from "../pages/types";
 import { cn } from "@/lib/utils";
-import { Heading, Rise, pad2 } from "../parts";
+import { Heading, Rise } from "../parts";
 import { Glow } from "@/components/ui/atmosphere";
 import { Photo } from "@/components/ui/photo";
 
@@ -29,7 +29,7 @@ export function SeoWhy({ page }: ServicePageProps) {
           <div className="lg:col-span-4">
             <Rise>
               <p className="mono-label text-slate">
-                <span className="text-brand">06</span>&nbsp;&nbsp;{why.label}
+                {why.label}
               </p>
             </Rise>
             {/* the moment SEO is for: a business that is open and easy to find */}
@@ -48,7 +48,7 @@ export function SeoWhy({ page }: ServicePageProps) {
               className="em-serif text-[clamp(2.6rem,5.4vw,5.75rem)] leading-[0.92] tracking-[-0.02em]"
             />
             <Rise delay={0.15}>
-              <p className="mt-6 max-w-[36rem] text-[17px] leading-relaxed max-md:text-[16px] text-slate">{why.body}</p>
+              <p className="mt-6 max-w-[36rem] text-[18px] leading-relaxed max-md:text-[16px] text-slate">{why.body}</p>
             </Rise>
           </div>
         </div>
@@ -65,9 +65,8 @@ export function SeoWhy({ page }: ServicePageProps) {
                       aria-expanded={isOpen}
                       aria-controls={`why-${i}`}
                       onClick={() => toggle(i)}
-                      className="group grid w-full grid-cols-[2.25rem_1fr_auto] items-start gap-3 py-5 text-left"
+                      className="group grid w-full grid-cols-[1fr_auto] items-start gap-3 py-5 text-left"
                     >
-                      <span className="mono-label pt-1 text-slate tabular-nums">{pad2(i + 1)}</span>
                       <span
                         className={cn(
                           "font-display text-[clamp(1.2rem,1.55vw,1.45rem)] leading-[1.2] font-medium tracking-[-0.02em] transition-colors duration-300",
@@ -93,7 +92,7 @@ export function SeoWhy({ page }: ServicePageProps) {
                     style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
                   >
                     <div className="min-h-0 overflow-hidden">
-                      <p className="pb-6 pl-[3rem] text-[16px] leading-relaxed text-slate">{it.text}</p>
+                      <p className="pb-6 text-[17px] leading-relaxed text-slate">{it.text}</p>
                     </div>
                   </div>
                 </Rise>

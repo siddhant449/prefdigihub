@@ -45,7 +45,7 @@ export function SocialFocus({ page }: ServicePageProps) {
             ease={[0.16, 1, 0.3, 1]}
             className="font-display text-[clamp(2.75rem,min(6.4vw,11svh),7.5rem)] leading-[0.92] font-medium tracking-[-0.05em]"
           />
-          {f.body && <p className="max-w-[24rem] text-[17px] leading-relaxed max-md:text-[16px] text-slate">{f.body}</p>}
+          {f.body && <p className="max-w-[24rem] text-[18px] leading-relaxed max-md:text-[16px] text-slate">{f.body}</p>}
         </div>
 
         <ul ref={row} className="mt-[clamp(2.5rem,7svh,4.5rem)] max-md:mt-7 grid gap-[clamp(0.9rem,1.5vw,1.5rem)] sm:grid-cols-2 xl:grid-cols-4 phone-rail">
@@ -65,7 +65,7 @@ export function SocialFocus({ page }: ServicePageProps) {
                 </div>
                 <div className="px-3 pt-5 pb-3 max-md:px-2 max-md:pt-4 max-md:pb-2">
                   <h3 className="font-display text-[clamp(1.4rem,1.8vw,1.9rem)] leading-[1.05] font-semibold tracking-[-0.04em]">{it.title}</h3>
-                  <p className="mt-2.5 text-[15px] leading-relaxed text-slate">{it.text}</p>
+                  <p className="mt-2.5 text-[16px] leading-relaxed text-slate">{it.text}</p>
                 </div>
               </motion.li>
             );
@@ -93,7 +93,7 @@ function loop(play: boolean, frames: Frame[], times: number[]) {
 
 function Tag({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-1.5 rounded-full bg-brand/10 px-3 py-1 text-[13px] font-medium whitespace-nowrap text-brand night:bg-brand/25", className)}>
+    <span className={cn("inline-flex items-center gap-1.5 rounded-full bg-brand/10 px-3 py-1 text-[14px] font-medium whitespace-nowrap text-brand night:bg-brand/25", className)}>
       {children}
     </span>
   );
@@ -104,7 +104,7 @@ const fadeTag = (play: boolean, at: number) =>
 
 /** the account avatar used across the scenes */
 function Avatar({ className }: { className?: string }) {
-  return <span className={cn("grid size-6 shrink-0 place-items-center rounded-full bg-brand text-[12px] font-semibold text-white", className)}>Y</span>;
+  return <span className={cn("grid size-6 shrink-0 place-items-center rounded-full bg-brand text-[14px] font-semibold text-white", className)}>Y</span>;
 }
 
 /* 01 Reach: the feed moves, your post lands in front of the right people */
@@ -112,16 +112,16 @@ function ReachScene({ play }: SceneProps) {
   const feed = loop(play, [{ y: 0 }, { y: 0 }, { y: -58 }, { y: -58 }, { y: 0 }], [0, 0.12, 0.4, 0.92, 1]);
   const people = [0, 1, 2, 3, 4];
   return (
-    <div className="absolute inset-0 flex gap-3 p-4">
-      <div className="relative w-[58%] overflow-hidden rounded-[12px] border border-line bg-mist">
-        <motion.div className="flex flex-col gap-2 p-2" {...feed}>
+    <div className="absolute inset-0 flex gap-2.5 p-3">
+      <div className="relative w-[9.75rem] shrink-0 overflow-hidden rounded-[12px] border border-line bg-mist">
+        <motion.div className="flex flex-col gap-2 p-1.5" {...feed}>
           {[0, 1, 2].map((k) => {
             const mine = k === 1;
             return (
               <div key={k} className={cn("rounded-[9px] border p-2", mine ? "border-brand/40 bg-surface" : "border-line bg-surface/60")}>
                 <div className="flex items-center gap-1.5">
-                  {mine ? <Avatar className="size-5 text-[12px]" /> : <span className="size-5 rounded-full bg-line" />}
-                  <span className={cn("text-[12px]", mine ? "font-semibold text-ink" : "text-slate")}>{mine ? "@yourbusiness" : "@account"}</span>
+                  {mine ? <Avatar className="size-5 text-[14px]" /> : <span className="size-5 rounded-full bg-line" />}
+                  <span className={cn("text-[13px]", mine ? "font-semibold text-ink" : "text-slate")}>{mine ? "@yourbusiness" : "@account"}</span>
                 </div>
                 <div className={cn("mt-1.5 h-9 rounded-[6px]", mine ? "bg-gradient-to-br from-brand to-[#3b9cbb]" : "bg-line")} />
               </div>
@@ -141,8 +141,8 @@ function ReachScene({ play }: SceneProps) {
             <span className={cn("h-1.5 rounded-full", k === 3 ? "w-6 bg-line" : "w-10 bg-brand/40")} />
           </motion.span>
         ))}
-        <span className="mt-1 flex items-center gap-1.5 text-[12px] whitespace-nowrap text-slate">
-          <Users size={13} strokeWidth={1.8} /> Right audience
+        <span className="mt-1 flex items-center gap-1.5 text-[13px] leading-tight text-slate">
+          <Users size={13} strokeWidth={1.8} className="shrink-0 max-md:hidden" /> Right audience
         </span>
       </div>
     </div>
@@ -156,8 +156,8 @@ function EngageScene({ play }: SceneProps) {
     <div className="absolute inset-0 p-4">
       <div className="rounded-[12px] border border-line bg-mist p-2.5">
         <div className="flex items-center gap-1.5">
-          <Avatar className="size-5 text-[12px]" />
-          <span className="text-[12px] font-semibold">@yourbusiness</span>
+          <Avatar className="size-5 text-[14px]" />
+          <span className="text-[14px] font-semibold">@yourbusiness</span>
         </div>
         <div className="mt-2 h-[4.25rem] rounded-[8px] bg-gradient-to-br from-[#a7e3f2] to-brand/70" />
       </div>
@@ -191,14 +191,14 @@ function TrafficScene({ play }: SceneProps) {
   return (
     <div className="absolute inset-0 p-4">
       <div className="flex items-center gap-2.5">
-        <Avatar className="size-9 text-[13px]" />
-        <span className="text-[13px] leading-tight">
+        <Avatar className="size-9 text-[14px]" />
+        <span className="text-[14px] leading-tight">
           <span className="block font-semibold">@yourbusiness</span>
           <span className="block text-slate">Profile</span>
         </span>
       </div>
       <div className="relative mt-3 inline-block">
-        <motion.span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-mist px-3 py-1.5 text-[13px] font-medium" {...tap}>
+        <motion.span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-mist px-3 py-1.5 text-[14px] font-medium" {...tap}>
           <Link2 size={13} strokeWidth={2} className="text-brand" /> Link in bio
         </motion.span>
         <motion.span aria-hidden className="absolute top-1/2 left-1/2 size-8 -translate-1/2 rounded-full border-2 border-brand" {...ring} />
@@ -207,11 +207,11 @@ function TrafficScene({ play }: SceneProps) {
         <div className="flex items-center gap-1.5 border-b border-line px-2.5 py-1.5">
           <span className="size-1.5 rounded-full bg-line" />
           <span className="size-1.5 rounded-full bg-line" />
-          <span className="ml-1.5 text-[12px] text-slate">yourbusiness.com</span>
+          <span className="ml-1.5 text-[14px] text-slate">yourbusiness.com</span>
         </div>
         <div className="flex items-center gap-2 px-2.5 py-2">
           <span className="h-1.5 w-1/2 rounded-full bg-ink/20" />
-          <span className="ml-auto rounded-full bg-brand px-2 py-0.5 text-[12px] font-medium text-white">Shop</span>
+          <span className="ml-auto rounded-full bg-brand px-2 py-0.5 text-[14px] font-medium text-white">Shop</span>
         </div>
       </motion.div>
     </div>
@@ -224,11 +224,11 @@ function LeadScene({ play }: SceneProps) {
   const reply = loop(play, [{ opacity: 0, y: 8 }, { opacity: 0, y: 8 }, { opacity: 1, y: 0 }, { opacity: 1, y: 0 }, { opacity: 0, y: 8 }], [0, 0.34, 0.42, 0.92, 1]);
   return (
     <div className="absolute inset-0 flex flex-col p-4">
-      <span className="mono-label text-[12px] text-slate">Direct message</span>
-      <motion.p className="mt-2 max-w-[85%] self-start rounded-[12px] rounded-bl-[4px] border border-line bg-mist px-3 py-2 text-[13px] leading-snug" {...ask}>
+      <span className="mono-label text-slate">Direct message</span>
+      <motion.p className="mt-2 max-w-[85%] self-start rounded-[12px] rounded-bl-[4px] border border-line bg-mist px-3 py-1.5 text-[13px] leading-snug" {...ask}>
         Saw your post. Can I book a consultation?
       </motion.p>
-      <motion.p className="mt-2 max-w-[80%] self-end rounded-[12px] rounded-br-[4px] bg-brand px-3 py-2 text-[13px] leading-snug text-white" {...reply}>
+      <motion.p className="mt-2 max-w-[80%] self-end rounded-[12px] rounded-br-[4px] bg-brand px-3 py-1.5 text-[13px] leading-snug text-white" {...reply}>
         Of course, here is the booking link.
       </motion.p>
       <motion.div className="mt-auto self-start" {...fadeTag(play, 0.6)}>

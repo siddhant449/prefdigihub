@@ -46,7 +46,7 @@ export function PerformanceWhy({ page }: ServicePageProps) {
             ease={[0.16, 1, 0.3, 1]}
             className="font-display text-[clamp(2.6rem,min(6vw,11svh),6.5rem)] leading-[0.95] font-medium tracking-[-0.045em]"
           />
-          <p className="mt-5 max-w-[26rem] text-[17px] leading-relaxed max-md:text-[16px] text-slate">{why.body}</p>
+          <p className="mt-5 max-w-[26rem] text-[18px] leading-relaxed max-md:text-[16px] text-slate">{why.body}</p>
         </div>
 
         {why.items.map((it, i) => (
@@ -61,7 +61,7 @@ export function PerformanceWhy({ page }: ServicePageProps) {
             }}
             className={cn("max-w-[26rem]", spots[i % spots.length])}
           >
-            <h3 className="text-[13px] font-semibold tracking-[0.18em] text-brand uppercase">{it.title}</h3>
+            <h3 className="text-[14px] font-semibold tracking-[0.18em] text-brand uppercase">{it.title}</h3>
             <p className="mt-3 max-md:mt-1 max-md:text-[1rem] font-display text-[clamp(1.15rem,1.55vw,1.4rem)] leading-[1.5] tracking-[-0.01em] text-ink/75">{it.text}</p>
           </motion.article>
         ))}

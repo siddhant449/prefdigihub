@@ -41,7 +41,7 @@ export function EmailWhy({ page }: { page: ServicePage }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.9, ease: expo, delay: 0.2 }}
-              className="max-w-[26rem] text-[16px] leading-relaxed text-white/75 lg:col-span-4 lg:col-start-9"
+              className="max-w-[26rem] text-[17px] leading-relaxed text-white/75 lg:col-span-4 lg:col-start-9"
             >
               {why.body}
             </motion.p>
@@ -59,7 +59,7 @@ export function EmailWhy({ page }: { page: ServicePage }) {
               >
                 <Glyph i={i} className="size-10 max-md:row-span-2 max-md:size-9 text-white/80 transition-colors duration-300 group-hover:text-ice lg:col-span-1" />
                 <h3 className="mono-label pt-2 max-md:pt-0 text-white md:text-right lg:col-span-4">{it.title}</h3>
-                <p className="col-span-2 max-md:col-span-1 max-md:col-start-2 max-md:mt-1 max-md:text-[15px] max-w-[34rem] text-[clamp(1.05rem,1.45vw,1.35rem)] leading-[1.4] text-white/80 transition-colors duration-300 group-hover:text-white md:col-span-1 lg:col-span-6 lg:col-start-7">
+                <p className="col-span-2 max-md:col-span-1 max-md:col-start-2 max-md:mt-1 max-md:text-[16px] max-w-[34rem] text-[clamp(1.05rem,1.45vw,1.35rem)] leading-[1.4] text-white/80 transition-colors duration-300 group-hover:text-white md:col-span-1 lg:col-span-6 lg:col-start-7">
                   {it.text}
                 </p>
               </motion.li>

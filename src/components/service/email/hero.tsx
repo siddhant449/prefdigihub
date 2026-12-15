@@ -85,7 +85,7 @@ export function EmailHero({ service, page }: ServicePageProps) {
           <motion.ul {...enter(0.5)} aria-label={`${service.title} covers`} className="order-2 flex flex-wrap gap-x-5 gap-y-1.5 lg:order-1 lg:col-span-3 lg:flex-col">
             <li className="mono-label w-full text-slate">Covers</li>
             {hero.chips.map((c) => (
-              <li key={c} className="text-[15px] leading-snug text-ink">
+              <li key={c} className="text-[16px] leading-snug text-ink">
                 {c}
               </li>
             ))}

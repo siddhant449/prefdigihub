@@ -80,9 +80,9 @@ export function WebIntro({ page }: { page: ServicePage }) {
                 <motion.li
                   key={p.title}
                   {...rise(0.25 + 0.06 * i)}
-                  className={cn("flex gap-3 text-[15px] leading-relaxed transition-colors duration-300", hot === i ? "text-ink" : "text-slate")}
+                  className={cn("flex gap-3 text-[16px] leading-relaxed transition-colors duration-300", hot === i ? "text-ink" : "text-slate")}
                 >
-                  <span className="font-mono text-[13px] leading-[1.75] text-brand">{i + 1}</span>
+                  <span className="font-mono text-[14px] leading-[1.75] text-brand">{i + 1}</span>
                   <span>{p.text}</span>
                 </motion.li>
               ))}

@@ -23,7 +23,6 @@ import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { useCalmMotion, useCalmValue } from "@/components/ui/use-calm-motion";
 
 const DWELL_MS = 2600;
-const num = (i: number) => String(i + 1).padStart(2, "0");
 
 /**
  * 03 AI search, in the Polpharma "sticky list + central object" layout:
@@ -81,7 +80,7 @@ export function AiSearch() {
         }}
       >
         <div className="relative container-x py-[clamp(4rem,12svh,9rem)] max-md:py-12">
-          <SectionHead tone="dark" index="03" label="AI search visibility" note="Six pillars, one answer" />
+          <SectionHead tone="dark" label="AI search visibility" note="Six pillars, one answer" />
 
           {/* ---------------- the argument ---------------- */}
           <div className="mt-[clamp(2rem,6svh,4rem)] max-md:mt-7 grid gap-10 max-md:gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
@@ -96,7 +95,7 @@ export function AiSearch() {
               className="text-[clamp(2.25rem,min(4.6vw,8svh),5rem)] leading-[1] tracking-[-0.04em] text-white lg:col-span-7"
             />
             <motion.div className="relative z-10 lg:col-span-5" {...fadeUp(0.15)}>
-              <p className="max-w-[44ch] text-[17px] leading-relaxed max-md:text-[16px] text-white/80 sm:text-lg">
+              <p className="max-w-[44ch] text-[18px] leading-relaxed max-md:text-[16px] text-white/80 sm:text-lg">
                 People discover brands through search engines, AI platforms, real content, social media and review
                 websites. Your digital presence needs to make sense across every one of these experiences.
               </p>
@@ -115,7 +114,7 @@ export function AiSearch() {
               <p className="mono-label flex justify-between gap-4 border-b border-white/20 pb-3 text-ice max-[385px]:tracking-normal">
                 <span>Six pillars of AI visibility</span>
                 <span aria-hidden className="shrink-0 text-white tabular-nums">
-                  {num(active)} / {num(aiPillars.length - 1)}
+                  {active + 1} / {aiPillars.length}
                 </span>
               </p>
               <div
@@ -143,7 +142,7 @@ export function AiSearch() {
                       onBlur={() => setHeld(false)}
                       className={cn(
                         "relative block w-full border-b border-white/15 py-[clamp(0.7rem,1.8svh,1.1rem)] pl-6 text-left transition-colors duration-300 outline-none focus-visible:bg-white/[0.06]",
-                        on ? "text-white" : "text-white/60 hover:text-white focus-visible:text-white",
+                        on ? "text-white" : "text-white/75 hover:text-white focus-visible:text-white",
                       )}
                     >
                       {/* active marker */}
@@ -155,7 +154,6 @@ export function AiSearch() {
                         )}
                       />
                       <span className="flex items-baseline gap-4">
-                        <span className={cn("mono-label shrink-0", on ? "text-ice" : "text-white/60")}>({num(i)})</span>
                         <span
                           className={cn(
                             "font-display text-[clamp(1.25rem,1.9vw,1.75rem)] leading-tight font-medium tracking-[-0.025em] transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)]",
@@ -175,7 +173,7 @@ export function AiSearch() {
                             exit={reduce ? undefined : { height: 0, opacity: 0 }}
                             transition={{ duration: 0.5, ease: ease.out }}
                           >
-                            <span className="block max-w-[44ch] pt-2 pl-[3.6rem] text-[15px] leading-relaxed text-white/80 [@media(max-height:720px)]:hidden">
+                            <span className="block max-w-[44ch] pt-2 pl-1 text-[16px] leading-relaxed text-white/80 [@media(max-height:720px)]:hidden">
                               {p.text}
                             </span>
                           </motion.span>
@@ -316,7 +314,7 @@ function Word({
   range: [number, number];
   still: boolean;
 }) {
-  const opacity = useCalmValue(useTransform(progress, range, [0.18, 1]), 1, still);
+  const opacity = useCalmValue(useTransform(progress, range, [0.4, 1]), 1, still);
   // the colour step lands after the opacity step
   const color = useCalmValue(useTransform(progress, [range[1], Math.min(1, range[1] + 0.12)], ["#FFFFFF", "#A7E3F2"]), "#A7E3F2", still);
   return (

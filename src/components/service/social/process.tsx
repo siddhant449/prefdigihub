@@ -7,7 +7,6 @@ import type { ServicePageProps } from "../pages/types";
 import { useCalmMotion } from "@/components/ui/use-calm-motion";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { cn } from "@/lib/utils";
-import { pad2 } from "../parts";
 import { WordRise } from "./kit";
 import { Glow } from "@/components/ui/atmosphere";
 
@@ -62,7 +61,7 @@ export function SocialProcess({ page }: ServicePageProps) {
       <Glow tone="ice" className="-right-[18vw] -bottom-[16vw] size-[46vw]" drift={60} />
       <div className="relative container-x flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
         <div>
-          <p className="mono-label text-slate">({p.label})</p>
+          <p className="mono-label text-slate">{p.label}</p>
           <WordRise
             as="h2"
             lines={p.lines}
@@ -70,7 +69,7 @@ export function SocialProcess({ page }: ServicePageProps) {
             className="mt-4 font-display text-[clamp(2.1rem,min(4.3vw,7.5svh),4.5rem)] leading-[1.05] font-medium tracking-[-0.03em]"
           />
         </div>
-        <p className="max-w-[24rem] text-[17px] leading-relaxed max-md:text-[16px] text-slate">{p.body}</p>
+        <p className="max-w-[24rem] text-[18px] leading-relaxed max-md:text-[16px] text-slate">{p.body}</p>
       </div>
 
       <div className="relative container-x mt-[clamp(2.5rem,7svh,4.5rem)] max-md:mt-7">
@@ -93,7 +92,7 @@ export function SocialProcess({ page }: ServicePageProps) {
         </ol>
         {!still && (
           <p className="mono-label mt-8 max-md:mt-6 text-slate" aria-hidden>
-            {pad2(active + 1)} / {pad2(n)}
+            {active + 1} / {n}
           </p>
         )}
       </div>
@@ -144,10 +143,10 @@ function Step({
           <span
             className={cn(
               "em-serif text-[clamp(2.75rem,3.6vw,3.75rem)] max-sm:text-[2.1rem] leading-none transition-colors duration-500",
-              on ? "text-brand" : "text-ink/35",
+              on ? "text-brand" : "text-ink/55",
             )}
           >
-            {pad2(i + 1)}
+            {i + 1}
           </span>
           <span
             aria-hidden
@@ -167,7 +166,7 @@ function Step({
         >
           {title}
         </span>
-        <span className="mt-2.5 block text-[15px] max-sm:mt-1 max-sm:leading-snug leading-relaxed text-slate group-focus-visible:text-ink">{text}</span>
+        <span className="mt-2.5 block text-[16px] max-sm:mt-1 max-sm:leading-snug leading-relaxed text-slate group-focus-visible:text-ink">{text}</span>
       </button>
     </li>
   );

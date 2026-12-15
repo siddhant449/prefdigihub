@@ -64,11 +64,11 @@ export function LeadsHero({ service, page }: ServicePageProps) {
         </motion.nav>
 
         <div className="relative mt-[clamp(2rem,7svh,4.5rem)] max-md:mt-7">
-          {/* the indent: tags stacked where the first line would start */}
+          {/* the indent: tags stacked where the first line would start (needs the width of a computer screen) */}
           <motion.ul
             {...fade(0.15)}
             aria-label={`${service.title} focus`}
-            className="mono-label absolute top-[0.3em] left-0 hidden w-[clamp(9rem,16vw,15.5rem)] flex-col gap-1 text-brand md:flex"
+            className="mono-label absolute top-[0.3em] left-0 hidden w-[clamp(9rem,16vw,15.5rem)] flex-col gap-1 text-brand xl:flex"
           >
             {/* three tags fit inside the first line's height; a fourth would touch line two */}
             {hero.tags.slice(0, 3).map((t) => (
@@ -78,7 +78,7 @@ export function LeadsHero({ service, page }: ServicePageProps) {
           <h1 className="font-display text-[clamp(2.6rem,min(6.2vw,10.5svh),7.25rem)] leading-[1.02] font-medium tracking-[-0.045em]">
             <span className="sr-only">{plain(statement)}</span>
             <span aria-hidden>
-              <span className="hidden w-[clamp(9rem,16vw,15.5rem)] md:inline-block" />
+              <span className="hidden w-[clamp(9rem,16vw,15.5rem)] xl:inline-block" />
               <WordRise text={head} show={ready} still={reduce} delay={0.1} />{" "}
               {/* the flow itself: a crowd crossing, seen from above, in a pill set into the line */}
               <motion.span
@@ -105,7 +105,7 @@ export function LeadsHero({ service, page }: ServicePageProps) {
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
             <p className="max-w-[36rem] text-[clamp(1.05rem,1.25vw,1.2rem)] leading-relaxed text-ink">{hero.sub}</p>
-            <ul aria-label={`${service.title} covers`} className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-[15px] text-slate">
+            <ul aria-label={`${service.title} covers`} className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-[16px] text-slate">
               {hero.chips.map((c) => (
                 <li key={c} className="flex items-center gap-2.5">
                   <span aria-hidden className="size-1 rounded-full bg-teal" />

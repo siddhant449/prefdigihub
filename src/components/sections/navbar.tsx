@@ -233,9 +233,7 @@ export function Navbar() {
               <div className="container-x grid grid-cols-[1fr_400px] gap-12 py-10">
                 <div>
                   <div className="mono-label flex items-baseline justify-between border-b border-line pb-3 text-slate">
-                    <span>
-                      <span className="text-ink">(02)</span> Services
-                    </span>
+                    <span>Services</span>
                     <SmartLink
                       href="/services"
                       onClick={() => setMegaOpen(false)}
@@ -258,9 +256,8 @@ export function Navbar() {
                           <SmartLink
                             href={serviceHref[s.key]}
                             onClick={() => setMegaOpen(false)}
-                            className="group grid grid-cols-[2.25rem_1fr_auto] items-center gap-3 rounded-xl px-2 py-3.5 transition-colors hover:bg-mist focus-visible:bg-mist"
+                            className="group grid grid-cols-[1fr_auto] items-center gap-3 rounded-xl px-2 py-3.5 transition-colors hover:bg-mist focus-visible:bg-mist"
                           >
-                            <span className="mono-label text-slate">{String(i + 1).padStart(2, "0")}</span>
                             <span className="min-w-0">
                               <span className="block font-display text-[19px] leading-tight font-medium tracking-[-0.02em] whitespace-nowrap transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-x-1.5">
                                 {s.title}
@@ -288,9 +285,9 @@ export function Navbar() {
                 >
                   <div className="pointer-events-none absolute -right-16 -bottom-16 size-72 rounded-full bg-[radial-gradient(closest-side,rgba(59,156,187,0.45),transparent)] transition-transform duration-700 group-hover:scale-125" />
                   <div className="relative">
-                    <p className="mono-label text-ice">(Case 01)</p>
+                    <p className="mono-label text-ice">Case study</p>
                     <p className="mt-3 font-display text-2xl leading-tight font-medium tracking-[-0.02em]">{featured.client}</p>
-                    <p className="em-serif mt-1 text-[17px] text-white/75">{featured.sector}</p>
+                    <p className="mt-1 text-[16px] text-white/80">{featured.sector}</p>
                   </div>
                   <dl className="relative mt-8 grid grid-cols-2 gap-4 border-t border-white/15 pt-5">
                     {featuredStats.map((st) => (

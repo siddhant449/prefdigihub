@@ -61,7 +61,7 @@ export function AboutHero() {
         <div className="mt-[clamp(2.5rem,8svh,5rem)] max-md:mt-7 grid items-end gap-10 md:grid-cols-12">
           <div className="md:col-span-8">
             <motion.p {...enter(0.05)} className="mono-label text-brand">
-              ({hero.label})
+              {hero.label}
             </motion.p>
             <LineReveal
               as="h1"

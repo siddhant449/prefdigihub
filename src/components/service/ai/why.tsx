@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import type { ServicePageProps } from "../pages/types";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { inViewMargin } from "@/lib/motion";
-import { Heading, Rise, pad2 } from "../parts";
+import { Heading, Rise } from "../parts";
 import { Glow } from "@/components/ui/atmosphere";
 
 /**
@@ -22,7 +22,7 @@ export function AiWhy({ page }: ServicePageProps) {
       <div className="relative container-x">
         <Rise>
           <p className="mono-label text-slate">
-            <span className="text-brand">06</span>&nbsp;&nbsp;{why.label}
+            {why.label}
           </p>
         </Rise>
         <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:items-end">
@@ -32,7 +32,7 @@ export function AiWhy({ page }: ServicePageProps) {
             className="em-serif text-[clamp(2.5rem,5vw,5.25rem)] leading-[0.95] tracking-[-0.02em] lg:col-span-7"
           />
           <Rise delay={0.15} className="lg:col-span-4 lg:col-start-9">
-            <p className="text-[17px] leading-relaxed max-md:text-[16px] text-slate">{why.body}</p>
+            <p className="text-[18px] leading-relaxed max-md:text-[16px] text-slate">{why.body}</p>
           </Rise>
         </div>
 
@@ -48,7 +48,6 @@ export function AiWhy({ page }: ServicePageProps) {
             >
               <p className="font-display text-[clamp(1.15rem,1.45vw,1.4rem)] max-md:text-[1.0625rem] leading-[1.35] font-medium tracking-[-0.015em] text-ink">{it.text}</p>
               <p className="flex items-baseline gap-3">
-                <span className="mono-label text-[13px] text-slate tabular-nums">{pad2(i + 1)}</span>
                 <span className="mono-label text-brand">{it.title}</span>
               </p>
             </motion.li>

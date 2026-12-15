@@ -6,7 +6,7 @@ import type { ServicePageProps } from "../pages/types";
 import { useCalmMotion } from "@/components/ui/use-calm-motion";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { cn } from "@/lib/utils";
-import { Heading, Rise, pad2 } from "../parts";
+import { Heading, Rise } from "../parts";
 import { Columns, Glow } from "@/components/ui/atmosphere";
 
 /** how long each industry holds the stage before the next one takes it */
@@ -47,14 +47,14 @@ export function AiFocus({ page }: ServicePageProps) {
       <div className="lg:col-span-7">
         <Rise>
           <p className="mono-label text-slate">
-            <span className="text-brand">05</span>&nbsp;&nbsp;{f.label}
+            {f.label}
           </p>
         </Rise>
         <Heading lines={f.lines} className="mt-5 text-[clamp(2rem,min(3.8vw,7svh),4.1rem)] leading-[1.04] tracking-[-0.035em]" />
       </div>
       {f.body && (
         <Rise delay={0.15} className="lg:col-span-4 lg:col-start-9">
-          <p className="text-[17px] leading-relaxed max-md:text-[16px] text-slate">{f.body}</p>
+          <p className="text-[18px] leading-relaxed max-md:text-[16px] text-slate">{f.body}</p>
         </Rise>
       )}
     </div>
@@ -71,10 +71,9 @@ export function AiFocus({ page }: ServicePageProps) {
               <li key={it.title} className="border-b border-line py-5 max-md:rounded-[20px] max-md:border max-md:bg-surface max-md:p-5">
                 <Rise delay={0.04 * (i % 3)}>
                   <p className="flex items-baseline gap-3">
-                    <span className="mono-label text-brand tabular-nums">{pad2(i + 1)}</span>
                     <span className="font-display text-[clamp(1.25rem,5vw,1.6rem)] leading-tight font-medium tracking-[-0.025em]">{it.title}</span>
                   </p>
-                  {it.text && <p className="em-serif mt-2 pl-[2.1rem] max-md:mt-4 max-md:pl-0 max-md:text-[1.35rem] text-[clamp(1.15rem,4.6vw,1.4rem)] leading-snug text-slate">&ldquo;{it.text}&rdquo;</p>}
+                  {it.text && <p className="mt-1.5 text-[17px] leading-relaxed text-slate max-md:mt-3">&ldquo;{it.text}&rdquo;</p>}
                 </Rise>
               </li>
             ))}
@@ -125,9 +124,6 @@ export function AiFocus({ page }: ServicePageProps) {
                     }}
                     className="group flex h-[clamp(2.75rem,5.8svh,3.6rem)] w-full items-center gap-4 text-left outline-none"
                   >
-                    <span className={cn("mono-label w-6 tabular-nums transition-colors duration-300", on ? "text-brand" : "text-slate/70")}>
-                      {pad2(i + 1)}
-                    </span>
                     <span
                       className={cn(
                         "font-display text-[clamp(1.15rem,min(1.75vw,3.4svh),1.65rem)] leading-none font-medium tracking-[-0.025em] transition-[color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
@@ -160,26 +156,13 @@ export function AiFocus({ page }: ServicePageProps) {
 
           {/* the stage: the question their customers ask (decorative copy of the list's text) */}
           <div aria-hidden className="relative col-span-6 col-start-7 flex min-h-[clamp(18rem,42svh,26rem)] flex-col">
-            <AnimatePresence initial={false}>
-              <motion.span
-                key={`n${active}`}
-                className="pointer-events-none absolute -right-[0.04em] -bottom-[0.18em] font-display text-[clamp(9rem,min(20vw,38svh),19rem)] leading-none font-medium tracking-[-0.06em] text-ink/[0.045] tabular-nums"
-                initial={reduce ? false : { opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduce ? undefined : { opacity: 0, y: -30 }}
-                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              >
-                {pad2(active + 1)}
-              </motion.span>
-            </AnimatePresence>
-
             <p className="mono-label relative flex items-center justify-between gap-4 text-slate">
               <span className="flex items-center gap-2">
                 <span className="size-1.5 rounded-full bg-brand" />
                 What their customers ask
               </span>
               <span className="tabular-nums">
-                {pad2(active + 1)} / {pad2(n)}
+                {active + 1} / {n}
               </span>
             </p>
 

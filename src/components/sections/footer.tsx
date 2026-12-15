@@ -25,7 +25,7 @@ const legal = ["Privacy Policy", "Terms & Conditions", "Cookie Policy"];
 
 // below lg the links get a 40px min height so they are comfortable tap targets
 const linkCls =
-  "text-[16px] leading-[1.4] max-md:text-[15px] text-white/85 transition-colors hover:text-ice focus-visible:text-ice max-lg:min-h-10 max-lg:items-center pointer-coarse:min-h-10 pointer-coarse:items-center";
+  "text-[17px] leading-[1.4] max-md:text-[16px] text-white/85 transition-colors hover:text-ice focus-visible:text-ice max-lg:min-h-10 max-lg:items-center pointer-coarse:min-h-10 pointer-coarse:items-center";
 
 function Column({ title, children, i = 0 }: { title: string; children: ReactNode; i?: number }) {
   return (
@@ -35,7 +35,7 @@ function Column({ title, children, i = 0 }: { title: string; children: ReactNode
       viewport={{ once: true, margin: inViewMargin }}
       transition={{ duration: dur.md, ease: ease.out, delay: i * stagger.items }}
     >
-      <h4 className="mono-label text-white/60">{title}</h4>
+      <h4 className="mono-label text-white/75">{title}</h4>
       <div className="mt-5 flex flex-col items-start gap-3 max-md:mt-2 max-md:gap-0">{children}</div>
     </motion.div>
   );
@@ -82,7 +82,7 @@ export function Footer() {
         <FooterNewsletter />
 
         {/* link grid */}
-        <div className="mt-[clamp(3.5rem,9svh,6rem)] grid gap-12 border-t border-white/15 pt-12 max-md:mt-8 max-md:grid-cols-2 max-md:gap-x-4 max-md:gap-y-6 max-md:pt-7 sm:grid-cols-2 lg:grid-cols-[1.5fr_1.1fr_0.8fr_1.1fr_1fr] lg:gap-10">
+        <div className="mt-[clamp(3.5rem,9svh,6rem)] grid gap-12 border-t border-white/15 pt-12 max-md:mt-8 max-md:grid-cols-[1.25fr_1fr] max-md:gap-x-4 max-md:gap-y-6 max-md:pt-7 sm:grid-cols-2 lg:grid-cols-[1.5fr_1.1fr_0.8fr_1.1fr_1fr] lg:gap-10">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -97,7 +97,7 @@ export function Footer() {
             >
               <BrandLogo tone="white" height={34} />
             </SmartLink>
-            <p className="max-w-[34ch] text-[16px] leading-relaxed text-white/70 max-md:max-w-none max-md:text-[15px]">
+            <p className="max-w-[34ch] text-[17px] leading-relaxed text-white/70 max-md:max-w-none max-md:text-[16px]">
               We help businesses build stronger digital visibility, attract the right audience and turn attention
               into measurable growth.
             </p>
@@ -132,7 +132,7 @@ export function Footer() {
           </Column>
 
           <Column title="Worldwide" i={4}>
-            <p className="max-w-[30ch] text-[15px] leading-relaxed text-white/70 max-md:pt-2 max-md:text-[14px]">
+            <p className="max-w-[30ch] text-[16px] leading-relaxed text-white/70 max-md:pt-2 max-md:text-[15px]">
               Working with businesses globally: USA, UK, Europe, Middle East, Asia-Pacific and beyond.
             </p>
           </Column>
@@ -140,7 +140,7 @@ export function Footer() {
 
         {/* ask AI about us */}
         <div className="mt-14 flex flex-col gap-4 border-t border-white/15 pt-8 max-md:mt-6 max-md:gap-3 max-md:pt-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[15px] text-white/70">
+          <p className="text-[16px] text-white/70">
             <span className="mono-label mr-2 text-white">Ask AI about us</span> See what the assistants say about Pref
             Digi Hub.
           </p>
@@ -151,7 +151,7 @@ export function Footer() {
                   href={e.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.04] px-4 py-2 text-[15px] font-medium text-white transition-colors hover:border-white hover:bg-surface hover:text-navy focus-visible:border-white focus-visible:bg-surface focus-visible:text-navy"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.04] px-4 py-2 text-[16px] font-medium text-white transition-colors hover:border-white hover:bg-surface hover:text-navy focus-visible:border-white focus-visible:bg-surface focus-visible:text-navy"
                 >
                   {e.name}
                   <ArrowUpRight size={15} aria-hidden />
@@ -162,14 +162,14 @@ export function Footer() {
         </div>
 
         {/* bottom bar */}
-        <div className="mt-8 flex flex-col gap-6 border-t border-white/15 pt-8 text-[15px] text-white/70 max-sm:flex-row max-sm:flex-wrap max-sm:items-center max-sm:justify-between max-md:mt-5 max-md:gap-x-4 max-md:gap-y-2 max-md:pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-6 border-t border-white/15 pt-8 text-[16px] text-white/70 max-sm:flex-row max-sm:flex-wrap max-sm:items-center max-sm:justify-between max-md:mt-5 max-md:gap-x-4 max-md:gap-y-2 max-md:pt-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="mono-label">© 2026 Pref Digi Hub</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 max-sm:order-last max-sm:w-full max-sm:justify-between max-sm:gap-x-3 max-sm:gap-y-0">
             {legal.map((l) => (
               <RollLink
                 key={l}
                 href="#"
-                className="text-[15px] leading-[1.4] text-white/70 transition-colors max-sm:text-[14px] hover:text-white focus-visible:text-white max-lg:min-h-10 max-lg:items-center pointer-coarse:min-h-10 pointer-coarse:items-center"
+                className="text-[16px] leading-[1.4] text-white/70 transition-colors max-sm:text-[15px] hover:text-white focus-visible:text-white max-lg:min-h-10 max-lg:items-center pointer-coarse:min-h-10 pointer-coarse:items-center"
               >
                 {l}
               </RollLink>
@@ -177,7 +177,7 @@ export function Footer() {
           </div>
           <button
             onClick={toTop}
-            className="group flex w-fit items-center gap-3 rounded-full border border-white/20 bg-white/[0.04] py-1.5 pr-1.5 pl-5 text-[15px] font-medium text-white transition-colors hover:border-white focus-visible:border-white"
+            className="group flex w-fit items-center gap-3 rounded-full border border-white/20 bg-white/[0.04] py-1.5 pr-1.5 pl-5 text-[16px] font-medium text-white transition-colors hover:border-white focus-visible:border-white"
           >
             Back to top
             <span className="relative grid size-9 place-items-center overflow-hidden rounded-full bg-ice text-navy transition-colors group-hover:bg-surface group-focus-visible:bg-surface">

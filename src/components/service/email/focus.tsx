@@ -7,7 +7,7 @@ import type { ServicePage } from "@/lib/service-pages";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { accent } from "@/components/ui/text/accent";
 import { cn } from "@/lib/utils";
-import { Rise, pad2 } from "../parts";
+import { Rise } from "../parts";
 import { expo } from "./kit";
 import { Glow } from "@/components/ui/atmosphere";
 
@@ -51,7 +51,7 @@ export function EmailFocus({ page }: { page: ServicePage }) {
           </div>
           {f.body && (
             <Rise delay={0.15}>
-              <p className="max-w-[24rem] text-[16px] leading-relaxed text-slate">{f.body}</p>
+              <p className="max-w-[24rem] text-[17px] leading-relaxed text-slate">{f.body}</p>
             </Rise>
           )}
         </div>
@@ -73,10 +73,9 @@ export function EmailFocus({ page }: { page: ServicePage }) {
                 </div>
                 <div className="px-3 pt-5 pb-3 max-md:px-2 max-md:pt-4 max-md:pb-2">
                   <p className="flex items-baseline gap-3">
-                    <span className="mono-label text-[13px] text-brand tabular-nums">{pad2(i + 1)}</span>
                     <span className="font-display text-[clamp(1.4rem,1.8vw,1.9rem)] leading-[1.05] font-medium tracking-[-0.035em]">{it.title}</span>
                   </p>
-                  <p className="mt-2.5 text-[15px] leading-relaxed text-slate">{it.text}</p>
+                  <p className="mt-2.5 text-[16px] leading-relaxed text-slate">{it.text}</p>
                 </div>
               </motion.li>
             );
@@ -105,7 +104,7 @@ function loop(play: boolean, frames: Frame[], times: number[]) {
 
 function Tag({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[13px] font-medium whitespace-nowrap", className)}>
+    <span className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[14px] font-medium whitespace-nowrap", className)}>
       {children}
     </span>
   );
@@ -141,8 +140,8 @@ function ClickScene({ play }: SceneProps) {
   return (
     <div className="absolute inset-0 p-4">
       <div className="flex items-center gap-2">
-        <span className="grid size-7 place-items-center rounded-full bg-brand text-[12px] font-semibold text-white">Y</span>
-        <span className="text-[13px] leading-tight">
+        <span className="grid size-7 place-items-center rounded-full bg-brand text-[14px] font-semibold text-white">Y</span>
+        <span className="text-[14px] leading-tight">
           <span className="block font-semibold">Your Business</span>
           <span className="block text-slate">The new collection is here</span>
         </span>
@@ -150,7 +149,7 @@ function ClickScene({ play }: SceneProps) {
       <span aria-hidden className="mt-3 block h-1.5 w-[85%] rounded-full bg-line" />
       <span aria-hidden className="mt-1.5 block h-1.5 w-[62%] rounded-full bg-line" />
       <div className="relative mt-4 inline-block">
-        <span className="inline-block rounded-full bg-brand px-4 py-2 text-[13px] font-medium text-white">Shop the collection</span>
+        <span className="inline-block rounded-full bg-brand px-4 py-2 text-[14px] font-medium text-white">Shop the collection</span>
         <motion.span aria-hidden className="absolute top-1/2 left-[70%] size-8 -translate-1/2 rounded-full border-2 border-brand" {...ring} />
         <motion.span aria-hidden className="absolute top-[55%] left-[68%] text-ink" {...pointer}>
           <MousePointer2 size={20} className="fill-surface" strokeWidth={1.8} />
@@ -199,7 +198,7 @@ function ConversionScene({ play }: SceneProps) {
               >
                 <Icon size={17} strokeWidth={1.8} className={k === 2 ? "text-brand" : undefined} />
               </motion.span>
-              <span className="text-[13px] text-slate">{label}</span>
+              <span className="text-[14px] text-slate">{label}</span>
             </li>
           ))}
         </ol>
@@ -233,12 +232,12 @@ function DeliveryScene({ play }: SceneProps) {
             <Mail size={14} strokeWidth={2} />
           </motion.span>
         ))}
-        <span className="relative m-2.5 flex items-center gap-1.5 text-[13px] font-medium text-brand">
+        <span className="relative m-2.5 flex items-center gap-1.5 text-[14px] font-medium text-brand">
           <Inbox size={14} strokeWidth={2} /> Inbox
         </span>
       </div>
       <div className="flex flex-col justify-end rounded-[14px] border border-dashed border-line">
-        <span className="m-2.5 flex items-center gap-1.5 text-[13px] text-slate">
+        <span className="m-2.5 flex items-center gap-1.5 text-[14px] text-slate">
           <ShieldAlert size={14} strokeWidth={1.8} /> Spam
         </span>
       </div>
@@ -281,7 +280,7 @@ function ListScene({ play }: SceneProps) {
           );
         })}
       </ul>
-      <div className="flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-slate">
+      <div className="flex flex-wrap gap-x-4 gap-y-1 text-[14px] text-slate">
         <span className="flex items-center gap-1.5">
           <span className="size-2.5 rounded-full bg-brand" /> Engaged
         </span>

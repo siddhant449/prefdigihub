@@ -78,7 +78,7 @@ export function Button({
     <Tag
       {...(props as ComponentProps<"a">)}
       className={cn(
-        "group relative isolate inline-flex items-center gap-3 overflow-hidden rounded-full px-6 py-3.5 text-[15px] font-medium transition-colors duration-500",
+        "group relative isolate inline-flex items-center gap-3 overflow-hidden rounded-full px-6 py-3.5 text-[16px] font-medium transition-colors duration-500",
         variants[alias[variant]],
         hoverText[alias[variant]],
         className,

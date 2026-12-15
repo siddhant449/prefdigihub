@@ -253,7 +253,7 @@ function Proof({ pillar }: { pillar: number }) {
             >
               <span
                 className={cn(
-                  "grid size-5 place-items-center rounded-full text-[12px] font-semibold",
+                  "grid size-5 place-items-center rounded-full text-[13px] font-semibold",
                   i === 0 ? "bg-white text-brand" : "bg-[var(--pf-soft)] text-[var(--pf-ink)]",
                 )}
               >
@@ -290,7 +290,7 @@ function Proof({ pillar }: { pillar: number }) {
       );
     case 3:
       return (
-        <pre className="overflow-hidden rounded-2xl bg-navy p-3 font-mono text-[12px] leading-snug text-ice sm:p-4 sm:text-[13px]">
+        <pre className="overflow-hidden rounded-2xl bg-navy p-3 font-mono text-[13px] leading-snug text-ice sm:p-4 sm:text-[13px]">
           {`{
   "@type": "LocalBusiness",
   "name": "Your brand",

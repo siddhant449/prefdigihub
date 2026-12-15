@@ -53,13 +53,13 @@ export function AboutPurpose() {
       <div ref={pin} className="relative hidden lg:block" style={{ height: `${items.length * 130 + 40}svh` }}>
         <div className="sticky top-0 flex h-svh flex-col justify-center">
           <div className="container-x w-full">
-            <ChapterHead index="03" label="What drives us" note="Mission · Vision · Goal" tone="dark" />
+            <ChapterHead label="What drives us" note="Mission · Vision · Goal" tone="dark" />
             <div className="mt-[clamp(2rem,6svh,4rem)] max-md:mt-7 grid grid-cols-12 items-center gap-x-10">
               <ol className="col-span-2 flex flex-col gap-4 self-start" aria-label="Mission, vision and goal">
                 {items.map((it, i) => (
                   <li key={it.key} className="flex items-center gap-4">
                     <span aria-hidden className={cn("size-2 rounded-full border transition-colors duration-500", i === active ? "border-ice bg-ice" : "border-white/35 bg-transparent")} />
-                    <span className={cn("mono-label transition-colors duration-500", i === active ? "text-white" : "text-white/45")}>{it.key}</span>
+                    <span className={cn("mono-label transition-colors duration-500", i === active ? "text-white" : "text-white/70")}>{it.key}</span>
                   </li>
                 ))}
               </ol>
@@ -72,7 +72,7 @@ export function AboutPurpose() {
                     exit={reduce ? undefined : { opacity: 0, y: -20 }}
                     transition={{ duration: 0.55, ease: ease.out }}
                   >
-                    <p className="mono-label text-ice">({cur.key})</p>
+                    <p className="mono-label text-ice">{cur.key}</p>
                     <h3 className="mt-4 font-display text-[clamp(2.5rem,min(4.4vw,8.5svh),5.25rem)] leading-[0.98] font-medium tracking-[-0.05em]">
                       {accent(cur.lead, "em-serif text-ice")}
                     </h3>
@@ -101,15 +101,15 @@ export function AboutPurpose() {
 
       {/* phones and tablets: stacked */}
       <div className="container-x relative py-[clamp(4rem,12svh,7rem)] max-md:py-12 lg:hidden">
-        <ChapterHead index="03" label="What drives us" note="Mission · Vision · Goal" tone="dark" />
+        <ChapterHead label="What drives us" note="Mission · Vision · Goal" tone="dark" />
         <div className="mt-10 flex flex-col gap-12 max-md:mt-6 max-md:gap-8">
           {items.map((it, i) => (
             <Rise key={it.key} delay={0.05 * i} className="border-t border-white/20 pt-6 max-md:pt-4">
-              <p className="mono-label text-ice">({it.key})</p>
+              <p className="mono-label text-ice">{it.key}</p>
               <h3 className="mt-3 max-md:mt-2 max-md:text-[1.75rem] font-display text-[clamp(2rem,8vw,3.25rem)] leading-[1.02] font-medium tracking-[-0.045em]">
                 {accent(it.lead, "em-serif text-ice")}
               </h3>
-              <p className="mt-4 text-[16px] leading-relaxed text-white/75">{it.text}</p>
+              <p className="mt-4 text-[17px] leading-relaxed text-white/75">{it.text}</p>
               <PurposeVisualInView kind={it.key as PurposeKind} className={cn("mx-auto mt-8 w-full max-w-[22rem] max-md:mt-5 max-md:max-w-[19rem]", it.key === "Vision" && "mb-16")} />
             </Rise>
           ))}

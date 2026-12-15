@@ -33,7 +33,7 @@ export function AboutStory() {
       <Glow tone="teal" className="top-[8%] -right-[20vw] size-[46vw]" />
       <Glow tone="ice" className="-bottom-[16vw] -left-[16vw] size-[44vw]" drift={70} />
       <div className="relative container-x">
-        <ChapterHead index="01" label="Our story" note="Why we exist" />
+        <ChapterHead label="Our story" note="Why we exist" />
         <p
           ref={ref}
           className="mt-[clamp(2rem,6svh,4rem)] max-md:mt-7 max-w-[68rem] font-display text-[clamp(1.75rem,3.6vw,3.6rem)] leading-[1.12] font-medium tracking-[-0.035em]"
@@ -45,11 +45,10 @@ export function AboutStory() {
 
         {/* working moments: an uneven collage, each photo with a small caption */}
         <ul className="mt-[clamp(3rem,10svh,6rem)] max-md:mt-8 grid grid-cols-2 gap-x-[clamp(0.75rem,2vw,1.75rem)] gap-y-[clamp(1.25rem,3svh,2rem)] md:grid-cols-12 md:items-start">
-          {moments.map((m, i) => (
+          {moments.map((m) => (
             <li key={m.src} className={m.cell}>
               <Photo src={m.src} alt={m.alt} ratio={m.ratio} sizes={m.sizes} position={m.position} />
-              <p className="mono-label mt-3 flex gap-3 text-[13px] text-slate">
-                <span className="text-brand">{String(i + 1).padStart(2, "0")}</span>
+              <p className="mono-label mt-3 flex gap-3 text-slate">
                 {m.caption}
               </p>
             </li>
@@ -89,7 +88,7 @@ function tokens(story: string): Token[] {
  * marker sweeps under its lower half. Scrolling back lets it sink again.
  */
 function Word({ word, still, progress, range }: { word: Token; still: boolean; progress: MotionValue<number>; range: [number, number] }) {
-  const opacity = useTransform(progress, range, [0.18, 1]);
+  const opacity = useTransform(progress, range, [0.4, 1]);
   const at = Math.min(range[1], 0.97);
   const [lit, setLit] = useState(false);
   useMotionValueEvent(progress, "change", (v) => {

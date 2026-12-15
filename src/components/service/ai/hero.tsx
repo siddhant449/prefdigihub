@@ -171,7 +171,7 @@ export function AiHero({ service, page }: ServicePageProps) {
           </div>
 
           <div className="grid items-end gap-6 lg:grid-cols-12">
-            <motion.p {...enter(0.35)} className="max-w-[30rem] text-[16px] leading-relaxed text-white/75 lg:col-span-5">
+            <motion.p {...enter(0.35)} className="max-w-[30rem] text-[17px] leading-relaxed text-white/75 lg:col-span-5">
               {hero.sub}
             </motion.p>
             <motion.div {...enter(0.45)} className="flex flex-wrap items-center gap-3 lg:col-span-4 lg:col-start-6">
@@ -211,7 +211,7 @@ function Conversation({ talk }: { talk: Talk }) {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-y-[clamp(2rem,6svh,3rem)] inset-x-0 hidden lg:block">
       <div className={cn("absolute top-0 right-0 w-[min(26rem,40%)] text-right transition-opacity duration-500", talk.q ? "opacity-100" : "opacity-0")}>
-        <p className="mono-label text-white/55">Asked an AI assistant</p>
+        <p className="mono-label text-white/75">Asked an AI assistant</p>
         <p className="mt-3 font-display text-[clamp(1.05rem,1.45vw,1.4rem)] leading-[1.35] tracking-[-0.015em] text-white/85">
           {t.q.slice(0, talk.q)}
           {typing && <span className="ml-[0.08em] inline-block h-[0.95em] w-[0.07em] translate-y-[0.12em] animate-blink rounded-full bg-ice" />}
@@ -237,7 +237,7 @@ function Conversation({ talk }: { talk: Talk }) {
         </p>
         <p
           className={cn(
-            "mono-label mt-4 flex items-center gap-3 text-white/55 transition-opacity duration-500",
+            "mono-label mt-4 flex items-center gap-3 text-white/75 transition-opacity duration-500",
             talk.a >= words.length ? "opacity-100" : "opacity-0",
           )}
         >

@@ -29,7 +29,7 @@ export function PerformanceFocus({ page }: ServicePageProps) {
             as="h2"
             lines={[`${plain(f.lines.join(" "))}.`, ...(f.body ? [f.body] : [])]}
             stagger={0.02}
-            className="font-display text-[clamp(1.7rem,3.6vw,3.25rem)] leading-[1.23] font-medium tracking-[-0.03em] [&>span:nth-child(3)]:text-ink/60"
+            className="font-display text-[clamp(1.7rem,3.6vw,3.25rem)] leading-[1.23] font-medium tracking-[-0.03em] [&>span:nth-child(3)]:text-ink/70"
           />
           <ul className="mt-[clamp(2rem,6svh,3.5rem)] max-md:mt-7 grid grid-cols-2 gap-x-8 border-t border-line md:grid-cols-4" aria-label="Business models">
             {f.items.map((it, i) => (

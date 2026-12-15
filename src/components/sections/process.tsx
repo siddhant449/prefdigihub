@@ -39,7 +39,6 @@ const STEP_DEG = 360 / N;
 const DWELL_S = 7;
 /** share of each chapter's scroll distance where the dial rests on it */
 const HOLD = 0.6;
-const pad2 = (n: number) => String(n).padStart(2, "0");
 const clampStep = (v: number) => Math.min(N - 1, Math.max(0, Math.round(v)));
 
 // scroll progress → dial position, resting on each chapter before turning
@@ -173,7 +172,7 @@ function ScrollStory() {
         {paused ? "Play" : "Pause"}
       </button>
       <span className="mono-label text-slate tabular-nums" aria-live="polite">
-        Step {pad2(active + 1)} of {pad2(N)}
+        Step {active + 1} of {N}
       </span>
     </div>
   );
@@ -182,7 +181,7 @@ function ScrollStory() {
     <>
       {/* phones: the heading scrolls in above the pinned stage */}
       <div className="container-x pt-[clamp(5rem,12svh,7rem)] pb-6 max-md:pt-12 max-md:pb-2 lg:hidden">
-        <SectionHead index="04" label="Process" note={NOTE} />
+        <SectionHead label="Process" note={NOTE} />
         <Head className="mt-6" />
       </div>
 
@@ -190,7 +189,7 @@ function ScrollStory() {
         <div className="sticky top-0 flex h-svh flex-col overflow-hidden pt-[76px] max-lg:[@media(max-height:600px)]:pt-5">
           <div className="container-x flex min-h-0 flex-1 flex-col pt-4 max-lg:[@media(max-height:780px)]:pt-1 pb-[calc(5.75rem+env(safe-area-inset-bottom))] lg:pt-[clamp(0.75rem,2.4svh,1.75rem)] lg:pb-0">
             <div className="hidden lg:block">
-              <SectionHead index="04" label="Process" note={NOTE} />
+              <SectionHead label="Process" note={NOTE} />
             </div>
             <div className="flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-10 lg:py-[clamp(0.5rem,2.4svh,2rem)] xl:gap-x-14">
               {/* desktop: heading, ledger, controls */}
@@ -259,11 +258,11 @@ function CaptionText({ i }: { i: number }) {
   return (
     <>
       <p className="mono-label text-brand">
-        ({pad2(i + 1)}) {step.short}
+        {step.short}
       </p>
       <h3 className="mt-1.5 font-display text-[1.5rem] leading-tight font-medium tracking-[-0.02em] text-ink">{step.title}</h3>
       {/* short phones: a slightly tighter text leaves the dial its size */}
-      <p className="mt-1.5 text-[15px] leading-relaxed text-slate max-lg:[@media(max-height:780px)]:text-[14px] max-lg:[@media(max-height:780px)]:leading-normal">{step.text}</p>
+      <p className="mt-1.5 text-[16px] leading-relaxed text-slate max-lg:[@media(max-height:780px)]:text-[15px] max-lg:[@media(max-height:780px)]:leading-normal">{step.text}</p>
     </>
   );
 }
@@ -278,7 +277,7 @@ function StillStory() {
   useEffect(() => pos.set(active), [active, pos]);
   return (
     <div className="container-x py-[clamp(5rem,12svh,8rem)] max-md:py-12">
-      <SectionHead index="04" label="Process" note={NOTE} />
+      <SectionHead label="Process" note={NOTE} />
       <div className="mt-8 max-md:mt-6 grid grid-cols-[minmax(0,1fr)] items-center gap-x-10 gap-y-10 max-md:gap-y-6 lg:grid-cols-12 xl:gap-x-14">
         <div className="lg:col-span-5">
           <Head />
@@ -320,11 +319,11 @@ function Ledger({
               onClick={() => onOpen(i)}
               aria-current={on ? "step" : undefined}
               className={cn(
-                "grid w-full grid-cols-[3.25rem_minmax(0,1fr)_auto] items-baseline gap-3 py-[clamp(0.4rem,1.2svh,0.8rem)] text-left transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+                "grid w-full grid-cols-[1.75rem_minmax(0,1fr)_auto] items-baseline gap-3 py-[clamp(0.4rem,1.2svh,0.8rem)] text-left transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
                 on ? "text-ink" : "text-slate hover:text-ink focus-visible:text-ink",
               )}
             >
-              <span className={cn("mono-label tabular-nums", on && "text-brand")}>({pad2(i + 1)})</span>
+              <span className={cn("mono-label tabular-nums", on && "text-brand")}>{i + 1}</span>
               <span className="font-display text-[clamp(1.0625rem,2.5svh,1.5rem)] leading-tight font-medium tracking-[-0.02em]">
                 {step.title}
               </span>
@@ -341,7 +340,7 @@ function Ledger({
               )}
             >
               <div className="min-h-0 overflow-hidden">
-                <p className="pl-[calc(3.25rem+0.75rem)] text-[clamp(14px,2svh,16px)] leading-relaxed text-slate">
+                <p className="pl-[calc(1.75rem+0.75rem)] text-[clamp(14px,2svh,16px)] leading-relaxed text-slate">
                   <span className="grid pb-[clamp(0.5rem,1.4svh,0.9rem)]">
                     {processSteps.map((s) => (
                       <span key={s.title} aria-hidden className="invisible [grid-area:1/1]">

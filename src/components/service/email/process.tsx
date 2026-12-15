@@ -3,7 +3,7 @@
 import { motion } from "motion/react";
 import type { ServicePage } from "@/lib/service-pages";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
-import { Rise, pad2 } from "../parts";
+import { Rise } from "../parts";
 import { accent } from "@/components/ui/text/accent";
 import { Mask, draw } from "./kit";
 import { Glow } from "@/components/ui/atmosphere";
@@ -36,7 +36,7 @@ export function EmailProcess({ page }: { page: ServicePage }) {
             </h2>
           </div>
           <Rise delay={0.2} className="lg:col-span-4 lg:col-start-9">
-            <p className="max-w-[34rem] text-[17px] leading-relaxed max-md:text-[16px] text-slate">{p.body}</p>
+            <p className="max-w-[34rem] text-[18px] leading-relaxed max-md:text-[16px] text-slate">{p.body}</p>
           </Rise>
         </div>
 
@@ -62,7 +62,7 @@ function Step({ i, title, text }: { i: number; title: string; text: string }) {
         viewport={{ once: true, margin: "0px 0px -10% 0px" }}
         transition={{ duration: 1, ease: draw, delay: 0.08 * i }}
       />
-      <span className="mono-label text-slate">{pad2(i + 1)}</span>
+      <span className="mono-label text-slate">{i + 1}</span>
       <h3>
         <Mask
           delay={0.12 + 0.08 * i}
@@ -77,7 +77,7 @@ function Step({ i, title, text }: { i: number; title: string; text: string }) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "0px 0px -10% 0px" }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.25 + 0.08 * i }}
-        className="mt-3 max-w-[24rem] text-[15px] leading-relaxed text-slate max-md:mt-1.5 max-md:leading-snug"
+        className="mt-3 max-w-[24rem] text-[16px] leading-relaxed text-slate max-md:mt-1.5 max-md:leading-snug"
       >
         {text}
       </motion.p>

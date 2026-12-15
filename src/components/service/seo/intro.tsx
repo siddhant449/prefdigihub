@@ -10,7 +10,7 @@ import { GoogleMark, OverviewMark } from "@/components/visuals/platforms/marks";
 import { useHydrated } from "@/lib/use-hydrated";
 import { ease } from "@/lib/motion";
 import { cn } from "@/lib/utils";
-import { Heading, Rise, pad2 } from "../parts";
+import { Heading, Rise } from "../parts";
 
 /**
  * 01 SEO intro as a journey: four scenes, one per point, joined by a line that
@@ -54,13 +54,13 @@ export function SeoIntro({ page }: ServicePageProps) {
       <div className="relative container-x">
         <Rise>
           <p className="mono-label text-slate">
-            <span className="text-brand">01</span>&nbsp;&nbsp;{intro.label}
+            {intro.label}
           </p>
         </Rise>
         <div className="mt-5 grid gap-x-12 gap-y-4 max-md:mt-3 lg:grid-cols-12 lg:items-end">
           <Heading lines={intro.lines} className="text-[clamp(2.1rem,min(3.8vw,7svh),4.25rem)] leading-[1.02] tracking-[-0.04em] lg:col-span-7" />
           <Rise delay={0.15} className="lg:col-span-5">
-            <p className="max-w-[34rem] text-[17px] leading-relaxed text-slate max-md:text-[16px]">{intro.body}</p>
+            <p className="max-w-[34rem] text-[18px] leading-relaxed text-slate max-md:text-[16px]">{intro.body}</p>
           </Rise>
         </div>
 
@@ -107,7 +107,7 @@ export function SeoIntro({ page }: ServicePageProps) {
                       <span className="mt-4 font-display text-[clamp(1.05rem,1.45vw,1.4rem)] leading-[1.15] font-medium tracking-[-0.02em] text-ink">
                         {p.title}
                       </span>
-                      <span className="mt-2 max-w-[17rem] text-[15px] leading-normal text-slate">{p.text}</span>
+                      <span className="mt-2 max-w-[17rem] text-[16px] leading-normal text-slate">{p.text}</span>
                     </button>
                   </li>
                 ))}
@@ -140,7 +140,7 @@ export function SeoIntro({ page }: ServicePageProps) {
                   <button type="button" aria-expanded={i === at} onClick={() => pick(i)} className="flex w-full gap-3.5 py-1.5 text-left">
                     <Node n={i + 1} on={i <= at} now={i === at} small />
                     <span className="min-w-0 flex-1 pt-1.5">
-                      <span className={cn("block text-[16px] leading-snug font-medium transition-colors duration-300", i === at ? "text-ink" : "text-slate")}>
+                      <span className={cn("block text-[17px] leading-snug font-medium transition-colors duration-300", i === at ? "text-ink" : "text-slate")}>
                         {p.title}
                       </span>
                       {/* every step keeps the open one's height in the list, so nothing below moves */}
@@ -151,7 +151,7 @@ export function SeoIntro({ page }: ServicePageProps) {
                         )}
                       >
                         <span className="min-h-0 overflow-hidden">
-                          <span className="block min-h-[4.4rem] pt-1 text-[15px] leading-normal text-slate">{p.text}</span>
+                          <span className="block min-h-[4.4rem] pt-1 text-[16px] leading-normal text-slate">{p.text}</span>
                         </span>
                       </span>
                     </span>
@@ -172,11 +172,11 @@ function Node({ n, on, now, small }: { n: number; on: boolean; now: boolean; sma
       {now && <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-brand/25 [animation-duration:1.8s]" />}
       <span
         className={cn(
-          "relative grid size-full place-items-center rounded-full font-display text-[15px] font-semibold tabular-nums transition-colors duration-500",
+          "relative grid size-full place-items-center rounded-full font-display text-[16px] font-semibold tabular-nums transition-colors duration-500",
           on ? "bg-brand text-white" : "border-2 border-brand/25 bg-surface text-brand group-hover:border-brand night:border-white/25",
         )}
       >
-        {small ? n : pad2(n)}
+        {n}
       </span>
     </span>
   );
@@ -226,13 +226,13 @@ function Scene({ i, done }: { i: number; done: boolean }) {
           <Badge>
             <Search size={17} strokeWidth={2.25} />
           </Badge>
-          <p className="flex items-center gap-2 rounded-full border border-[#D9E4EE] px-3 py-2 text-[13px] font-medium whitespace-nowrap">
+          <p className="flex items-center gap-2 rounded-full border border-[#D9E4EE] px-3 py-2 text-[14px] font-medium whitespace-nowrap">
             <Search size={14} className="shrink-0 text-[#5B6B80]" />
             <span className="truncate">best freight company</span>
           </p>
           <ul className="mt-2.5 space-y-1.5">
             {["Relevant keywords", "Search intent", "User questions"].map((t, k) => (
-              <li key={t} className="flex items-center justify-between gap-2 rounded-lg bg-[#F1F6FA] px-3 py-1.5 text-[13px] font-medium">
+              <li key={t} className="flex items-center justify-between gap-2 rounded-lg bg-[#F1F6FA] px-3 py-1.5 text-[14px] font-medium">
                 <span className="truncate">{t}</span>
                 <Pop done={done} i={k} className="shrink-0">
                   <Tick />
@@ -246,13 +246,13 @@ function Scene({ i, done }: { i: number; done: boolean }) {
       return (
         <div className="relative">
           <div className="rounded-t-2xl border-[5px] border-b-0 border-[#C9D6E4] bg-[#06163F] px-3.5 py-3.5 text-white night:border-[#42557A]">
-            <p className="flex items-center justify-between text-[12px] text-white/70">
+            <p className="flex items-center justify-between text-[14px] text-white/70">
               yourbusiness.com
               <span className="size-2 rounded-full bg-[#3EE6A8]" />
             </p>
             <ul className="mt-2.5 space-y-2">
               {["Site speed", "Mobile friendly", "Structured data", "Clean code"].map((t, k) => (
-                <li key={t} className="flex items-center gap-2 text-[13px] font-medium">
+                <li key={t} className="flex items-center gap-2 text-[14px] font-medium">
                   <span className="relative grid size-[18px] shrink-0 place-items-center rounded-full bg-white/15">
                     <Pop done={done} i={k} className="absolute inset-0">
                       <span className="grid size-full place-items-center rounded-full bg-[#3EE6A8] text-[#06163F]">
@@ -275,7 +275,7 @@ function Scene({ i, done }: { i: number; done: boolean }) {
             <ShieldCheck size={18} strokeWidth={2} />
           </Badge>
           <div className="flex items-center gap-2.5">
-            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#CDEFF8] font-display text-[14px] font-semibold text-[#174E8C]">M</span>
+            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#CDEFF8] font-display text-[15px] font-semibold text-[#174E8C]">M</span>
             <span className="min-w-0">
               <span className="relative flex gap-0.5 text-[#DDE5ED]">
                 {[0, 1, 2, 3, 4].map((k) => (
@@ -287,13 +287,13 @@ function Scene({ i, done }: { i: number; done: boolean }) {
                   </span>
                 ))}
               </span>
-              <span className="mt-0.5 block truncate text-[13px] text-[#4A5A70]">Verified review</span>
+              <span className="mt-0.5 block truncate text-[14px] text-[#4A5A70]">Verified review</span>
             </span>
           </div>
-          <p className="mt-2.5 text-[13px] leading-snug">On time, every time. Clear updates from start to finish.</p>
+          <p className="mt-2.5 text-[14px] leading-snug">On time, every time. Clear updates from start to finish.</p>
           <p className="mt-2.5 flex flex-wrap gap-1.5 border-t border-[#E6EDF3] pt-2.5">
             {["Reviews", "Authority", "E-E-A-T"].map((t, k) => (
-              <Pop key={t} done={done} i={2 + k} className="rounded-full bg-[#EAF4FA] px-2 py-0.5 text-[12px] font-medium text-[#174E8C]">
+              <Pop key={t} done={done} i={2 + k} className="rounded-full bg-[#EAF4FA] px-2 py-0.5 text-[14px] font-medium text-[#174E8C]">
                 {t}
               </Pop>
             ))}
@@ -306,7 +306,7 @@ function Scene({ i, done }: { i: number; done: boolean }) {
           <Badge>
             <OverviewMark className="size-[18px] text-white" />
           </Badge>
-          <p className="flex items-center gap-2 text-[13px] font-medium">
+          <p className="flex items-center gap-2 text-[14px] font-medium">
             <GoogleMark className="size-4" /> Search
             <span className="text-[#A9B6C4]">+</span>
             <OverviewMark className="size-3.5" /> AI
@@ -317,13 +317,13 @@ function Scene({ i, done }: { i: number; done: boolean }) {
             animate={done ? { borderColor: "#1F5FA6", backgroundColor: "#EAF6FB" } : { borderColor: "#E2EAF2", backgroundColor: "#FFFFFF" }}
             transition={{ duration: 0.5, delay: done ? 0.2 : 0 }}
           >
-            <p className="truncate text-[12px] text-[#4A5A70]">yourbusiness.com</p>
-            <p className="truncate text-[14px] font-semibold text-[#174E8C]">Your business</p>
+            <p className="truncate text-[14px] text-[#4A5A70]">yourbusiness.com</p>
+            <p className="truncate text-[15px] font-semibold text-[#174E8C]">Your business</p>
             <Bar w="82%" className="mt-1.5" />
           </motion.div>
           <div className="mt-2.5 flex items-center gap-2.5">
             <Pop done={done} i={2} className="shrink-0">
-              <span className="flex items-center gap-1.5 rounded-full bg-[#1F5FA6] py-1.5 pr-3 pl-2 text-[13px] font-semibold text-white">
+              <span className="flex items-center gap-1.5 rounded-full bg-[#1F5FA6] py-1.5 pr-3 pl-2 text-[14px] font-semibold text-white">
                 <Check size={15} strokeWidth={3} /> You&apos;re found
               </span>
             </Pop>

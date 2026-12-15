@@ -246,7 +246,7 @@ function Globe({ progress }: { progress: MotionValue<number> }) {
       </svg>
       <motion.ul style={{ opacity: grid }} className="absolute inset-x-0 -bottom-2 flex flex-wrap justify-center gap-x-5 gap-y-2 translate-y-full pt-4">
         {regions.map((r, i) => (
-          <li key={r.name} className={cn("mono-label flex items-center gap-2 transition-colors duration-500", lit[i] ? "text-ice" : "text-white/45")}>
+          <li key={r.name} className={cn("mono-label flex items-center gap-2 transition-colors duration-500", lit[i] ? "text-ice" : "text-white/70")}>
             <span className={cn("size-1.5 rounded-full transition-colors duration-500", lit[i] ? "bg-ice" : "bg-white/30")} />
             {r.name}
           </li>
@@ -277,7 +277,7 @@ function Return({ progress }: { progress: MotionValue<number> }) {
         {/* the scale */}
         {Array.from({ length: MAX + 1 }, (_, k) => (
           <div key={k} className="absolute inset-x-0 border-t border-white/12" style={{ bottom: `${(k / MAX) * 100}%` }}>
-            <span className="mono-label absolute -left-[3.25rem] -translate-y-1/2 text-white/45 tabular-nums">{k}x</span>
+            <span className="mono-label absolute -left-[3.25rem] -translate-y-1/2 text-white/70 tabular-nums">{k}x</span>
           </div>
         ))}
         {/* the 3x minimum */}
@@ -310,7 +310,7 @@ function Return({ progress }: { progress: MotionValue<number> }) {
         </div>
       </div>
       <div className="ml-[3.25rem] grid grid-cols-2 gap-[18%] px-[12%] pt-4">
-        <p className="mono-label text-center text-white/60">Invested</p>
+        <p className="mono-label text-center text-white/75">Invested</p>
         <p className="mono-label text-center text-ice">Returned</p>
       </div>
     </div>

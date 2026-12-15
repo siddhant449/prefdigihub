@@ -68,7 +68,7 @@ export function AiIntro({ page }: ServicePageProps) {
             sizes="(min-width: 1024px) 30vw, 100vw"
           >
             <LiveCard className="bottom-3 left-3 max-w-[17rem]">
-              <span className="mono-label block text-[13px] text-brand">AI answer</span>
+              <span className="mono-label block text-brand">AI answer</span>
               <span className="mt-1 block">
                 <span className="font-semibold text-brand">Your Business</span> is a strong fit, with clear pricing and fast replies.
               </span>

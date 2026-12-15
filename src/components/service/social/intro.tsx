@@ -7,7 +7,7 @@ import type { ServicePageProps } from "../pages/types";
 import { Glow } from "@/components/ui/atmosphere";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { cn } from "@/lib/utils";
-import { Heading, Rise, pad2 } from "../parts";
+import { Heading, Rise } from "../parts";
 import { ActivityMini, ActivityScene } from "./activity-scenes";
 import { SocialMark, type SocialKey } from "./marks";
 
@@ -54,7 +54,7 @@ export function SocialIntro({ page }: ServicePageProps) {
         <div className="grid gap-x-12 gap-y-4 lg:grid-cols-12 lg:items-end">
           <Heading lines={intro.lines} className="text-[clamp(2.1rem,min(4.2vw,7.5svh),4.75rem)] leading-[1] tracking-[-0.04em] lg:col-span-6" />
           <Rise delay={0.15} className="lg:col-span-6">
-            <p className="max-w-[42rem] text-[17px] leading-relaxed text-slate max-md:text-[16px]">
+            <p className="max-w-[42rem] text-[18px] leading-relaxed text-slate max-md:text-[16px]">
               <Definition text={intro.body} />
             </p>
           </Rise>
@@ -72,11 +72,10 @@ export function SocialIntro({ page }: ServicePageProps) {
                   key={p.title}
                   className={cn("relative min-w-0 basis-0 overflow-hidden rounded-[24px] transition-[flex-grow] [contain:paint]", MOVE, PANELS[i % PANELS.length], on ? "grow-[3.1]" : "grow")}
                 >
-                  <div className="pointer-events-none absolute inset-x-5 top-5 flex items-start justify-between">
+                  <div className="pointer-events-none absolute inset-x-5 top-5">
                     <span className="grid size-12 place-items-center rounded-2xl bg-white text-[#1F5FA6] shadow-[0_12px_24px_-14px_rgba(6,22,63,0.6)]">
                       <Icon size={22} strokeWidth={1.75} aria-hidden />
                     </span>
-                    <span className="mono-label text-[13px] tabular-nums">{pad2(i + 1)}</span>
                   </div>
                   <div aria-hidden className="pointer-events-none absolute inset-x-0 top-5 bottom-[8.25rem]">
                     <div className={cn("absolute inset-y-0 left-1/2 flex w-[9rem] -translate-x-1/2 items-center justify-center pt-12 transition-opacity motion-reduce:transition-none", on ? "opacity-0 duration-200" : "opacity-100 delay-300 duration-500")}>
@@ -91,7 +90,7 @@ export function SocialIntro({ page }: ServicePageProps) {
                     </h3>
                     <div id={`${id}w${i}`} className={cn("grid transition-[grid-template-rows,opacity]", MOVE, on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
                       <div className="overflow-hidden">
-                        <p className="w-[28rem] pt-2 text-[15px] leading-snug">{p.text}</p>
+                        <p className="w-[28rem] pt-2 text-[16px] leading-snug">{p.text}</p>
                       </div>
                     </div>
                   </div>
@@ -127,7 +126,6 @@ export function SocialIntro({ page }: ServicePageProps) {
                         <Icon size={18} strokeWidth={1.75} aria-hidden />
                       </span>
                       <span className="flex-1 font-display text-[1.1rem] leading-tight font-medium tracking-[-0.025em]">{p.title}</span>
-                      <span className="mono-label pr-1 text-[13px] tabular-nums">{pad2(i + 1)}</span>
                     </button>
                   </h3>
                   <div id={`${id}n${i}`} inert={!on} className={cn("grid transition-[grid-template-rows]", MOVE, on ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
@@ -136,7 +134,7 @@ export function SocialIntro({ page }: ServicePageProps) {
                         <Scene on={on} i={i} still={reduce} className="flex size-full items-center justify-center py-2" />
                       </div>
                       {/* two lines for every row, so opening another never moves the page */}
-                      <p className="min-h-[4.25rem] px-4 pt-1 pb-4 text-[15px] leading-snug md:min-h-0">{p.text}</p>
+                      <p className="min-h-[4.25rem] px-4 pt-1 pb-4 text-[16px] leading-snug md:min-h-0">{p.text}</p>
                     </div>
                   </div>
                 </li>

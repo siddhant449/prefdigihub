@@ -115,7 +115,7 @@ export function Cursor() {
       <div ref={ring} className="absolute top-0 left-0">
         {mode === "label" ? (
           // label pill sits beside the pointer, never over the content
-          <span className="mt-5 ml-5 inline-flex items-center rounded-full bg-brand px-3 py-1.5 text-[13px] font-semibold whitespace-nowrap text-white shadow-[0_10px_24px_-12px_rgba(6,22,63,0.6)]">
+          <span className="mt-5 ml-5 inline-flex items-center rounded-full bg-brand px-3 py-1.5 text-[14px] font-semibold whitespace-nowrap text-white shadow-[0_10px_24px_-12px_rgba(6,22,63,0.6)]">
             {label}
           </span>
         ) : (
