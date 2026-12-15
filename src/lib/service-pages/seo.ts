@@ -249,6 +249,5 @@ export const seo: ServicePage = {
     lines: ["Ready to build a stronger", "*search presence*?"],
     body: "Tell us where your website is today. We'll find the opportunities, gaps and priorities for sustainable organic growth.",
     primary: "Get my free SEO audit",
-    secondary: "Talk to an SEO strategist",
   },
 };

@@ -25,7 +25,6 @@ export default function ServicesPage() {
           lines={["Not sure where to start?", "Start with *one audit*"]}
           body="We'll look at your search, ads, social and website together and tell you which service will move your numbers first."
           primary="Get your free growth audit"
-          secondary="Talk to our team"
         />
       </Suspense>
     </main>

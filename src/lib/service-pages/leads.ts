@@ -128,6 +128,5 @@ export const leads: ServicePage = {
     lines: ["Ready for leads that", "turn into *revenue*?"],
     body: "Tell us about your business and your sales process. We'll show you where qualified leads are being missed and how to capture them.",
     primary: "Get my free lead gen audit",
-    secondary: "Talk to a lead gen strategist",
   },
 };

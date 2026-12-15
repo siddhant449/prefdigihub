@@ -42,7 +42,6 @@ export default function AboutPage() {
           lines={["Let's write the next", "chapter of *your growth*"]}
           body="Tell us where your business is today and where you want it to be. We'll show you the clearest path there."
           primary="Get your free growth audit"
-          secondary="Talk to our team"
         />
       </Suspense>
     </main>

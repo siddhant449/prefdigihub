@@ -106,6 +106,5 @@ export const ai: ServicePage = {
     lines: ["Make your brand easier", "to find in *AI search*"],
     body: "See where your brand stands today across Google, ChatGPT, Perplexity and Copilot, and what it takes to improve.",
     primary: "Get my AI visibility audit",
-    secondary: "Talk to a search strategist",
   },
 };

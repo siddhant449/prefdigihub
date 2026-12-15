@@ -119,6 +119,5 @@ export const email: ServicePage = {
     lines: ["Ready to turn subscribers", "into *customers*?"],
     body: "Tell us about your list and your goals. We'll review your email program and show you where the opportunities are.",
     primary: "Get my free email audit",
-    secondary: "Talk to an email strategist",
   },
 };

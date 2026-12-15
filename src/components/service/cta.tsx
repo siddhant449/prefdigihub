@@ -1,14 +1,12 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "motion/react";
-import { ArrowUpRight, Phone } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useRef } from "react";
 import type { Service } from "@/lib/content";
 import type { ServicePage } from "@/lib/service-pages";
-import { contact } from "@/lib/content";
 import { useAudit } from "@/components/providers/audit-modal";
 import { Button } from "@/components/ui/button";
-import { SmartLink } from "@/components/ui/smart-link";
 import { accent, plain } from "@/components/ui/text/accent";
 import { cn } from "@/lib/utils";
 import { useCalmMotion, useCalmValue } from "@/components/ui/use-calm-motion";
@@ -25,20 +23,18 @@ export function ServiceCta({ service, page }: { service: Service; page: ServiceP
  * Inner-page closing call (About, Services, each service), after the giant
  * sign-offs of 14islands and Rejouice: the page's question set huge, each line
  * sized from the longest so it nearly fills the width, the two lines drifting
- * toward each other as the section scrolls by. The body and the two actions
+ * toward each other as the section scrolls by. The body and the one action
  * sit small beneath. Separate from the home page's closing section on purpose.
  */
 export function PageCta({
   lines,
   body,
   primary,
-  secondary,
   topic,
 }: {
   lines: string[];
   body: string;
   primary: string;
-  secondary: string;
   /** preselects the audit form's service; omit for a general enquiry */
   topic?: string;
 }) {
@@ -107,16 +103,6 @@ export function PageCta({
             <Button variant="dark" icon={<ArrowUpRight size={18} />} onClick={() => open(topic)}>
               {primary}
             </Button>
-            <SmartLink href={contact.phoneHref} className="group relative inline-flex items-center gap-2.5 text-[16px] font-medium text-ink after:absolute after:-inset-x-2 after:-inset-y-2.5">
-              <Phone size={16} aria-hidden />
-              <span className="relative">
-                {secondary}
-                <span
-                  aria-hidden
-                  className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-current transition-transform duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100"
-                />
-              </span>
-            </SmartLink>
           </Rise>
         </div>
       </div>

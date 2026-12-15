@@ -123,6 +123,5 @@ export const webdev: ServicePage = {
     lines: ["Ready for a website that", "works as hard as *you do*?"],
     body: "Tell us about your business and your current site. We'll show you what a faster, clearer, better-converting website could look like.",
     primary: "Start my website project",
-    secondary: "Book a free consultation",
   },
 };

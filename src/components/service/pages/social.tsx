@@ -10,8 +10,8 @@ import { SocialFocus } from "../social/focus";
 import { SocialWhy } from "../social/why";
 
 /**
- * Social page: centered split-word hero with an opening band, a two-tone
- * statement list, offerings on a held horizontal track of format-shaped
+ * Social page: centered split-word hero with an opening band, the definition
+ * over five opening panels, offerings on a held horizontal track of format-shaped
  * tiles, the content engine (navy), tilted step cards, big prose measures,
  * a drifting staircase of reasons.
  */

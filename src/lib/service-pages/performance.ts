@@ -107,6 +107,5 @@ export const performance: ServicePage = {
     lines: ["Make your advertising", "*more measurable*"],
     body: "Let's review your goals, current campaigns and tracking, and map out what a performance strategy could look like for your business.",
     primary: "Get my free ads audit",
-    secondary: "Talk to a paid media strategist",
   },
 };

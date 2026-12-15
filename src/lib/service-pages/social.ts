@@ -15,14 +15,15 @@ export const social: ServicePage = {
     primary: "Get your free social media audit",
   },
   intro: {
-    label: "A growth system",
-    lines: ["A growth system,", "not a *posting schedule*."],
-    body: "The goal isn't to fill a calendar. It's to give the right audience useful reasons to notice, engage with and trust your brand, connected to what the business needs.",
+    label: "What is social media marketing",
+    lines: ["What is", "*social media marketing?*"],
+    body: "Social media marketing is the process of using platforms like Instagram, Facebook, LinkedIn and YouTube to build brand awareness, connect with your target audience, promote products or services, and generate business opportunities through strategic content, community engagement and paid advertising.",
     points: [
-      { title: "Strategy tied to goals", text: "Platforms, pillars and KPIs chosen for your audience and business objectives." },
-      { title: "Content for each platform", text: "Made for the way people actually use each feed, not copied everywhere." },
-      { title: "Community and relationships", text: "Comments, messages and conversations handled like the brand is present." },
-      { title: "Tracking and optimization", text: "Every month of publishing becomes a clearer decision for the next." },
+      { title: "Strategy & Planning", text: "Goals, audience and platforms decided before the first post." },
+      { title: "Content Creation", text: "Photos, reels and captions made for each platform." },
+      { title: "Reach & Promotion", text: "Good timing and paid ads that reach the right people." },
+      { title: "Community Engagement", text: "Comments and messages answered fast, in your own voice." },
+      { title: "Performance & Optimization", text: "We see what works each month, then do more of it." },
     ],
   },
   offerings: {
@@ -110,6 +111,5 @@ export const social: ServicePage = {
     lines: ["Ready to make social", "*work for the business*?"],
     body: "Tell us where your social presence is today. We'll show you what to keep, what to change and where the growth is.",
     primary: "Get my free social audit",
-    secondary: "Talk to a social strategist",
   },
 };

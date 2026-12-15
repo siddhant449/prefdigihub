@@ -44,5 +44,5 @@ export type ServicePage = {
   focus?: { label: string; lines: string[]; body?: string; kind: "industries" | "measures"; items: Point[] };
   why: { label: string; lines: string[]; body: string; items: Point[] };
   faqs: { q: string; a: string }[];
-  cta: { lines: string[]; body: string; primary: string; secondary: string };
+  cta: { lines: string[]; body: string; primary: string };
 };
