@@ -19,7 +19,7 @@ export function EmailProcess({ page }: { page: ServicePage }) {
   const p = page.process;
   return (
     <section id="process" className="relative overflow-clip scroll-mt-24 bg-mist py-[clamp(4.5rem,13svh,8.5rem)] text-ink">
-      <Glow tone="ice" className="-top-[14vw] -left-[16vw] size-[54vw]" />
+      <Glow tone="ice" className="top-[4vw] -left-[16vw] size-[54vw]" />
       <Glow tone="teal" className="-bottom-[20vw] right-[6vw] size-[40vw]" drift={50} />
       <div className="relative container-x">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-x-8">

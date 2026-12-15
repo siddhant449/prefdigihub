@@ -98,7 +98,7 @@ export function EmailProgramsSignature({ page }: { page: ServicePage }) {
   return (
     <section className="relative overflow-clip bg-mist py-[clamp(4.5rem,13svh,8.5rem)] text-ink">
       <Glow tone="brand" className="top-[30%] -right-[24vw] size-[58vw]" />
-      <Glow tone="ice" className="-bottom-[20vw] -left-[18vw] size-[44vw]" drift={50} />
+      <Glow tone="ice" className="bottom-[4vw] -left-[18vw] size-[44vw]" drift={50} />
       <div className="relative container-x">
         <ChapterHead index="03" label={sig.label} note={`${sig.items.length} programs`} />
 

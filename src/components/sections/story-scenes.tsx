@@ -197,10 +197,10 @@ export function NeedScene({ still }: SceneProps) {
           className={cn(
             mono,
             t12,
-            "flex items-center gap-[1.4cqw] rounded-full bg-white/80 px-[3cqw] py-[1.2cqw] text-[#0B1220] shadow-sm night:bg-white/10 night:text-[#EEF2F8]",
+            "flex items-center gap-[1.4cqw] rounded-full bg-white/80 px-[3cqw] py-[1.2cqw] text-[#0B1220] shadow-sm night:bg-white/10 night:text-[#EEF2F8] @max-[15.5rem]:px-[2.4cqw] @max-[15.5rem]:tracking-normal",
           )}
         >
-          <Moon strokeWidth={2} className="size-[3.4cqw] text-[#1F5FA6] night:text-[#A7E3F2]" />
+          <Moon strokeWidth={2} className="size-[3.4cqw] @max-[15.5rem]:hidden text-[#1F5FA6] night:text-[#A7E3F2]" />
           7:42 pm
         </span>
       </Appear>
@@ -446,9 +446,9 @@ export function DiscoveryScene({ still }: SceneProps) {
         </motion.div>
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,22,63,0)_30%,rgba(6,22,63,0.78)_100%)]" />
         <Appear at={0.5} still={still} className="absolute bottom-[8%] left-[17%] right-[17%] text-white">
-          <p className={cn(t20, "font-display leading-none font-medium tracking-[-0.02em]")}>Red Lantern Kitchen</p>
+          <p className={cn(t20, "font-display leading-none font-medium tracking-[-0.02em]")}>Red Lantern<span className="@max-[15.5rem]:hidden"> Kitchen</span></p>
           <p className={cn(t12, "mt-[1cqw] flex items-center gap-[1.2cqw] font-medium text-white/90")}>
-            4.8 <Stars /> 1,240 reviews<span className="@max-xs:hidden"> · Chinese</span>
+            4.8 <Stars /> 1,240<span className="@max-[15.5rem]:hidden"> reviews</span><span className="@max-xs:hidden"> · Chinese</span>
           </p>
         </Appear>
       </motion.div>
@@ -500,7 +500,7 @@ export function DiscoveryScene({ still }: SceneProps) {
               <ul className={cn(t13, "flex h-full flex-col justify-between text-[#0B1220] night:text-[#EEF2F8]")}>
                 {["Xiao long bao", "Kung pao chicken", "Dan dan noodles"].map((d, i) => (
                   <li key={d} className={cn("flex items-center justify-between border-b border-[#E3E7ED] pb-[0.8cqw] last:border-0 night:border-white/10", i === 2 && "@max-xs:hidden")}>
-                    <span className="font-medium">{d}</span>
+                    <span className="font-medium @max-[15.5rem]:max-w-[58%] @max-[15.5rem]:truncate">{d}</span>
                     {i < 2 && <span className={cn(t12, "rounded-full bg-[#FDECEC] px-[1.8cqw] font-semibold")} style={{ color: LANTERN }}>Popular</span>}
                   </li>
                 ))}
@@ -626,7 +626,7 @@ export function VisitScene({ still }: SceneProps) {
           <div className="absolute inset-0 bg-[#06163F]/15" />
           {/* frame and sign */}
           <div className="absolute inset-x-0 top-0 h-[27%] bg-[#06163F]">
-            <p className={cn(mono, t13, "absolute bottom-[14%] w-full text-center text-[#F6D38B]")}>Red Lantern Kitchen</p>
+            <p className={cn(mono, t13, "absolute bottom-[14%] w-full text-center text-[#F6D38B]")}>Red Lantern<span className="@max-[15.5rem]:hidden"> Kitchen</span></p>
           </div>
           <div className="absolute top-[27%] bottom-0 left-0 w-[25%] bg-[#06163F]" />
           <div className="absolute top-[27%] right-0 bottom-0 w-[25%] bg-[#06163F]" />
@@ -666,7 +666,7 @@ export function WinScene({ still }: SceneProps) {
   const bars = [38, 52, 46, 60, 58];
   return (
     <div className="absolute inset-0 bg-[linear-gradient(90deg,#FFF3E8_0%,#FFF3E8_50%,#EAF2FB_50%,#EAF2FB_100%)] night:bg-[linear-gradient(90deg,#2A211F_0%,#2A211F_50%,#14213A_50%,#14213A_100%)]">
-      <Appear at={0.1} still={still} className="absolute top-[11%] w-full text-center">
+      <Appear at={0.1} still={still} className="absolute top-[11%] w-full text-center @max-[15.5rem]:top-[9%]">
         <p className={cn(t20, "font-display font-medium tracking-[-0.02em] text-[#0B1220] night:text-[#EEF2F8]")}>
           Both sides <span className="em-serif text-[#1F5FA6] night:text-[#8EBBEB]">win.</span>
         </p>
@@ -682,24 +682,27 @@ export function WinScene({ still }: SceneProps) {
       </Appear>
 
       {/* the customer */}
-      <Appear at={0.5} still={still} className={cn(mono, t12, "absolute top-[24%] left-[11%] w-[38%] text-center text-[#334155] night:text-[#A9B4C6]")}>
+      <Appear at={0.5} still={still} className={cn(mono, t12, "absolute top-[24%] left-[11%] w-[38%] text-center @max-[15.5rem]:top-[21%] @max-[15.5rem]:tracking-normal text-[#334155] night:text-[#A9B4C6]")}>
         <span className="@max-xs:hidden">The </span>Customer
       </Appear>
-      <Appear at={0.7} still={still} spring from={{ scale: 0.6, opacity: 0 }} className="absolute top-[30%] left-[18%] aspect-square w-[24%]">
+      <Appear at={0.7} still={still} spring from={{ scale: 0.6, opacity: 0 }} className="absolute top-[30%] left-[18%] aspect-square w-[24%] @max-[15.5rem]:top-[31%]">
         <Photo src="/media/story-eating.webp" className="size-full rounded-full border-[1cqw] border-white shadow-md" sizes="160px" />
       </Appear>
-      <Appear at={1.5} still={still} className="absolute top-[58%] left-[13%] w-[34%] rounded-[2.6cqw] bg-white p-[2.4cqw] shadow-sm @max-xs:top-[56%] @max-xs:left-[12%] @max-xs:w-[37%]">
+      <Appear at={1.5} still={still} className="absolute top-[58%] left-[13%] w-[34%] rounded-[2.6cqw] bg-white p-[2.4cqw] shadow-sm @max-xs:top-[56%] @max-xs:left-[12%] @max-xs:w-[37%] @max-[17rem]:left-[14%] @max-[17rem]:w-auto">
         <Stars className={t12} />
-        <p className={cn(t13, "leading-snug text-[#0B1220]")}>Found my new favourite place.</p>
+        <p className={cn(t13, "leading-snug text-[#0B1220]")}>
+          <span className="@max-[17rem]:hidden">Found my new favourite place.</span>
+          <span className="hidden whitespace-nowrap @max-[17rem]:inline">Loved it.</span>
+        </p>
       </Appear>
 
       {/* the restaurant */}
-      <Appear at={0.5} still={still} className={cn(mono, t12, "absolute top-[24%] left-[51%] w-[38%] text-center text-[#334155] night:text-[#A9B4C6]")}>
+      <Appear at={0.5} still={still} className={cn(mono, t12, "absolute top-[24%] left-[51%] w-[38%] text-center @max-[15.5rem]:top-[21%] @max-[15.5rem]:tracking-normal text-[#334155] night:text-[#A9B4C6]")}>
         <span className="@max-xs:hidden">The </span>Restaurant
       </Appear>
-      <Appear at={1.2} still={still} from={{ opacity: 0, x: 30 }} className="absolute top-[30%] left-[54%] w-[34%] rounded-[2.6cqw] bg-white p-[2.2cqw] shadow-sm @max-xs:left-[52%] @max-xs:w-[42%]">
+      <Appear at={1.2} still={still} from={{ opacity: 0, x: 30 }} className="absolute top-[30%] left-[54%] w-[34%] rounded-[2.6cqw] bg-white p-[2.2cqw] shadow-sm @max-xs:left-[52%] @max-xs:w-[42%] @max-[15.5rem]:top-[31%] @max-[15.5rem]:w-auto">
         <p className={cn(t13, "flex items-center gap-[1.4cqw] font-semibold text-[#0B1220]")}>
-          <BellRing className="size-[3.6cqw] @max-xs:hidden" strokeWidth={2.4} style={{ color: BRAND }} /> New customer
+          <BellRing className="size-[3.6cqw] @max-xs:hidden" strokeWidth={2.4} style={{ color: BRAND }} /> <span className="whitespace-nowrap">New <span className="@max-[15.5rem]:hidden">customer</span><span className="hidden @max-[15.5rem]:inline">guest</span></span>
         </p>
         <p className={cn(t12, "text-[#334155] @max-xs:hidden")}>Table 4 is seated</p>
       </Appear>
@@ -758,12 +761,12 @@ export function RoleScene({ still }: SceneProps) {
 
   return (
     <div className="absolute inset-0 bg-[radial-gradient(100%_80%_at_50%_100%,#DDEBF8_0%,#F3F6FA_60%,#F7F8FA_100%)] night:bg-[radial-gradient(100%_80%_at_50%_100%,#17325A_0%,#0F1A30_60%,#0B1222_100%)]">
-      <Appear at={0} still={still} className="absolute top-[12%] left-1/2 flex -translate-x-1/2 items-center gap-[1.6cqw] whitespace-nowrap">
-        <Image src="/brand/logo-mark-color.svg" alt="" width={24} height={24} className="h-[4.4cqw] w-auto" />
-        <span className={cn(mono, t12, "text-[#334155] night:text-[#A9B4C6]")}>That is what we do</span>
+      <Appear at={0} still={still} className="absolute top-[12%] left-1/2 flex -translate-x-1/2 items-center gap-[1.6cqw] whitespace-nowrap @max-[15.5rem]:hidden">
+        <Image src="/brand/logo-mark-color.svg" alt="" width={24} height={24} className="h-[4.4cqw] w-auto @max-[17rem]:hidden" />
+        <span className={cn(mono, t12, "text-[#334155] @max-[17rem]:tracking-normal night:text-[#A9B4C6]")}>That is what we do</span>
       </Appear>
-      <Appear at={0.25} still={still} className="absolute top-[20%] w-full text-center">
-        <p className={cn("text-[max(20px,6.4cqw)] font-display leading-[1] font-medium tracking-[-0.03em] text-[#0B1220] night:text-[#EEF2F8]")}>
+      <Appear at={0.25} still={still} className="absolute top-[20%] w-full text-center @max-[15.5rem]:top-[13%]">
+        <p className={cn("text-[max(20px,6.4cqw)] @max-[17rem]:text-[17px] font-display leading-[1] font-medium tracking-[-0.03em] text-[#0B1220] night:text-[#EEF2F8]")}>
           Right customer.
           <br />
           <span className="em-serif text-[#1F5FA6] night:text-[#8EBBEB]">Right time.</span>
@@ -809,14 +812,17 @@ export function RoleScene({ still }: SceneProps) {
           className="absolute top-(--y) left-(--x) -translate-x-1/2 -translate-y-1/2 @max-xs:top-(--cy) @max-xs:left-(--cx)"
           style={{ "--x": `${pl.x}%`, "--y": `${pl.y}%`, "--cx": `${pl.cx}%`, "--cy": `${pl.cy}%` } as CSSProperties}
         >
-          <span className={cn(t12, "flex items-center gap-[1.2cqw] rounded-full border border-[#D5DCE6] bg-white px-[2.2cqw] py-[1cqw] font-semibold whitespace-nowrap text-[#0B1220] shadow-sm")}>
+          <span className={cn(t12, "flex items-center gap-[1.2cqw] rounded-full border border-[#D5DCE6] bg-white px-[2.2cqw] py-[1cqw] font-semibold whitespace-nowrap text-[#0B1220] shadow-sm @max-[15.5rem]:py-0")}>
             <motion.span
               className="size-[1.8cqw] rounded-full"
               initial={still ? false : { backgroundColor: "#C3CCD8" }}
               animate={{ backgroundColor: "#1FA97A" }}
               transition={{ delay: 1.5 + i * 0.12, duration: 0.3 }}
             />
-            {pl.name}
+            <span>
+              {pl.name.startsWith("Google") && <span className="@max-[15.5rem]:hidden">Google </span>}
+              {pl.name.replace("Google ", "")}
+            </span>
           </span>
         </Appear>
       ))}

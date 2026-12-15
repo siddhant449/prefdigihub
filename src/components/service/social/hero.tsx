@@ -7,7 +7,7 @@ import type { ServicePageProps } from "../pages/types";
 import { useAudit } from "@/components/providers/audit-modal";
 import { useIntroReady } from "@/components/providers/intro";
 import { Button } from "@/components/ui/button";
-import { useCalmMotion } from "@/components/ui/use-calm-motion";
+import { useCalmMotion, useCalmValue } from "@/components/ui/use-calm-motion";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { dur, ease } from "@/lib/motion";
 import { Crumbs, WordRise } from "./kit";
@@ -29,10 +29,11 @@ export function SocialHero({ service, page }: ServicePageProps) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   // starts aligned with the container edges (--gx), opens to the screen edges by mid-scroll
-  const clip = useTransform(scrollYProgress, (p) => {
+  const opening = useTransform(scrollYProgress, (p) => {
     const k = Math.max(0, 1 - p / 0.55);
     return `inset(0px calc(${k} * var(--gx)) 0px calc(${k} * var(--gx)) round ${Math.round(28 * k)}px)`;
   });
+  const clip = useCalmValue(opening, "none", calm);
   const enter = (delay: number) => ({
     initial: reduce ? false : { opacity: 0, y: 18 },
     animate: ready ? { opacity: 1, y: 0 } : undefined,
@@ -89,7 +90,7 @@ export function SocialHero({ service, page }: ServicePageProps) {
         className="mt-[clamp(1.75rem,5svh,3.25rem)]"
       >
         <motion.div
-          style={calm ? undefined : { clipPath: clip }}
+          style={{ clipPath: clip }}
           className="relative mx-[var(--container-pad)] overflow-hidden rounded-[22px] bg-[linear-gradient(100deg,var(--color-navy)_0%,var(--color-navy-2)_45%,var(--color-brand)_100%)] text-white [--gx:max(var(--container-pad),calc((100vw_-_var(--container-max))/2_+_var(--container-pad)))] lg:mx-0 lg:rounded-none"
         >
           <Marquee items={hero.chips} calm={calm} />

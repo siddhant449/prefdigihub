@@ -49,7 +49,7 @@ export const seo: ServicePage = {
   signature: {
     kind: "seo-ai",
     label: "Search is expanding",
-    lines: ["Build for Google today.", "Build for *AI search* tomorrow."],
+    lines: ["Build for Google today.", "Build for *AI search* tomorrow."],
     body: "AI Overviews and AI Mode still rely on the foundations of web search. There is no separate shortcut: the opportunity is content that is genuinely useful, clearly structured, technically accessible and backed by trust.",
     items: [
       { title: "Entity understanding", text: "Help search systems understand who you are, what you offer and where you fit in your market." },

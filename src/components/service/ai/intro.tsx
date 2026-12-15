@@ -22,6 +22,7 @@ const LINES = [
   "The opportunity is one foundation",
   "for organic results and AI discovery.",
 ];
+const PARAGRAPHS = [LINES.slice(0, 1), LINES.slice(1, 4), LINES.slice(4)].map((l) => l.join(" "));
 
 /**
  * 01 AI intro, after Obys: the statement is the section. Each line rises out
@@ -29,7 +30,8 @@ const LINES = [
  * accordion (each one about 1.25 times further than the line above). The
  * four shifts sit as small notes in the right margin, under a photo of
  * someone asking their phone, with the AI answer naming Your Business looping
- * over it. Phones: still lines.
+ * over it. Below lg the set lines would break into short leftovers, so the
+ * same words run on as three paragraphs.
  */
 export function AiIntro({ page }: ServicePageProps) {
   const { intro } = page;
@@ -43,7 +45,14 @@ export function AiIntro({ page }: ServicePageProps) {
       <Glow tone="ice" className="top-[30%] -right-[20vw] size-[46vw]" drift={70} />
       <div className="relative container-x grid gap-12 lg:grid-cols-12">
         <h2 className="sr-only">{intro.label}</h2>
-        <p className="font-display text-[clamp(1.6rem,2.9vw,3rem)] leading-[1.18] font-medium tracking-[-0.03em] lg:col-span-8">
+        <div className="flex flex-col gap-[0.6em] font-display text-[clamp(1.6rem,2.9vw,3rem)] leading-[1.18] font-medium tracking-[-0.03em] text-pretty lg:hidden">
+          {PARAGRAPHS.map((t) => (
+            <Rise key={t}>
+              <p>{accent(t)}</p>
+            </Rise>
+          ))}
+        </div>
+        <p className="hidden font-display text-[clamp(1.6rem,2.9vw,3rem)] leading-[1.18] font-medium tracking-[-0.03em] lg:col-span-8 lg:block">
           {LINES.map((l, i) => (
             <Line key={l} i={i} p={scrollYProgress} spread={!calm}>
               {accent(l)}

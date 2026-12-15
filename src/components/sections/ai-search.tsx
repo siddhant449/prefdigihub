@@ -20,7 +20,7 @@ import { SectionHead } from "@/components/ui/section-head";
 import { AiChatDemo } from "@/components/visuals/ai-chat-demo";
 import { useDarkZone } from "@/lib/page-theme";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
-import { useCalmMotion } from "@/components/ui/use-calm-motion";
+import { useCalmMotion, useCalmValue } from "@/components/ui/use-calm-motion";
 
 const DWELL_MS = 2600;
 const num = (i: number) => String(i + 1).padStart(2, "0");
@@ -133,9 +133,9 @@ export function AiSearch() {
           <div className="mt-[clamp(3.5rem,10svh,7rem)] grid grid-cols-[minmax(0,1fr)] items-start gap-12 lg:grid-cols-12 lg:gap-12 xl:gap-16">
             {/* pillar list */}
             <motion.div className="lg:sticky lg:top-[calc(76px+clamp(1rem,4svh,2.5rem))] lg:col-span-5" {...fadeUp(0.1)}>
-              <p className="mono-label flex justify-between border-b border-white/20 pb-3 text-ice">
+              <p className="mono-label flex justify-between gap-4 border-b border-white/20 pb-3 text-ice max-[385px]:tracking-normal">
                 <span>Six pillars of AI visibility</span>
-                <span aria-hidden className="text-white tabular-nums">
+                <span aria-hidden className="shrink-0 text-white tabular-nums">
                   {num(active)} / {num(aiPillars.length - 1)}
                 </span>
               </p>
@@ -337,12 +337,12 @@ function Word({
   range: [number, number];
   still: boolean;
 }) {
-  const opacity = useTransform(progress, range, [0.18, 1]);
+  const opacity = useCalmValue(useTransform(progress, range, [0.18, 1]), 1, still);
   // the colour step lands after the opacity step
-  const color = useTransform(progress, [range[1], Math.min(1, range[1] + 0.12)], ["#FFFFFF", "#A7E3F2"]);
+  const color = useCalmValue(useTransform(progress, [range[1], Math.min(1, range[1] + 0.12)], ["#FFFFFF", "#A7E3F2"]), "#A7E3F2", still);
   return (
     <span aria-hidden className={cn("inline-block whitespace-pre", accent && "em-serif")}>
-      <motion.span style={still ? { color: accent ? "#A7E3F2" : undefined } : { opacity, color: accent ? color : undefined }}>
+      <motion.span style={{ opacity, color: accent ? color : undefined }}>
         {word}
       </motion.span>{" "}
     </span>

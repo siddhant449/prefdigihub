@@ -109,9 +109,9 @@ export function LeadsHero({ service, page }: ServicePageProps) {
           <div className="lg:col-span-6 lg:col-start-7">
             <p className="max-w-[36rem] text-[clamp(1.05rem,1.25vw,1.2rem)] leading-relaxed text-ink">{hero.sub}</p>
             <ul aria-label={`${service.title} covers`} className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-[15px] text-slate">
-              {hero.chips.map((c, i) => (
-                <li key={c} className="flex items-center gap-5">
-                  {i > 0 && <span aria-hidden className="size-1 rounded-full bg-teal" />}
+              {hero.chips.map((c) => (
+                <li key={c} className="flex items-center gap-2.5">
+                  <span aria-hidden className="size-1 rounded-full bg-teal" />
                   {c}
                 </li>
               ))}

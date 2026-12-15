@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import type { ServicePageProps } from "../pages/types";
 import { Heading } from "../parts";
 import { inViewMargin } from "@/lib/motion";
+import { cn } from "@/lib/utils";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { Glow } from "@/components/ui/atmosphere";
 
@@ -11,7 +12,8 @@ import { Glow } from "@/components/ui/atmosphere";
  * 02 What we do, as Basement's big-prose services grid: two columns of large,
  * heavy paragraphs, each under a muted label and a hairline. The right column
  * starts lower, so the blocks step down in a loose staircase. Opens with the
- * heading alone at display size, no label. Each block: the hairline grows
+ * heading alone at display size, no label. On phones the two columns fold into
+ * one list, kept in number order. Each block: the hairline grows
  * (Rejouice: scaleX .38 to 1, 1s), then the label and prose lift in.
  */
 export function LeadsOfferings({ page }: ServicePageProps) {
@@ -32,7 +34,7 @@ export function LeadsOfferings({ page }: ServicePageProps) {
           <p className="max-w-[24rem] text-[16px] leading-relaxed text-slate lg:col-span-3 lg:justify-self-end">{offerings.body}</p>
         </div>
 
-        <div className="mt-[clamp(3rem,10svh,6rem)] grid gap-x-[clamp(2rem,4vw,4.5rem)] gap-y-[clamp(2.5rem,7svh,4.5rem)] md:grid-cols-2">
+        <div className="mt-[clamp(3rem,10svh,6rem)] grid gap-x-[clamp(2rem,4vw,4.5rem)] gap-y-[clamp(2.5rem,7svh,4.5rem)] max-md:flex max-md:flex-col md:grid-cols-2">
           <Column items={left} start={0} />
           <Column items={right} start={1} className="md:pt-[clamp(4rem,14svh,9rem)]" />
         </div>
@@ -51,7 +53,7 @@ function Column({
   className?: string;
 }) {
   return (
-    <ol className={className} start={start + 1}>
+    <ol className={cn("max-md:contents", className)} start={start + 1}>
       {items.map((it, k) => (
         <Block key={it.label} item={it} n={start + k * 2 + 1} last={k === items.length - 1} />
       ))}
@@ -67,7 +69,8 @@ function Block({ item, n, last }: { item: ServicePageProps["page"]["offerings"][
       initial={reduce ? false : "hidden"}
       whileInView="shown"
       viewport={view}
-      className={last ? "" : "mb-[clamp(2.5rem,7svh,4.5rem)]"}
+      style={{ order: n }}
+      className={last ? "" : "md:mb-[clamp(2.5rem,7svh,4.5rem)]"}
     >
       <div className="flex items-baseline justify-between gap-4 pb-2.5">
         <motion.h3

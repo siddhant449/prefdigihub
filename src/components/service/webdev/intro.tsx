@@ -58,7 +58,7 @@ export function WebIntro({ page }: { page: ServicePage }) {
               {intro.body}
             </motion.p>
 
-            <motion.p {...rise(0.2)} className="mt-[clamp(2rem,6svh,3.25rem)] font-display text-[clamp(1.5rem,2.6vw,2.4rem)] leading-[1.2] font-medium tracking-[-0.035em]">
+            <motion.p {...rise(0.2)} className="mt-[clamp(2rem,6svh,3.25rem)] font-display text-[clamp(1.5rem,2.6vw,2.4rem)] leading-[1.4] font-medium sm:leading-[1.2] tracking-[-0.035em]">
               <span className="text-slate">Every build is </span>
               {intro.points.map((p, i) => (
                 <span key={p.title}>

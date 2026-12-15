@@ -222,14 +222,13 @@ function DeliveryScene({ play }: SceneProps) {
           <motion.span
             key={k}
             aria-hidden
-            className="absolute left-1/2 grid h-7 w-10 -translate-x-1/2 place-items-center rounded-md bg-brand text-white shadow-sm"
-            style={{ top: 0 }}
+            className="absolute bottom-[38px] left-1/2 grid h-7 w-10 -translate-x-1/2 place-items-center rounded-md bg-brand text-white shadow-sm"
             {...(play
               ? {
-                  animate: { y: [-40, -40, 96 - k * 32, 96 - k * 32, 96 - k * 32], opacity: [0, 1, 1, 1, 0] },
+                  animate: { y: [-190, -190, -k * 32, -k * 32, -k * 32], opacity: [0, 1, 1, 1, 0] },
                   transition: { duration: LOOP, times: [0, 0.1 + k * 0.18, 0.24 + k * 0.18, 0.9, 1], repeat: Infinity, ease: "easeOut" as const },
                 }
-              : { animate: { y: 96 - k * 32, opacity: 1 }, transition: { duration: 0 } })}
+              : { animate: { y: -k * 32, opacity: 1 }, transition: { duration: 0 } })}
           >
             <Mail size={14} strokeWidth={2} />
           </motion.span>

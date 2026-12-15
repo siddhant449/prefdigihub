@@ -64,7 +64,7 @@ function Chips({ items, calm }: { items: { title: string; text: string }[]; calm
               calm ? { duration: 0.5, delay: i * 0.04 } : { type: "spring", stiffness: 120, damping: 16, mass: 0.9, delay: i * 0.05 }
             }
           >
-            <span className="group/pill flex max-w-full flex-wrap items-baseline gap-x-3 gap-y-1 rounded-[1.75rem] border border-line bg-surface px-6 py-3.5 text-left transition-colors duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] hover:border-ink hover:bg-ink hover:text-on-ink">
+            <span className="group/pill flex max-w-full flex-wrap items-baseline justify-center gap-x-3 gap-y-1 rounded-[1.75rem] border border-line bg-surface px-6 py-3.5 text-left transition-colors duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] hover:border-ink hover:bg-ink hover:text-on-ink">
               <span className="font-display text-[clamp(1.15rem,1.6vw,1.5rem)] leading-none font-medium tracking-[-0.025em]">{it.title}</span>
               <span className="text-[14px] text-slate transition-colors duration-300 group-hover/pill:text-on-ink/80">{it.text}</span>
             </span>

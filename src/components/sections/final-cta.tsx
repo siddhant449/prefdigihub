@@ -145,7 +145,7 @@ function VisibilityCheck() {
           id={inputId}
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="Type your business name"
+          placeholder="Your business name"
           autoComplete="organization"
           aria-describedby={hintId}
           className="h-[clamp(3.5rem,8svh,4.5rem)] w-full rounded-full border-2 border-ink/15 bg-surface pr-[4.75rem] pl-16 font-display text-[clamp(1.0625rem,1.5vw,1.375rem)] font-medium tracking-[-0.01em] text-ink transition-colors placeholder:text-slate hover:border-ink/30 focus-visible:border-brand focus-visible:outline-none"

@@ -3,7 +3,7 @@
 import { motion, useScroll, useSpring } from "motion/react";
 import { useRef } from "react";
 import type { ServicePage } from "@/lib/service-pages";
-import { useCalmMotion } from "@/components/ui/use-calm-motion";
+import { useCalmMotion, useCalmValue } from "@/components/ui/use-calm-motion";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { accent } from "@/components/ui/text/accent";
 import { cn } from "@/lib/utils";
@@ -34,7 +34,7 @@ export function WebProcess({ page }: { page: ServicePage }) {
   const calm = useCalmMotion();
   const reduce = useSafeReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 60%"] });
-  const grow = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
+  const grow = useCalmValue(useSpring(scrollYProgress, { stiffness: 120, damping: 30 }), 1, calm);
 
   return (
     <section ref={ref} id="process" className="relative overflow-clip scroll-mt-24 bg-mist py-[clamp(4.5rem,13svh,8.5rem)] text-ink">
@@ -44,7 +44,7 @@ export function WebProcess({ page }: { page: ServicePage }) {
         <motion.span
           aria-hidden
           className="block h-px origin-left bg-brand/60"
-          style={calm ? undefined : { scaleX: grow }}
+          style={{ scaleX: grow }}
         />
         <div className="mt-[clamp(2.5rem,7svh,4rem)] grid gap-12 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-0">
           <div className="lg:col-span-5 lg:row-start-1">

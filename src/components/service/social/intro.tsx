@@ -4,7 +4,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import type { ServicePageProps } from "../pages/types";
 import { plain } from "@/components/ui/text/accent";
-import { useCalmMotion } from "@/components/ui/use-calm-motion";
+import { useCalmMotion, useCalmValue } from "@/components/ui/use-calm-motion";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { inViewMargin } from "@/lib/motion";
 import { Glow } from "@/components/ui/atmosphere";
@@ -46,9 +46,9 @@ function Item({ title, text, index }: { title: string; text: string; index: numb
   const calm = useCalmMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   // a small parallax that grows down the list (10px for the first, ~17px for the last)
-  const drift = useTransform(scrollYProgress, [0, 1], [10 + index * 1.5, -(10 + index * 1.5)]);
+  const drift = useCalmValue(useTransform(scrollYProgress, [0, 1], [10 + index * 1.5, -(10 + index * 1.5)]), 0, calm);
   return (
-    <motion.li ref={ref} style={calm ? undefined : { y: drift }}>
+    <motion.li ref={ref} style={{ y: drift }}>
       <motion.p
         initial={reduce ? false : { opacity: 0, y: 48 }}
         whileInView={{ opacity: 1, y: 0 }}

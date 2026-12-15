@@ -47,9 +47,11 @@ export function Photo({
     <div ref={ref} className={cn("relative overflow-hidden rounded-[20px] bg-mist", className)} style={{ aspectRatio: ratio }}>
       <motion.div
         className="absolute inset-0"
-        initial={still ? false : { clipPath: "inset(12% 0% 0% 0%)", scale: 1.06 }}
+        // `initial` must not change once mounted: calm is only known after hydration, and flipping it to false
+        // then makes Motion skip the opening and leave the photo clipped
+        initial={{ clipPath: "inset(12% 0% 0% 0%)", scale: 1.06 }}
         animate={still || seen ? { clipPath: "inset(0% 0% 0% 0%)", scale: 1 } : undefined}
-        transition={{ duration: 0.9, ease: expo }}
+        transition={still ? { duration: 0 } : { duration: 0.9, ease: expo }}
       >
         <Image
           src={src}

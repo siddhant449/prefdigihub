@@ -2,7 +2,7 @@
 
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useRef } from "react";
-import { useCalmMotion } from "@/components/ui/use-calm-motion";
+import { useCalmMotion, useCalmValue } from "@/components/ui/use-calm-motion";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { accent } from "@/components/ui/text/accent";
 import { pad2 } from "../parts";
@@ -22,10 +22,10 @@ export function EmailIntro({ service, page }: ServicePageProps) {
   const calm = useCalmMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const drift = [
-    useTransform(scrollYProgress, [0, 1], [10, -10]),
-    useTransform(scrollYProgress, [0, 1], [17, -17]),
-    useTransform(scrollYProgress, [0, 1], [12, -12]),
-    useTransform(scrollYProgress, [0, 1], [15, -15]),
+    useCalmValue(useTransform(scrollYProgress, [0, 1], [10, -10]), 0, calm),
+    useCalmValue(useTransform(scrollYProgress, [0, 1], [17, -17]), 0, calm),
+    useCalmValue(useTransform(scrollYProgress, [0, 1], [12, -12]), 0, calm),
+    useCalmValue(useTransform(scrollYProgress, [0, 1], [15, -15]), 0, calm),
   ];
 
   return (
@@ -53,7 +53,7 @@ export function EmailIntro({ service, page }: ServicePageProps) {
           </Lift>
           <ol className="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:col-span-6 lg:col-start-7">
             {intro.points.map((p, i) => (
-              <Point key={p.title} i={i} y={calm ? undefined : drift[i % drift.length]} title={p.title} text={p.text} />
+              <Point key={p.title} i={i} y={drift[i % drift.length]} title={p.title} text={p.text} />
             ))}
           </ol>
         </div>
@@ -78,7 +78,7 @@ function Lift({ children, className, delay = 0 }: { children: React.ReactNode; c
   );
 }
 
-function Point({ i, y, title, text }: { i: number; y?: MotionValue<number>; title: string; text: string }) {
+function Point({ i, y, title, text }: { i: number; y: MotionValue<number>; title: string; text: string }) {
   return (
     <motion.li style={{ y }}>
       <Lift delay={0.1 * i}>

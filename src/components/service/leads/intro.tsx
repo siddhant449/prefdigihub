@@ -9,7 +9,6 @@ import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { tokens } from "./words";
 import { Glow } from "@/components/ui/atmosphere";
 
-const SUP = ["¹", "²", "³", "⁴", "⁵", "⁶"];
 
 /**
  * 01 The foundation, as one large paragraph with footnotes (Rejouice
@@ -103,7 +102,7 @@ export function LeadsIntro({ page }: ServicePageProps) {
                   aria-hidden
                   className={cn("font-mono text-[14px] leading-[1.6] transition-colors duration-[250ms]", active === i ? "text-brand" : "text-slate")}
                 >
-                  {SUP[i]}
+                  {i + 1}
                 </span>
                 <span>
                   <span className={cn("block text-[16px] font-semibold transition-colors duration-[250ms]", active === i ? "text-brand" : "text-ink")}>

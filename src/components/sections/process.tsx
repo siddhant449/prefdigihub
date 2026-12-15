@@ -187,8 +187,8 @@ function ScrollStory() {
       </div>
 
       <div ref={wrap} className="relative h-[620vh]">
-        <div className="sticky top-0 flex h-svh flex-col overflow-hidden pt-[76px]">
-          <div className="container-x flex min-h-0 flex-1 flex-col pt-4 pb-[calc(5.75rem+env(safe-area-inset-bottom))] lg:pt-[clamp(0.75rem,2.4svh,1.75rem)] lg:pb-0">
+        <div className="sticky top-0 flex h-svh flex-col overflow-hidden pt-[76px] max-lg:[@media(max-height:600px)]:pt-5">
+          <div className="container-x flex min-h-0 flex-1 flex-col pt-4 max-lg:[@media(max-height:780px)]:pt-1 pb-[calc(5.75rem+env(safe-area-inset-bottom))] lg:pt-[clamp(0.75rem,2.4svh,1.75rem)] lg:pb-0">
             <div className="hidden lg:block">
               <SectionHead index="04" label="Process" note={NOTE} />
             </div>
@@ -200,14 +200,25 @@ function ScrollStory() {
                 <div className="mt-[clamp(0.75rem,2svh,1.25rem)]">{controls}</div>
               </div>
               {/* phones: the open chapter above the stage */}
-              <div className="lg:hidden">
+              <div className="relative lg:hidden">
                 <Caption active={active} timer={timer} />
+                {/* beside the label, not under the dial: on a phone with the browser bars showing, that row is the dial's size */}
+                <button
+                  type="button"
+                  onClick={() => setPaused((p) => !p)}
+                  aria-label={paused ? "Play the story" : "Pause the story"}
+                  className="absolute top-2 right-0 grid size-10 place-items-center rounded-full border border-line text-ink transition-colors duration-300 after:absolute after:-inset-1 focus-visible:border-ink focus-visible:bg-ink focus-visible:text-mist"
+                >
+                  {paused ? <Play className="size-3.5" strokeWidth={2.4} aria-hidden /> : <Pause className="size-3.5" strokeWidth={2.4} aria-hidden />}
+                </button>
+                <span className="sr-only" aria-live="polite">
+                  Step {active + 1} of {N}
+                </span>
               </div>
-              {/* phones: the dial takes the height left between the caption and the controls */}
+              {/* phones: the dial, with the pointer above it, takes the height left under the caption */}
               <div className="flex min-h-0 flex-1 items-center justify-center max-lg:[container-type:size] lg:col-span-7 lg:col-start-6 lg:row-start-1">
                 <Dial pos={pos} active={active} timer={timer} still={false} />
               </div>
-              <div className="lg:hidden">{controls}</div>
             </div>
           </div>
         </div>
@@ -251,7 +262,8 @@ function CaptionText({ i }: { i: number }) {
         ({pad2(i + 1)}) {step.short}
       </p>
       <h3 className="mt-1.5 font-display text-[1.5rem] leading-tight font-medium tracking-[-0.02em] text-ink">{step.title}</h3>
-      <p className="mt-1.5 text-[15px] leading-relaxed text-slate">{step.text}</p>
+      {/* short phones: a slightly tighter text leaves the dial its size */}
+      <p className="mt-1.5 text-[15px] leading-relaxed text-slate max-lg:[@media(max-height:780px)]:text-[14px] max-lg:[@media(max-height:780px)]:leading-normal">{step.text}</p>
     </>
   );
 }
@@ -375,7 +387,7 @@ function Dial({
 
   return (
     <div
-      className="relative aspect-square w-[min(calc(100vw-1rem),34rem,calc(100cqh-0.5rem))] shrink-0 [--r:45%] lg:w-[min(100%,calc(100svh-13rem),44rem)] lg:[--r:40%]"
+      className="relative aspect-square w-[min(calc(100vw-1rem),34rem,calc(94cqh-0.75rem))] shrink-0 translate-y-[3%] [--r:45%] lg:translate-y-0 lg:w-[min(100%,calc(100svh-13rem),44rem)] lg:[--r:40%]"
       role="img"
       aria-label={`Step ${active + 1} of ${N}, ${step.title}: ${step.text}`}
     >

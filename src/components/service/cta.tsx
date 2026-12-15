@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { SmartLink } from "@/components/ui/smart-link";
 import { accent, plain } from "@/components/ui/text/accent";
 import { cn } from "@/lib/utils";
-import { useCalmMotion } from "@/components/ui/use-calm-motion";
+import { useCalmMotion, useCalmValue } from "@/components/ui/use-calm-motion";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { Glow } from "@/components/ui/atmosphere";
 import { Rise } from "./parts";
@@ -48,8 +48,8 @@ export function PageCta({
   const reduce = useSafeReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   // line one drifts in from the right, line two from the left; both stay inside the container padding
-  const xA = useTransform(scrollYProgress, [0, 1], ["5vw", "-1.5vw"]);
-  const xB = useTransform(scrollYProgress, [0, 1], ["-5vw", "1.5vw"]);
+  const xA = useCalmValue(useTransform(scrollYProgress, [0, 1], ["5vw", "-1.5vw"]), "0vw", calm);
+  const xB = useCalmValue(useTransform(scrollYProgress, [0, 1], ["-5vw", "1.5vw"]), "0vw", calm);
 
   const longest = Math.max(...lines.map((l) => plain(l).length));
   // ~0.54em per character for General Sans at this tracking; aim for ~86vw
@@ -78,7 +78,7 @@ export function PageCta({
         <h2 className="mt-[clamp(2rem,6svh,3.5rem)] font-display leading-[0.98] font-medium tracking-[-0.05em]" style={{ fontSize: size }}>
           {lines.map((l, i) => (
             <span key={l} className={cn("block", i % 2 === 1 && "text-right")}>
-              <motion.span className="inline-block" style={calm ? undefined : { x: i % 2 === 0 ? xA : xB }}>
+              <motion.span className="inline-block" style={{ x: i % 2 === 0 ? xA : xB }}>
                 {/* in view is read on the mask: a wrapped line pushed fully below it never intersects */}
                 <motion.span
                   className="-mx-[0.2em] -mb-[0.28em] inline-block overflow-hidden px-[0.2em] pb-[0.28em] align-top"

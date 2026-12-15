@@ -20,7 +20,7 @@ export function EmailOfferings({ page }: { page: ServicePage }) {
   return (
     <section className="relative overflow-clip bg-mist py-[clamp(4.5rem,13svh,8.5rem)] text-ink">
       <Glow tone="ice" className="top-[8%] -left-[22vw] size-[56vw]" />
-      <Glow tone="brand" className="-bottom-[16vw] -right-[16vw] size-[44vw]" drift={60} />
+      <Glow tone="brand" className="bottom-[4vw] -right-[16vw] size-[44vw]" drift={60} />
       <div className="relative container-x grid gap-12 lg:grid-cols-12 lg:gap-x-8">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-[clamp(6rem,16svh,9rem)]">

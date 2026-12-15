@@ -10,7 +10,7 @@ import { useIntroReady } from "@/components/providers/intro";
 import { Button } from "@/components/ui/button";
 import { LineReveal } from "@/components/ui/text/line-reveal";
 import { plain } from "@/components/ui/text/accent";
-import { useCalmMotion } from "@/components/ui/use-calm-motion";
+import { useCalmMotion, useCalmValue } from "@/components/ui/use-calm-motion";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { useDarkZone } from "@/lib/page-theme";
 import { dur, ease } from "@/lib/motion";
@@ -197,9 +197,9 @@ export function AiHero({ service, page }: ServicePageProps) {
 /** one answer surface; lights as the held scroll passes its share of the way */
 function Surface({ label, i, n, p, lit }: { label: string; i: number; n: number; p: MotionValue<number>; lit: boolean }) {
   const start = 0.1 + (i / n) * 0.7;
-  const opacity = useTransform(p, [start, start + 0.12], [0.5, 1]);
+  const opacity = useCalmValue(useTransform(p, [start, start + 0.12], [0.5, 1]), 1, lit);
   return (
-    <motion.li style={lit ? undefined : { opacity }} className="mono-label flex items-center gap-2 text-white">
+    <motion.li style={{ opacity }} className="mono-label flex items-center gap-2 text-white">
       <span aria-hidden className="size-1.5 rounded-full bg-ice" />
       {label}
     </motion.li>

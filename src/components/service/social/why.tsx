@@ -3,7 +3,7 @@
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useRef } from "react";
 import type { ServicePageProps } from "../pages/types";
-import { useCalmMotion } from "@/components/ui/use-calm-motion";
+import { useCalmMotion, useCalmValue } from "@/components/ui/use-calm-motion";
 import { cn } from "@/lib/utils";
 import { pad2 } from "../parts";
 import { WordRise } from "./kit";
@@ -91,9 +91,9 @@ function Column({
   className: string;
   children: React.ReactNode;
 }) {
-  const y = useTransform(progress, [0, 1], [...drift]);
+  const y = useCalmValue(useTransform(progress, [0, 1], [...drift]), 0, calm);
   return (
-    <motion.ol style={calm ? undefined : { y }} className={cn("flex flex-col gap-[clamp(2.5rem,8svh,5rem)]", !calm && className)}>
+    <motion.ol style={{ y }} className={cn("flex flex-col gap-[clamp(2.5rem,8svh,5rem)]", !calm && className)}>
       {children}
     </motion.ol>
   );

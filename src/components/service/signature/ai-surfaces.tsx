@@ -87,12 +87,12 @@ export function AiSurfacesSignature({ page }: { page: ServicePage }) {
                 <ul className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-2 font-display text-[clamp(1.25rem,2vw,1.75rem)] leading-tight font-medium tracking-[-0.03em]">
                   {sig.tokens.map((t, i) => (
                     <li key={t} className="flex items-baseline gap-3">
-                      {i > 0 && (
+                      <span>{t}</span>
+                      {i < sig.tokens!.length - 1 && (
                         <span aria-hidden className="text-slate/40">
                           /
                         </span>
                       )}
-                      <span>{t}</span>
                     </li>
                   ))}
                 </ul>

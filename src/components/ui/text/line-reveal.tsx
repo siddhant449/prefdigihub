@@ -107,10 +107,11 @@ export function LineReveal({
 function splitNode(node: ReactNode, counter: { i: number }): ReactNode {
   if (typeof node === "string" || typeof node === "number") {
     return String(node)
-      .split(/(\s+)/)
+      // plain spaces only: a non-breaking space stays inside its word mask and keeps a phrase on one row
+      .split(/([ \t\r\n]+)/)
       .map((word, w) => {
         if (!word) return null;
-        if (/^\s+$/.test(word)) return " ";
+        if (/^[ \t\r\n]+$/.test(word)) return " ";
         return (
           // each word is its own mask, so a line that wraps still hides every row;
           // padding deep enough, and on both sides, that serif italic descenders (g, y, p, j) never clip: the italic g swings left of its word
