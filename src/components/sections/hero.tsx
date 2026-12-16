@@ -10,6 +10,7 @@ import { LineReveal } from "@/components/ui/text/line-reveal";
 import { useIntroReady } from "@/components/providers/intro";
 import { industries, whatsapp, type IndustryKey } from "@/lib/hero-data";
 import { dur, ease } from "@/lib/motion";
+import { cn } from "@/lib/utils";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 
 // WebGL is decoration: load it after the page is interactive.
@@ -87,26 +88,18 @@ export function Hero() {
           style={reduce ? undefined : { y: copyY }}
           className="container-x relative z-10 flex h-full flex-col justify-between py-[clamp(1.25rem,4svh,3rem)]"
         >
-          {/* top row: section label */}
-          <div className="flex items-start justify-between">
-            <motion.span
-              className="mono-label flex items-baseline gap-3 text-ice"
-              initial={{ opacity: 0, y: 12 }}
-              animate={ready ? { opacity: 1, y: 0 } : undefined}
-              transition={{ duration: dur.md, ease: ease.out, delay: 0.9 }}
-            >
-              Digital growth agency
-            </motion.span>
-          </div>
+          {/* section label: top of the frame, or with the headline on upright screens */}
+          <HeroLabel ready={ready} className="tall:hidden" />
 
           {/* bottom: message + product card */}
-          <div className="grid items-end gap-8 lg:grid-cols-[1.35fr_1fr] xl:gap-16">
-            <div>
+          <div className="grid items-end gap-8 tall:mt-auto lg:not-tall:grid-cols-[1.35fr_1fr] xl:gap-16">
+            <div data-hero-copy>
+              <HeroLabel ready={ready} className="mb-[clamp(0.75rem,2svh,2rem)] hidden tall:flex" />
               <LineReveal
                 as="h1"
                 play={ready}
                 delay={0.55}
-                className="text-[clamp(2.6rem,min(7vw,11svh),8rem)] leading-[0.96] tracking-[-0.045em] text-white"
+                className="text-[clamp(2.6rem,min(7vw,11svh),8rem)] leading-[0.96] tracking-[-0.045em] text-white tall:text-[clamp(2.6rem,min(12.5vw,6.15svh),9rem)]"
                 lines={[
                   "Get found.",
                   <>
@@ -120,7 +113,7 @@ export function Hero() {
               />
               <motion.div style={reduce ? undefined : { opacity: fade }}>
                 <motion.p
-                  className="mt-[clamp(1rem,3svh,1.75rem)] max-w-[40rem] text-[clamp(1rem,min(1.3vw,2.1svh),1.2rem)] leading-relaxed text-white/85"
+                  className="mt-[clamp(1rem,3svh,1.75rem)] max-w-[40rem] text-[clamp(1rem,min(1.3vw,2.1svh),1.2rem)] leading-relaxed text-white/85 tall:max-w-[34em] tall:text-[clamp(1rem,min(2.5vw,1.75svh),1.75rem)]"
                   // visible from the first frame (LCP); only slides
                   initial={{ y: 16 }}
                   animate={ready ? { y: 0 } : undefined}
@@ -135,14 +128,19 @@ export function Hero() {
                   animate={ready ? { opacity: 1, y: 0 } : undefined}
                   transition={{ duration: dur.md, ease: ease.out, delay: 1.15 }}
                 >
-                  <Button variant="light" href="#services" icon={<ArrowUpRight size={18} />}>
+                  <Button
+                    variant="light"
+                    href="#services"
+                    icon={<ArrowUpRight size={18} />}
+                    className="tall:min-[900px]:px-9 tall:min-[900px]:py-5 tall:min-[900px]:text-[21px]"
+                  >
                     Explore our services
                   </Button>
                   <a
                     href={whatsapp.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full px-3 py-3 text-[16px] font-medium text-white/90 underline decoration-white/35 underline-offset-[6px] transition-colors hover:text-ice hover:decoration-ice focus-visible:text-ice"
+                    className="inline-flex items-center gap-2 rounded-full px-3 py-3 text-[16px] font-medium text-white/90 underline decoration-white/35 underline-offset-[6px] transition-colors hover:text-ice hover:decoration-ice focus-visible:text-ice tall:min-[900px]:px-5 tall:min-[900px]:text-[21px]"
                   >
                     <WhatsAppIcon className="size-[18px] text-[#4ADE80]" />
                     Chat on WhatsApp
@@ -153,7 +151,7 @@ export function Hero() {
 
             <motion.div
               // leaves the corner to the floating WhatsApp button until the side margin is wide enough
-              className="hidden pr-12 lg:block min-[1820px]:pr-0"
+              className="hidden pr-12 lg:not-tall:block min-[1820px]:pr-0"
               style={reduce ? undefined : { y: cardY, rotate: cardRotate }}
             >
               <BusinessCard ready={ready} />
@@ -162,6 +160,19 @@ export function Hero() {
         </motion.div>
       </motion.div>
     </section>
+  );
+}
+
+function HeroLabel({ ready, className }: { ready: boolean; className?: string }) {
+  return (
+    <motion.span
+      className={cn("mono-label flex items-baseline gap-3 text-ice", className)}
+      initial={{ opacity: 0, y: 12 }}
+      animate={ready ? { opacity: 1, y: 0 } : undefined}
+      transition={{ duration: dur.md, ease: ease.out, delay: 0.9 }}
+    >
+      Digital growth agency
+    </motion.span>
   );
 }
 

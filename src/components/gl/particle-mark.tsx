@@ -145,33 +145,35 @@ export function ParticleMark({
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       let W = 1, H = 1;
       let redrawStill: (() => void) | null = null;
+      const frame = el.closest<HTMLElement>(".hero-frame");
+      const copy = frame?.querySelector<HTMLElement>("[data-hero-copy]") ?? null;
       const layout = () => {
         W = canvas.clientWidth;
         H = canvas.clientHeight;
         canvas.width = Math.max(1, Math.floor(W * dpr));
         canvas.height = Math.max(1, Math.floor(H * dpr));
         gl.viewport(0, 0, canvas.width, canvas.height);
-        const wide = W >= 1024;
+        // upright screens stack: the mark fills the room above the copy
+        const upright = window.matchMedia("(max-aspect-ratio: 4/5)").matches;
+        const wide = W >= 1024 && !upright;
         // desktop: upper right, clear of the headline (bottom left) and above the card
         let size = wide ? Math.min(H * 0.46, W * 0.28) : Math.min(W * 0.52, H * 0.24);
         let cx = wide ? W * 0.7 : W * 0.5;
         let cy = wide ? H * 0.3 : H * 0.22;
-        if (!wide) {
-          // the room between the section label and the headline decides the size
-          const frame = el.closest<HTMLElement>(".hero-frame");
-          const h1 = frame?.querySelector<HTMLElement>("h1") ?? null;
+        if (!wide && copy && frame) {
           let top = 0;
-          for (let e = h1; e && e !== frame; e = e.offsetParent as HTMLElement | null) top += e.offsetTop;
-          const start = W >= 620 ? 84 : 60;
+          for (let e: HTMLElement | null = copy; e && e !== frame; e = e.offsetParent as HTMLElement | null) top += e.offsetTop;
+          const start = upright ? 10 : 60;
           const room = top - start;
-          if (h1 && W >= 620 && room > 160) {
-            size = Math.min(W * 0.62, room * 0.84);
-            cy = start + room * 0.48;
-          } else if (h1 && W < 620 && room < size * 0.95) {
+          if (room > 100) {
+            size = Math.min(W * (upright ? 0.66 : 0.52), room * 0.84);
+            cy = start + room * 0.5;
+          } else {
             // short phones: beside the headline's short lines, never behind the words
+            const h1 = copy.querySelector("h1");
             size = W * 0.27;
             cx = W * 0.8;
-            cy = top + h1.offsetHeight * 0.27;
+            cy = top + (h1 ? h1.offsetTop - copy.offsetTop + h1.offsetHeight * 0.27 : 0);
           }
         }
         gl.uniform2f(uRes, W * dpr, H * dpr);
@@ -183,6 +185,8 @@ export function ParticleMark({
       layout();
       const ro = new ResizeObserver(layout);
       ro.observe(canvas);
+      // the copy grows when the fonts arrive; the mark follows
+      if (copy) ro.observe(copy);
 
       const mouse = { x: -1e4, y: -1e4 }, target = { x: -1e4, y: -1e4 };
       const onMove = (e: PointerEvent) => {
