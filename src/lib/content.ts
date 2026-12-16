@@ -214,7 +214,7 @@ export const navLinks = [
   { label: "About Us", href: "/about" },
   { label: "Case Studies", href: "/#results" },
   { label: "Insights", href: "/#ai" },
-  { label: "Contact Us", href: "/#contact" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 export const clients = [

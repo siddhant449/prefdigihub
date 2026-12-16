@@ -66,6 +66,7 @@ export const privacy: LegalPage = {
         {
           list: [
             "Asking for a free growth audit: your name, email address, phone number, company or website, the service you picked and any notes you add.",
+            "Sending an enquiry from the contact page: your name, email address and phone number, plus anything else you choose to tell us, such as your company, where you are based, your budget and what you need help with.",
             "Joining the newsletter: your email address.",
             "Contacting us by WhatsApp, phone or email: your contact details and what you tell us.",
             "Visiting the website: the technical details every website receives, such as your IP address, your browser and the page you asked for.",
@@ -86,6 +87,7 @@ export const privacy: LegalPage = {
             head: ["What for", "What we use", "Our reason in law"],
             rows: [
               ["Preparing your audit and replying to you", "The details in the audit form", "You asked us to, before any agreement"],
+              ["Answering your enquiry", "The details in the contact form", "You asked us to, before any agreement"],
               ["Sending the newsletter", "Your email address", "Your consent"],
               ["Discussing and delivering our services", "Your contact details and messages", "Our agreement with you, or our interest in running our business"],
               ["Keeping the website safe and working", "Technical details", "Our interest in a secure website"],

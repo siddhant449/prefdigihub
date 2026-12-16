@@ -6,6 +6,8 @@
 @custom-variant laptop (@media ((min-width: 860px) and (hover: hover) and (pointer: fine)) or (min-width: 1280px));
 /* a tall, upright screen: phones and tablets held upright, at any width */
 @custom-variant tall (@media (max-aspect-ratio: 4/5));
+/* a computer or a tablet on its side: room for columns next to each other on the first screen */
+@custom-variant stage (@media (min-width: 1024px) and (min-aspect-ratio: 4/5));
 
 /*
   Pref Digi Hub v2: "Clear Signal"  (spec: docs/v2-design.md)

@@ -19,6 +19,7 @@ export function QuickContact() {
   const reduce = useSafeReducedMotion();
   const [pastHero, setPastHero] = useState(false);
   const [atFooter, setAtFooter] = useState(false);
+  const [quiet, setQuiet] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -35,12 +36,22 @@ export function QuickContact() {
       io.observe(footer);
       observers.push(io);
     }
-    return () => observers.forEach((o) => o.disconnect());
+    // a long form asks for room: no bar between the fields and the keyboard
+    const form = document.querySelector("[data-quiet-contact]");
+    if (form) {
+      const io = new IntersectionObserver(([e]) => setQuiet(e.isIntersecting), { rootMargin: "-30% 0px -30% 0px" });
+      io.observe(form);
+      observers.push(io);
+    }
+    return () => {
+      observers.forEach((o) => o.disconnect());
+      setQuiet(false);
+    };
   }, [pathname]); // every page's hero is #top; re-observe after a route change
 
   // the cookie card uses the same corner: contacts wait until it has been answered
   const asking = useConsent().view !== "closed";
-  const show = pastHero && !atFooter && !asking;
+  const show = pastHero && !atFooter && !quiet && !asking;
 
   return (
     <>

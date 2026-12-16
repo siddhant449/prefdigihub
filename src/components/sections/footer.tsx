@@ -19,7 +19,7 @@ const company = [
   { label: "About Us", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Case Studies", href: "/#results" },
-  { label: "Contact Us", href: "/#contact" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 // written out, not imported: the policies' full text stays out of the footer's bundle
