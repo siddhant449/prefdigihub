@@ -37,6 +37,9 @@ const serif = Instrument_Serif({
   display: "swap",
 });
 
+/** Google Tag Manager container, loaded on every page. Tags are managed in Google, not here. */
+const GTM_ID = "GTM-P3L5TNLL";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "Pref Digi Hub | Digital Growth, Engineered", template: "%s | Pref Digi Hub" },
@@ -52,6 +55,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${general.variable} ${sans.variable} ${mono.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
+        {/* Google tag: keep it the only one on the page, at the top of the head. */}
+        <script async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());`,
+          }}
+        />
         {/* Runs before first paint: night mode, so the page never flashes the wrong theme. */}
         <script dangerouslySetInnerHTML={{ __html: nightScript }} />
         {/* Runs before first paint: the intro plays only on a first visit that starts on the home page. */}
