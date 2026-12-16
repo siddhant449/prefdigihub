@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { ArrowUpRight, Mail, MessageSquareText, Search, ShoppingBag, Sparkles } from "lucide-react";
+import { Mail, MessageSquareText, Search, ShoppingBag, Sparkles } from "lucide-react";
 import type { ReactNode } from "react";
 import { serviceHref, services, type ServiceKey } from "@/lib/content";
 import { servicePages } from "@/lib/service-pages";
@@ -113,10 +113,9 @@ export function ServicesChapters() {
                 <Rise delay={0.14}>
                   <SmartLink
                     href={href}
-                    className="group relative mt-6 max-md:mt-3 inline-flex items-center gap-2.5 text-[16px] font-semibold text-ink after:absolute after:-inset-x-2 after:-inset-y-3 transition-colors duration-300 hover:text-brand focus-visible:text-brand"
+                    className="group relative mt-6 max-md:mt-3 inline-block text-[16px] font-semibold text-ink underline decoration-ink/30 underline-offset-[7px] after:absolute after:-inset-x-2 after:-inset-y-3 transition-colors duration-300 hover:text-brand hover:decoration-brand focus-visible:text-brand"
                   >
                     Explore {s.title}
-                    <ArrowUpRight size={17} aria-hidden className="transition-transform duration-300 group-hover:rotate-45 group-focus-visible:rotate-45" />
                   </SmartLink>
                 </Rise>
               </article>

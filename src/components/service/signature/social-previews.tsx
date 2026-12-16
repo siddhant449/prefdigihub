@@ -5,7 +5,6 @@ import { motion } from "motion/react";
 import {
   Bookmark,
   Camera,
-  ChevronRight,
   Ellipsis,
   EllipsisVertical,
   Forward,
@@ -250,9 +249,7 @@ function Carousel({ live }: P) {
                 {s.n && <span className="mb-2 grid size-8 place-items-center rounded-full bg-[#A7E3F2] font-display text-[15px] font-semibold text-[#06163F]">{s.n}</span>}
                 <span className="block font-display text-[clamp(1.25rem,1.6vw,1.65rem)] leading-[1.05] font-semibold tracking-[-0.03em]">{s.t}</span>
                 {i === 0 && (
-                  <span className="mt-2 flex items-center gap-0.5 text-[13px] font-medium text-[#A7E3F2]">
-                    Swipe <ChevronRight size={15} />
-                  </span>
+                  <span className="mt-2 block text-[13px] font-medium text-[#A7E3F2]">Swipe for more</span>
                 )}
               </span>
             </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useInView, useScroll, useTransform } from "motion/react";
-import { ArrowUpRight, ChevronDown, Star } from "lucide-react";
+import { ChevronDown, Star } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { Button } from "@/components/ui/button";
@@ -123,7 +123,7 @@ export function Hero() {
                   sure they find you there, choose you, and get in touch.
                 </motion.p>
                 <motion.div
-                  className="mt-[clamp(1.25rem,3.5svh,2.25rem)] flex flex-wrap items-center gap-3"
+                  className="mt-[clamp(1.25rem,3.5svh,2.25rem)] flex flex-wrap items-center gap-x-7 gap-y-4"
                   initial={{ opacity: 0, y: 16 }}
                   animate={ready ? { opacity: 1, y: 0 } : undefined}
                   transition={{ duration: dur.md, ease: ease.out, delay: 1.15 }}
@@ -131,7 +131,6 @@ export function Hero() {
                   <Button
                     variant="light"
                     href="#services"
-                    icon={<ArrowUpRight size={18} />}
                     className="tall:min-[900px]:px-9 tall:min-[900px]:py-5 tall:min-[900px]:text-[21px]"
                   >
                     Explore our services
@@ -140,7 +139,7 @@ export function Hero() {
                     href={whatsapp.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full px-3 py-3 text-[16px] font-medium text-white/90 underline decoration-white/35 underline-offset-[6px] transition-colors hover:text-ice hover:decoration-ice focus-visible:text-ice tall:min-[900px]:px-5 tall:min-[900px]:text-[21px]"
+                    className="inline-flex items-center gap-2 rounded-full py-2 text-[16px] font-medium text-white/90 underline decoration-white/35 underline-offset-[6px] transition-colors hover:text-ice hover:decoration-ice focus-visible:text-ice tall:min-[900px]:text-[21px]"
                   >
                     <WhatsAppIcon className="size-[18px] text-[#4ADE80]" />
                     Chat on WhatsApp

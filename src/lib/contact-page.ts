@@ -1,13 +1,7 @@
 /** Contact page content, and the enquiry form's choices (the server checks against the same lists). */
 
-export const office = {
-  city: "Ahmedabad, India",
-  timeZone: "Asia/Kolkata",
-  lines: ["705, Merlin Pentagon,", "Mahalaxmi Cross Roads,", "Ahmedabad 380007, India"],
-  directions: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    "Merlin Pentagon, Mahalaxmi Cross Roads, Ahmedabad 380007",
-  )}`,
-};
+/** who we work with, in the footer's words: no city or address on purpose */
+export const worldwide = "Working with businesses globally: USA, UK, Europe, Middle East, Asia-Pacific and beyond.";
 
 /** as people read it: lower case, unlike the mailto address */
 export const emailText = "info@prefdigihub.com";

@@ -1,7 +1,6 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
 import { useRef } from "react";
 import { useAudit } from "@/components/providers/audit-modal";
 import { useIntroReady } from "@/components/providers/intro";
@@ -73,7 +72,7 @@ export function WebHero({ service, page }: ServicePageProps) {
               {hero.sub}
             </motion.p>
             <motion.div {...enter(0.65)} className="mt-6 flex flex-wrap items-center gap-3">
-              <Button variant="primary" icon={<ArrowUpRight size={18} />} onClick={() => open(service.title)}>
+              <Button variant="primary" onClick={() => open(service.title)}>
                 {hero.primary}
               </Button>
             </motion.div>

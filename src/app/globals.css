@@ -234,6 +234,21 @@ html.night :is([data-surface="dark"], .keep-light) {
 /* the logo blue is too dark for text on night; lift it outside navy areas */
 html.night .text-brand { color: #78acea; }
 html.night :is([data-surface="dark"], .keep-light) .text-brand { color: var(--color-brand); }
+/* the same for links that turn blue under the pointer or on keyboard focus */
+html.night :is(
+    .hover\:text-brand:hover,
+    .focus-visible\:text-brand:focus-visible,
+    .group:hover .group-hover\:text-brand,
+    .group:focus-visible .group-focus-visible\:text-brand,
+    .group\/row:hover .group-hover\/row\:text-brand
+  ) { color: #78acea; text-decoration-color: currentColor; }
+html.night :is([data-surface="dark"], .keep-light) :is(
+    .hover\:text-brand:hover,
+    .focus-visible\:text-brand:focus-visible,
+    .group:hover .group-hover\:text-brand,
+    .group:focus-visible .group-focus-visible\:text-brand,
+    .group\/row:hover .group-hover\/row\:text-brand
+  ) { color: var(--color-brand); }
 html.night ::selection { background: var(--color-ice); color: #0b1220; }
 
 /* theme switch: the new theme wipes out as a circle from the toggle */

@@ -1,7 +1,6 @@
 "use client";
 
 import { AnimatePresence, motion, useInView } from "motion/react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { about } from "@/lib/about";
 import { ChapterHead } from "@/components/ui/chapter-head";
@@ -112,20 +111,20 @@ export function AboutTestimonials() {
           </span>
           <div className="flex items-center gap-2">
             {[
-              { label: "Previous testimonial", d: -1, Icon: ArrowLeft },
-              { label: "Next testimonial", d: 1, Icon: ArrowRight },
-            ].map(({ label, d, Icon }) => (
+              { label: "Previous testimonial", d: -1, text: "Previous" },
+              { label: "Next testimonial", d: 1, text: "Next" },
+            ].map(({ label, d, text }) => (
               <button
                 key={label}
                 type="button"
                 aria-label={label}
                 onClick={() => go(d)}
                 className={cn(
-                  "grid size-12 place-items-center rounded-full border border-ink/20 text-ink transition-colors duration-300",
+                  "min-h-12 rounded-full border border-ink/20 px-5 text-[16px] font-medium text-ink transition-colors duration-300",
                   "hover:border-ink hover:bg-ink hover:text-on-ink focus-visible:border-ink focus-visible:bg-ink focus-visible:text-on-ink",
                 )}
               >
-                <Icon size={18} aria-hidden />
+                {text}
               </button>
             ))}
           </div>

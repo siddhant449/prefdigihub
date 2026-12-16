@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useInView } from "motion/react";
-import { Check, Eye, MousePointer2, Send, TrendingUp } from "lucide-react";
+import { Check, Eye, MousePointer2, Send } from "lucide-react";
 import { useRef, type ReactNode } from "react";
 import type { ServicePageProps } from "../pages/types";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
@@ -153,7 +153,7 @@ function RankScene({ play }: SceneProps) {
       </div>
       <motion.div className="absolute right-4 bottom-3" {...tag}>
         <Tag>
-          <TrendingUp size={13} strokeWidth={2.4} /> Moved to No. 1
+          Moved to No. 1
         </Tag>
       </motion.div>
     </div>
@@ -246,7 +246,7 @@ function GrowthScene({ play }: SceneProps) {
       <div className="flex items-center justify-between">
         <span className="mono-label whitespace-nowrap text-slate">Organic value</span>
         <Tag>
-          <TrendingUp size={13} strokeWidth={2.4} /> Trending up
+          Trending up
         </Tag>
       </div>
       <svg aria-hidden viewBox="0 0 260 112" preserveAspectRatio="none" className="mt-2 w-full flex-1 overflow-visible">

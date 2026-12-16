@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, ArrowUpRight, Check, Phone, RotateCcw, Search } from "lucide-react";
+import { Check, Phone, RotateCcw, Search } from "lucide-react";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { useAudit } from "@/components/providers/audit-modal";
 import { Button } from "@/components/ui/button";
@@ -148,14 +148,14 @@ function VisibilityCheck() {
           placeholder="Your business name"
           autoComplete="organization"
           aria-describedby={hintId}
-          className="h-[clamp(3.5rem,8svh,4.5rem)] w-full rounded-full border-2 border-ink/15 bg-surface pr-[4.75rem] pl-16 font-display text-[clamp(1.0625rem,1.5vw,1.375rem)] font-medium tracking-[-0.01em] text-ink transition-colors placeholder:text-slate hover:border-ink/30 focus-visible:border-brand focus-visible:outline-none"
+          className="h-[clamp(3.5rem,8svh,4.5rem)] w-full rounded-full border-2 border-ink/15 bg-surface pr-[7rem] pl-16 font-display text-[clamp(1.0625rem,1.5vw,1.375rem)] font-medium tracking-[-0.01em] text-ink transition-colors placeholder:text-slate hover:border-ink/30 focus-visible:border-brand focus-visible:outline-none"
         />
         <button
           type="submit"
           aria-label="Check visibility"
-          className="absolute top-1/2 right-2 grid size-[clamp(2.75rem,6.5svh,3.5rem)] -translate-y-1/2 place-items-center rounded-full bg-brand text-white transition-colors hover:bg-ink focus-visible:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          className="absolute top-1/2 right-2 grid h-[clamp(2.75rem,6.5svh,3.5rem)] -translate-y-1/2 place-items-center rounded-full bg-brand px-6 text-[17px] font-medium text-white transition-colors hover:bg-ink hover:text-on-ink focus-visible:bg-ink focus-visible:text-on-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
-          <ArrowRight size={22} />
+          Check
         </button>
       </form>
       <p id={hintId} aria-live="polite" className="mt-2 min-h-[1.25rem] pl-6 text-[15px] text-brand">
@@ -212,7 +212,6 @@ function VisibilityCheck() {
                 <Button
                   variant="dark"
                   onClick={() => open("AI Search Visibility")}
-                  icon={<ArrowUpRight size={18} />}
                   tabIndex={phase === "done" ? 0 : -1}
                 >
                   Check my search visibility
@@ -234,7 +233,7 @@ function VisibilityCheck() {
 
       {phase === "idle" && (
         <div className="flex flex-wrap items-center gap-3">
-          <Button variant="dark" onClick={() => open()} icon={<ArrowUpRight size={18} />}>
+          <Button variant="dark" onClick={() => open()}>
             Check my search visibility
           </Button>
           <span className="text-[15px] text-slate">or type your business name above</span>

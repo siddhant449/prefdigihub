@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { AnimatePresence, animate, motion, useMotionValue, useTransform, type MotionValue } from "motion/react";
-import { BellRing, CornerUpRight, Moon, Navigation, Phone, Search, Soup, Store } from "lucide-react";
+import { BellRing, MapPin, Moon, Phone, Search, Soup, Store } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
@@ -520,7 +520,7 @@ export function DiscoveryScene({ still }: SceneProps) {
           animate={{ backgroundColor: pressed ? "#06163F" : BRAND, scale: pressed && !still ? [1, 0.94, 1] : 1 }}
           transition={{ duration: 0.35 }}
         >
-          <Navigation className="size-[3.4cqw]" strokeWidth={2.4} /> Directions
+          <MapPin className="size-[3.4cqw]" strokeWidth={2.4} /> Directions
         </motion.span>
       </Appear>
       <Tap from={[30, 96]} to={[60, 86]} at={4.55} still={still} />
@@ -602,7 +602,7 @@ export function VisitScene({ still }: SceneProps) {
         </Appear>
         <Appear at={0.1} still={still} className="absolute top-[14%] left-1/2 -translate-x-1/2">
           <span className={cn(t13, "flex items-center gap-[1.6cqw] rounded-full bg-[#06163F] px-[3.4cqw] py-[1.8cqw] font-medium whitespace-nowrap text-white shadow-lg")}>
-            <CornerUpRight className="size-[3.8cqw] text-[#A7E3F2]" strokeWidth={2.4} />
+            <MapPin className="size-[3.8cqw] text-[#A7E3F2]" strokeWidth={2.4} />
             <AnimatePresence mode="wait" initial={false}>
               <motion.span key={arrived ? "a" : "b"} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25 }}>
                 {arrived ? "You have arrived" : "6 min · Turn right"}

@@ -1,4 +1,3 @@
-import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { SmartLink } from "@/components/ui/smart-link";
 import { accent, plain } from "@/components/ui/text/accent";
@@ -59,10 +58,9 @@ export function LegalDocument({ page }: { page: LegalPage }) {
               <SmartLink
                 key={p.slug}
                 href={`/${p.slug}`}
-                className="group flex items-center justify-between gap-4 border-b border-line py-5 text-[clamp(1.25rem,1.8vw,1.625rem)] font-medium tracking-[-0.02em] transition-colors hover:text-brand focus-visible:text-brand"
+                className="block border-b border-line py-5 text-[clamp(1.25rem,1.8vw,1.625rem)] font-medium tracking-[-0.02em] transition-colors hover:text-brand focus-visible:text-brand"
               >
                 {p.name}
-                <ArrowRight size={22} aria-hidden className="shrink-0 transition-transform duration-300 group-hover:translate-x-1.5" />
               </SmartLink>
             ))}
           </nav>

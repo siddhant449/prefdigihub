@@ -1,7 +1,6 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
 import { useRef } from "react";
 import type { ServicePageProps } from "../pages/types";
 import { Glow } from "@/components/ui/atmosphere";
@@ -89,7 +88,7 @@ export function PerformanceHero({ service, page }: ServicePageProps) {
           ))}
           <motion.div {...enter(0.7)} className="flex flex-col items-start gap-3 lg:items-end">
             <p className="mono-label text-brand">Start here</p>
-            <Button variant="primary" icon={<ArrowUpRight size={18} />} onClick={() => open(service.title)}>
+            <Button variant="primary" onClick={() => open(service.title)}>
               {hero.primary}
             </Button>
           </motion.div>

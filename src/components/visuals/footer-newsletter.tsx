@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { useId, useState, type FormEvent } from "react";
 import { ease } from "@/lib/motion";
 import { track } from "@/lib/track";
@@ -74,13 +74,11 @@ export function FooterNewsletter() {
                 <button
                   type="submit"
                   aria-disabled={sending}
-                  className="flex h-full items-center gap-2 rounded-full bg-ice px-5 text-[15px] font-medium text-navy transition-colors hover:bg-surface focus-visible:bg-surface sm:px-6 aria-disabled:cursor-progress [&:hover>svg]:translate-x-0.5"
+                  className="flex h-full items-center gap-2 rounded-full bg-ice px-5 text-[15px] font-medium text-navy transition-colors hover:bg-surface focus-visible:bg-surface sm:px-6 aria-disabled:cursor-progress"
                 >
                   Subscribe
-                  {sending ? (
+                  {sending && (
                     <span aria-hidden className="size-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-                  ) : (
-                    <ArrowRight size={16} aria-hidden className="transition-transform" />
                   )}
                 </button>
               </motion.form>

@@ -1,7 +1,6 @@
 "use client";
 
 import { motion, useInView } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { ServicePage } from "@/lib/service-pages";
 import { ChapterHead } from "@/components/ui/chapter-head";
@@ -43,7 +42,7 @@ export function SeoAiSignature({ page }: { page: ServicePage }) {
             </Rise>
             {sig.link && (
               <Rise delay={0.25} className="mt-8 max-md:mt-6">
-                <Button variant="light" href={sig.link.href} icon={<ArrowUpRight size={18} />}>
+                <Button variant="light" href={sig.link.href}>
                   {sig.link.label}
                 </Button>
               </Rise>

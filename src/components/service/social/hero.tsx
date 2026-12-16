@@ -1,7 +1,6 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
 import { useRef } from "react";
 import type { ServicePageProps } from "../pages/types";
 import { useAudit } from "@/components/providers/audit-modal";
@@ -72,7 +71,7 @@ export function SocialHero({ service, page }: ServicePageProps) {
             {hero.sub}
           </motion.p>
           <motion.div {...enter(0.8)} className="mt-[clamp(1.25rem,3.5svh,2rem)] flex flex-wrap items-center justify-center gap-3">
-            <Button variant="primary" icon={<ArrowUpRight size={18} />} onClick={() => open(service.title)}>
+            <Button variant="primary" onClick={() => open(service.title)}>
               {hero.primary}
             </Button>
           </motion.div>

@@ -3,7 +3,6 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useLenis } from "lenis/react";
 import {
-  ArrowRight,
   BarChart3,
   ChevronDown,
   Code2,
@@ -299,9 +298,8 @@ export function Navbar() {
                       </div>
                     ))}
                   </dl>
-                  <span className="relative mt-8 inline-flex items-center gap-2 text-[15px] font-semibold">
+                  <span className="relative mt-8 inline-block text-[15px] font-semibold underline decoration-white/40 underline-offset-[6px] transition-colors group-hover:decoration-white">
                     Read the case study
-                    <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
                   </span>
                 </MotionLink>
               </div>
@@ -323,8 +321,7 @@ export function Navbar() {
                     }}
                     className="inline-flex items-center gap-2 font-semibold text-brand transition-colors hover:text-ink focus-visible:text-ink"
                   >
-                    Not sure where to start? <span className="em-serif text-[18px]">Get a free growth audit</span>
-                    <ArrowRight size={16} />
+                    Not sure where to start? <span className="em-serif text-[18px] underline decoration-current/40 underline-offset-[5px]">Get a free growth audit</span>
                   </button>
                 </div>
               </div>

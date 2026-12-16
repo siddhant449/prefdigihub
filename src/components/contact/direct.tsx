@@ -3,10 +3,9 @@
 import { Check, Copy } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { LineReveal } from "@/components/ui/text/line-reveal";
-import { emailText, office } from "@/lib/contact-page";
+import { emailText, worldwide } from "@/lib/contact-page";
 import { contact } from "@/lib/content";
 import { useDarkZone } from "@/lib/page-theme";
-import { OfficeTime } from "./office-time";
 
 const link =
   "underline decoration-white/35 decoration-1 underline-offset-[0.28em] transition-colors hover:text-ice hover:decoration-ice focus-visible:text-ice focus-visible:decoration-ice";
@@ -14,7 +13,8 @@ const link =
 /**
  * Direct contact: the email address as the artwork, set across the whole
  * screen (Basement's contact page), with a copy button beside it (Ragged
- * Edge), then phone, office and the local time there (Pentagram).
+ * Edge), then phone, WhatsApp and who we work with. No city or address on
+ * purpose: the agency works worldwide.
  */
 export function ContactDirect() {
   const ref = useRef<HTMLElement>(null);
@@ -49,34 +49,19 @@ export function ContactDirect() {
         </a>
         <CopyEmail />
 
-        <div className="mt-[clamp(2.5rem,9svh,6.5rem)] grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-[1.25fr_1.25fr_1fr]">
-          <Detail label="Call or WhatsApp">
+        <div className="mt-[clamp(2.5rem,9svh,6.5rem)] grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.3fr]">
+          <Detail label="Call us">
             <a href={contact.phoneHref} className={link}>
               {contact.phone}
             </a>
-            <More>
-              <a href={contact.whatsapp.href} target="_blank" rel="noopener noreferrer" className={link}>
-                Chat on WhatsApp
-              </a>
-            </More>
           </Detail>
-          <Detail label="Visit us">
-            {office.lines.map((l) => (
-              <span key={l} className="block">
-                {l}
-              </span>
-            ))}
-            <More>
-              <a href={office.directions} target="_blank" rel="noopener noreferrer" className={link}>
-                Get directions
-              </a>
-            </More>
+          <Detail label="Send a message">
+            <a href={contact.whatsapp.href} target="_blank" rel="noopener noreferrer" className={link}>
+              Chat on WhatsApp
+            </a>
           </Detail>
-          <Detail label="Our time right now">
-            <OfficeTime />
-            <More>
-              <span className="text-white/75">in {office.city}</span>
-            </More>
+          <Detail label="Worldwide" className="sm:max-lg:col-span-2">
+            <p className="max-w-[30ch]">{worldwide}</p>
           </Detail>
         </div>
       </div>
@@ -84,9 +69,9 @@ export function ContactDirect() {
   );
 }
 
-function Detail({ label, children }: { label: string; children: ReactNode }) {
+function Detail({ label, className, children }: { label: string; className?: string; children: ReactNode }) {
   return (
-    <div>
+    <div className={className}>
       <h3 className="font-sans text-[17px] leading-normal font-normal tracking-normal text-white/75">{label}</h3>
       <div className="mt-2 font-display text-[clamp(1.4rem,1.9vw,2rem)] leading-[1.25] font-medium tracking-[-0.025em]">
         {children}
@@ -94,10 +79,6 @@ function Detail({ label, children }: { label: string; children: ReactNode }) {
     </div>
   );
 }
-
-const More = ({ children }: { children: ReactNode }) => (
-  <p className="mt-3 font-sans text-[17px] leading-normal font-normal tracking-normal">{children}</p>
-);
 
 function CopyEmail() {
   const [copied, setCopied] = useState(false);

@@ -2,7 +2,7 @@
 
 import { motion, useScroll, useTransform } from "motion/react";
 import { useLenis } from "lenis/react";
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { useRef, type ReactNode } from "react";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { RollLink } from "@/components/ui/text/roll-link";
@@ -160,7 +160,6 @@ export function Footer() {
                   className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.04] px-4 py-2 text-[16px] font-medium text-white transition-colors hover:border-white hover:bg-surface hover:text-navy focus-visible:border-white focus-visible:bg-surface focus-visible:text-navy"
                 >
                   {e.name}
-                  <ArrowUpRight size={15} aria-hidden />
                 </a>
               </li>
             ))}

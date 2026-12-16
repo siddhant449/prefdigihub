@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useLenis } from "lenis/react";
-import { X, Check, ChevronDown, ArrowUpRight } from "lucide-react";
+import { X, Check, ChevronDown } from "lucide-react";
 import {
   createContext,
   useCallback,
@@ -243,10 +243,8 @@ function AuditDialog({ service, onClose }: { service?: string; onClose: () => vo
                 className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-brand px-6 py-4 text-[17px] font-medium text-white transition-colors hover:bg-ink hover:text-on-ink focus-visible:bg-ink focus-visible:text-on-ink aria-disabled:cursor-progress"
               >
                 {sending ? "Sending your details" : "Get my free growth audit"}
-                {sending ? (
+                {sending && (
                   <span aria-hidden className="size-[18px] animate-spin rounded-full border-2 border-current border-t-transparent" />
-                ) : (
-                  <ArrowUpRight size={18} aria-hidden />
                 )}
               </button>
               <p className="mt-3 text-center text-[15px] leading-snug text-slate">

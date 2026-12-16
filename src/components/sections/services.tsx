@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
 import { serviceHref, services, type Service } from "@/lib/content";
 import { cn } from "@/lib/utils";
@@ -160,12 +160,9 @@ function ServiceRow({
                 <div className="mt-6 max-md:mt-4">
                   <a
                     href={serviceHref[s.key]}
-                    className="inline-flex items-center gap-2 rounded-full bg-ink py-2.5 pr-2.5 pl-5 text-[16px] font-semibold text-on-ink transition-colors hover:bg-brand hover:text-white focus-visible:bg-brand focus-visible:text-white"
+                    className="inline-flex min-h-12 items-center rounded-full bg-ink px-6 text-[16px] font-semibold text-on-ink transition-colors hover:bg-brand hover:text-white focus-visible:bg-brand focus-visible:text-white"
                   >
                     Learn more about {s.title}
-                    <span className="grid size-8 place-items-center rounded-full bg-on-ink/15">
-                      <ArrowUpRight size={15} aria-hidden />
-                    </span>
                   </a>
                 </div>
               </div>

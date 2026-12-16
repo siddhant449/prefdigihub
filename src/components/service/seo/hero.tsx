@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useInView, useScroll, useTransform } from "motion/react";
-import { ArrowUpRight, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { ServicePageProps } from "../pages/types";
 import { useAudit } from "@/components/providers/audit-modal";
@@ -179,8 +179,8 @@ export function SeoHero({ service, page }: ServicePageProps) {
                 {s.text}
                 <span className="ml-[0.06em] inline-block h-[0.86em] w-[0.06em] translate-y-[0.1em] animate-blink rounded-full bg-brand" />
               </p>
-              <span className="grid size-[clamp(2.75rem,6.5svh,4.25rem)] shrink-0 place-items-center rounded-full bg-brand text-white">
-                <ArrowUpRight className="size-[45%]" strokeWidth={1.8} />
+              <span className="grid h-[clamp(2.75rem,6.5svh,4.25rem)] shrink-0 place-items-center rounded-full bg-brand px-[clamp(1.25rem,2vw,2.1rem)] text-[clamp(1rem,1.3vw,1.25rem)] font-medium text-white max-sm:hidden">
+                Search
               </span>
             </div>
 
@@ -239,7 +239,7 @@ export function SeoHero({ service, page }: ServicePageProps) {
               {hero.sub}
             </motion.p>
             <motion.div {...enter(0.42)} className="mt-6 flex flex-wrap items-center gap-3">
-              <Button variant="primary" icon={<ArrowUpRight size={18} />} onClick={() => open(service.title)}>
+              <Button variant="primary" onClick={() => open(service.title)}>
                 {hero.primary}
               </Button>
             </motion.div>

@@ -1,7 +1,6 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
 import { useRef } from "react";
 import type { Service } from "@/lib/content";
 import type { ServicePage } from "@/lib/service-pages";
@@ -100,7 +99,7 @@ export function PageCta({
             <p className="max-w-[32rem] text-[18px] leading-relaxed max-md:text-[16px] text-slate">{body}</p>
           </Rise>
           <Rise delay={0.25} className="flex flex-wrap items-center gap-x-7 gap-y-4 lg:col-span-7 lg:justify-end">
-            <Button variant="dark" icon={<ArrowUpRight size={18} />} onClick={() => open(topic)}>
+            <Button variant="dark" onClick={() => open(topic)}>
               {primary}
             </Button>
           </Rise>

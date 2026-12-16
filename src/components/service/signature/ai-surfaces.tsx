@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
 import type { ServicePage } from "@/lib/service-pages";
 import { ChapterHead } from "@/components/ui/chapter-head";
 import { Button } from "@/components/ui/button";
@@ -100,7 +99,7 @@ export function AiSurfacesSignature({ page }: { page: ServicePage }) {
             )}
             {sig.link && (
               <Rise delay={0.1} className="lg:col-span-3 lg:justify-self-end">
-                <Button variant="outline" href={sig.link.href} icon={<ArrowUpRight size={18} />}>
+                <Button variant="outline" href={sig.link.href}>
                   {sig.link.label}
                 </Button>
               </Rise>

@@ -11,7 +11,7 @@ import {
   useTransform,
   type AnimationPlaybackControls,
 } from "motion/react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { GripVertical } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { dur, ease, inViewMargin } from "@/lib/motion";
 import { LineReveal } from "@/components/ui/text/line-reveal";
@@ -215,10 +215,7 @@ function Split() {
               onKeyDown={onKey}
               className="pointer-events-auto absolute top-1/2 left-0 grid size-14 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize place-items-center rounded-full bg-surface text-ink shadow-[0_12px_30px_-10px_rgba(6,22,63,0.55)] ring-1 ring-ink/10 outline-none focus-visible:ring-4 focus-visible:ring-brand/60"
             >
-              <span aria-hidden className="flex items-center">
-                <ChevronLeft size={18} />
-                <ChevronRight size={18} className="-ml-1" />
-              </span>
+              <GripVertical size={24} aria-hidden />
             </div>
           </motion.div>
         </div>

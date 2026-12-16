@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "motion/react";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { caseStudies, type CaseStat } from "@/lib/content";
 import { dur, ease, inViewMargin } from "@/lib/motion";
@@ -146,10 +145,10 @@ function CaseSlider({ reduce }: { reduce: boolean }) {
         </div>
         <div className="flex items-center gap-2">
           <SlideButton label="Previous case study" disabled={active === 0} onClick={() => go(active - 1)}>
-            <ArrowLeft size={18} aria-hidden />
+            Previous
           </SlideButton>
           <SlideButton label="Next case study" disabled={active === total - 1} onClick={() => go(active + 1)}>
-            <ArrowRight size={18} aria-hidden />
+            Next
           </SlideButton>
         </div>
       </div>
@@ -174,7 +173,7 @@ function SlideButton({
       aria-label={label}
       disabled={disabled}
       onClick={onClick}
-      className="grid size-12 place-items-center rounded-full border border-ink/20 text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-on-ink focus-visible:border-ink focus-visible:bg-ink focus-visible:text-on-ink disabled:pointer-events-none disabled:opacity-35"
+      className="min-h-12 rounded-full border border-ink/20 px-5 text-[16px] font-medium text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-on-ink focus-visible:border-ink focus-visible:bg-ink focus-visible:text-on-ink disabled:pointer-events-none disabled:opacity-35"
     >
       {children}
     </button>
@@ -278,7 +277,7 @@ function StoryActions({ study, navy }: { study: CaseStudy; navy: boolean }) {
   return (
     <div className="flex flex-wrap items-center md:gap-3">
       {/* phones keep the one action that leads somewhere: there is no full case study page yet */}
-      <Button href="#" variant={navy ? "light" : "primary"} icon={<ArrowUpRight size={18} />} className="max-md:hidden">
+      <Button href="#" variant={navy ? "light" : "primary"} className="max-md:hidden">
         View full case study
         <span className="sr-only">: {study.client}</span>
       </Button>

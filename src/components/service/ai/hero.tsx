@@ -1,7 +1,6 @@
 "use client";
 
 import { motion, useInView, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Glow } from "@/components/ui/atmosphere";
 import type { ServicePageProps } from "../pages/types";
@@ -175,7 +174,7 @@ export function AiHero({ service, page }: ServicePageProps) {
               {hero.sub}
             </motion.p>
             <motion.div {...enter(0.45)} className="flex flex-wrap items-center gap-3 lg:col-span-4 lg:col-start-6">
-              <Button variant="light" icon={<ArrowUpRight size={18} />} onClick={() => open(service.title)}>
+              <Button variant="light" onClick={() => open(service.title)}>
                 {hero.primary}
               </Button>
             </motion.div>

@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { motion, useInView } from "motion/react";
-import { ArrowRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ServicePage } from "@/lib/service-pages";
 import { ChapterHead } from "@/components/ui/chapter-head";
@@ -195,10 +194,7 @@ export function SocialEngineSignature({ page }: { page: ServicePage }) {
           {sig.items.map((it, i) => (
             <li key={it.title}>
               <Rise delay={0.07 * i}>
-                <span className="flex items-center gap-3">
-                  <span className="mono-label text-ice">{i + 1}</span>
-                  {i < sig.items.length - 1 && <ArrowRight aria-hidden size={16} className="hidden text-white/40 lg:block" />}
-                </span>
+                <span className="mono-label text-ice">{i + 1}</span>
                 <h3 className="mt-3 max-sm:mt-1 max-sm:text-[1.2rem] font-display text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.1] font-medium tracking-[-0.03em]">{it.title}</h3>
                 <p className="mt-2 max-w-[18rem] text-[16px] leading-relaxed text-white/70 max-sm:mt-1 max-sm:leading-snug">{it.text}</p>
               </Rise>

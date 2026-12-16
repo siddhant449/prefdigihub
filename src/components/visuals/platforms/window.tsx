@@ -2,10 +2,8 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import {
-  ArrowUp,
   AudioLines,
   ChevronDown,
-  ChevronRight,
   Copy,
   Download,
   Ellipsis,
@@ -25,6 +23,7 @@ import {
   Repeat,
   RotateCw,
   ScanSearch,
+  Send,
   Search,
   Settings,
   Share2,
@@ -270,7 +269,7 @@ function Composer({ platform, typed, dense }: { platform: Chat; typed: string; d
 
   const send = (idle: ReactNode, colour: string, shape = "rounded-full") => (
     <span className={cn("grid size-8 shrink-0 place-items-center text-white transition-colors duration-300", shape)} style={{ background: colour }}>
-      {typed ? <Icon as={ArrowUp} size={17} /> : idle}
+      {typed ? <Icon as={Send} size={15} /> : idle}
     </span>
   );
 
@@ -322,7 +321,7 @@ function Composer({ platform, typed, dense }: { platform: Chat; typed: string; d
   );
   const button =
     platform === "perplexity"
-      ? send(<Icon as={ArrowUp} size={17} />, typed ? "#20808D" : "#8D8A82")
+      ? send(<Icon as={Send} size={15} />, typed ? "#20808D" : "#8D8A82")
       : typed
         ? send(null, "#D97757", "rounded-lg")
         : (
@@ -425,7 +424,6 @@ function Status({ platform, thinking }: { platform: Chat; thinking: boolean }) {
   return (
     <p className={cn("mb-1.5 flex items-center gap-1.5 text-[14px] text-[var(--pf-mute)]", thinking && "animate-pulse")}>
       {label}
-      {!thinking && <Icon as={ChevronRight} size={15} />}
     </p>
   );
 }

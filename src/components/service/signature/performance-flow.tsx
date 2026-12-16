@@ -1,7 +1,6 @@
 "use client";
 
 import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react";
-import { ArrowUp } from "lucide-react";
 import { useRef, useState } from "react";
 import type { ServicePage } from "@/lib/service-pages";
 import { ChapterHead } from "@/components/ui/chapter-head";
@@ -106,7 +105,6 @@ export function PerformanceFlowSignature({ page }: { page: ServicePage }) {
             animate={{ opacity: lit >= n ? 1 : 0.15 }}
             transition={{ duration: 0.6 }}
           >
-            <ArrowUp aria-hidden size={16} className="absolute -top-2 -left-[8.5px] text-ice" />
             <span className="mono-label absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 bg-navy px-3 whitespace-nowrap text-ice">
               Learn and reinvest
             </span>

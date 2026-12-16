@@ -34,13 +34,7 @@ const jsonLd = {
         url: SITE_URL,
         email: emailText,
         telephone: contact.phone,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "705, Merlin Pentagon, Mahalaxmi Cross Roads",
-          addressLocality: "Ahmedabad",
-          postalCode: "380007",
-          addressCountry: "IN",
-        },
+        areaServed: "Worldwide",
       },
     },
     {

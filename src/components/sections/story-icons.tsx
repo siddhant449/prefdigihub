@@ -6,8 +6,8 @@ import { Handshake } from "lucide-react";
 /**
  * The six chapter icons on the story dial. Each has its own small loop that
  * plays while its chapter is on stage: steam rising off the bowl, the lens
- * scanning, the star lighting up, the arrow pressing on, the handshake, and
- * a dart landing on the target. Off stage (or with reduced motion) they rest.
+ * scanning, the star lighting up, the map pin dropping in, the handshake, and
+ * a pin landing on the target. Off stage (or with reduced motion) they rest.
  */
 type IconProps = { play: boolean; className?: string };
 
@@ -86,20 +86,25 @@ function Star({ play, className }: IconProps) {
   );
 }
 
-function Arrow({ play, className }: IconProps) {
+function Pin({ play, className }: IconProps) {
   return (
-    <svg {...SVG} className={className}>
-      <motion.path
-        d="M3 11 21 3l-8 18-2-8Z"
-        animate={play ? { x: [-1.2, 1.2, -1.2], y: [1.2, -1.2, 1.2] } : { x: 0, y: 0 }}
-        transition={play ? { duration: 1.4, repeat: Infinity, ease: "easeInOut" } : REST}
+    <svg {...SVG} className={className} overflow="visible">
+      {/* the ground under the pin */}
+      <motion.ellipse
+        cx={12}
+        cy={21.4}
+        rx={4.6}
+        ry={1.2}
+        animate={play ? { scale: [0.5, 1, 1, 0.5], opacity: [0.3, 1, 1, 0.3] } : { scale: 1, opacity: 1 }}
+        transition={play ? { duration: 1.8, repeat: Infinity, times: [0, 0.3, 0.7, 1], ease: "easeInOut" } : REST}
       />
-      <motion.path
-        d="M2.5 21.5 6 18"
-        strokeDasharray="1.2 2.2"
-        animate={play ? { opacity: [0, 0.9, 0], strokeDashoffset: [0, -6.8] } : { opacity: 0, strokeDashoffset: 0 }}
-        transition={play ? { duration: 1.4, repeat: Infinity, ease: "linear" } : REST}
-      />
+      <motion.g
+        animate={play ? { y: [-3.4, 0, 0, -3.4] } : { y: 0 }}
+        transition={play ? { duration: 1.8, repeat: Infinity, times: [0, 0.3, 0.7, 1], ease: "easeInOut" } : REST}
+      >
+        <path d="M12 19.2s6.4-5.3 6.4-10.2a6.4 6.4 0 1 0-12.8 0C5.600 13.900 12 19.200 12 19.200Z" />
+        <circle cx={12} cy={9} r={2.3} />
+      </motion.g>
     </svg>
   );
 }
@@ -136,10 +141,10 @@ function Target({ play, className }: IconProps) {
         transition={play ? { duration: 2.2, repeat: Infinity, times: [0, 0.3, 0.8, 1], ease: "easeIn" } : REST}
       >
         <path d="M12.6 11.4 20 4" />
-        <path d="M17.2 3.6h3.2v3.2" />
+        <circle cx={20.6} cy={3.4} r={1.5} fill="currentColor" />
       </motion.g>
     </svg>
   );
 }
 
-export const storyIcons = [Bowl, Lens, Star, Arrow, Deal, Target];
+export const storyIcons = [Bowl, Lens, Star, Pin, Deal, Target];

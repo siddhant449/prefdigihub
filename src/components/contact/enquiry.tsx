@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useLenis } from "lenis/react";
-import { ArrowUpRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { LineReveal } from "@/components/ui/text/line-reveal";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
@@ -40,9 +40,9 @@ const asWhatsApp = (v: Values, wanted: string[], budget: string) =>
 const focusOnArrival = (el: HTMLElement | null) => el?.focus({ preventScroll: true });
 
 /**
- * The enquiry form, after Basement's contact page (fields at display size on
- * one sheet) and Cuberto's (topics as pills). Beside it, on computers, the
- * visitor's message to us writes itself as the fields are filled in.
+ * The enquiry form, after Basement's contact page (large, plain fields)
+ * and Cuberto's (topics to tap), set in a box with a box per answer. Beside
+ * it, on computers, the visitor's message to us writes itself as they type.
  */
 export function ContactEnquiry() {
   const [values, setValues] = useState(EMPTY);
@@ -136,9 +136,16 @@ export function ContactEnquiry() {
               </p>
             </motion.div>
           ) : (
-            <motion.form key="form" onSubmit={submit} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.3 }}>
+            <motion.form
+              key="form"
+              onSubmit={submit}
+              exit={{ opacity: 0, y: -16 }}
+              transition={{ duration: 0.3 }}
+              className="rounded-[28px] border border-ink/12 bg-mist p-[clamp(1.5rem,2.6vw,2.75rem)] shadow-[var(--shadow-card)] max-md:-mx-1 max-md:rounded-[24px] max-md:p-5"
+            >
+              <div className="grid gap-x-5 gap-y-[clamp(1.1rem,2.6svh,1.5rem)] sm:grid-cols-2">
               <Row label="Your name" required>
-                <Line name="name" value={values.name} onChange={set("name")} placeholder="How should we address you?" autoComplete="name" required pattern=".*\S.*" title="Enter your name" />
+                <Line name="name" value={values.name} onChange={set("name")} placeholder="Your full name" autoComplete="name" required pattern=".*\S.*" title="Enter your name" />
               </Row>
               <Row label="Work email" required>
                 <Line name="email" type="email" value={values.email} onChange={set("email")} placeholder="you@company.com" autoComplete="email" required />
@@ -158,11 +165,12 @@ export function ContactEnquiry() {
                 />
               </Row>
               <Row label="Company or website">
-                <Line name="company" value={values.company} onChange={set("company")} placeholder="Your business name or link" autoComplete="organization" />
+                <Line name="company" value={values.company} onChange={set("company")} placeholder="Business name or link" autoComplete="organization" />
               </Row>
-              <Row label="Where you're based">
+              <Row label="Where you're based" wide>
                 <Line name="location" value={values.location} onChange={set("location")} placeholder="City and country" autoComplete="address-level2" />
               </Row>
+              </div>
 
               <Choice legend="What would you like help with?" hint="Pick as many as you like.">
                 {topics.map((t) => (
@@ -175,20 +183,20 @@ export function ContactEnquiry() {
                 ))}
               </Choice>
 
-              <div className="border-b border-ink/15 py-[clamp(1.25rem,2.8svh,1.9rem)] transition-colors focus-within:border-brand">
-                <label htmlFor="challenge" className="text-[17px] font-medium text-ink">
+              <div className="mt-[clamp(1.5rem,3.6svh,2.1rem)]">
+                <label htmlFor="challenge" className="text-[16px] font-medium text-ink">
                   What&apos;s the main challenge you&apos;re trying to solve?
                 </label>
                 <textarea
                   id="challenge"
                   name="challenge"
-                  rows={2}
+                  rows={4}
                   maxLength={4000}
                   data-lenis-prevent
                   value={values.challenge}
                   onChange={(e) => set("challenge")(e.target.value)}
                   placeholder="A little context is enough."
-                  className="mt-2 block scroll-mt-44 scroll-mb-28 field-sizing-content max-h-[42svh] min-h-[2.6em] w-full resize-none bg-transparent font-display text-[clamp(1.35rem,2vw,1.8rem)] leading-[1.3] tracking-[-0.015em] text-ink outline-none placeholder:text-slate/70"
+                  className={cn(box, "mt-2 block field-sizing-content max-h-[42svh] min-h-[7.5rem] resize-none py-4 leading-relaxed")}
                 />
               </div>
 
@@ -198,31 +206,26 @@ export function ContactEnquiry() {
               <button
                 type="submit"
                 aria-disabled={sending}
-                className="group relative isolate mt-9 flex w-full items-center justify-between gap-4 overflow-hidden rounded-[clamp(1.25rem,2vw,1.75rem)] bg-brand px-[clamp(1.4rem,2.6vw,2.4rem)] py-[clamp(1.3rem,3svh,2rem)] text-left font-display text-[clamp(1.5rem,2.6vw,2.35rem)] leading-none font-medium tracking-[-0.03em] text-white outline-offset-4 transition-colors duration-500 hover:text-on-ink focus-visible:text-on-ink"
+                className="group relative isolate mt-[clamp(1.5rem,3.6svh,2.1rem)] flex w-full items-center justify-center gap-4 overflow-hidden rounded-2xl bg-brand px-6 py-[clamp(1.2rem,2.6svh,1.6rem)] text-center font-display text-[clamp(1.35rem,1.9vw,1.75rem)] leading-none font-medium tracking-[-0.03em] text-white outline-offset-4 transition-colors duration-500 hover:text-on-ink focus-visible:text-on-ink"
               >
                 <span
                   aria-hidden
                   className="absolute inset-0 -z-10 translate-y-[101%] bg-ink transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0"
                 />
                 {sending ? "Sending your enquiry" : "Send your enquiry"}
-                {sending ? (
-                  <span aria-hidden className="size-8 shrink-0 animate-spin rounded-full border-[3px] border-current border-t-transparent" />
-                ) : (
-                  <ArrowUpRight
-                    aria-hidden
-                    className="size-[1.15em] shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:-translate-y-1"
-                  />
+                {sending && (
+                  <span aria-hidden className="size-6 shrink-0 animate-spin rounded-full border-[3px] border-current border-t-transparent" />
                 )}
               </button>
               <div role="alert">
                 {failed && (
-                  <div className="mt-4 rounded-2xl border border-line bg-mist p-5 text-[16px] leading-relaxed text-ink">
+                  <div className="mt-4 rounded-2xl border border-ink/15 bg-surface p-5 text-[16px] leading-relaxed text-ink">
                     <p>We couldn&apos;t send that just now. Nothing is lost: send the same details on WhatsApp instead.</p>
                     <a
                       href={asWhatsApp(values, picked, budget)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-3 inline-flex items-center gap-2 rounded-full border border-ink/25 bg-surface px-5 py-2.5 font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-on-ink focus-visible:border-ink focus-visible:bg-ink focus-visible:text-on-ink"
+                      className="mt-3 inline-flex items-center gap-2 rounded-full border border-ink/25 px-5 py-2.5 font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-on-ink focus-visible:border-ink focus-visible:bg-ink focus-visible:text-on-ink"
                     >
                       <WhatsAppIcon className="size-[18px]" />
                       Send on WhatsApp
@@ -253,11 +256,15 @@ export function ContactEnquiry() {
 
 /* ---------------------------------------------------------------- fields */
 
-/** One question per line: what we ask on the left, the answer at display size on the right. */
-function Row({ label, required, children }: { label: string; required?: boolean; children: ReactNode }) {
+/** Every answer sits in a box of its own. */
+const box =
+  "w-full min-w-0 scroll-mt-44 scroll-mb-28 rounded-2xl border border-ink/20 bg-surface px-5 text-[clamp(1.0625rem,1.2vw,1.1875rem)] text-ink outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-slate/75 hover:border-ink/45 focus:border-brand focus:ring-4 focus:ring-brand/15 night:focus:border-[#78acea] night:focus:ring-[#78acea]/20 max-md:px-4";
+
+/** A label with its box underneath; `wide` takes the whole row. */
+function Row({ label, required, wide, children }: { label: string; required?: boolean; wide?: boolean; children: ReactNode }) {
   return (
-    <label className="grid cursor-text gap-x-6 gap-y-1 border-b border-ink/15 py-[clamp(1rem,2.5svh,1.6rem)] transition-colors focus-within:border-brand hover:border-ink/40 sm:grid-cols-[11.5rem_minmax(0,1fr)] sm:items-baseline">
-      <span className="text-[17px] font-medium text-ink">
+    <label className={cn("block", wide && "sm:col-span-2")}>
+      <span className="mb-2 block text-[16px] font-medium text-ink">
         {label}
         {required && (
           <span aria-hidden className="ml-0.5 text-brand">
@@ -271,23 +278,16 @@ function Row({ label, required, children }: { label: string; required?: boolean;
 }
 
 function Line({ onChange, ...props }: Omit<React.ComponentProps<"input">, "onChange"> & { onChange: (v: string) => void }) {
-  return (
-    <input
-      maxLength={200}
-      {...props}
-      onChange={(e) => onChange(e.target.value)}
-      className="w-full min-w-0 scroll-mt-44 scroll-mb-28 bg-transparent font-display text-[clamp(1.35rem,2vw,1.8rem)] leading-[1.3] tracking-[-0.015em] text-ink outline-none placeholder:text-slate/70"
-    />
-  );
+  return <input maxLength={200} {...props} onChange={(e) => onChange(e.target.value)} className={cn(box, "h-[3.625rem]")} />;
 }
 
 function Choice({ legend, hint, children }: { legend: string; hint: string; children: ReactNode }) {
   return (
-    <fieldset className="border-b border-ink/15 py-[clamp(1.25rem,2.8svh,1.9rem)]">
-      <legend className="float-left w-full text-[17px] font-medium text-ink">
+    <fieldset className="mt-[clamp(1.5rem,3.6svh,2.1rem)]">
+      <legend className="float-left w-full text-[16px] font-medium text-ink">
         {legend} <span className="font-normal text-slate">{hint}</span>
       </legend>
-      <div className="clear-both flex flex-wrap gap-2.5 pt-4 max-md:gap-2">{children}</div>
+      <div className="clear-both flex flex-wrap gap-2.5 pt-3 max-md:gap-2">{children}</div>
     </fieldset>
   );
 }
@@ -315,14 +315,12 @@ function Pill({
         onChange={onToggle}
         // a chosen budget can be taken back by choosing it again
         onClick={type === "radio" && checked ? onToggle : undefined}
-        className="peer absolute inset-0 size-full cursor-pointer appearance-none rounded-full outline-none"
+        className="peer absolute inset-0 size-full cursor-pointer appearance-none rounded-xl outline-none"
       />
       <span
         className={cn(
-          "pointer-events-none relative flex min-h-12 items-center rounded-full border px-5 text-[clamp(1rem,1.2vw,1.125rem)] font-medium transition-colors duration-300 peer-focus-visible:ring-4 peer-focus-visible:ring-brand/30 max-md:px-4",
-          checked
-            ? "border-ink bg-ink text-on-ink"
-            : "border-ink/25 text-ink peer-hover:border-ink peer-hover:bg-ink/[0.06]",
+          "pointer-events-none relative flex min-h-12 items-center rounded-xl border px-4 text-[clamp(1rem,1.1vw,1.0625rem)] font-medium transition-colors duration-300 peer-focus-visible:ring-4 peer-focus-visible:ring-brand/30 night:peer-focus-visible:ring-[#78acea]/40 max-md:px-3.5",
+          checked ? "border-ink bg-ink text-on-ink" : "border-ink/20 bg-surface text-ink peer-hover:border-ink",
         )}
       >
         {label}

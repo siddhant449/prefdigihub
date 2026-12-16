@@ -8,7 +8,6 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { aiPillars } from "@/lib/content";
 import { dur, ease, inViewMargin } from "@/lib/motion";
@@ -100,7 +99,7 @@ export function AiSearch() {
                 websites. Your digital presence needs to make sense across every one of these experiences.
               </p>
               <div className="mt-7">
-                <Button variant="light" onClick={() => open("AI Search Visibility")} icon={<ArrowUpRight size={18} />}>
+                <Button variant="light" onClick={() => open("AI Search Visibility")}>
                   Build my search visibility
                 </Button>
               </div>

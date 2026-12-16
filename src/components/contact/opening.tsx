@@ -1,18 +1,16 @@
 "use client";
 
 import { motion } from "motion/react";
-import { ArrowDown } from "lucide-react";
 import { useIntroReady } from "@/components/providers/intro";
 import { Button } from "@/components/ui/button";
 import { LineReveal } from "@/components/ui/text/line-reveal";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-button";
-import { greetings, office } from "@/lib/contact-page";
+import { greetings } from "@/lib/contact-page";
 import { contact } from "@/lib/content";
 import { dur, ease } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { Clip } from "./clip";
-import { OfficeTime } from "./office-time";
 
 /**
  * Contact opening, after Exo Ape's contact page: a greeting in six languages,
@@ -81,7 +79,7 @@ export function ContactOpening() {
           </motion.div>
         </div>
 
-        {/* right column: the promise at the top, the office at the bottom */}
+        {/* right column: the promise at the top, who we work with at the bottom */}
         <motion.p
           {...rise(0.75)}
           className="relative z-20 ml-auto hidden max-w-[30ch] text-[clamp(1.0625rem,min(1.25vw,2.2svh),1.25rem)] leading-relaxed text-slate stage:block stage:col-start-3 stage:row-start-1"
@@ -95,28 +93,28 @@ export function ContactOpening() {
           className="relative z-20 mr-[76px] hidden self-end text-right text-[17px] leading-snug text-slate stage:block stage:col-start-3 stage:row-start-2 min-[1820px]:mr-0"
         >
           <span className="block font-display text-[clamp(1.5rem,2vw,2.1rem)] leading-tight font-medium tracking-[-0.02em] text-ink">
-            <OfficeTime />
+            Worldwide
           </span>
-          right now in {office.city}
+          Working with businesses globally
         </motion.p>
 
         <motion.div
           {...rise(0.85)}
-          className="relative z-20 flex flex-wrap items-center gap-x-3 gap-y-1 stage:col-start-1 stage:row-start-2 stage:self-end"
+          className="relative z-20 flex flex-wrap items-center gap-x-7 gap-y-4 stage:col-start-1 stage:row-start-2 stage:self-end"
         >
-          <div className="mb-3 w-full stage:hidden [@media(max-height:760px)]:hidden">
+          <div className="w-full stage:hidden [@media(max-height:760px)]:hidden">
             <p className="max-w-[46ch] text-[clamp(1rem,2.1vw,1.25rem)] leading-relaxed text-slate">
               Tell us what you&apos;re working towards and we&apos;ll help you figure out the right next move.
             </p>
           </div>
-          <Button variant="primary" href="#enquiry" icon={<ArrowDown size={18} />}>
+          <Button variant="primary" href="#enquiry">
             Tell us about your goals
           </Button>
           <a
             href={contact.whatsapp.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full px-3 py-3 text-[16px] font-medium text-ink underline decoration-ink/30 underline-offset-[6px] transition-colors hover:text-brand hover:decoration-brand focus-visible:text-brand"
+            className="inline-flex items-center gap-2 rounded-full py-2 text-[16px] font-medium text-ink underline decoration-ink/30 underline-offset-[6px] transition-colors hover:text-brand hover:decoration-brand focus-visible:text-brand"
           >
             <WhatsAppIcon className="size-[18px] text-[#1FA855]" />
             Chat on WhatsApp

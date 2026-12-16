@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { motion } from "motion/react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import type { ServicePageProps } from "../pages/types";
 import { Glow } from "@/components/ui/atmosphere";
@@ -152,10 +151,10 @@ export function SocialOfferings({ page }: ServicePageProps) {
             </p>
             <div className="flex gap-2">
               <StepButton label="Previous offering" disabled={edges.start} onClick={() => step(-1)}>
-                <ArrowLeft size={18} />
+                Previous
               </StepButton>
               <StepButton label="Next offering" disabled={edges.end} onClick={() => step(1)}>
-                <ArrowRight size={18} />
+                Next
               </StepButton>
             </div>
           </div>
@@ -239,7 +238,7 @@ function StepButton({ label, disabled, onClick, children }: { label: string; dis
       aria-label={label}
       disabled={disabled}
       onClick={onClick}
-      className="grid size-11 place-items-center rounded-full border border-ink/25 text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-on-ink focus-visible:border-ink focus-visible:bg-ink focus-visible:text-on-ink disabled:pointer-events-none disabled:opacity-35"
+      className="min-h-11 rounded-full border border-ink/25 px-5 text-[16px] font-medium text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-on-ink focus-visible:border-ink focus-visible:bg-ink focus-visible:text-on-ink disabled:pointer-events-none disabled:opacity-35"
     >
       {children}
     </button>

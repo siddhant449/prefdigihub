@@ -4,8 +4,6 @@ import { motion } from "motion/react";
 import {
   Award,
   Check,
-  ChevronLeft,
-  ChevronRight,
   ClipboardCheck,
   Compass,
   FileText,
@@ -214,17 +212,17 @@ export function SeoOfferings({ page }: { page: ServicePage }) {
               </p>
               <div className="flex gap-2">
                 {[
-                  { label: "Previous service", d: -1, I: ChevronLeft },
-                  { label: "Next service", d: 1, I: ChevronRight },
-                ].map(({ label, d, I }) => (
+                  { label: "Previous service", d: -1, text: "Previous" },
+                  { label: "Next service", d: 1, text: "Next" },
+                ].map(({ label, d, text }) => (
                   <button
                     key={label}
                     type="button"
                     aria-label={label}
                     onClick={() => go(active + d)}
-                    className="grid size-11 cursor-pointer place-items-center rounded-full border border-line text-ink transition-colors hover:border-brand hover:bg-brand hover:text-white focus-visible:border-brand focus-visible:bg-brand focus-visible:text-white"
+                    className="min-h-11 cursor-pointer rounded-full border border-line px-4 text-[15px] font-medium text-ink transition-colors hover:border-brand hover:bg-brand hover:text-white focus-visible:border-brand focus-visible:bg-brand focus-visible:text-white"
                   >
-                    <I size={19} aria-hidden />
+                    {text}
                   </button>
                 ))}
               </div>
