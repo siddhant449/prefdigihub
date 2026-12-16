@@ -1,6 +1,5 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -54,7 +53,10 @@ export function Contents({ items }: { items: Item[] }) {
       <details className="group border-b border-line pb-1 lg:hidden">
         <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-[17px] font-medium [&::-webkit-details-marker]:hidden">
           On this page
-          <ChevronDown size={20} aria-hidden className="transition-transform duration-300 group-open:rotate-180" />
+          <span aria-hidden className="text-[16px] text-brand underline decoration-current/40 underline-offset-[5px]">
+            <span className="group-open:hidden">Show</span>
+            <span className="hidden group-open:inline">Hide</span>
+          </span>
         </summary>
         {list(false)}
       </details>

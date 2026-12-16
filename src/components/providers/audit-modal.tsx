@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useLenis } from "lenis/react";
-import { X, Check, ChevronDown } from "lucide-react";
+import { X, Check } from "lucide-react";
 import {
   createContext,
   useCallback,
@@ -218,7 +218,7 @@ function AuditDialog({ service, onClose }: { service?: string; onClose: () => vo
                 </Field>
                 <Field label="What are you looking for?" wide required>
                   <span className="relative block">
-                    <select name="service" defaultValue={service ?? ""} className={`${field} appearance-none pr-11`} required>
+                    <select name="service" defaultValue={service ?? ""} className={`${field} cursor-pointer appearance-none`} required>
                       <option value="" disabled>
                         Choose a service
                       </option>
@@ -228,7 +228,6 @@ function AuditDialog({ service, onClose }: { service?: string; onClose: () => vo
                         </option>
                       ))}
                     </select>
-                    <ChevronDown size={18} aria-hidden className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-slate" />
                   </span>
                 </Field>
                 <Field label="Anything else we should know? (optional)" wide>

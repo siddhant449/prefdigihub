@@ -4,7 +4,6 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/
 import { useLenis } from "lenis/react";
 import {
   BarChart3,
-  ChevronDown,
   Code2,
   Filter,
   Mail,
@@ -160,7 +159,7 @@ export function Navbar() {
               <li>
                 <button
                   className={cn(
-                    "relative flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-medium whitespace-nowrap transition-colors duration-300",
+                    "relative flex items-center rounded-full px-4 py-2 text-[15px] font-medium whitespace-nowrap transition-colors duration-300",
                     megaOpen
                       ? "bg-ink text-on-ink"
                       : "text-ink hover:bg-ink hover:text-on-ink focus-visible:bg-ink focus-visible:text-on-ink",
@@ -171,7 +170,6 @@ export function Navbar() {
                   onClick={() => setMegaOpen((v) => !v)}
                 >
                   Services
-                  <ChevronDown size={15} className={cn("transition-transform duration-300", megaOpen && "rotate-180")} />
                 </button>
               </li>
               {navLinks.map((l) => (

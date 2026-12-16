@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useInView, useScroll, useTransform } from "motion/react";
-import { ChevronDown, Star } from "lucide-react";
+import { Star } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { Button } from "@/components/ui/button";
@@ -259,7 +259,7 @@ function BusinessCard({ ready }: { ready: boolean }) {
         <select
           value={industry}
           onChange={(e) => pickIndustry(e.target.value as IndustryKey)}
-          className="h-11 w-full cursor-pointer appearance-none rounded-full border border-line bg-mist pr-10 pl-4 text-[16px] font-medium text-ink transition-colors hover:border-ink/30 focus-visible:border-brand focus-visible:outline-none"
+          className="h-11 w-full cursor-pointer appearance-none rounded-full border border-line bg-mist pr-[5.25rem] pl-4 text-[16px] font-medium text-ink transition-colors hover:border-ink/30 focus-visible:border-brand focus-visible:outline-none"
         >
           {(Object.keys(industries) as IndustryKey[]).map((k) => (
             <option key={k} value={k}>
@@ -267,7 +267,9 @@ function BusinessCard({ ready }: { ready: boolean }) {
             </option>
           ))}
         </select>
-        <ChevronDown size={16} className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-slate" />
+        <span aria-hidden className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-[15px] text-slate underline decoration-slate/40 underline-offset-4">
+          Change
+        </span>
       </label>
 
       <ul className="mt-4 space-y-2 [@media(max-height:820px)]:[&>li:nth-child(n+3)]:hidden [@media(max-height:700px)]:[&>li:nth-child(n+2)]:hidden">

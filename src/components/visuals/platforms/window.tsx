@@ -3,7 +3,6 @@
 import { AnimatePresence, motion } from "motion/react";
 import {
   AudioLines,
-  ChevronDown,
   Copy,
   Download,
   Ellipsis,
@@ -209,13 +208,13 @@ const Header = memo(function Header({ platform, title }: { platform: Chat; title
         <Icon as={platform === "claude" ? PanelLeft : Menu} size={19} className="text-[var(--pf-mute)] @[40rem]:hidden" />
         {platform === "chatgpt" && (
           <span className="flex items-center gap-1 text-[17px] font-medium">
-            ChatGPT <Icon as={ChevronDown} size={16} className="text-[var(--pf-mute)]" />
+            ChatGPT
           </span>
         )}
         {platform === "gemini" && <span className="text-[20px] tracking-[-0.01em] text-[#444746]">Gemini</span>}
         {platform === "claude" && (
           <span className="flex min-w-0 items-center gap-1 text-[14px] font-medium">
-            <span className="truncate">{title}</span> <Icon as={ChevronDown} size={15} className="text-[var(--pf-mute)]" />
+            <span className="truncate">{title}</span>
           </span>
         )}
       </span>
@@ -287,7 +286,7 @@ function Composer({ platform, typed, dense }: { platform: Chat; typed: string; d
         {line}
         {platform === "gemini" && (
           <span className="flex items-center gap-1 text-[14px] text-[var(--pf-mute)]">
-            Fast <Icon as={ChevronDown} size={15} />
+            Fast
           </span>
         )}
         {platform === "chatgpt" ? (
@@ -310,11 +309,11 @@ function Composer({ platform, typed, dense }: { platform: Chat; typed: string; d
       <Icon as={Plus} size={19} className="text-[var(--pf-mute)]" />
       {platform === "perplexity" && (
         <span className="flex items-center gap-1.5 rounded-full border border-[var(--pf-line)] px-2.5 py-1 text-[13px] font-medium">
-          <Icon as={Search} size={14} /> Search <Icon as={ChevronDown} size={13} />
+          <Icon as={Search} size={14} /> Search
         </span>
       )}
       <span className="ml-auto flex items-center gap-1 text-[13px] text-[var(--pf-mute)]">
-        {platform === "perplexity" ? "Model" : "Sonnet"} <Icon as={ChevronDown} size={14} />
+        {platform === "perplexity" ? "Model" : "Sonnet"}
       </span>
       <Icon as={Mic} size={17} className="text-[var(--pf-mute)]" />
     </>
@@ -720,7 +719,7 @@ export function GoogleWindow({ q, blocks, sources, x }: Pick<WindowProps, "q" | 
             {/* the overview is cut short behind "Show more", like the real one */}
             <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-[linear-gradient(transparent,#fff_46%)] px-4 pt-12 pb-3 @[40rem]:px-6">
               <span className="flex h-10 items-center justify-center gap-2 rounded-full border border-[#A8C7FA] bg-white text-[14px] font-medium text-[#0A2A5E] @[40rem]:mr-[18.75rem]">
-                Show more <Icon as={ChevronDown} size={17} className="text-[#2F6BF2]" />
+                Show more
               </span>
             </div>
           </div>
