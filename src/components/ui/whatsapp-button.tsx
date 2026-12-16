@@ -21,7 +21,7 @@ const RING = "absolute inset-0 rounded-full bg-[#25D366] opacity-0 will-change-t
  * sends out two rings and gives a small nudge (CSS, transform and opacity only).
  * On phones it makes way while the contact bar, which has WhatsApp too, is up.
  */
-export function WhatsAppButton({ hiddenOnPhones }: { hiddenOnPhones: boolean }) {
+export function WhatsAppButton({ hidden, hiddenOnPhones }: { hidden: boolean; hiddenOnPhones: boolean }) {
   const reduce = useSafeReducedMotion();
   return (
     <motion.div
@@ -37,6 +37,7 @@ export function WhatsAppButton({ hiddenOnPhones }: { hiddenOnPhones: boolean }) 
         aria-label="Chat on WhatsApp (opens in a new tab)"
         className={cn(
           "group relative grid size-14 place-items-center rounded-full outline-none transition-[scale,opacity,visibility] duration-300 focus-visible:ring-4 focus-visible:ring-[#25D366]/50 lg:size-[60px]",
+          hidden && "invisible scale-50 opacity-0",
           hiddenOnPhones && "max-lg:invisible max-lg:scale-50 max-lg:opacity-0",
         )}
       >

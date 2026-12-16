@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Phone } from "lucide-react";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { useConsent } from "@/lib/consent";
 import { contact } from "@/lib/content";
 import { WhatsAppButton, WhatsAppIcon } from "@/components/ui/whatsapp-button";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
@@ -37,11 +38,13 @@ export function QuickContact() {
     return () => observers.forEach((o) => o.disconnect());
   }, [pathname]); // every page's hero is #top; re-observe after a route change
 
-  const show = pastHero && !atFooter;
+  // the cookie card uses the same corner: contacts wait until it has been answered
+  const asking = useConsent().view !== "closed";
+  const show = pastHero && !atFooter && !asking;
 
   return (
     <>
-      <WhatsAppButton hiddenOnPhones={show} />
+      <WhatsAppButton hidden={asking} hiddenOnPhones={show} />
       <AnimatePresence>
         {show && (
           <motion.nav

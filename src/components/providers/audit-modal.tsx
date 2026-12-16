@@ -15,6 +15,7 @@ import {
 } from "react";
 import { contact, services } from "@/lib/content";
 import { ease } from "@/lib/motion";
+import { track } from "@/lib/track";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-button";
 
@@ -121,6 +122,7 @@ function AuditDialog({ service, onClose }: { service?: string; onClose: () => vo
         signal: AbortSignal.timeout(15_000),
       });
       if (!res.ok) throw new Error(String(res.status));
+      track("audit_request", { service: data.service });
       setSent(true);
     } catch {
       setFallback(asWhatsApp(data));

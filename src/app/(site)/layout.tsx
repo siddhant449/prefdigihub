@@ -6,11 +6,15 @@ import { Grain } from "@/components/ui/atmosphere";
 
 /*
  * Shared chrome for every page: reading bar, navbar, footer and quick
- * contact (floating WhatsApp, phone bar). The footer and contacts are code-split (below the fold).
+ * contact (floating WhatsApp, phone bar) and the cookie choice. The last three are code-split.
  */
 const Footer = dynamic(() => import("@/components/sections/footer").then((m) => m.Footer));
 const QuickContact = dynamic(() =>
   import("@/components/ui/quick-contact").then((m) => m.QuickContact),
+);
+
+const CookieConsent = dynamic(() =>
+  import("@/components/ui/cookie-consent").then((m) => m.CookieConsent),
 );
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
@@ -25,6 +29,9 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       </Suspense>
       <Suspense>
         <QuickContact />
+      </Suspense>
+      <Suspense>
+        <CookieConsent />
       </Suspense>
     </>
   );

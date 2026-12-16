@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Check } from "lucide-react";
 import { useId, useState, type FormEvent } from "react";
 import { ease } from "@/lib/motion";
+import { track } from "@/lib/track";
 
 export function FooterNewsletter() {
   const [sent, setSent] = useState(false);
@@ -25,6 +26,7 @@ export function FooterNewsletter() {
         signal: AbortSignal.timeout(15_000),
       });
       if (!res.ok) throw new Error(String(res.status));
+      track("newsletter_signup");
       setSent(true);
     } catch {
       setFailed(true);

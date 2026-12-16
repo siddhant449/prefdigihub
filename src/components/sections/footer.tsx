@@ -9,6 +9,7 @@ import { RollLink } from "@/components/ui/text/roll-link";
 import { SmartLink } from "@/components/ui/smart-link";
 import { FooterNewsletter } from "@/components/visuals/footer-newsletter";
 import { FooterWordmark } from "@/components/visuals/footer-wordmark";
+import { COOKIE_SETTINGS_ID, openConsent } from "@/lib/consent";
 import { askAi, contact, serviceHref, services } from "@/lib/content";
 import { dur, ease, inViewMargin, stagger } from "@/lib/motion";
 import { useDarkZone } from "@/lib/page-theme";
@@ -162,9 +163,9 @@ export function Footer() {
         </div>
 
         {/* bottom bar */}
-        <div className="mt-8 flex flex-col gap-6 border-t border-white/15 pt-8 text-[16px] text-white/70 max-sm:flex-row max-sm:flex-wrap max-sm:items-center max-sm:justify-between max-md:mt-5 max-md:gap-x-4 max-md:gap-y-2 max-md:pt-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="mono-label">© 2026 Pref Digi Hub</p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 max-sm:order-last max-sm:w-full max-sm:justify-between max-sm:gap-x-3 max-sm:gap-y-0">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-t border-white/15 pt-8 text-[16px] text-white/70 max-md:mt-5 max-md:gap-x-2 max-md:gap-y-2 max-md:pt-4">
+          <p className="mono-label max-sm:text-[13px]! max-sm:tracking-normal!">© 2026 Pref Digi Hub</p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 max-lg:order-last max-lg:w-full max-sm:grid max-sm:grid-cols-2 max-sm:justify-items-start max-sm:gap-y-0">
             {legal.map((l) => (
               <RollLink
                 key={l}
@@ -174,10 +175,18 @@ export function Footer() {
                 {l}
               </RollLink>
             ))}
+            <button
+              id={COOKIE_SETTINGS_ID}
+              type="button"
+              onClick={openConsent}
+              className="inline-flex text-[16px] leading-[1.4] text-white/70 transition-colors max-sm:text-[15px] hover:text-white focus-visible:text-white max-lg:min-h-10 max-lg:items-center pointer-coarse:min-h-10 pointer-coarse:items-center"
+            >
+              Cookie settings
+            </button>
           </div>
           <button
             onClick={toTop}
-            className="group flex w-fit items-center gap-3 rounded-full border border-white/20 bg-white/[0.04] py-1.5 pr-1.5 pl-5 text-[16px] font-medium text-white transition-colors hover:border-white focus-visible:border-white"
+            className="group flex w-fit items-center gap-3 whitespace-nowrap rounded-full border border-white/20 bg-white/[0.04] py-1.5 pr-1.5 pl-5 max-sm:gap-2 max-sm:pl-4 text-[16px] font-medium text-white transition-colors hover:border-white focus-visible:border-white"
           >
             Back to top
             <span className="relative grid size-9 place-items-center overflow-hidden rounded-full bg-ice text-navy transition-colors group-hover:bg-surface group-focus-visible:bg-surface">
