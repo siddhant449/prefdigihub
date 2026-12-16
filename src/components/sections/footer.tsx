@@ -9,7 +9,7 @@ import { RollLink } from "@/components/ui/text/roll-link";
 import { SmartLink } from "@/components/ui/smart-link";
 import { FooterNewsletter } from "@/components/visuals/footer-newsletter";
 import { FooterWordmark } from "@/components/visuals/footer-wordmark";
-import { COOKIE_SETTINGS_ID, openConsent } from "@/lib/consent";
+import { openConsent } from "@/lib/consent";
 import { askAi, contact, serviceHref, services } from "@/lib/content";
 import { dur, ease, inViewMargin, stagger } from "@/lib/motion";
 import { useDarkZone } from "@/lib/page-theme";
@@ -22,7 +22,12 @@ const company = [
   { label: "Contact Us", href: "/#contact" },
 ];
 
-const legal = ["Privacy Policy", "Terms & Conditions", "Cookie Policy"];
+// written out, not imported: the policies' full text stays out of the footer's bundle
+const legal = [
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms & Conditions", href: "/terms-and-conditions" },
+  { label: "Cookie Policy", href: "/cookie-policy" },
+];
 
 // below lg the links get a 40px min height so they are comfortable tap targets
 const linkCls =
@@ -168,15 +173,15 @@ export function Footer() {
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 max-lg:order-last max-lg:w-full max-sm:grid max-sm:grid-cols-2 max-sm:justify-items-start max-sm:gap-y-0">
             {legal.map((l) => (
               <RollLink
-                key={l}
-                href="#"
+                key={l.href}
+                href={l.href}
                 className="text-[16px] leading-[1.4] text-white/70 transition-colors max-sm:text-[15px] hover:text-white focus-visible:text-white max-lg:min-h-10 max-lg:items-center pointer-coarse:min-h-10 pointer-coarse:items-center"
               >
-                {l}
+                {l.label}
               </RollLink>
             ))}
             <button
-              id={COOKIE_SETTINGS_ID}
+              id="cookie-settings"
               type="button"
               onClick={openConsent}
               className="inline-flex text-[16px] leading-[1.4] text-white/70 transition-colors max-sm:text-[15px] hover:text-white focus-visible:text-white max-lg:min-h-10 max-lg:items-center pointer-coarse:min-h-10 pointer-coarse:items-center"

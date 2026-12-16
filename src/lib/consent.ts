@@ -6,9 +6,6 @@ export type Choice = { analytics: boolean; ads: boolean };
 /** ask: no choice yet. settings: opened again from the footer. */
 type State = { view: "closed" | "ask" | "settings"; choice: Choice | null };
 
-/** the footer link that opens the panel again; focus goes back to it */
-export const COOKIE_SETTINGS_ID = "cookie-settings";
-
 const CLOSED: State = { view: "closed", choice: null };
 const listeners = new Set<() => void>();
 let state: State | null = null;
@@ -37,7 +34,13 @@ function subscribe(l: () => void) {
 /** The cookie choice and whether the panel is up. Closed on the server and while hydrating. */
 export const useConsent = () => useSyncExternalStore(subscribe, read, () => CLOSED);
 
-export const openConsent = () => set({ ...read(), view: "settings" });
+/** the button that opened the settings: the keyboard goes back there afterwards */
+let opener: HTMLElement | null = null;
+export function openConsent() {
+  opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  set({ ...read(), view: "settings" });
+}
+export const returnFocus = () => opener?.focus({ preventScroll: true });
 export const closeConsent = () => set({ ...read(), view: "closed" });
 
 /** Removes cookies Google and Meta set earlier, for someone who takes their yes back. */

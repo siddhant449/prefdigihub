@@ -3,9 +3,10 @@
 import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
+import { SmartLink } from "@/components/ui/smart-link";
 import { useIntroReady } from "@/components/providers/intro";
 import { useSafeReducedMotion } from "@/components/ui/use-safe-reduced-motion";
-import { closeConsent, COOKIE_SETTINGS_ID, saveConsent, useConsent, type Choice } from "@/lib/consent";
+import { closeConsent, returnFocus, saveConsent, useConsent, type Choice } from "@/lib/consent";
 import { ease } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -41,7 +42,7 @@ function Panel({ again, saved }: { again: boolean; saved: Choice | null }) {
   }, [again]);
 
   const back = () => {
-    if (again) document.getElementById(COOKIE_SETTINGS_ID)?.focus({ preventScroll: true });
+    if (again) returnFocus();
   };
   const save = (c: Choice) => {
     saveConsent(c);
@@ -77,7 +78,11 @@ function Panel({ again, saved }: { again: boolean; saved: Choice | null }) {
         </button>
       )}
       <p className="mt-2 text-[16px] leading-relaxed text-slate">
-        They show us which pages and ads bring people here. The site works the same either way.
+        They show us which pages and ads bring people here. The site works the same either way. Read our{" "}
+        <SmartLink href="/cookie-policy" className="font-medium text-ink underline decoration-slate/50 underline-offset-4 transition-colors hover:text-brand focus-visible:text-brand">
+          Cookie Policy
+        </SmartLink>
+        .
       </p>
 
       {detail ? (

@@ -249,6 +249,19 @@ function AuditDialog({ service, onClose }: { service?: string; onClose: () => vo
                   <ArrowUpRight size={18} aria-hidden />
                 )}
               </button>
+              <p className="mt-3 text-center text-[15px] leading-snug text-slate">
+                We only use your details to prepare your audit and reply. Read our{" "}
+                {/* a new tab, so nothing typed here is lost */}
+                <a
+                  href="/privacy-policy"
+                  target="_blank"
+                  rel="noopener"
+                  className="font-medium text-ink underline decoration-slate/50 underline-offset-4 transition-colors hover:text-brand focus-visible:text-brand"
+                >
+                  Privacy Policy
+                </a>
+                .
+              </p>
               <div role="alert">
                 {fallback && (
                   <div ref={reveal} className="mt-4 scroll-mb-6 rounded-2xl border border-line bg-mist p-4 text-[16px] leading-relaxed text-ink">
