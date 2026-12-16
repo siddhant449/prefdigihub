@@ -1,2 +1,6 @@
-/** Canonical origin used for metadata, sitemap and structured data. */
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://prefdigihub-v2.vercel.app";
+/**
+ * The one public address of the site, used for canonical tags, the sitemap,
+ * robots.txt and structured data. Fixed on purpose: no environment variable
+ * or Vercel address can end up in front of a search engine.
+ */
+export const SITE_URL = "https://www.prefdigihub.com";

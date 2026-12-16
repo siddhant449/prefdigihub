@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { Suspense } from "react";
 import { Hero } from "@/components/sections/hero";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 /*
  * Above the fold (navbar + hero) ships in the main bundle. Everything below is

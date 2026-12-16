@@ -14,9 +14,15 @@ const nextConfig: NextConfig = {
   // instead of revalidating every file on every visit (the default max-age=0)
   headers() {
     const cache = [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }];
-    return Promise.resolve(
-      ["/media/:path*", "/textures/:path*", "/clients/:path*", "/brand/:path*"].map((source) => ({ source, headers: cache })),
-    );
+    return Promise.resolve([
+      ...["/media/:path*", "/textures/:path*", "/clients/:path*", "/brand/:path*"].map((source) => ({ source, headers: cache })),
+      // any copy on a Vercel address (staging, previews) stays out of search engines; only the real domain is indexed
+      {
+        source: "/:path*",
+        has: [{ type: "host" as const, value: ".+\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+    ]);
   },
   turbopack: {
     rules: {
