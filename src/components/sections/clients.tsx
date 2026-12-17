@@ -41,7 +41,7 @@ export function Clients() {
   const half = Array.from({ length: REPEAT }, () => clients).flat();
 
   return (
-    <section aria-label="Clients" className="relative bg-mist pt-[clamp(3rem,9svh,6rem)] max-md:pt-9 pb-[clamp(1rem,3svh,2rem)] text-ink">
+    <section id="clients" aria-label="Clients" className="relative bg-mist pt-[clamp(3rem,9svh,6rem)] max-md:pt-9 pb-[clamp(1rem,3svh,2rem)] text-ink">
       <div className="container-x">
         <SectionHead label="Trusted by growing businesses" note={`${clients.length} brands, many sectors`} />
       </div>
